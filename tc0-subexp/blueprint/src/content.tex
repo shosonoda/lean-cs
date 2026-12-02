@@ -1,0 +1,742 @@
+% In this file you should put the actual content of the blueprint.
+% It will be used both by the web and the print version.
+% It should *not* include the \begin{document}
+%
+% If you want to split the blueprint content into several files then
+% the current file can be a simple sequence of \input. Otherwise It
+% can start with a \section or \chapter for instance.
+
+% Load the nodes extracted by LeanArchitect (`lake build :blueprint`).
+% This makes `\inputleanmodule` and `\inputleannode` available.
+\input{../../.lake/build/blueprint/library/TC0SubExp}
+
+\chapter{Introduction}
+
+This blueprint is generated from the \texttt{@[blueprint]} annotations in the Lean sources of
+the formalization of \emph{Uniform Subexponential Threshold-Frege Refutations}. The labels are
+those of the paper; statements of the companion paper carry the prefix \texttt{atlas:} and
+auxiliary statements the prefix \texttt{aux:}.
+
+The main theorem (\texttt{thm:main}, proved as \texttt{thm:main-proof}) is proved with no
+\texttt{sorry} and from the standard axioms only. It was first proved relative to an explicit
+hypothesis, the arithmetic package \texttt{ArithPackage} (bounded-depth threshold formulas for
+the addition, multiplication, iterated addition and iterated multiplication of integers, with
+constant-depth polynomial-size derivations of their basic laws); an instance of the package is
+constructed in the chapter on the arithmetic package, and the main theorem without any
+hypothesis, its strengthened forms and its extensions are in the last sections of that
+chapter. These theorems assert the existence of refutations with bounds on their depth and
+size.
+
+The main results are in the last chapter, the uniform form: one deterministic multi-tape
+Turing machine writes a refutation of every unsatisfiable CNF, and the number of its steps and
+the size of the refutation obey the same bounds (Theorems A and B). The chapter shows the
+vocabulary of the statements and the final theorems; the modules of the proof are in the
+library under \texttt{TC0SubExp/Uniform/}. The theorems are stated for unsatisfiable CNFs,
+the formulas that have refutations.
+
+\chapter{Proof conventions}
+
+\section{CNF formulas}
+\inputleanmodule{TC0SubExp.Defs.CNF}
+
+\section{Threshold formulas}
+\inputleanmodule{TC0SubExp.Defs.Formula}
+
+\section{The threshold calculus PTK}
+\inputleanmodule{TC0SubExp.Defs.PTK}
+
+\section{The bounds of the main theorem}
+\inputleanmodule{TC0SubExp.Defs.Bounds}
+
+\section{Soundness}
+\inputleanmodule{TC0SubExp.Proof.Soundness}
+
+\section{Substitution}
+\inputleanmodule{TC0SubExp.Proof.Substitution}
+
+\section{Composition of derivations}
+\inputleanmodule{TC0SubExp.Proof.Compose}
+
+\section{Case splits}
+\inputleanmodule{TC0SubExp.Proof.CaseSplit}
+
+\section{The threshold connective}
+\inputleanmodule{TC0SubExp.Proof.Threshold}
+
+\section{Congruence and permutation}
+\inputleanmodule{TC0SubExp.Proof.Congruence}
+
+\section{Small tautologies}
+A valid sequent whose formulas mention at most $q$ variables has a derivation of size
+$2^q\cdot\mathrm{poly}$ with no new depth.
+\inputleanmodule{TC0SubExp.Proof.TautologyDefs}
+\inputleanmodule{TC0SubExp.Proof.Tautology}
+
+\section{Local branching}
+Lemma \texttt{lem:branch} with additive overhead and no new depth, for clauses as antecedent
+formulas, and the passage between clauses as antecedent formulas and clauses as hypotheses.
+\inputleanmodule{TC0SubExp.Proof.BranchDefs}
+\inputleanmodule{TC0SubExp.Proof.Branch}
+
+\chapter{The arithmetic package and the main statement}
+
+\section{Integer interfaces and the arithmetic package}
+\inputleanmodule{TC0SubExp.Defs.Arith}
+
+\section{The main statements}
+\inputleanmodule{TC0SubExp.Defs.Statement}
+
+\section{Sanity of the definitions}
+\inputleanmodule{TC0SubExp.Arith.Sanity}
+
+\chapter{The semantic kernel}
+
+The purely mathematical core of the integer read-trading input (Theorem
+\texttt{thm:integerinput}): parity windows and swap operators on the cube $\{0,1\}^D$.
+
+\section{Definitions}
+\inputleanmodule{TC0SubExp.Kernel.Defs}
+
+\section{Parity windows}
+\inputleanmodule{TC0SubExp.Kernel.Windows}
+
+\section{Swap operators and characters}
+\inputleanmodule{TC0SubExp.Kernel.Swap}
+
+\section{Degree of the determinant of a layered pencil}
+\inputleanmodule{TC0SubExp.ToMathlib.DetDegree}
+
+\section{The degree bound}
+\inputleanmodule{TC0SubExp.Kernel.Degree}
+
+\section{The tagged decomposition}
+\inputleanmodule{TC0SubExp.Kernel.TaggedDefs}
+\inputleanmodule{TC0SubExp.Kernel.Tagged}
+
+\section{Splitting determinants}
+\inputleanmodule{TC0SubExp.ToMathlib.DetSplit}
+
+\section{Row splitting along a direction}
+\inputleanmodule{TC0SubExp.Kernel.RowSplitDefs}
+\inputleanmodule{TC0SubExp.Kernel.RowSplit}
+
+\chapter{Certified arithmetic}
+
+The precise form of Lemma \texttt{lem:arith}: a calculus of certified arithmetic derivations
+(integer expressions with table terms, sums and products; sequents of literals, equalities and
+nonnegativity statements; truth-table, equality, ring, recurrence and order axioms; cut and
+sharing), its soundness, derived rules (rectangular distributivity, cancellation of a nonzero
+constant, a vanishing sum of squares), and the compile theorem: given an arithmetic package, a
+certified derivation of cost $s$ and bounded operation depth yields a threshold-Frege derivation
+of constant depth and size polynomial in $s$. All statements of this chapter are proved.
+
+\section{The calculus}
+\inputleanmodule{TC0SubExp.Cert.Defs}
+
+\section{Soundness}
+\inputleanmodule{TC0SubExp.Cert.Sound}
+
+\section{Derived rules}
+\inputleanmodule{TC0SubExp.Cert.Derived}
+
+\section{Examples from the semantic layer}
+\inputleanmodule{TC0SubExp.Cert.Examples}
+
+\section{Renaming of variables}
+\inputleanmodule{TC0SubExp.Cert.Rename}
+
+\section{Literals, restrictions and case splits}
+\inputleanmodule{TC0SubExp.Cert.Literals}
+
+\section{Sums and products over lists}
+\inputleanmodule{TC0SubExp.Cert.Lists}
+
+\section{The encoding into threshold formulas}
+\inputleanmodule{TC0SubExp.Cert.Encoding}
+
+\section{The compile theorem}
+\inputleanmodule{TC0SubExp.Cert.Compile.Basic}
+\inputleanmodule{TC0SubExp.Cert.Compile.Size}
+\inputleanmodule{TC0SubExp.Cert.Compile.Val}
+\inputleanmodule{TC0SubExp.Cert.Compile.Can}
+\inputleanmodule{TC0SubExp.Cert.Compile.TT}
+\inputleanmodule{TC0SubExp.Cert.Compile.Equality}
+\inputleanmodule{TC0SubExp.Cert.Compile.Congr}
+\inputleanmodule{TC0SubExp.Cert.Compile.Ring}
+\inputleanmodule{TC0SubExp.Cert.Compile.Snoc}
+\inputleanmodule{TC0SubExp.Cert.Compile.Order}
+\inputleanmodule{TC0SubExp.Cert.Compile}
+
+\chapter{Block-product representations}
+
+The semantic part of Section 4 of the sequel: explicit integer block-product representations
+over a layout, restriction, fraction-free prefix bases (Lemma \texttt{lem:basis}), the
+common-layout zero test (Theorem \texttt{thm:common}) and the two-layout test
+(Theorem \texttt{thm:two}), as identities over $\mathbb Z$ without division. The certificates
+(threshold-Frege proofs of these identities) are not part of this chapter.
+
+\section{Fraction-free bases}
+\inputleanmodule{TC0SubExp.ToMathlib.FractionFree}
+
+\section{Representations and layouts}
+\inputleanmodule{TC0SubExp.BlockProduct.Defs}
+\inputleanmodule{TC0SubExp.BlockProduct.Basic}
+
+\section{Prefix bases}
+\inputleanmodule{TC0SubExp.BlockProduct.Basis}
+
+\section{The common-layout test}
+\inputleanmodule{TC0SubExp.BlockProduct.Common}
+
+\section{The two-layout test}
+\inputleanmodule{TC0SubExp.BlockProduct.TwoLayout}
+
+\chapter{Square lifting}
+
+The semantic part of Section 5 of the sequel, for an arbitrary integer-valued function $P$
+with an arbitrary finite decomposition $P=\sum_{\lambda\in\Lambda}B_\lambda$: the square-lifted
+functions $H_i$ and their values (Lemma \texttt{lem:liftvaluebounds}), the tuple functions
+$G_{i,\boldsymbol\lambda}$ and the expansion $H_i=\sum_{\boldsymbol\lambda}G_{i,\boldsymbol\lambda}$
+(Lemma \texttt{lem:lift}), the descent $H_0=0\Rightarrow P\equiv0$ (Proposition
+\texttt{prop:abstractlift}), the tuple functions as contractions with the sharing pattern of
+the squaring tree, their factorization over blocks, and the heredity of the read budget
+(Lemma \texttt{lem:tuple}, (i)--(ii)). The certificates are not part of this chapter.
+
+\section{Definitions}
+\inputleanmodule{TC0SubExp.Lift.Defs}
+
+\section{Values of the lifted functions}
+\inputleanmodule{TC0SubExp.Lift.Values}
+
+\section{Expansion over tuples}
+\inputleanmodule{TC0SubExp.Lift.Expansion}
+
+\section{Descent}
+\inputleanmodule{TC0SubExp.Lift.Descent}
+
+\section{Tuple functions as contractions}
+\inputleanmodule{TC0SubExp.Lift.Sharing}
+\inputleanmodule{TC0SubExp.Lift.Blocks}
+
+\section{Heredity of the read budget}
+\inputleanmodule{TC0SubExp.Lift.Heredity}
+\inputleanmodule{TC0SubExp.Lift.TupleReads}
+
+\chapter{Tuple contractions of the incidence network}
+
+The semantic part of Lemma \texttt{lem:terminal} and of Lemma \texttt{lem:tuple} (iii): the
+incidence network as an instance of the lifting setting (variables: the two endpoint bits of
+every wire; leaves $B_\lambda=\varepsilon\,\Phi A_\lambda$), the leaves and the tuple functions
+as explicit block-product representations in the physical blocks of any direction, the number
+of their terms, the width of their tables, and their size in a good direction.
+
+\section{Definitions}
+\inputleanmodule{TC0SubExp.Tuple.Defs}
+
+\section{The terminal expansion}
+\inputleanmodule{TC0SubExp.Tuple.Terminal}
+
+\section{Representations of tuple functions}
+\inputleanmodule{TC0SubExp.Tuple.Rep}
+
+\section{Counting terms and bits}
+\inputleanmodule{TC0SubExp.Tuple.Count}
+
+\section{Bounds on the block weights}
+\inputleanmodule{TC0SubExp.Tuple.Weight}
+
+\section{The size of a tuple representation}
+\inputleanmodule{TC0SubExp.Tuple.Cost}
+
+\chapter{The certified layer}
+
+From the semantic layer to the bounded-occurrence case of the main theorem. Every statement
+of this chapter asserts a derivation in the calculus of certified arithmetic, of bounded
+operation depth and of cost polynomial in the sizes of the representations involved; the
+conclusion of every statement is proved to be semantically valid from the semantic layer.
+The assembly (Proposition \texttt{prop:abstractlift}, Theorem \texttt{thm:network}, and the
+bounded-occurrence case of the main theorem from an arithmetic package) is proved from the
+certified statements, all of which are proved.
+
+\section{Representations as expressions}
+\inputleanmodule{TC0SubExp.ToMathlib.FinEnum}
+\inputleanmodule{TC0SubExp.Certified.Defs}
+\inputleanmodule{TC0SubExp.Certified.Basic}
+
+\section{The algebra of representations}
+\inputleanmodule{TC0SubExp.Certified.RepAlgebra}
+
+\section{Restrictions of tables}
+\inputleanmodule{TC0SubExp.Certified.TableRestrict}
+
+\section{Prefix bases and the common-layout certificate}
+\inputleanmodule{TC0SubExp.Certified.CommonLin}
+\inputleanmodule{TC0SubExp.Certified.CommonFlat}
+\inputleanmodule{TC0SubExp.Certified.Common}
+
+\section{The two-layout certificate}
+\inputleanmodule{TC0SubExp.Certified.TwoLayoutLin}
+\inputleanmodule{TC0SubExp.Certified.TwoLayoutRep}
+\inputleanmodule{TC0SubExp.Certified.TwoLayout}
+
+\section{The decomposition over the orbits and the terminal expansion}
+\inputleanmodule{TC0SubExp.Certified.ProdSum}
+\inputleanmodule{TC0SubExp.Certified.TerminalOrb}
+\inputleanmodule{TC0SubExp.Certified.TerminalBlock}
+\inputleanmodule{TC0SubExp.Certified.TerminalLeaf}
+\inputleanmodule{TC0SubExp.Certified.TerminalSum}
+\inputleanmodule{TC0SubExp.Certified.Terminal}
+
+\section{Adjacent levels of the lifting}
+\inputleanmodule{TC0SubExp.Certified.Lift}
+
+\section{Descent}
+\inputleanmodule{TC0SubExp.Certified.Descent}
+\inputleanmodule{TC0SubExp.Certified.Levels}
+
+\section{From the network to the formula}
+\inputleanmodule{TC0SubExp.Certified.Network}
+
+\section{Validity of the certified statements}
+\inputleanmodule{TC0SubExp.Certified.Statements}
+\inputleanmodule{TC0SubExp.Certified.Valid}
+
+\section{The bounded-occurrence case and the main theorem}
+\inputleanmodule{TC0SubExp.Certified.Main}
+\inputleanmodule{TC0SubExp.Main.MainTheorem}
+
+\chapter{Quantitative sparsification}
+
+The combinatorial content of Lemma \texttt{lem:quantipz}: the weak-sunflower branching tree
+with explicit thresholds.
+
+\section{Definitions}
+\inputleanmodule{TC0SubExp.Sparsification.Defs}
+
+\section{One branching step}
+\inputleanmodule{TC0SubExp.Sparsification.Flower}
+
+\section{The tree: coverage and leaf sparsity}
+\inputleanmodule{TC0SubExp.Sparsification.Tree}
+
+\section{Path length and number of leaves}
+\inputleanmodule{TC0SubExp.Sparsification.Bounds}
+
+\section{The exponent}
+\inputleanmodule{TC0SubExp.Sparsification.Exponent}
+
+\section{$g_k(n)=o(n)$}
+\inputleanmodule{TC0SubExp.Main.GLittleO}
+
+\section{From the leaves of the branching tree to the formula}
+The proof-complexity content of Lemma \texttt{lem:quantipz}: refutations of all leaves of the
+branching tree give a refutation of the formula, with one application of Lemma
+\texttt{lem:branch} per internal node.
+\inputleanmodule{TC0SubExp.Main.TreeRefutationDefs}
+\inputleanmodule{TC0SubExp.Main.TreeRefutation}
+
+\section{Reduction to bounded occurrence}
+The occurrence-copy reduction of Lemma \texttt{lem:uniformtransfer}: one copy variable per
+literal occurrence, the copies of a variable linked by a path of equalities. The copy is
+equisatisfiable, every variable occurs in at most five clauses, and a refutation of the copy
+gives a refutation of the formula of the same depth with an additive linear overhead.
+\inputleanmodule{TC0SubExp.Main.CopyReductionDefs}
+\inputleanmodule{TC0SubExp.Main.CopyReduction}
+
+\section{Clause splitting and occurring variables}
+Two reductions that remove hypotheses of the main theorem. Clause splitting replaces a clause
+$(\ell_1\vee\dots\vee\ell_w)$ with $w\ge4$ by the $w-2$ clauses
+$(\ell_1\vee\ell_2\vee y_2)$, $(\neg y_2\vee\ell_3\vee y_3)$, \dots,
+$(\neg y_{w-2}\vee\ell_{w-1}\vee\ell_w)$ with $w-3$ suffix variables: the split CNF has width
+at most three and at most three times as many literal occurrences, it is satisfiable if and only
+if the formula is, and a refutation of the split CNF gives a refutation of the formula (substitute
+the disjunction of the suffix for each suffix variable) with two more levels of depth and a
+polynomial overhead. The compression of the variables keeps the variables that occur.
+\inputleanmodule{TC0SubExp.Main.SplitDefs}
+\inputleanmodule{TC0SubExp.Main.Split}
+
+\section{The main theorem from its bounded-occurrence case}
+Lemma \texttt{lem:uniformtransfer}: if, for every width $k\ge2$, the unsatisfiable CNFs in
+which every variable occurs in at most five clauses have refutations of constant depth and
+size $2^{c\,m/\log\log(m+4)}(|H|+2)^c$, then the main theorem holds; conversely this
+hypothesis is the sparse clause of the main theorem at $\Delta=5$.
+\inputleanmodule{TC0SubExp.Main.TransferDefs}
+\inputleanmodule{TC0SubExp.Main.TransferBounds}
+\inputleanmodule{TC0SubExp.Main.Transfer}
+
+\section{The parameters of the bounded-degree theorem}
+The semantic parameter arithmetic of Theorem \texttt{thm:network}: with the parameters of the
+sequel ($L=2^{\lceil\log\log(M+4)\rceil}$, $d=\lfloor\log M/(3\log L)\rfloor$,
+$r=\max(1,\lfloor\tfrac18\log d\rfloor)$, $b=\lceil2M/r\rceil$) and $M\ge2^{2^{14}}$, the total
+size of the representations of all tuples of all levels, to any fixed power, times
+$2^{O(b)}$, is at most $2^{C\,M/\log\log(M+4)}$ with an explicit constant.
+\inputleanmodule{TC0SubExp.Main.NetworkParamsDefs}
+\inputleanmodule{TC0SubExp.Main.NetworkParamsArith}
+\inputleanmodule{TC0SubExp.Main.NetworkParams}
+
+\chapter{The atlas}
+
+The companion's deterministic atlas design (Lemma 6.1, Theorem 6.2, Corollary 6.3, Theorem 5.1)
+and the abstract interface used by the main proof (Theorem \texttt{thm:atlasinput}).
+
+\section{Definitions}
+\inputleanmodule{TC0SubExp.Atlas.Defs}
+
+\section{Rounding}
+\inputleanmodule{TC0SubExp.Atlas.Rounding}
+
+\section{Fibers, blocks and orbit completion}
+\inputleanmodule{TC0SubExp.Atlas.Fibers}
+
+\section{Design}
+\inputleanmodule{TC0SubExp.Atlas.Design}
+
+\section{Interface}
+\inputleanmodule{TC0SubExp.Atlas.Interface}
+
+\chapter{The global decomposition and the counting identity}
+
+The semantic part of Lemma \texttt{lem:orb} (the wire function of a network as a signed sum
+over a global index set, the bound on the reads, the entropy of the index set) and of the
+counting identity of the companion (Theorem 21.3 without machines): the number of solutions of
+a Boolean incidence network is a signed sum, over indices and row-splitting records, of
+products of block-local sums. The objects the manuscripts leave undefined (dummy labels, the
+cube of an orbit, physical blocks, signs) are fixed in the definitions of this chapter.
+
+\section{Incidence networks}
+\inputleanmodule{TC0SubExp.Defs.Network}
+\inputleanmodule{TC0SubExp.Kernel.Global.Network}
+
+\section{Definitions over an atlas}
+\inputleanmodule{TC0SubExp.Kernel.GlobalDefs}
+
+\section{The cube of an orbit}
+\inputleanmodule{TC0SubExp.Kernel.Global.Cube}
+
+\section{The decomposition over the orbits}
+\inputleanmodule{TC0SubExp.Kernel.Global.Orb}
+
+\section{Reads, a good direction and the entropy of the index set}
+\inputleanmodule{TC0SubExp.Kernel.Global.Reads}
+
+\section{Row splitting with allocations}
+\inputleanmodule{TC0SubExp.Kernel.Global.Split}
+
+\section{Records and block weights}
+\inputleanmodule{TC0SubExp.Kernel.Global.Records}
+
+\section{The counting identity}
+\inputleanmodule{TC0SubExp.Kernel.Global.Counting}
+\inputleanmodule{TC0SubExp.Kernel.Global.Subexp}
+
+\chapter{The arithmetic package}
+
+This chapter constructs an instance of \texttt{ArithPackage} (\texttt{arithPackage}), so that
+the hypothesis of the main theorem disappears (\texttt{mainTheorem\_explicit}, at the end of
+the chapter). Its parts: the decomposition of the package into an addition package, a sum
+package, a multiplication package and an iterated-multiplication extension; for each of
+addition, iterated addition, multiplication and iterated multiplication the formulas, their
+semantics, their depth and size bounds, and the derivations of their laws in PTK; and the
+number-theoretic data
+of the iterated product by Chinese remaindering (a basis of
+small primes whose product exceeds $2^N$, with an explicit bound; generators and tables of
+discrete logarithms; the reconstruction coefficients) and the function these data compute,
+with the theorems that it is the product, that it satisfies the one-step recurrence, and that
+it does not depend on the basis. These are statements about natural numbers and integers; no
+formula and no proof system occurs in them.
+
+\section{The parts of the package}
+An arithmetic package is assembled from an addition package, its extensions by iterated
+addition and by multiplication, and an extension by the iterated product
+(\texttt{ArithPackage.ofParts}); an arithmetic package exists if and only if these parts exist.
+\inputleanmodule{TC0SubExp.Defs.ArithParts}
+\inputleanmodule{TC0SubExp.ArithImpl.Parts}
+
+\section{Carry-lookahead addition: the formulas and their semantics}
+\inputleanmodule{TC0SubExp.ArithImpl.AddDefs}
+\inputleanmodule{TC0SubExp.ArithImpl.AddSem}
+
+\section{The laws of addition: statements and tools}
+The laws of unsigned and signed addition as statements about derivability in PTK, and two
+generic tools: a valid law over $q$ variables is derivable with size $2^q$ times a polynomial,
+and an unrolled induction with additive size. The module \texttt{LawCalc} is a calculus on top
+of them: polynomial size bounds, lists of derivable sequents, one step from an abstract law.
+\inputleanmodule{TC0SubExp.ArithImpl.AddLawDefs}
+\inputleanmodule{TC0SubExp.ArithImpl.LawTools}
+\inputleanmodule{TC0SubExp.ArithImpl.LawCalc}
+
+\section{The laws of addition: derivations, and the addition package}
+The laws are derived in PTK with constant depth and polynomial size: first the laws of unsigned
+addition (carry and borrow recurrences, congruence, commutativity, associativity, zero,
+cancellation, interchange), then order and truncated subtraction, then the signed layer (normal
+forms of difference pairs), and finally the eight laws of the package. The result is an
+addition package (\texttt{addPackage}), without any hypothesis.
+\inputleanmodule{TC0SubExp.ArithImpl.AddLawsUnsigned}
+\inputleanmodule{TC0SubExp.ArithImpl.AddLawsOrder}
+\inputleanmodule{TC0SubExp.ArithImpl.AddLawsSigned}
+\inputleanmodule{TC0SubExp.ArithImpl.AddLaws}
+
+\section{Tests of the addition formulas}
+\inputleanmodule{TC0SubExp.ArithImpl.AddTest}
+
+\section{Tallies and iterated addition: the formulas and their semantics}
+The number of true formulas of a list is written in binary by threshold formulas (a tally).
+The iterated sum of $m$ numbers cuts the positions into blocks of length
+$b=\max(1,\lceil\log_2 m\rceil)$, counts each block with weights $2^j$ in one tally of $2b$
+bits, and adds the tallies of the even and of the odd blocks, which occupy pairwise disjoint
+windows, by one carry-lookahead addition. The signed sum is the normal form of the pair of the
+sums of the positive and of the negative parts.
+\inputleanmodule{TC0SubExp.ArithImpl.TallyDefs}
+\inputleanmodule{TC0SubExp.ArithImpl.SumDefs}
+\inputleanmodule{TC0SubExp.ArithImpl.TallySem}
+\inputleanmodule{TC0SubExp.ArithImpl.SumSem}
+\inputleanmodule{TC0SubExp.ArithImpl.SumLawDefs}
+\inputleanmodule{TC0SubExp.ArithImpl.SumTest}
+
+\section{The laws of iterated addition: derivations, and the sum package}
+The laws are derived in PTK with constant depth and polynomial size, in three layers. The
+counting layer: the binary tally of a list agrees with its exact counts, and the tally of a
+list extended by a weighted block is the sum of the tally and of the block (a flat case
+distinction over the states of a window). The unsigned layer: the recurrence
+$\mathrm{usum}(X::Xs)\equiv X+\mathrm{usum}(Xs)$, independence of the block length, and the
+magnitude bound that makes the exact output width sufficient. The signed layer: the three laws
+of the package. The result is a sum package (\texttt{sumPackage}) that extends the addition
+package, without any hypothesis.
+\inputleanmodule{TC0SubExp.ArithImpl.SumLawsCount}
+\inputleanmodule{TC0SubExp.ArithImpl.SumLawsUnsigned}
+\inputleanmodule{TC0SubExp.ArithImpl.SumLaws}
+
+\section{Multiplication: formulas and semantics}
+The unsigned product is the iterated sum of the partial products
+$X_j\cdot2^j\cdot Y$ ($j<B$); the signed product is in sign-magnitude form at width $2B$: the
+magnitude is the unsigned product of the magnitudes, and the sign is the exclusive or of the
+signs, normalized at zero by the disjunction of the magnitude bits of the product. The template
+is canonical and computes the product under every assignment; its depth is at most $15$ and its
+size $O(B^7)$. The laws of the unsigned product and of sums over lists that the derivations of
+the eight laws of multiplication use are stated here as schemas of sequents and tested on all
+assignments for small parameters.
+\inputleanmodule{TC0SubExp.ArithImpl.MulDefs}
+\inputleanmodule{TC0SubExp.ArithImpl.MulSem}
+\inputleanmodule{TC0SubExp.ArithImpl.MulLawDefs}
+\inputleanmodule{TC0SubExp.ArithImpl.MulTest}
+
+\section{The laws of multiplication: derivations, and the multiplication package}
+The laws are derived in PTK with constant depth and polynomial size, in five layers. Generic
+laws of the unsigned iterated sum over lists (congruence, zero, linearity, the interchange of
+two summations, homogeneity, zero sums) and of scaling. The unsigned product: congruence, zero,
+distributivity in the second factor, the exact width, one, the number of partial products, no
+zero divisors. Commutativity and associativity, both from the single law of left commutativity
+$X\cdot(Z\cdot Y)\equiv Z\cdot(X\cdot Y)$, which follows from homogeneity and the interchange of
+two summations. The signed layer: the positive and negative parts of a product, canonicity,
+padding, one, squares, no zero divisors. Finally commutativity, associativity and
+distributivity of the signed product, and the eight laws of the package. The result is a
+multiplication package (\texttt{mulPackage}) that extends the sum package, without any
+hypothesis.
+\inputleanmodule{TC0SubExp.ArithImpl.MulLawsList}
+\inputleanmodule{TC0SubExp.ArithImpl.MulLawsUnsigned}
+\inputleanmodule{TC0SubExp.ArithImpl.MulLawsRing}
+\inputleanmodule{TC0SubExp.ArithImpl.MulLawsSigned}
+\inputleanmodule{TC0SubExp.ArithImpl.MulLaws}
+
+\section{A lower bound for the primorial}
+\inputleanmodule{TC0SubExp.ArithImpl.CRTPrimorial}
+
+\section{Chinese-remainder data}
+\inputleanmodule{TC0SubExp.ArithImpl.CRTDefs}
+
+\section{Tables, reconstruction and the iterated product}
+\inputleanmodule{TC0SubExp.ArithImpl.CRT}
+
+\section{Tests of the Chinese-remainder data}
+\inputleanmodule{TC0SubExp.ArithImpl.CRTTest}
+
+\section{Residues and reduction modulo constants: formulas and semantics}
+Small numbers are never written in binary: a number $r<k$ is an \emph{indicator family}
+$\rho_0,\dots,\rho_{k-1}$ of formulas of which exactly one is true. The residue of a bit
+sequence modulo a small $q$ is such a family: the bit $X_k$ is repeated $2^k\bmod q$ times
+and the residue $r$ is the disjunction of the exact counts congruent to $r$. The reduction of
+a number below $2^n$ modulo a constant $Q$ selects the rank $i$ with $iQ\le X<(i+1)Q$ by
+comparing $X$ with all multiples of $Q$ below $2^n$ and outputs $X-iQ$. The laws of these
+formulas that the iterated product uses are stated as schemas of sequents.
+\inputleanmodule{TC0SubExp.ArithImpl.ModDefs}
+\inputleanmodule{TC0SubExp.ArithImpl.ModSem}
+\inputleanmodule{TC0SubExp.ArithImpl.ModLawDefs}
+
+\section{The iterated product by Chinese remaindering: formulas and semantics}
+The product of $m$ numbers of $B$ bits is computed modulo each prime $q$ of the basis by
+discrete logarithms (the logarithms of the residues are written in unary and counted modulo
+$q-1$; a zero residue is detected separately), and reconstructed by an iterated sum of
+selected constants followed by one reduction modulo the product $Q$ of the basis. The signed
+template has the sign ``odd number of negative factors, and the product is nonzero''. It is
+canonical and computes the product under every assignment; its depth is at most $34$ and its
+size is polynomial in $m+B$ (an explicit bound of degree $36$ is proved). The
+three laws of the package (canonicity, padding, the recurrence
+$\mathsf{Prod}_{m+1}\doteq\mathsf{Mul}(\mathsf{Prod}_m,x_m)$) are valid.
+\inputleanmodule{TC0SubExp.ArithImpl.ProdDefs}
+\inputleanmodule{TC0SubExp.ArithImpl.ProdSem}
+\inputleanmodule{TC0SubExp.ArithImpl.ProdSize}
+\inputleanmodule{TC0SubExp.ArithImpl.ProdLawDefs}
+\inputleanmodule{TC0SubExp.ArithImpl.ProdLaws}
+\inputleanmodule{TC0SubExp.ArithImpl.ProdTest}
+
+\section{Tools for indicator families}
+Tools for the derivations of the laws of residues, reduction and reconstruction. A formula is
+\emph{decided} in a derivation when it is derived or refuted; a substitution instance of a
+formula all of whose atoms are decided is decided according to its value. A list with a known
+exact count decides its thresholds. For an indicator family: the cover and the exclusions, the
+flat case distinction over its members (in each case every member is decided), and the values
+of the tables that read the family in a decided case. Congruence of a construction in its
+families and in its bit sequences, from the congruence of substitution.
+\inputleanmodule{TC0SubExp.ArithImpl.LawCalcInd}
+
+\section{The iterated product and multiplication: laws and their validity}
+The laws that connect the iterated product with multiplication: the residue of an unsigned
+product is the product of the residues; one step of the iterated product in a basis is the
+unsigned product with the new factor, as long as the product stays below the modulus; the
+magnitude bound $2^{jB+1}$ for $j$ factors below $2^B$; independence of the basis and of the
+reading width; the parity of the number of negative factors; a product is nonzero only if its
+factors are. The laws are stated as schemas of sequents and proved semantically valid (or
+tested on all assignments).
+\inputleanmodule{TC0SubExp.ArithImpl.ProdMulLawDefs}
+\inputleanmodule{TC0SubExp.ArithImpl.ProdMulValid}
+\inputleanmodule{TC0SubExp.ArithImpl.ProdMulTest}
+
+\section{The laws of residues and of reduction modulo constants: derivations}
+The residue formulas: the value of the residue of a list with a known count, the residues form
+an indicator family, the recurrence of the prefixes, high bits, congruence, constants, the
+residue of a sum, and shifts. The order of a bit sequence against constants (monotonicity,
+addition of a constant, bit lengths) and the calculus of the reduction modulo $Q$: the ranks
+form an indicator family, the value in a rank, numbers below $Q$, and the reduction of a sum.
+\inputleanmodule{TC0SubExp.ArithImpl.ModLaws}
+\inputleanmodule{TC0SubExp.ArithImpl.ModLawsOrder}
+
+\section{The laws of the iterated product: derivations}
+The product modulo one prime: the empty product, the residues form an indicator family, and
+the recurrence, with zero residues. The reconstruction: the residues of the reconstructed
+number are the given ones; a shift of the residues by those of a constant adds the constant
+modulo $Q$; and a number below $Q$ is the reconstruction of its own residues. The residue of
+an unsigned product is the product of the residues. One step of the iterated product is the
+unsigned product with the new factor; the magnitude bound; independence of the basis and of
+the reading width; the parity of the signs.
+\inputleanmodule{TC0SubExp.ArithImpl.ProdLawsRes}
+\inputleanmodule{TC0SubExp.ArithImpl.ProdLawsRecon}
+\inputleanmodule{TC0SubExp.ArithImpl.ProdLawsMulRes}
+\inputleanmodule{TC0SubExp.ArithImpl.ProdLawsMulAux}
+\inputleanmodule{TC0SubExp.ArithImpl.ProdLawsMul}
+
+\section{The arithmetic package, and the main theorem without hypothesis}
+The three laws of the iterated product for arbitrary interfaces (canonicity, padding, the
+recurrence $\mathsf{Prod}_{m+1}\doteq\mathsf{Mul}(\mathsf{Prod}_m,x_m)$), the
+iterated-multiplication extension of the multiplication package, and the arithmetic package
+assembled from the parts. The main theorem applied to this package is the main statement
+without any hypothesis.
+\inputleanmodule{TC0SubExp.ArithImpl.ProdPackage}
+\inputleanmodule{TC0SubExp.ArithImpl.MainUnconditional}
+
+\section{The main theorem, strengthened}
+The main theorem with weaker hypotheses and stronger conclusions: no bound on the width and no
+bound on the occurrences is needed for the bound $2^{C\,m/\log_2\log_2(m+4)}(|F|+2)^C$ in the
+number $m$ of literal occurrences (clause splitting, then the occurrence reduction at width
+three); the width form holds for every $k\ge0$; the depth is an absolute constant, $4546$,
+which does not depend on the width; and one refutation satisfies all bounds.
+\inputleanmodule{TC0SubExp.ArithImpl.MainStrong}
+
+\section{Extensions: derivations, constraint systems, occurring variables}
+Consequences of the strengthened main theorem. If a CNF $F$ entails a clause $c$, then
+$\Rightarrow c$ is derivable from the clause sequents of $F$ within the bounds for
+$F\wedge\neg c$. The canonical CNF of an unsatisfiable Boolean constraint system of bounded arity,
+with arbitrary predicates, has refutations of size $2^{C\,M/\log_2\log_2(M+4)}(|P|+2)^C$ in the
+number $M$ of incidences (Corollary \texttt{cor:csp} of the paper, without an occurrence bound).
+In the width form the number of declared variables may be replaced by the number of occurring
+variables.
+\inputleanmodule{TC0SubExp.Defs.Extensions}
+\inputleanmodule{TC0SubExp.ArithImpl.MainCorollaries}
+
+\chapter{The uniform form}
+
+\section{The statement}
+The encodings of CNF formulas and of PTK proofs as words over the Booleans, the two time
+bounds (the size form in the number of literal occurrences and the width form), the predicate
+``the machine, started on this word, halts within $t$ steps with that word on its output
+tape'' for the multi-tape machines of Mathlib (\texttt{Turing.FinTM2}, finite alphabets), and
+the statement \texttt{UniformMainTheorem}: there is one machine that, for every unsatisfiable
+CNF $F$, writes a PTK refutation of $F$ of depth at most $4546$ within the size bound and, for
+every $k$ at least the width of $F$, within the width bound. The statement is about
+unsatisfiable CNFs: the machine searches for a refutation, and a procedure that halts on every
+input is obtained by running a decision procedure for satisfiability first.
+\inputleanmodule{TC0SubExp.Uniform.Defs}
+
+\section{The theorem}
+The final theorem is stated here by hand, with a link to the Lean declaration; the modules of
+its proof (about 330, under \texttt{TC0SubExp/Uniform/}, \texttt{TC0SubExp/ToTuring/} and
+\texttt{TC0SubExp/ToCslib/}) are part of the library and are checked with it, but they are not
+listed in this blueprint.
+
+\begin{theorem}[The uniform form]\label{thm:uniform-lean}
+\lean{TC0SubExp.Uniform.uniformMainTheorem}\leanok
+\uses{uni:main-theorem}
+The statement \texttt{UniformMainTheorem} holds: there are a deterministic multi-tape Turing
+machine with finite alphabets, a constant $C_0$ and constants $C(k)$ such that for every
+unsatisfiable CNF $F$ the machine, started on the word of $F$, halts within $t$ steps with the
+word of a PTK refutation of $F$ of depth at most $4546$ on its output tape, where $t$ is at
+most the size bound with the constant $C_0$ and, for every $k$ at least the width of $F$, at
+most the width bound with the constant $C(k)$.
+\end{theorem}
+\begin{proof}\leanok
+The derivations of the existence proof are turned into named generators with polynomial-time
+certificates on a machine model: the arithmetic package, the compilation of the certified
+calculus into PTK at a constant depth, and the certificate layer (certified derivations are
+lists of steps; semantic objects enter as first-order views with specifications). The side
+computations are functions with specifications and certificates (integer elimination, prefix
+bases, the rounding walk and the colourings of the atlas, determinants of tagged pencils, the
+tables of the tuple representations). The bounded-occurrence generator applies the typed
+certificate of the incidence network to a gated input: numeric tests on the input decide
+whether its parameters fit the pad, an input that fails them is replaced by the empty formula,
+and a pad above an explicit threshold passes them. The clause splitting, the branching tree and
+the occurrence reduction are generators on erased data. The machine doubles a pad, builds the
+candidates and outputs the first one that a verified checker accepts; the constants occur only
+in the proof of the time bound.
+\end{proof}
+
+\section{Theorems A and B}
+The two forms in which the paper announces the uniform theorem, with the size of the written
+refutation beside the time. The size $|\pi|$ counts the symbol occurrences of $\pi$, and $|F|$ is the number of
+declared variables plus the number of clauses plus the number of literal occurrences of $F$.
+
+\begin{theorem}[Theorem A: arbitrary CNFs]\label{thm:uniform-a}
+\lean{TC0SubExp.Uniform.uniformTheorem_arbitrary}\leanok
+\uses{thm:uniform-lean}
+There are a deterministic multi-tape Turing machine with finite alphabets and a constant $C$
+such that for every unsatisfiable CNF $F=C_1\wedge\dots\wedge C_m$, with
+$L:=\sum_{i=1}^m|C_i|$ literal occurrences, the machine, started on the word of $F$, halts
+within $t$ steps with the word of a PTK refutation $\pi$ of $F$ of depth at most $4546$ on its
+output tape, and
+\[ t\le2^{C\,L/\log_2\log_2(L+4)}\,(|F|+2)^{C},\qquad
+   |\pi|\le2^{C\,L/\log_2\log_2(L+4)}\,(|F|+2)^{C}. \]
+No bound on the width of the clauses or on the number of occurrences of a variable is assumed.
+\end{theorem}
+\begin{proof}\leanok
+\uses{thm:uniform-lean}
+The machine of the uniform form. A machine of Mathlib pushes at most a constant number $K$ of
+symbols per step, so the output word is at most $K\,t$ symbols longer than the input word; the
+output word has four bits for every symbol of $\pi$, and the input word has at most
+$4(|F|+2)^2$ bits. The constant grows by $K+4$.
+\end{proof}
+
+\begin{theorem}[Theorem B: fixed width]\label{thm:uniform-b}
+\lean{TC0SubExp.Uniform.uniformTheorem_fixedWidth}\leanok
+\uses{thm:uniform-lean, thm:g-little-o}
+There is a deterministic multi-tape Turing machine with finite alphabets such that for every
+$k\ge0$ there are a constant $C$ and a function $f\colon\mathbb N\to\mathbb R$ with $f(n)=o(n)$
+as $n\to\infty$ with the following property: for every unsatisfiable CNF $F$ on $n$ declared
+variables in which every clause has at most $k$ literals, the machine, started on the word of
+$F$, halts within $t$ steps with the word of a PTK refutation $\pi$ of $F$ of depth at most
+$4546$ on its output tape, and
+\[ t\le2^{f(n)}\,(|F|+2)^{C},\qquad|\pi|\le2^{f(n)}\,(|F|+2)^{C}. \]
+The machine and the depth do not depend on $k$; $C$ and $f$ depend on $k$ only. No bound on the
+number of clauses or on the number of occurrences of a variable is assumed.
+\end{theorem}
+\begin{proof}\leanok
+\uses{thm:uniform-lean, thm:g-little-o}
+As for Theorem A, with the width bound of the uniform form and $f(n)=C\,g_k(n)$; $g_k(n)=o(n)$.
+\end{proof}

@@ -1,0 +1,24 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "TC0SubExp.Challenge.thm_ptk_sound",
+    "TC0SubExp.Challenge.lem_A_top",
+    "TC0SubExp.Challenge.thm_main",
+    "TC0SubExp.Challenge.thm_main_explicit",
+    "TC0SubExp.Challenge.thm_main_strong",
+    "TC0SubExp.Challenge.thm_main_strong_depth",
+    "TC0SubExp.Challenge.thm_main_derivation",
+    "TC0SubExp.Challenge.cor_csp",
+    "TC0SubExp.Challenge.thm_main_strong_occurring",
+    "TC0SubExp.Challenge.thm_g_little_o",
+    "TC0SubExp.Challenge.thm_uniform",
+    "TC0SubExp.Challenge.thm_uniform_A",
+    "TC0SubExp.Challenge.thm_uniform_B"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

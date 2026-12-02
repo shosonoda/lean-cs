@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Comparator certificate</title>
+  <style>
+    :root { color-scheme: light dark; --fg: #1a1a1a; --bg: #ffffff; --muted: #666; --card: #f5f5f7; --accent: #2a6fdb; --ok: #1a7f37; }
+    @media (prefers-color-scheme: dark) { :root { --fg: #eee; --bg: #121212; --muted: #aaa; --card: #1e1e22; --accent: #7fb0ff; --ok: #57c76f; } }
+    body { margin: 0; padding: 0 16px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; color: var(--fg); background: var(--bg); line-height: 1.5; }
+    main { max-width: 860px; margin: 0 auto; padding: 48px 0 64px; }
+    h1 { margin: 0 0 4px; font-size: 2rem; }
+    h2 { margin: 36px 0 12px; font-size: 1.3rem; }
+    #subtitle { margin: 0 0 32px; color: var(--muted); }
+    a { color: var(--accent); }
+    p.nav a { font-weight: 600; text-decoration: none; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92em; }
+    pre { padding: 14px 18px; border-radius: 10px; background: var(--card); overflow-x: auto; font-size: 0.9rem; line-height: 1.45; }
+    .result { padding: 16px 20px; border-radius: 10px; background: var(--card); }
+    .result .ok { color: var(--ok); font-weight: 700; }
+    .result .pending { color: var(--muted); font-weight: 700; }
+    .result dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 12px 0 0; }
+    .result dt { color: var(--muted); }
+    .result dd { margin: 0; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--card); vertical-align: top; }
+    th { background: var(--card); }
+    .scroll { overflow-x: auto; }
+    footer { margin-top: 40px; color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Comparator certificate</h1>
+    <p id="subtitle"><span id="title">Uniform Subexponential Threshold-Frege Refutations</span> &middot; <span id="author">YU-SA-SS</span></p>
+    <p class="nav"><a href="./">&larr; Project page</a> &middot; <a href="blueprint/">Blueprint</a> &middot; <a href="https://github.com/shosonoda/lean-cs/tree/main/tc0-subexp/comparator">comparator/ on GitHub</a></p>
+
+    <!-- Update this block after each run of ./script/comparator.sh: date, commit,
+         number of theorems, toolchain, and the last lines of the output.
+         Template of a successful result:
+           <p class="ok">Lean default kernel accepts the solution / Your solution is okay!</p>
+           Date, Commit, Theorems checked, Permitted axioms, Toolchain; then the last three
+           lines of the output in a <pre> block. -->
+    <h2>Latest verification result</h2>
+    <div class="result">
+      <p class="ok">Lean default kernel accepts the solution / Your solution is okay!</p>
+      <dl>
+        <dt>Date</dt><dd>2026-12-02</dd>
+        <dt>Commit</dt><dd><code>a47fd01</code> (branch <code>tc0-paper</code> of the development repository)</dd>
+        <dt>Theorems checked</dt><dd>13 (all of <code>comparator/config.json</code>): <code>thm_uniform</code>, <code>thm_uniform_A</code>, <code>thm_uniform_B</code>, <code>thm_ptk_sound</code>, <code>lem_A_top</code>, <code>thm_main</code>, <code>thm_main_explicit</code>, <code>thm_main_strong</code>, <code>thm_main_strong_depth</code>, <code>thm_main_derivation</code>, <code>cor_csp</code>, <code>thm_main_strong_occurring</code>, <code>thm_g_little_o</code></dd>
+        <dt>Permitted axioms</dt><dd><code>propext</code>, <code>Quot.sound</code>, <code>Classical.choice</code></dd>
+        <dt>Toolchain</dt><dd>Lean <code>v4.35.0</code>, Mathlib <code>v4.35.0</code>, Comparator <code>865edc1</code>, lean4export <code>v4.35.0</code>, fake-landrun (macOS: <strong>no sandbox</strong>)</dd>
+        <dt>Duration</dt><dd>377 s (library already built)</dd>
+      </dl>
+    </div>
+    <p>Last three lines of the output of <code>./script/comparator.sh</code>:</p>
+<pre>Running Lean default kernel on solution.
+Lean default kernel accepts the solution
+Your solution is okay!</pre>
+    <p><strong>What this result means.</strong> <code>thm_uniform</code> is the uniform form
+    (<code>Uniform.UniformMainTheorem</code>): there is one deterministic multi-tape Turing machine of Mathlib
+    (<code>Turing.FinTM2</code>, finite alphabets) that, for every unsatisfiable CNF <i>F</i>, halts within
+    <i>t</i> steps with the word of a refutation of <i>F</i> of depth at most 4546 on its output tape, where
+    <i>t</i> is bounded in the number of literal occurrences and, for every <i>k</i> at least the width, by
+    2<sup><i>C<sub>k</sub> g<sub>k</sub></i>(<i>n</i>)</sup>(|<i>F</i>|+2)<sup><i>C<sub>k</sub></i></sup>. The statements are about
+    unsatisfiable CNFs, the formulas that have refutations.
+    Its vocabulary is <code>TC0SubExp.Uniform.Defs</code> (the encodings of CNFs and proofs as words, the two
+    bounds, the predicate that a machine writes a word within a number of steps).
+    <code>thm_uniform_A</code> and <code>thm_uniform_B</code> are the two forms in which the paper announces it,
+    with the size of the written refutation beside the time: for arbitrary CNFs, time and size at most
+    2<sup><i>C L</i>/log<sub>2</sub>log<sub>2</sub>(<i>L</i>+4)</sup>(|<i>F</i>|+2)<sup><i>C</i></sup> in the number <i>L</i> of literal
+    occurrences; for CNFs of width at most <i>k</i>, time and size at most
+    2<sup><i>f</i>(<i>n</i>)</sup>(|<i>F</i>|+2)<sup><i>C</i></sup> with <i>f</i>(<i>n</i>) = <i>o</i>(<i>n</i>), by one machine for all <i>k</i>.
+    <code>thm_main_strong_depth</code> is the strengthened main
+    theorem: every unsatisfiable CNF has one refutation of depth at most 4546 whose size is bounded in the
+    number of literal occurrences, with no bound on the width or on the occurrences, and, for every
+    <i>k</i> at least the width, by 2<sup><i>C<sub>k</sub> g<sub>k</sub></i>(<i>n</i>)</sup>(|<i>F</i>|+2)<sup><i>C<sub>k</sub></i></sup>.
+    <code>thm_main_derivation</code>, <code>cor_csp</code> and <code>thm_main_strong_occurring</code> are its
+    extensions to derivations of entailed clauses, to Boolean constraint systems and to the number of
+    occurring variables; they use the definitions of <code>TC0SubExp.Defs.Extensions</code>.
+    <code>thm_main_explicit</code> is the main statement of the source draft written
+    out, with no hypothesis: no arithmetic package occurs in it, and it is stated with the definition
+    modules only. <code>thm_main</code> is the theorem relative to the explicit hypothesis
+    <code>ArithPackage</code> (the statement is <code>&forall; A : ArithPackage, MainTheoremFor A</code>); an
+    instance of the package is constructed in the library, and <code>thm_main_explicit</code> is
+    <code>thm_main</code> applied to it. The check certifies both. These statements certify the existence of the
+    refutations with their depth and size; the uniform algorithm is the statement <code>thm_uniform</code>. The run above was made without a sandbox (macOS has no <code>landrun</code>), which is
+    adequate for checking one's own code but not for judging untrusted code.</p>
+
+    <h2>What Comparator certifies</h2>
+    <p><a href="https://github.com/leanprover/comparator">Comparator</a> takes a <em>challenge</em>
+    (theorem statements with the proofs replaced by <code>sorry</code>) and a <em>solution</em>
+    (the same statements with proofs), exports both environments with
+    <a href="https://github.com/leanprover/lean4export">lean4export</a> and checks, for every theorem
+    listed in the configuration, that:</p>
+    <ul>
+      <li><strong>Statement equality.</strong> The theorem's type in the solution is identical to its type in
+        the challenge, and every constant occurring in the statement is identical in both environments
+        (definitions cannot be silently changed to make the theorem easier).</li>
+      <li><strong>Permitted axioms.</strong> The proof depends on no axiom outside the permitted list
+        (<code>propext</code>, <code>Quot.sound</code>, <code>Classical.choice</code>); in particular
+        no <code>sorryAx</code> and no project-specific axiom.</li>
+      <li><strong>Kernel replay.</strong> Lean's default kernel re-checks the exported solution independently
+        of the elaborator, so the certificate does not rely on tactics or on <code>lake build</code> alone.</li>
+    </ul>
+    <p>Everything in the import closure of the challenge is the trusted vocabulary of the certificate.
+    <code>comparator/Challenge.lean</code> imports only the definition modules of the library
+    (<code>TC0SubExp.Defs</code> and <code>TC0SubExp.Uniform.Defs</code>, the latter for the uniform theorems). The statements are the paper's theorems in their Lean form,
+    that is, with the corrections and generalizations described in the
+    <a href="https://github.com/shosonoda/lean-cs/tree/main/tc0-subexp#differences-from-the-paper">README</a>.</p>
+
+    <h2>Configuration</h2>
+    <p><code>comparator/config.json</code> lists the theorems of <code>TC0SubExp.Challenge</code>
+    (challenge module <code>Challenge</code>, solution module <code>Solution</code>; both are Lake libraries
+    with <code>srcDir = "comparator"</code>) and the three permitted axioms. Each challenge statement is copied
+    verbatim (binders, implicitness, hypothesis order, universe levels) from the library theorem; the
+    <code>open</code> lines of each section reproduce the context of the source module so that both files
+    elaborate to identical kernel terms.</p>
+    <p>Not included: the size form and the width form on their own (<code>mainTheorem_size</code>,
+    <code>mainTheorem_width</code>: they are weaker than <code>thm_main_strong</code>), the bounded-occurrence and
+    linear-size corollaries (<code>mainTheorem_explicit_of_strong</code>, <code>mainTheorem_linear</code>), and the
+    simulation by ordinary Frege or cut-LK (not formalized).</p>
+
+    <!-- One row per theorem of comparator/config.json (same table as comparator/README.md). -->
+    <h2>Mapping: paper label &rarr; challenge theorem &rarr; library declaration</h2>
+    <div class="scroll">
+    <table>
+      <thead><tr><th>Paper label</th><th><code>TC0SubExp.Challenge.</code></th><th>Library theorem (<code>TC0SubExp.</code>)</th><th>Module</th></tr></thead>
+      <tbody>
+      <tr><td><code>thm:uniform</code>, stated for unsatisfiable CNFs: one machine writes a refutation of every unsatisfiable CNF within the size bound and the width bounds</td><td><code>thm_uniform</code></td><td><code>Uniform.uniformMainTheorem</code></td><td><code>Uniform.Top.Final</code></td></tr>
+      <tr><td>Theorem A (arbitrary CNFs), stated for unsatisfiable CNFs: the time and the size of the written refutation are at most 2<sup><i>C L</i>/log<sub>2</sub>log<sub>2</sub>(<i>L</i>+4)</sup>(|<i>F</i>|+2)<sup><i>C</i></sup> in the number <i>L</i> of literal occurrences</td><td><code>thm_uniform_A</code></td><td><code>Uniform.uniformTheorem_arbitrary</code></td><td><code>Uniform.Top.TheoremAB</code></td></tr>
+      <tr><td>Theorem B (fixed width), stated for unsatisfiable CNFs: the same machine for all <i>k</i>; for every <i>k</i> the time and the size are at most 2<sup><i>f</i>(<i>n</i>)</sup>(|<i>F</i>|+2)<sup><i>C</i></sup> with <i>f</i>(<i>n</i>) = <i>o</i>(<i>n</i>)</td><td><code>thm_uniform_B</code></td><td><code>Uniform.uniformTheorem_fixedWidth</code></td><td><code>Uniform.Top.TheoremAB</code></td></tr>
+      <tr><td><code>thm:main</code>, strengthened (size form and width form, absolute depth)</td><td><code>thm_main_strong</code></td><td><code>mainTheorem_strong</code></td><td><code>ArithImpl.MainStrong</code></td></tr>
+      <tr><td>the same with the depth 4546 written out</td><td><code>thm_main_strong_depth</code></td><td><code>mainTheorem_strong_depth</code></td><td><code>ArithImpl.MainStrong</code></td></tr>
+      <tr><td>the same with the number of occurring variables</td><td><code>thm_main_strong_occurring</code></td><td><code>mainTheorem_strong_occurring</code></td><td><code>ArithImpl.MainCorollaries</code></td></tr>
+      <tr><td>derivations of entailed clauses</td><td><code>thm_main_derivation</code></td><td><code>mainTheorem_derivation</code></td><td><code>ArithImpl.MainCorollaries</code></td></tr>
+      <tr><td><code>cor:csp</code> (Boolean constraint systems)</td><td><code>cor_csp</code></td><td><code>mainTheorem_csp</code></td><td><code>ArithImpl.MainCorollaries</code></td></tr>
+      <tr><td><code>thm:main</code> (Theorem 1.1), without hypothesis</td><td><code>thm_main_explicit</code></td><td><code>mainTheorem_explicit</code></td><td><code>ArithImpl.MainUnconditional</code></td></tr>
+      <tr><td><code>thm:main</code> (Theorem 1.1), relative to an arithmetic package</td><td><code>thm_main</code></td><td><code>mainTheorem</code></td><td><code>Main.MainTheorem</code></td></tr>
+      <tr><td><code>eq:densemain</code> (<i>g<sub>k</sub></i>(<i>n</i>) = <i>o</i>(<i>n</i>), in Theorem 1.1)</td><td><code>thm_g_little_o</code></td><td><code>g_isLittleO</code></td><td><code>Main.GLittleO</code></td></tr>
+      <tr><td><code>thm:ptk-sound</code></td><td><code>thm_ptk_sound</code></td><td><code>PTK.Refutation.not_satisfiable</code></td><td><code>Proof.Soundness</code></td></tr>
+      <tr><td><code>lem:A-top</code></td><td><code>lem_A_top</code></td><td><code>Kernel.opA_top</code></td><td><code>Kernel.Swap</code></td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2>How to reproduce</h2>
+<pre>git clone https://github.com/shosonoda/lean-cs.git
+cd lean-cs/tc0-subexp
+lake exe cache get &amp;&amp; lake build
+
+# once: Comparator and lean4export (for this project's Lean version) in ../comparator-tools/
+# (that is lean-cs/comparator-tools, next to tc0-subexp inside the clone)
+mkdir -p ../comparator-tools &amp;&amp; cd ../comparator-tools
+git clone https://github.com/leanprover/comparator.git &amp;&amp; (cd comparator &amp;&amp; lake build comparator)
+git clone --branch v4.35.0 https://github.com/leanprover/lean4export.git lean4export-v4.35.0 &amp;&amp; (cd lean4export-v4.35.0 &amp;&amp; lake build)
+cd -
+
+./script/comparator.sh   # about a minute; ends with "Your solution is okay!"</pre>
+    <p>The script builds <code>Challenge</code> and <code>Solution</code>, exports them and runs the checker on
+    <code>comparator/config.json</code>. On Linux it uses <code>landrun</code> for sandboxing when available and
+    Comparator's <code>fake-landrun</code> shim otherwise (always on macOS). The tool locations can be overridden
+    with <code>COMPARATOR_TOOLS</code>, <code>COMPARATOR_BIN</code>, <code>COMPARATOR_LEAN4EXPORT</code> and
+    <code>COMPARATOR_LANDRUN</code>.</p>
+
+    <footer>Certificate produced with <a href="https://github.com/leanprover/comparator">Comparator</a>; see
+    <code>comparator/README.md</code> in the repository for maintenance notes.</footer>
+  </main>
+</body>
+</html>

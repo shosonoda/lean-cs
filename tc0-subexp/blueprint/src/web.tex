@@ -1,0 +1,35 @@
+% This file makes a web version of the blueprint
+% It should include all the \usepackage needed for this version.
+% The template includes standard AMS packages.
+% It is otherwise a very minimal preamble (you should probably at least
+% add cleveref and tikz-cd).
+
+\documentclass{report}
+
+\usepackage{amssymb, amsthm, amsmath}
+\usepackage{hyperref}
+% dep_by=chapter: one dependency graph per chapter (dep_graph_chapter_N.html) instead of one
+% graph for the whole document. With about 3,400 nodes the single graph takes 22 s to lay out
+% with the native `dot` and about 45 s in a browser (the page lays it out with a WebAssembly
+% build of Graphviz), and is too large to read; the largest chapter has about 800 nodes and is
+% drawn in 2-3 s. Edges between chapters are not drawn; they are still listed in the "uses"
+% pop-up of every statement. Remove `dep_by=chapter` to get dep_graph_document.html back.
+\usepackage[showmore, dep_graph, dep_by=chapter]{blueprint}
+
+
+\input{macros/common}
+\input{macros/web}
+
+\home{https://shosonoda.github.io/lean-cs/tc0-subexp}
+\github{https://github.com/shosonoda/lean-cs/tree/main/tc0-subexp}
+\dochome{https://shosonoda.github.io/lean-cs/tc0-subexp/docs}
+
+\title{Uniform Subexponential Threshold-Frege Refutations}
+\author{YU-SA-SS}
+
+\usepackage[capitalize]{cleveref}
+
+\begin{document}
+\maketitle
+\input{content}
+\end{document}
