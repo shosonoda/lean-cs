@@ -1,0 +1,4215 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dependency graph</title>
+  <meta name="generator" content="plasTeX" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles/theme-white.css" />
+  <link rel="stylesheet" href="styles/dep_graph.css" />
+  
+  <script type="text/x-mathjax-config">
+  
+    MathJax.Hub.Config({tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}});
+  
+  </script>
+
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">  </script>
+
+
+<link rel="stylesheet" href="styles/extra_styles.css" />
+
+</head>
+
+<body>
+<header>
+  <a class="toc" href="index.html">Home</a>
+  <h1 id="doc_title">Dependencies</h1>
+</header>
+<div class="wrapper">
+<div class="content">
+  <div id="Legend">
+    <span id="legend_title" class="title">Legend
+    <div class="btn">
+       <div class="bar"></div>
+       <div class="bar"></div>
+       <div class="bar"></div>
+    </div></span> 
+    <dl class="legend">
+      
+      <dt>Boxes</dt><dd>definitions</dd>
+      
+      <dt>Ellipses</dt><dd>theorems and lemmas</dd>
+      
+      <dt>Blue border</dt><dd>the <em>statement</em> of this result is ready to be formalized; all prerequisites are done</dd>
+      
+      <dt>Orange border</dt><dd>the <em>statement</em> of this result is not ready to be formalized; the blueprint needs more work</dd>
+      
+      <dt>Blue background</dt><dd>the <em>proof</em> of this result is ready to be formalized; all prerequisites are done</dd>
+      
+      <dt>Green border</dt><dd>the <em>statement</em> of this result is formalized</dd>
+      
+      <dt>Green background</dt><dd>the <em>proof</em> of this result is formalized</dd>
+      
+      <dt>Dark green background</dt><dd>the <em>proof</em> of this result and all its ancestors are formalized</dd>
+      
+      <dt>Dark green border</dt><dd>this is in Mathlib</dd>
+      
+    </dl>
+  </div>
+    <div id="graph"></div>
+<div id="statements">
+
+    
+    <div class="dep-modal-container" id="aux:lift-abs-sq-lift-le_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-abs-sq-lift-le" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">1965</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">Value bound, integer form.</b> If \(|P|\le M\) everywhere, then for \(k\) blocks </p>
+<div class="displaymath" id="a0000001898">
+  \[ |H_{[D_1,\dots ,D_k]}(x)|\le 2^{e}\, M^{2^k},\qquad e=e([D_1,\dots ,D_k])=\sum _{j=1}^k2^{j-1}|D_j| . \]
+</div>
+<p> (Tested: T1.3.) </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-abs-sq-lift-le">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.abs_sqLift_le">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-abs-tuple-fn-le_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-abs-tuple-fn-le" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">1999</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">Values of the signed summands.</b> If \(|B_\lambda |\le M\) for every \(\lambda \), then for \(k\) blocks and every tuple </p>
+<div class="displaymath" id="a0000001937">
+  \[ |G_{[D_1,\dots ,D_k],\boldsymbol \lambda }(x)|\le 2^{e}M^{2^k},\qquad e=\sum _{j=1}^k2^{j-1}|D_j| : \]
+</div>
+<p> the tuple functions obey the same bound as the lifted values (the bound of <span class="ttfamily">lem:liftvaluebounds</span> is for \(M=1\) and nonnegative values). </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-abs-tuple-fn-le">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.abs_tupleFn_le">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-adjacent_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-adjacent" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">1993</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">The adjacent-level identity</b> (the identity that defines \(H_i\) and that the certificates prove). For <em>every</em> family \((B_\lambda )_{\lambda \in \Lambda }\), blocks \(S,D_2,\dots ,D_k\) and every \(\xi \): </p>
+<div class="displaymath" id="a0000001930">
+  \[ \sum _{\boldsymbol \lambda \in \Lambda ^{2T}}G_{[S,D_2,\dots ],\boldsymbol \lambda }(\xi ) =\sum _{a\in \{ 0,1\} ^{S}}\Big(\sum _{\boldsymbol \mu \in \Lambda ^{T}} G_{[D_2,\dots ],\boldsymbol \mu }(\xi ,a)\Big)^2 . \]
+</div>
+<p> It is the sum of the parent identities over the parent tuples, followed by the rectangular distributive identity; no decomposition of a function \(P\) is involved. (Tested: T2.2.) </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-adjacent">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.sum_tupleFn_cons">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-adjacent-drop_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-adjacent-drop" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2000</span></div>
+    <div class="thm_thmcontent"><p>   The adjacent-level identity in the indexing of the paper: for blocks \(B_1,\dots ,B_r\), a level \(i{\lt}r\) and every \(\xi \), \(\sum _{\boldsymbol \lambda \in \Lambda ^{T_i}}G_{i,\boldsymbol \lambda }(\xi ) =\sum _{a\in \{ 0,1\} ^{B_{i+1}}}\big(\sum _{\boldsymbol \mu \in \Lambda ^{T_{i+1}}} G_{i+1,\boldsymbol \mu }(\xi ,a)\big)^2\). </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-adjacent-drop">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.sum_tupleFn_drop">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-agree-off-cons_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-agree-off-cons" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">1950</span></div>
+    <div class="thm_thmcontent"><p>   \(y\) extends the prefix of \(x\) over \(S,D_2,\dots ,D_k\) iff for some \(a\in \{ 0,1\} ^S\) it extends the prefix of \((x,a)\) over \(D_2,\dots ,D_k\). </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-agree-off-cons">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.agreeOff_cons_iff">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-agree-off-cover_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-agree-off-cover" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">1948</span></div>
+    <div class="thm_thmcontent"><p>   If the blocks cover all variables, every assignment extends every (empty) prefix. </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-agree-off-cover">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.agreeOff_of_cover">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-agree-off-extend_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-agree-off-extend" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">1949</span></div>
+    <div class="thm_thmcontent"><p>   If \(y\) extends the prefix of \(x\) over \(S,D_2,\dots ,D_k\), then \((y,a)\) extends the prefix of \((x,a)\) over \(D_2,\dots ,D_k\). </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-agree-off-extend">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.AgreeOff.extendBy">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-agree-off-nil_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-agree-off-nil" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">1947</span></div>
+    <div class="thm_thmcontent"><p>   With no block, \(y\) extends the prefix of \(x\) iff \(y=x\). </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-agree-off-nil">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.agreeOff_nil">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-agree-off-refl_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-agree-off-refl" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">1946</span></div>
+    <div class="thm_thmcontent"><p>   Every assignment extends its own prefix. </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-agree-off-refl">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.AgreeOff.refl">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-block-factor-congr_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-block-factor-congr" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2037</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">The block factors are block-local.</b> For every assignment \(y\) of the summed variables, \(\prod _jf_{j,b}(x^{(j)}(\xi ,y))\) only depends on the retained variables of the block \(b\); hence so does the factor of \(b\) in the factorization, and the contraction has the layout of the retained variables induced by \(\mathrm{blk}\). </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-block-factor-congr">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.blockFactor_congr">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-card-block-assign_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-card-block-assign" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">1951</span></div>
+    <div class="thm_thmcontent"><p>  A block \(S\) has \(2^{|S|}\) assignments. </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-card-block-assign">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.card_blockAssign">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-card-block-assign-colour_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-card-block-assign-colour" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2038</span></div>
+    <div class="thm_thmcontent"><p>  The sum of the block \(b\) has \(2^{n_b}\) terms, \(n_b\) the number of the summed variables with origin in \(b\). </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-card-block-assign-colour">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.card_blockAssign_colour">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-card-tree-var_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-card-tree-var" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2030</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">The number of summed variables</b> of the squaring tree over \(D_1,\dots ,D_k\) is \(e([D_1,\dots ,D_k])=\sum _{j=1}^k2^{j-1}|D_j|\): the exponent of the value bound is the number of summed bits of a tuple network. (Tested: T3.2.) </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-card-tree-var">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.card_treeVar">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-card-tree-var-block-le_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-card-tree-var-block-le" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2040</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">Summed bits per block.</b> In the squaring tree of depth \(k\) (\(T=2^k\) leaves) a block \(b\) of the original variables carries at most \((T-1)\, |\mathrm{blk}^{-1}(b)|\) summed variables. </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-card-tree-var-block-le">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.card_treeVar_block_le">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-card-tree-var-orig_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-card-tree-var-orig" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2031</span></div>
+    <div class="thm_thmcontent"><p>   The number of summed copies of one original variable \(x\) in the squaring tree over \(S,D_2,\dots ,D_k\): \(n_{[S,D_2,\dots ]}(x)=[x\in S]+2\, n_{[D_2,\dots ]}(x)\), that is \(n(x)=\sum _{j:\, x\in D_j}2^{j-1}\). (Tested: T3.2.) </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-card-tree-var-orig">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.card_treeVar_orig">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-card-tree-var-orig-le_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-card-tree-var-orig-le" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2032</span></div>
+    <div class="thm_thmcontent"><p>   Every original variable has at most \(2^k-1=T-1\) summed copies in the squaring tree of depth \(k\); hence a physical block \(\beta \) of the original variables carries at most \((T-1)|\beta |\) summed bits of a tuple network. (Tested: T3.2.) </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-card-tree-var-orig-le">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.card_treeVar_orig_le">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-contraction-block-product_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-contraction-block-product" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2036</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">Contractions of block-local products factor over the blocks.</b> Let \(\mathrm{blk}:X\to \beta \) be a partition of the original variables into blocks, let the sharing pattern \(\rho \) have common origins \(o:V\to X\), and let every copy be a product \(F_j=\prod _{b\in \beta }f_{j,b}\) of functions \(f_{j,b}\) that only depend on the variables of the block \(b\). Then </p>
+<div class="displaymath" id="a0000001979">
+  \[ \mathrm{Con}_\rho (F)(\xi )=\prod _{b\in \beta }\  \sum _{y\in Y_b}\  \prod _{j\in J} f_{j,b}\big(x^{(j)}(\xi ,y)\big), \]
+</div>
+<p> where \(Y_b\) is the set of the assignments of the summed variables that vanish outside the copies of the variables of \(b\) (the \(v\) with \(\mathrm{blk}(o(v))=b\)): all copies of a variable stay in its physical block, so the sum over the summed variables factors. </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-contraction-block-product">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.contraction_blockProduct">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-contraction-const-mul_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-contraction-const-mul" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2035</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">Scalars.</b> \(\mathrm{Con}_\rho \big((c_jF_j)_j\big) =\big(\prod _jc_j\big)\, \mathrm{Con}_\rho (F)\) for integers \(c_j\) (the signs and scalar coefficients of the terms of the copies multiply). </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-contraction-const-mul">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.contraction_const_mul">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-contraction-join_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-contraction-join" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2023</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">Joining two tuple networks under a common root.</b> For sharing patterns \(\rho ^L,\rho ^R\), a root block \(S\) and functions \(F_j\) on the copies \(j\in J_L\sqcup J_R\): </p>
+<div class="displaymath" id="a0000001962">
+  \[ \mathrm{Con}_{\rho ^L\vee _S\rho ^R}(F)(\xi )=\sum _{a\in \{ 0,1\} ^S} \mathrm{Con}_{\rho ^L}(F|_{J_L})(\xi ,a)\cdot \mathrm{Con}_{\rho ^R}(F|_{J_R})(\xi ,a). \]
+</div>
+<p> The root assignment is summed once and the two branches are independent conditional on it (the semantic content of <span class="ttfamily">eq:parent</span>). </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-contraction-join">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.contraction_joinRead">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-contraction-sum_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-contraction-sum" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2034</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">A contraction is additive in every copy.</b> If \(F_j=\sum _{i\in I_j}F_{j,i}\) for every copy \(j\), then </p>
+<div class="displaymath" id="a0000001976">
+  \[ \mathrm{Con}_\rho (F)=\sum _{(i_j)_j\in \prod _jI_j}\mathrm{Con}_\rho \big((F_{j,i_j})_j\big): \]
+</div>
+<p> lists of terms of the copies give the product list for the tuple network. </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-contraction-sum">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.contraction_sum">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-copy-assign-join-left_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-copy-assign-join-left" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2021</span></div>
+    <div class="thm_thmcontent"><p>   In a join under the root block \(S\), a copy of the left pattern sees the assignment it saw before, with the retained assignment \(\xi \) replaced by \((\xi ,a)\), \(a\) the assignment of the root variables. </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-copy-assign-join-left">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.copyAssign_joinRead_inl">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-copy-assign-join-right_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-copy-assign-join-right" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2022</span></div>
+    <div class="thm_thmcontent"><p>   The same for a copy of the right pattern. </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-copy-assign-join-right">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.copyAssign_joinRead_inr">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-copy-assign-none_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-copy-assign-none" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2013</span></div>
+    <div class="thm_thmcontent"><p>   A copy reads \(x\) as \(\xi (x)\) if \(\rho (x)=\ast \). </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-copy-assign-none">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.copyAssign_apply_none">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-copy-assign-some_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-copy-assign-some" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2012</span></div>
+    <div class="thm_thmcontent"><p>   A copy reads \(x\) as \(y(v)\) if \(\rho (x)=v\). </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-copy-assign-some">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.copyAssign_apply_some">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-descent-blocks-cover_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-descent-blocks-cover" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">1975</span></div>
+    <div class="thm_thmcontent"><p>   The descent blocks of an ordered partition cover the variables. </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-descent-blocks-cover">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.descentBlocks_cover">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-descent-blocks-disjoint_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-descent-blocks-disjoint" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">1976</span></div>
+    <div class="thm_thmcontent"><p>   The descent blocks of an ordered partition are pairwise disjoint. </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-descent-blocks-disjoint">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.descentBlocks_pairwise_disjoint">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-descent-blocks-length_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-descent-blocks-length" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">1974</span></div>
+    <div class="thm_thmcontent"><p>   An ordered partition \(\mathrm{blk}:X\to \{ 0,\dots ,r-1\} \) has \(r\) descent blocks. </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-descent-blocks-length">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.length_descentBlocks">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-descent-blocks-prefix_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-descent-blocks-prefix" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">1977</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">Prefixes of an ordered partition.</b> For the descent blocks \(B_1,\dots ,B_r\) of an ordered partition and a level \(i\): \(y\) agrees with \(x\) outside \(B_{i+1}\cup \dots \cup B_r\) iff \(y\) and \(x\) have the same prefix on \(B_1\cup \dots \cup B_i\), that is \(y(v)=x(v)\) whenever \(\mathrm{blk}(v){\lt}i\). </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-descent-blocks-prefix">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.agreeOff_drop_descentBlocks">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-descent-family_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-descent-family" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2006</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">The descent.</b> Let \(B_1,\dots ,B_r\) be finite sets of variables and \(F_0,\dots ,F_r\) integer-valued functions with \(F_i(\xi )=\sum _{a\in \{ 0,1\} ^{B_{i+1}}}F_{i+1}(\xi ,a)^2\) for all \(i{\lt}r\) and all \(\xi \). If \(F_0\equiv 0\) then \(F_i\equiv 0\) for every \(i\le r\). (Tested: T4.2.) </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-descent-family">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.descent_family">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-descent-lifted_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-descent-lifted" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2005</span></div>
+    <div class="thm_thmcontent"><p>   For the lifted functions: \(H_{[S,D_2,\dots ]}(\xi )=0\) iff \(H_{[D_2,\dots ]}(\xi ,a)=0\) for every \(a\in \{ 0,1\} ^S\). </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-descent-lifted">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.sqLift_cons_eq_zero_iff">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-descent-step_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-descent-step" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2003</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">One descent step at a prefix.</b> If \(F(\xi )=\sum _{a\in \{ 0,1\} ^S}G(\xi ,a)^2\) and \(F(\xi )=0\), then \(G(\xi ,a)=0\) for every \(a\in \{ 0,1\} ^S\). (Tested: T4.1.) </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-descent-step">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.descent_step">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-descent-step-forall_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-descent-step-forall" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2004</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">One descent step.</b> If \(F(\xi )=\sum _{a\in \{ 0,1\} ^S}G(\xi ,a)^2\) for every \(\xi \) and \(F\equiv 0\), then \(G\equiv 0\): the zeros at all constant restrictions of the block \(S\) give the zero at every assignment \(y=(y,y|_S)\). (Tested: T4.1.) </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-descent-step-forall">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.descent_step_forall">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-descent-terminal_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-descent-terminal" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2007</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">The descent, conclusion.</b> If moreover \(F_r=P\) (the terminal identity), then \(F_0\equiv 0\) implies \(P\equiv 0\). (Tested: T4.2.) </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-descent-terminal">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.descent_terminal">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-exists-dir_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-exists-dir" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2047</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">A good direction.</b> If \(\sum _sr_s(\lambda _j)\le W\) for every entry of a tuple of length \(T\) and there are \(d\ge 1\) directions, some direction \(s\) has \(d\, R_s(\boldsymbol \lambda )\le T\, W\). (Tested: T5.2.) </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-exists-dir">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.exists_dir_readBudget_le">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-exists-dir-cast_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-exists-dir-cast" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2046</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">A good direction, with a bound in an ordered semiring.</b> Let \(d\ge 1\) be the number of directions, \(T=|J|\), and \(W\) an element of an ordered semiring (for instance \(W=2N\sqrt d\in \mathbb R\)) with \(\sum _sr_s(\lambda _j)\le W\) for every entry of the tuple. Then some direction \(s\) has \(d\, R_s(\boldsymbol \lambda )\le T\, W\). (Tested: T5.2.) </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-exists-dir-cast">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.exists_dir_readBudget_le_cast">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-exp-drop_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-exp-drop" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">1969</span></div>
+    <div class="thm_thmcontent"><p>   The exponent in the indexing of the paper: for the blocks \(B_1,\dots ,B_r\) and a level \(i\), </p>
+<div class="displaymath" id="a0000001903">
+  \[ e([B_{i+1},\dots ,B_r])=\sum _{j=i+1}^{r}2^{\, j-i-1}|B_j| . \]
+</div>
+<p> (Tested: T1.4.) </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-exp-drop">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.liftExp_drop">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-exp-eq-sum_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-exp-eq-sum" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">1968</span></div>
+    <div class="thm_thmcontent"><p>   \(e([D_0,\dots ,D_{k-1}])=\sum _{j{\lt}k}2^{j}|D_j|\) (the block of the root has weight \(1\), a block at depth \(j\) has weight \(2^j\): it is summed once at each of the \(2^j\) nodes of that depth). (Tested: T1.4.) </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-exp-eq-sum">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.liftExp_eq_sum">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-exp-le_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-exp-le" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">1970</span></div>
+    <div class="thm_thmcontent"><p>   If every block has at most \(b\) variables, \(e([D_1,\dots ,D_k])\le b\, (2^k-1)\). (Tested: T1.4.) </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-exp-le">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.liftExp_le">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-extend-by-mem_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-extend-by-mem" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">1943</span></div>
+    <div class="thm_thmcontent"><p>   \((x,a)(v)=a(v)\) for \(v\in S\). </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-extend-by-mem">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.extendBy_apply_mem">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-extend-by-not-mem_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-extend-by-not-mem" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">1944</span></div>
+    <div class="thm_thmcontent"><p>   \((x,a)(v)=x(v)\) for \(v\notin S\). </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-extend-by-not-mem">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.extendBy_apply_not_mem">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-extend-by-restrict_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-extend-by-restrict" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">1945</span></div>
+    <div class="thm_thmcontent"><p>   Every total assignment is of the form \((\xi ,a)\): \((x,x|_S)=x\). (This is how a zero at all constant restrictions of a block gives a zero at a symbolic assignment of the block.) </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-extend-by-restrict">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.extendBy_restrict">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-family-unique_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-family-unique" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2008</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">The identities determine the lifted functions.</b> If \(F_i(\xi )=\sum _{a\in \{ 0,1\} ^{B_{i+1}}}F_{i+1}(\xi ,a)^2\) for all \(i{\lt}r\) and \(F_r=P\), then \(F_i=H_i\) for every \(i\le r\). In particular the flat sums of the proof side are the square-lifted functions. (Tested: T4.2.) </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-family-unique">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.family_eq_liftLevel">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-flat-sum-cons_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-flat-sum-cons" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">1996</span></div>
+    <div class="thm_thmcontent"><p>   The adjacent-level identity for the flat sums: \(F_{[S,D_2,\dots ,D_k]}(\xi )=\sum _{a\in \{ 0,1\} ^S}F_{[D_2,\dots ,D_k]}(\xi ,a)^2\), for every family \((B_\lambda )\). </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-flat-sum-cons">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.flatSum_cons">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-flat-sum-drop_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-flat-sum-drop" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">1998</span></div>
+    <div class="thm_thmcontent"><p>   The adjacent-level identity for the flat sums in the indexing of the paper: for blocks \(B_1,\dots ,B_r\) and \(i{\lt}r\), with \(F_i:=F_{[B_{i+1},\dots ,B_r]}\), \(F_i(\xi )=\sum _{a\in \{ 0,1\} ^{B_{i+1}}}F_{i+1}(\xi ,a)^2\). </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-flat-sum-drop">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.flatSum_drop">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-flat-sum-eq-sq-lift_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-flat-sum-eq-sq-lift" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">1997</span></div>
+    <div class="thm_thmcontent"><p>   The flat sum is the square lift of \(\sum _\lambda B_\lambda \): for every family \((B_\lambda )\) and all blocks, \(F_{[D_1,\dots ,D_k]}=H_{[D_1,\dots ,D_k]}\) computed from \(P:=\sum _\lambda B_\lambda \). </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-flat-sum-eq-sq-lift">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.flatSum_eq_sqLift">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-flat-sum-eq-zero-iff_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-flat-sum-eq-zero-iff" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2010</span></div>
+    <div class="thm_thmcontent"><p>   For \(P=\sum _\lambda B_\lambda \) and all blocks: the root flat sum vanishes identically iff \(P\) does, \(F_0\equiv 0\iff P\equiv 0\). </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-flat-sum-eq-zero-iff">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.forall_flatSum_eq_zero_iff">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-flat-sum-eq-zero-of-cover_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-flat-sum-eq-zero-of-cover" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2011</span></div>
+    <div class="thm_thmcontent"><p>   If the blocks cover all variables, the root flat sum is a constant and \(F_0=0\iff P\equiv 0\): the explicit evaluation of the root expression decides the promise. (Tested: T1.5.) </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-flat-sum-eq-zero-of-cover">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.flatSum_eq_zero_iff_of_cover">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-flat-sum-nil_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-flat-sum-nil" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">1995</span></div>
+    <div class="thm_thmcontent"><p>   The terminal identity: \(F_{[\, ]}=\sum _{\lambda \in \Lambda }B_\lambda \). </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-flat-sum-nil">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.flatSum_nil">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-forall-sq-lift-eq-zero_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-forall-sq-lift-eq-zero" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">1963</span></div>
+    <div class="thm_thmcontent"><p>   For every integer-valued \(P\) and all blocks: the lifted function vanishes identically iff \(P\) does. For the blocks \(B_1,\dots ,B_r\): \(H_0\equiv 0\iff P\equiv 0\). (Tested: T1.5.) </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-forall-sq-lift-eq-zero">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.forall_sqLift_eq_zero_iff">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-has-origin-injective_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-has-origin-injective" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2025</span></div>
+    <div class="thm_thmcontent"><p>   In a pattern with common origins, the summed variables read by one copy belong to distinct original variables: \(\rho _j(x)=\rho _j(x')\ne \ast \) implies \(x=x'\). </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-has-origin-injective">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.HasOrigin.eq_of_read_eq">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-has-origin-join_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-has-origin-join" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2024</span></div>
+    <div class="thm_thmcontent"><p>   A join of two patterns with common origins has common origins: the origin of a root variable \(x\in S\) is \(x\). </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-has-origin-join">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.hasOrigin_joinRead">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-has-origin-tree_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-has-origin-tree" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2029</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">The squaring tree shares only copies of the same original variable</b>: if the leaf \(p\) reads \(x\) from the summed variable \(v\), then \(o(v)=x\). Hence all copies of a variable stay in the physical block of that variable. (Tested: T3.2.) </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-has-origin-tree">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.hasOrigin_treeRead">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-join-read-left-retained_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-join-read-left-retained" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2017</span></div>
+    <div class="thm_thmcontent"><p>   In a join, a left copy retains a variable \(x\notin S\) that its own pattern retains. </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-join-read-left-retained">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.joinRead_inl_none_not_mem">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-join-read-left-root_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-join-read-left-root" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2016</span></div>
+    <div class="thm_thmcontent"><p>   In a join, a left copy reads a variable \(x\in S\) that its own pattern retains from the root variable \(x\). </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-join-read-left-root">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.joinRead_inl_none_mem">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-join-read-left-some_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-join-read-left-some" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2015</span></div>
+    <div class="thm_thmcontent"><p>   In a join, a left copy keeps the summed variables of its own pattern. </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-join-read-left-some">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.joinRead_inl_some">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-join-read-right-retained_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-join-read-right-retained" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2020</span></div>
+    <div class="thm_thmcontent"><p>   In a join, a right copy retains a variable \(x\notin S\) that its own pattern retains. </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-join-read-right-retained">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.joinRead_inr_none_not_mem">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-join-read-right-root_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-join-read-right-root" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2019</span></div>
+    <div class="thm_thmcontent"><p>   In a join, a right copy reads a variable \(x\in S\) that its own pattern retains from the root variable \(x\) (shared with the left copies). </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-join-read-right-root">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.joinRead_inr_none_mem">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-join-read-right-some_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-join-read-right-some" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2018</span></div>
+    <div class="thm_thmcontent"><p>   In a join, a right copy keeps the summed variables of its own pattern. </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-join-read-right-some">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.joinRead_inr_some">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-leaf-card_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-leaf-card" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">1980</span></div>
+    <div class="thm_thmcontent"><p>   The squaring tree of depth \(k\) has \(T=2^k\) leaves. </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-leaf-card">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.Leaf.card">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-level-partition-congr_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-level-partition-congr" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">1978</span></div>
+    <div class="thm_thmcontent"><p>   For an ordered partition, \(H_i\) is a function of the prefix: if \(x\) and \(y\) agree on \(B_1\cup \dots \cup B_i\) then \(H_i(x)=H_i(y)\). In particular \(H_0\) is a constant. </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-level-partition-congr">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.liftLevel_descentBlocks_congr">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-level-step_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-level-step" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">1972</span></div>
+    <div class="thm_thmcontent"><p>   For the blocks \(B_1,\dots ,B_r\) and \(0\le i{\lt}r\): \(H_i(\xi )=\sum _{a\in \{ 0,1\} ^{B_{i+1}}}H_{i+1}(\xi ,a)^2\) (in Lean \(B_{i+1}\) is the entry of index \(i\) of the list). </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-level-step">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.liftLevel_of_lt">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-level-top_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-level-top" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">1971</span></div>
+    <div class="thm_thmcontent"><p>   \(H_r=P\). </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-level-top">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.liftLevel_length">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-level-zero-partition_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-level-zero-partition" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">1979</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">The consequence used by the lifting principle.</b> For an ordered partition and every integer-valued \(P\), the constant \(H_0\) vanishes iff \(P\equiv 0\). </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-level-zero-partition">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.liftLevel_zero_descentBlocks">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-parent_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-parent" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">1989</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">The parent identity</b> (<span class="ttfamily">eq:parent</span>). For a tuple \(\boldsymbol \lambda \in \Lambda ^{2T}\) over the blocks \(S,D_2,\dots ,D_k\): </p>
+<div class="displaymath" id="a0000001925">
+  \[ G_{[S,D_2,\dots ],\boldsymbol \lambda }(\xi )=\sum _{a\in \{ 0,1\} ^{S}} G_{[D_2,\dots ],\boldsymbol \lambda _L}(\xi ,a)\, G_{[D_2,\dots ],\boldsymbol \lambda _R}(\xi ,a). \]
+</div>
+<p> The root assignment is summed once and the two branches are independent conditional on it. </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-parent">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.tupleFn_cons">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-parent-pair_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-parent-pair" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">1990</span></div>
+    <div class="thm_thmcontent"><p>   The parent identity for a pair of tuples: \(G_{[S,D_2,\dots ],(\boldsymbol \mu ,\boldsymbol \nu )}(\xi )=\sum _{a\in \{ 0,1\} ^{S}} G_{[D_2,\dots ],\boldsymbol \mu }(\xi ,a)\, G_{[D_2,\dots ],\boldsymbol \nu }(\xi ,a)\). </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-parent-pair">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.tupleFn_pair">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-read-budget-comp-le_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-read-budget-comp-le" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2041</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">Heredity.</b> The read budget of a subtuple is at most the read budget of the tuple: for an injective map \(e:J'\to J\) and every direction \(s\), \(R_s(\boldsymbol \lambda \circ e)\le R_s(\boldsymbol \lambda )\) (the reads are nonnegative). (Tested: T5.1.) </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-read-budget-comp-le">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.readBudget_comp_le">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-read-budget-halves_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-read-budget-halves" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2042</span></div>
+    <div class="thm_thmcontent"><p>   The read budgets of the halves of a tuple of the squaring tree add up: \(R_s(\boldsymbol \lambda )=R_s(\boldsymbol \lambda _L)+R_s(\boldsymbol \lambda _R)\). (Tested: T5.1.) </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-read-budget-halves">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.readBudget_left_add_right">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-read-budget-left-le_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-read-budget-left-le" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2043</span></div>
+    <div class="thm_thmcontent"><p>   \(R_s(\boldsymbol \lambda _L)\le R_s(\boldsymbol \lambda )\). </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-read-budget-left-le">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.readBudget_left_le">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-read-budget-right-le_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-read-budget-right-le" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2044</span></div>
+    <div class="thm_thmcontent"><p>   \(R_s(\boldsymbol \lambda _R)\le R_s(\boldsymbol \lambda )\). </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-read-budget-right-le">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.readBudget_right_le">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-rectangular_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-rectangular" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">1985</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">Rectangular distributivity over the tuple index sets.</b> For \(f,g:\Lambda ^{T}\to R\) (\(R\) a semiring, \(T=2^k\)): </p>
+<div class="displaymath" id="a0000001920">
+  \[ \Big(\sum _{\boldsymbol \mu \in \Lambda ^T}f(\boldsymbol \mu )\Big) \Big(\sum _{\boldsymbol \nu \in \Lambda ^T}g(\boldsymbol \nu )\Big) =\sum _{\boldsymbol \lambda \in \Lambda ^{2T}}f(\boldsymbol \lambda _L)\, g(\boldsymbol \lambda _R). \]
+</div>
+<p> (Tested: T2.3.) </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-rectangular">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.Tuple.sum_mul_sum">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-sq-lift-congr_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-sq-lift-congr" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">1956</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">Locality.</b> \(H_{[D_1,\dots ,D_k]}(x)\) depends only on the values of \(x\) outside \(D_1\cup \dots \cup D_k\) (it is a function of the retained prefix). (Tested: T1.6.) </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-sq-lift-congr">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.sqLift_congr">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-sq-lift-cons_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-sq-lift-cons" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">1955</span></div>
+    <div class="thm_thmcontent"><p>   \(H_{[S,D_2,\dots ,D_k]}(\xi )=\sum _{a\in \{ 0,1\} ^S}H_{[D_2,\dots ,D_k]}(\xi ,a)^2\) (the paper’s \(H_i(\xi )=\sum _aH_{i+1}(\xi ,a)^2\)). </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-sq-lift-cons">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.sqLift_cons">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-sq-lift-cons-nonneg_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-sq-lift-cons-nonneg" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">1958</span></div>
+    <div class="thm_thmcontent"><p>   For <em>every</em> integer-valued \(P\) and \(k\ge 1\) blocks, \(H_{[D_1,\dots ,D_k]}\ge 0\). (Tested: T1.1.) </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-sq-lift-cons-nonneg">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.sqLift_cons_nonneg">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-sq-lift-const_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-sq-lift-const" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">1967</span></div>
+    <div class="thm_thmcontent"><p>   The value bound is attained: for a constant \(P\equiv c\), \(H_{[D_1,\dots ,D_k]}\equiv 2^{e}c^{2^k}\); for \(P\equiv 1\) the lifted function is \(2^{e}\). (Tested: T1.3.) </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-sq-lift-const">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.sqLift_const">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-sq-lift-const-of-cover_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-sq-lift-const-of-cover" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">1957</span></div>
+    <div class="thm_thmcontent"><p>   If the blocks cover all variables (in particular for an ordered partition \(B_1,\dots ,B_r\) and \(i=0\)), \(H_{[D_1,\dots ,D_k]}\) is a constant: the paper’s \(H_0\). (Tested: T1.5.) </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-sq-lift-const-of-cover">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.sqLift_eq_of_cover">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-sq-lift-eq-zero_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-sq-lift-eq-zero" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">1960</span></div>
+    <div class="thm_thmcontent"><p>   For every integer-valued \(P\): \(H_{[D_1,\dots ,D_k]}(x)=0\) iff \(P(y)=0\) for every assignment \(y\) that agrees with \(x\) outside \(D_1\cup \dots \cup D_k\). (Tested: T1.2.) </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-sq-lift-eq-zero">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.sqLift_eq_zero_iff">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-sq-lift-eq-zero-of-cover_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-sq-lift-eq-zero-of-cover" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">1964</span></div>
+    <div class="thm_thmcontent"><p>   If the blocks cover all variables, the constant \(H_0\) vanishes iff \(P\equiv 0\): one evaluation of \(H_0\) decides. (Tested: T1.5.) </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-sq-lift-eq-zero-of-cover">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.sqLift_eq_zero_iff_of_cover">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-sq-lift-le-two-pow_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-sq-lift-le-two-pow" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">1966</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">Value bound.</b> If \(P\) takes the values \(0,1\) (more generally \(|P|\le 1\)), then \(H_{[D_1,\dots ,D_k]}(x)\le 2^{e}\) with \(e=\sum _{j=1}^k2^{j-1}|D_j|\). (Tested: T1.3.) </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-sq-lift-le-two-pow">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.sqLift_le_two_pow">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-sq-lift-ne-zero_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-sq-lift-ne-zero" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">1961</span></div>
+    <div class="thm_thmcontent"><p>   For every integer-valued \(P\): \(H_{[D_1,\dots ,D_k]}(x)\ne 0\) iff the prefix of \(x\) has an extension \(y\) with \(P(y)\ne 0\). (Tested: T1.2.) </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-sq-lift-ne-zero">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.sqLift_ne_zero_iff">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-sq-lift-nil_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-sq-lift-nil" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">1954</span></div>
+    <div class="thm_thmcontent"><p>   \(H_{[\, ]}=P\) (the paper’s \(H_r:=P\)). </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-sq-lift-nil">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.sqLift_nil">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-sq-lift-nonneg_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-sq-lift-nonneg" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">1959</span></div>
+    <div class="thm_thmcontent"><p>   If \(P\ge 0\) (in particular for a Boolean predicate), every lifted function is nonnegative. (Tested: T1.1.) </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-sq-lift-nonneg">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.sqLift_nonneg">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-sq-lift-pos_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-sq-lift-pos" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">1962</span></div>
+    <div class="thm_thmcontent"><p>   If \(P\ge 0\): \(H_{[D_1,\dots ,D_k]}(x){\gt}0\) iff the prefix of \(x\) has an extension \(y\) with \(P(y){\gt}0\). (Tested: T1.2.) </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-sq-lift-pos">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.sqLift_pos_iff">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-sq-sum-eq-zero_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-sq-sum-eq-zero" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">1953</span></div>
+    <div class="thm_thmcontent"><p>   \((\mathrm{Sq}_SF)(x)=0\) iff \(F(x,a)=0\) for every \(a\in \{ 0,1\} ^S\) (a sum of squares of integers vanishes only if every term does). </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-sq-sum-eq-zero">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.sqSum_eq_zero_iff">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-sq-sum-nonneg_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-sq-sum-nonneg" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">1952</span></div>
+    <div class="thm_thmcontent"><p>   \(\mathrm{Sq}_SF\ge 0\) for every integer-valued \(F\). </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-sq-sum-nonneg">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.sqSum_nonneg">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-square-template_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-square-template" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2002</span></div>
+    <div class="thm_thmcontent"><p>  <b class="bfseries">Nonnegative-square template</b> (semantic form). If an integer \(h\) satisfies \(h=\sum _{a\in s}g(a)^2\) with integers \(g(a)\) and \(h=0\), then \(g(a)=0\) for every \(a\in s\). (Tested: T4.1.) </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-square-template">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.eq_zero_of_sum_sq_eq_zero">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-sum-expansion_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-sum-expansion" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">1994</span></div>
+    <div class="thm_thmcontent"><p>   The square lift of a sum is the flat sum of the tuple functions: for \(P:=\sum _{\lambda \in \Lambda }B_\lambda \) and blocks \(D_1,\dots ,D_k\), \(H_{[D_1,\dots ,D_k]}=\sum _{\boldsymbol \lambda \in \Lambda ^{2^k}} G_{[D_1,\dots ,D_k],\boldsymbol \lambda }\). (Tested: T2.1.) </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-sum-expansion">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.sqLift_eq_sum_tupleFn">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-sum-prod-colour_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-sum-prod-colour" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2033</span></div>
+    <div class="thm_thmcontent"><p>  <b class="bfseries">Sums over assignments factor over colour classes.</b> Let \(c:V\to \beta \) be a colouring of a finite set \(V\) by a finite set \(\beta \) and let \(g_b(y)\), \(b\in \beta \), be integers that only depend on the restriction of \(y\in \{ 0,1\} ^V\) to \(c^{-1}(b)\). Then </p>
+<div class="displaymath" id="a0000001974">
+  \[ \sum _{y\in \{ 0,1\} ^V}\  \prod _{b\in \beta }g_b(y)=\prod _{b\in \beta }\  \sum _{y\in Y_b}g_b(y), \]
+</div>
+<p> where \(Y_b\) is the set of the assignments \(y\) with \(y_v=0\) unless \(c(v)=b\). </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-sum-prod-colour">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.sum_prod_eq_prod_sum_colour">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-sum-read-budget_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-sum-read-budget" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2045</span></div>
+    <div class="thm_thmcontent"><p>   The total read of a tuple is the sum of the total reads of its entries: \(\sum _sR_s(\boldsymbol \lambda )=\sum _{j}\sum _sr_s(\lambda _j)\). </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-sum-read-budget">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.sum_readBudget">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-sum-sum-arrow_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-sum-sum-arrow" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2014</span></div>
+    <div class="thm_thmcontent"><p>  A sum over the functions on a disjoint union is an iterated sum: \(\sum _{y\in \Gamma ^{\alpha \sqcup \beta }}f(y)=\sum _{a\in \Gamma ^\alpha }\sum _{b\in \Gamma ^\beta } f(a\sqcup b)\). </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-sum-sum-arrow">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.sum_sumArrow">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-sum-tuple-zero_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-sum-tuple-zero" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">1986</span></div>
+    <div class="thm_thmcontent"><p>   A sum over the tuples of length one is a sum over \(\Lambda \): \(\sum _{\boldsymbol \lambda \in \Lambda ^1}f(\boldsymbol \lambda ) =\sum _{\lambda \in \Lambda }f((\lambda ))\). </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-sum-tuple-zero">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.Tuple.sum_zero">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-terminal_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-terminal" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">1992</span></div>
+    <div class="thm_thmcontent"><p>   The terminal flat sum: \(\sum _{\boldsymbol \lambda \in \Lambda ^1} G_{[\, ],\boldsymbol \lambda }=\sum _{\lambda \in \Lambda }B_\lambda \). </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-terminal">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.sum_tupleFn_nil">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-tree-orig-cons_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-tree-orig-cons" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2027</span></div>
+    <div class="thm_thmcontent"><p>   The origin map of the squaring tree over \(S,D_2,\dots ,D_k\): the identity on the root variables and the origin maps of the two subtrees. </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-tree-orig-cons">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.treeOrig_cons">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-tree-read-cons_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-tree-read-cons" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2026</span></div>
+    <div class="thm_thmcontent"><p>   The pattern of the squaring tree over \(S,D_2,\dots ,D_k\) is the join under the root block \(S\) of two copies of the pattern over \(D_2,\dots ,D_k\). </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-tree-read-cons">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.treeRead_cons">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-tuple-card_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-tuple-card" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">1981</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">The number of tuples.</b> \(|\Lambda ^{T}|=|\Lambda |^{2^k}\) for \(T=2^k\); at level \(i\) of \(r\) blocks, \(|\Lambda ^{T_i}|=|\Lambda |^{2^{r-i}}\). (Tested: T2.3.) </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-tuple-card">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.Tuple.card">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-tuple-contraction_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-tuple-contraction" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2028</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">The tuple functions are contractions of tuple networks.</b> For blocks \(D_1,\dots ,D_k\), a tuple \(\boldsymbol \lambda \in \Lambda ^{2^k}\) and every \(\xi \): </p>
+<div class="displaymath" id="a0000001968">
+  \[ G_{[D_1,\dots ,D_k],\boldsymbol \lambda }(\xi )=\sum _{y\in \{ 0,1\} ^{V}} \prod _{p\  \mathrm{leaf}}B_{\lambda _p}\big(x^{(p)}(\xi ,y)\big), \]
+</div>
+<p> where \(V\) is the set of the summed variables \((\nu ,x)\) of the squaring tree and the copy of the leaf \(p\) reads \(x\) from \((\nu ,x)\), \(\nu \) the ancestor of \(p\) at the depth of the last block containing \(x\), or from \(\xi \) if \(x\) lies in no block: a product of \(T=2^k\) copies of the leaf functions in which an assignment chosen at a node is shared by all leaves below it and summed once. (Tested: T3.1.) </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-tuple-contraction">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.tupleFn_eq_contraction">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-tuple-fn-block-product_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-tuple-fn-block-product" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2039</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">The tuple functions of block-local products are block products.</b> Let \(\mathrm{blk}:X\to \beta \) be a partition into (physical) blocks and \(B_\lambda =\prod _{b}f_{\lambda ,b}\) with \(f_{\lambda ,b}\) depending only on the variables of \(b\). For descent blocks \(D_1,\dots ,D_k\) and a tuple \(\boldsymbol \lambda \): </p>
+<div class="displaymath" id="a0000001983">
+  \[ G_{[D_1,\dots ,D_k],\boldsymbol \lambda }(\xi )=\prod _{b\in \beta }\  \sum _{y\in Y_b} \prod _{p\  \mathrm{leaf}}f_{\lambda _p,b}\big(x^{(p)}(\xi ,y)\big), \]
+</div>
+<p> with \(Y_b\) the assignments of the summed copies of the variables of \(b\). The descent blocks and the physical blocks are unrelated partitions. </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-tuple-fn-block-product">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.tupleFn_blockProduct">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-tuple-fn-congr_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-tuple-fn-congr" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">1991</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">Locality.</b> \(G_{[D_1,\dots ,D_k],\boldsymbol \lambda }(x)\) depends only on the values of \(x\) outside \(D_1\cup \dots \cup D_k\) (it is a function of the retained prefix). (Tested: T3.3.) </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-tuple-fn-congr">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.tupleFn_congr">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-tuple-fn-nil_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-tuple-fn-nil" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">1987</span></div>
+    <div class="thm_thmcontent"><p>   \(G_{[\, ],(\lambda )}=B_\lambda \) (the paper’s \(G_{r,\lambda }\), semantically; on the proof side \(G_{r,\lambda }\) is a block-product representation of \(B_\lambda \)). </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-tuple-fn-nil">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.tupleFn_nil">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-tuple-fn-single_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-tuple-fn-single" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">1988</span></div>
+    <div class="thm_thmcontent"><p>   \(G_{[\, ],(\lambda )}=B_\lambda \) for the tuple \((\lambda )\) of length one. </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-tuple-fn-single">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.tupleFn_single">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-tuple-heredity-cast_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-tuple-heredity-cast" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2049</span></div>
+    <div class="thm_thmcontent"><p>   The hereditary good direction with a bound \(W\) in an ordered semiring (for \(W=2N\sqrt d\in \mathbb R\)): some direction \(s\) has \(d\, R_s(\boldsymbol \lambda )\le T\, W\), and \(d\, R_s(\boldsymbol \mu )\le T\, W\) for every subtuple \(\boldsymbol \mu \). </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-tuple-heredity-cast">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.tuple_heredity_cast">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-tuple-heredity-halves_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-tuple-heredity-halves" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2050</span></div>
+    <div class="thm_thmcontent"><p>   The form used by the lifting: a tuple \(\boldsymbol \lambda \in \Lambda ^{2T}\) of the squaring tree (\(2T=2^{k+1}\)) with \(\sum _sr_s(\lambda _p)\le W\) for every leaf \(p\) has a direction \(s\) with \(d\, R_s(\boldsymbol \lambda )\le 2T\, W\), \(d\, R_s(\boldsymbol \lambda _L)\le 2T\, W\) and \(d\, R_s(\boldsymbol \lambda _R)\le 2T\, W\): the good direction of the parent is used for both children, with the crossing budget of the parent. </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-tuple-heredity-halves">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.tuple_heredity_halves">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-tuple-left-pair_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-tuple-left-pair" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">1982</span></div>
+    <div class="thm_thmcontent"><p>   \((\boldsymbol \mu ,\boldsymbol \nu )_L=\boldsymbol \mu \). </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-tuple-left-pair">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.Tuple.left_pair">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-tuple-pair-left-right_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-tuple-pair-left-right" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">1984</span></div>
+    <div class="thm_thmcontent"><p>   \((\boldsymbol \lambda _L,\boldsymbol \lambda _R)=\boldsymbol \lambda \). </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-tuple-pair-left-right">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.Tuple.pair_left_right">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:lift-tuple-right-pair_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:lift-tuple-right-pair" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">1983</span></div>
+    <div class="thm_thmcontent"><p>   \((\boldsymbol \mu ,\boldsymbol \nu )_R=\boldsymbol \nu \). </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#aux:lift-tuple-right-pair">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.Tuple.right_pair">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:lift-agree-off_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:lift-agree-off" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">1920</span></div>
+    <div class="thm_thmcontent"><p>  For a list of blocks \(D_1,\dots ,D_k\): the assignment \(y\) <em>extends the prefix</em> of \(x\) if \(y(v)=x(v)\) for every variable \(v\notin D_1\cup \dots \cup D_k\). </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#def:lift-agree-off">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.AgreeOff">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:lift-contraction_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:lift-contraction" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">1936</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">Contraction of a tuple network.</b> For copies \(j\in J\) with functions \(F_j:\{ 0,1\} ^X\to \mathbb Z\), a finite set \(V\) of summed variables and a sharing pattern \(\rho _j:X\to V\sqcup \{ \ast \} \): </p>
+<div class="displaymath" id="a0000001873">
+  \[ \mathrm{Con}_\rho (F)(\xi ):=\sum _{y\in \{ 0,1\} ^V}\  \prod _{j\in J}F_j\big(x^{(j)}(\xi ,y)\big), \]
+</div>
+<p> where \(x^{(j)}(\xi ,y)\) is the assignment seen by the copy \(j\). A summed variable that is read by several copies is shared by them and is summed once; the variables with \(\rho _j(x)=\ast \) are retained (or fixed). </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#def:lift-contraction">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.contraction">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:lift-copy-assign_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:lift-copy-assign" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">1935</span></div>
+    <div class="thm_thmcontent"><p>  The assignment seen by one copy. For a map \(\rho :X\to V\sqcup \{ \ast \} \) (in Lean an <span class="ttfamily">Option</span>), a retained assignment \(\xi \in \{ 0,1\} ^X\) and an assignment \(y\in \{ 0,1\} ^V\) of the summed variables: the copy reads the variable \(x\) as \(y(v)\) if \(\rho (x)=v\in V\), and as \(\xi (x)\) if \(\rho (x)=\ast \). </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#def:lift-copy-assign">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.copyAssign">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:lift-descent-blocks_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:lift-descent-blocks" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">1925</span></div>
+    <div class="thm_thmcontent"><p>  <b class="bfseries">Descent blocks of an ordered partition.</b> A partition of the variables into \(r\) ordered blocks is a map \(\mathrm{blk}:X\to \{ 0,\dots ,r-1\} \); its descent blocks are \(B_{j+1}:=\mathrm{blk}^{-1}(j)\), \(0\le j{\lt}r\) (possibly empty). The prefixes of level \(i\) are the assignments of \(B_1\cup \dots \cup B_i\), the variables with \(\mathrm{blk}(v){\lt}i\). </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#def:lift-descent-blocks">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.descentBlocks">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:lift-exp_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:lift-exp" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">1924</span></div>
+    <div class="thm_thmcontent"><p>  The exponent of the value bound: \(e([\, ]):=0\) and \(e([D_1,\dots ,D_k]):=|D_1|+2\, e([D_2,\dots ,D_k])\), that is \(e([D_1,\dots ,D_k])=\sum _{j=1}^{k}2^{j-1}|D_j|\); for the blocks \(B_{i+1},\dots ,B_r\) of level \(i\) this is the exponent \(\sum _{j=i+1}^{r}2^{j-i-1}|B_j|\) of the paper. </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#def:lift-exp">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.liftExp">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:lift-extend-by_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:lift-extend-by" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">1919</span></div>
+    <div class="thm_thmcontent"><p>  For a finite set \(S\) of variables, a total assignment \(x:X\to \{ 0,1\} \) and \(a\in \{ 0,1\} ^S\), the assignment \((x,a)\): equal to \(a\) on \(S\) and to \(x\) elsewhere. A <em>prefix</em> \(\xi \) of the paper is represented by any total assignment extending it; \((\xi ,a)\) is then represented by \((x,a)\). </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#def:lift-extend-by">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.extendBy">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:lift-flat-sum_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:lift-flat-sum" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">1934</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">The flat sum</b> of the tuple functions over the blocks \(D_1,\dots ,D_k\): </p>
+<div class="displaymath" id="a0000001872">
+  \[ F_{[D_1,\dots ,D_k]}:=\sum _{\boldsymbol \lambda \in \Lambda ^{2^k}} G_{[D_1,\dots ,D_k],\boldsymbol \lambda }. \]
+</div>
+<p> This is the definition of \(H_i\) on the proof side (“the flat sum on the right, not a recursive formula expansion”); semantically it equals \(H_i\) when \(P=\sum _\lambda B_\lambda \). </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#def:lift-flat-sum">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.flatSum">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:lift-has-origin_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:lift-has-origin" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">1937</span></div>
+    <div class="thm_thmcontent"><p>  A sharing pattern has <em>common origins</em> if there is a map \(o:V\to X\) such that a copy reads a summed variable \(v\) only as the original variable \(o(v)\): \(\rho _j(x)=v\) implies \(o(v)=x\). This is the condition of the paper “copies may share endpoint variables only with copies of the same original endpoint”. </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#def:lift-has-origin">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.HasOrigin">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:lift-join-read_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:lift-join-read" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">1938</span></div>
+    <div class="thm_thmcontent"><p>  Joining two sharing patterns under a common root block \(S\). Given patterns \(\rho ^L\) (copies \(J_L\), summed variables \(V_L\)) and \(\rho ^R\) (copies \(J_R\), summed variables \(V_R\)), the joined pattern has the copies \(J_L\sqcup J_R\) and the summed variables \(S\sqcup V_L\sqcup V_R\); a copy reads \(x\) as before if its own pattern sums \(x\), and otherwise reads \(x\) from the root variable \(x\in S\), shared by all copies, if \(x\in S\). </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#def:lift-join-read">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.joinRead">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:lift-leaf_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:lift-leaf" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">1926</span></div>
+    <div class="thm_thmcontent"><p>  The leaves of the complete binary tree of depth \(k\) (the squaring tree of \(k\) levels): one leaf for \(k=0\), and for \(k+1\) the disjoint union of the leaves below the left child and below the right child of the root. There are \(T=2^k\) of them. </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#def:lift-leaf">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.Leaf">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:lift-level_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:lift-level" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">1923</span></div>
+    <div class="thm_thmcontent"><p>   The square-lifted function in the indexing of the paper: for the descent blocks \(B_1,\dots ,B_r\) and a level \(0\le i\le r\), \(H_i:=H_{[B_{i+1},\dots ,B_r]}\) (for \(i\ge r\) this is \(P\)). </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#def:lift-level">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.liftLevel">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:lift-read-budget_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:lift-read-budget" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">1942</span></div>
+    <div class="thm_thmcontent"><p>  <b class="bfseries">The read budget</b> of a tuple \(\boldsymbol \lambda =(\lambda _j)_{j\in J}\) in a direction \(s\), for read vectors \(r_s(\lambda )\in \mathbb N\): </p>
+<div class="displaymath" id="a0000001874">
+  \[ R_s(\boldsymbol \lambda ):=\sum _{j\in J}r_s(\lambda _j). \]
+</div>
+</div>
+
+    <a class="latex_link" href="sect0007.html#def:lift-read-budget">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.readBudget">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:lift-sq-sum_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:lift-sq-sum" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">1921</span></div>
+    <div class="thm_thmcontent"><p>   One step of square lifting along a block \(S\): for \(F:\{ 0,1\} ^X\to \mathbb Z\), </p>
+<div class="displaymath" id="a0000001869">
+  \[ (\mathrm{Sq}_SF)(x):=\sum _{a\in \{ 0,1\} ^S}F(x,a)^2 . \]
+</div>
+</div>
+
+    <a class="latex_link" href="sect0007.html#def:lift-sq-sum">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.sqSum">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:lift-tree-orig_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:lift-tree-orig" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">1940</span></div>
+    <div class="thm_thmcontent"><p>   The original variable \(o(\nu ,x)=x\) of a summed variable of the squaring tree. </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#def:lift-tree-orig">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.treeOrig">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:lift-tree-read_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:lift-tree-read" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">1941</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">The sharing pattern of the squaring tree.</b> Over the descent blocks \(D_1,\dots ,D_k\) the copies are the \(2^k\) leaves. The leaf \(p\) reads a variable \(x\) from the summed variable \((\nu ,x)\), where \(\nu \) is the ancestor of \(p\) of depth \(j-1\) and \(j\) is the last index with \(x\in D_j\); it reads the retained value \(\xi (x)\) if \(x\) lies in no block. Thus an assignment chosen at a node is shared by all leaves below it. In Lean, recursively: the pattern over \(D_1,\dots ,D_k\) is the join under the root block \(D_1\) of two copies of the pattern over \(D_2,\dots ,D_k\). </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#def:lift-tree-read">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.treeRead">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:lift-tree-var_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:lift-tree-var" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">1939</span></div>
+    <div class="thm_thmcontent"><p>  The summed variables of the squaring tree over the descent blocks \(D_1,\dots ,D_k\): one variable \((\nu ,x)\) for every node \(\nu \) of depth \(j-1{\lt}k\) of the complete binary tree and every \(x\in D_j\). In Lean, recursively: none for the empty list, and for \(D_1,\dots ,D_k\) the disjoint union of \(D_1\) (the variables of the root) and two copies of the variables of the tree over \(D_2,\dots ,D_k\) (the two subtrees). </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#def:lift-tree-var">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.TreeVar">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:lift-tuple_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:lift-tuple" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">1927</span></div>
+    <div class="thm_thmcontent"><p>   A <em>tuple</em> \(\boldsymbol \lambda \in \Lambda ^{T}\), \(T=2^k\): a labelling of the leaves of the squaring tree of depth \(k\) by elements of \(\Lambda \). </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#def:lift-tuple">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.Tuple">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:lift-tuple-const_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:lift-tuple-const" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">1932</span></div>
+    <div class="thm_thmcontent"><p>   The tuple \((\lambda )\in \Lambda ^{1}\) of length one. </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#def:lift-tuple-const">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.Tuple.single">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:lift-tuple-fn_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:lift-tuple-fn" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">1933</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">The tuple functions.</b> For a family \(B_\lambda :\{ 0,1\} ^X\to \mathbb Z\) (\(\lambda \in \Lambda \)), descent blocks \(D_1,\dots ,D_k\) and a tuple \(\boldsymbol \lambda \in \Lambda ^{2^k}\), by the recursion <span class="ttfamily">eq:parent</span> of the paper: </p>
+<div class="displaymath" id="a0000001871">
+  \[ G_{[\, ],(\lambda )}:=B_\lambda ,\qquad G_{[D_1,\dots ,D_k],\boldsymbol \lambda }(\xi ):=\sum _{a\in \{ 0,1\} ^{D_1}} G_{[D_2,\dots ,D_k],\boldsymbol \lambda _L}(\xi ,a)\,  G_{[D_2,\dots ,D_k],\boldsymbol \lambda _R}(\xi ,a). \]
+</div>
+<p> For the descent blocks \(B_1,\dots ,B_r\) of the paper, \(G_{i,\boldsymbol \lambda }=G_{[B_{i+1},\dots ,B_r],\boldsymbol \lambda }\) with \(\boldsymbol \lambda \in \Lambda ^{T_i}\), \(T_i=2^{r-i}\). </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#def:lift-tuple-fn">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.tupleFn">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:lift-tuple-left_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:lift-tuple-left" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">1928</span></div>
+    <div class="thm_thmcontent"><p>   The left half \(\boldsymbol \lambda _L\in \Lambda ^{T/2}\) of a tuple \(\boldsymbol \lambda \in \Lambda ^{T}\), \(T=2^{k+1}\): the labels of the leaves below the left child of the root. </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#def:lift-tuple-left">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.Tuple.left">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:lift-tuple-pair_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:lift-tuple-pair" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">1930</span></div>
+    <div class="thm_thmcontent"><p>   The tuple \((\boldsymbol \mu ,\boldsymbol \nu )\in \Lambda ^{2T}\) with left half \(\boldsymbol \mu \) and right half \(\boldsymbol \nu \). </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#def:lift-tuple-pair">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.Tuple.pair">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:lift-tuple-right_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:lift-tuple-right" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">1929</span></div>
+    <div class="thm_thmcontent"><p>   The right half \(\boldsymbol \lambda _R\in \Lambda ^{T/2}\) of a tuple \(\boldsymbol \lambda \in \Lambda ^{T}\), \(T=2^{k+1}\). </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#def:lift-tuple-right">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.Tuple.right">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:lift-tuple-split_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:lift-tuple-split" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">1931</span></div>
+    <div class="thm_thmcontent"><p>   Splitting into halves is a bijection \(\Lambda ^{2T}\to \Lambda ^{T}\times \Lambda ^{T}\), \(\boldsymbol \lambda \mapsto (\boldsymbol \lambda _L,\boldsymbol \lambda _R)\). </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#def:lift-tuple-split">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.Tuple.splitEquiv">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:squarelift_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:squarelift" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">1922</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">Square lifting.</b> For \(P:\{ 0,1\} ^X\to \mathbb Z\) and a list of descent blocks \(D_1,\dots ,D_k\) (finite sets of variables), </p>
+<div class="displaymath" id="a0000001870">
+  \[ H_{[\, ]}:=P,\qquad H_{[D_1,\dots ,D_k]}(\xi ):=\sum _{a\in \{ 0,1\} ^{D_1}} H_{[D_2,\dots ,D_k]}(\xi ,a)^2 . \]
+</div>
+<p> For the descent blocks \(B_1,\dots ,B_r\) of the paper, \(H_i=H_{[B_{i+1},\dots ,B_r]}\): \(H_r=P\) and \(H_i(\xi )=\sum _{a\in \{ 0,1\} ^{B_{i+1}}}H_{i+1}(\xi ,a)^2\). The blocks are arbitrary finite sets (they need not be disjoint, nonempty or cover the variables). </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#def:squarelift">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.sqLift">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:lift-sem_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:lift-sem" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2001</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">Coefficient tuple lifting, semantic identity.</b> Let \(P=\sum _{\lambda \in \Lambda }B_\lambda \) with integer-valued \(B_\lambda \) on \(\{ 0,1\} ^X\), let \(B_1,\dots ,B_r\) be finite sets of variables, \(T_i:=2^{r-i}\), and let \(G_{i,\boldsymbol \lambda }\) (\(\boldsymbol \lambda \in \Lambda ^{T_i}\)) be defined by \(G_{r,(\lambda )}:=B_\lambda \) and the parent identity <span class="ttfamily">eq:parent</span>. Then for every level \(i\): </p>
+<ol class="enumerate">
+  <li><p>\(H_i=\sum _{\boldsymbol \lambda \in \Lambda ^{T_i}}G_{i,\boldsymbol \lambda }\); </p>
+</li>
+  <li><p>\(|\Lambda ^{T_i}|=|\Lambda |^{2^{r-i}}\); </p>
+</li>
+  <li><p>if \(i{\lt}r\), the flat sums satisfy the identity defining \(H_i\): \(\sum _{\boldsymbol \lambda \in \Lambda ^{T_i}}G_{i,\boldsymbol \lambda }(\xi ) =\sum _{a\in \{ 0,1\} ^{B_{i+1}}}\big(\sum _{\boldsymbol \mu \in \Lambda ^{T_{i+1}}} G_{i+1,\boldsymbol \mu }(\xi ,a)\big)^2\). </p>
+</li>
+</ol>
+<p> Part 3 holds for every family \((B_\lambda )\), with no reference to \(P\). In Lean, \(G_{i,\boldsymbol \lambda }\) is <span class="ttfamily">tupleFn B (Bs.drop i)</span>. (Tested: T2.1–T2.3.) </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#lem:lift-sem">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.lift_sem">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:liftvaluebounds_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:liftvaluebounds" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">1973</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">Values of the square-lifted functions.</b> Let \(P\) take the values \(0,1\), let \(B_1,\dots ,B_r\) be finite sets of variables with \(|B_j|\le b\), and let \(0\le i\). For every assignment \(x\) (a prefix \(\xi \) and arbitrary values elsewhere): </p>
+<ol class="enumerate">
+  <li><p>\(H_i(x)\ge 0\); </p>
+</li>
+  <li><p>\(H_i(x){\gt}0\) iff some \(y\) that agrees with \(x\) outside \(B_{i+1}\cup \dots \cup B_r\) has \(P(y)=1\) (the prefix has an extension satisfying \(P\)); </p>
+</li>
+  <li><p>\(H_i(x)\le 2^{E_i}\) with \(E_i:=\sum _{j=i+1}^{r}2^{\, j-i-1}|B_j|\), and \(E_i\le b\, (2^{r-i}-1)\). </p>
+</li>
+</ol>
+<p> The exponent of the paper is correct and attained by \(P\equiv 1\) (<span class="ttfamily">sqLift_const</span>); the blocks need not be disjoint or cover the variables. For an arbitrary integer-valued \(P\): \(H_i\ge 0\) for \(i{\lt}r\), \(H_i(x)\ne 0\) iff \(P(y)\ne 0\) for some extension \(y\), and \(|H_i|\le 2^{E_i}M^{2^{r-i}}\) if \(|P|\le M\). (Tested: T1.1–T1.5.) </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#lem:liftvaluebounds">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.liftLevel_values">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:tuple-heredity_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:tuple-heredity" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2048</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">Hereditary good direction</b> (<span class="ttfamily">lem:tuple</span> (i)–(ii), abstract form). Let \(r_s(\lambda )\in \mathbb N\) be read vectors in \(d\ge 1\) directions and \(\boldsymbol \lambda =(\lambda _j)_{j\in J}\) a tuple of length \(T=|J|\) with \(\sum _sr_s(\lambda _j)\le W\) for every \(j\). Then there is a direction \(s\) with </p>
+<div class="displaymath" id="a0000001993">
+  \[ d\, R_s(\boldsymbol \lambda )\le T\, W, \]
+</div>
+<p> and for every subtuple \(\boldsymbol \mu =\boldsymbol \lambda \circ e\) (\(e\) injective): \(R_s(\boldsymbol \mu )\le R_s(\boldsymbol \lambda )\) and \(d\, R_s(\boldsymbol \mu )\le T\, W\), with the length \(T\) of the parent (the bound \(T'W/d\) with the length \(T'\) of the subtuple fails in general). With \(W=2N\sqrt d\) this is \(R_s\le 2TN/\sqrt d\). (Tested: T5.1–T5.3.) </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#lem:tuple-heredity">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.tuple_heredity">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:tuple-reads_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:tuple-reads" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2051</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">Hereditary good direction for tuples of indices</b> (<span class="ttfamily">lem:tuple</span> (i)–(ii)). Let \(d\ge 1\) and let \(\boldsymbol \lambda =(\lambda _j)_{j\in J}\in \Lambda ^{T}\) be a tuple of indices of the atlas (sharp cutoffs), \(T=|J|\). There is a direction \(s\) with </p>
+<div class="displaymath" id="a0000001997">
+  \[ R_s(\boldsymbol \lambda )=\sum _{j}r_s(\lambda _j)\le \frac{2\, T\, N}{\sqrt d}, \]
+</div>
+<p> and \(R_s(\boldsymbol \mu )\le R_s(\boldsymbol \lambda )\le 2TN/\sqrt d\) for every subtuple \(\boldsymbol \mu \) of \(\boldsymbol \lambda \). (The paper: \(R_s\le C\, TN/\sqrt d\) for an absolute constant \(C\); here \(C=2\).) </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#lem:tuple-reads">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.exists_dir_tuple_readBudget_le_sqrt">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="prop:abstractlift-sem_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="prop:abstractlift-sem" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2009</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">Hereditary square-lifting principle, semantic skeleton.</b> Let \(P=\sum _{\lambda \in \Lambda }B_\lambda \) with integer-valued \(B_\lambda \) on \(\{ 0,1\} ^X\) (no hypothesis on the values of \(P\)), let \(B_1,\dots ,B_r\) be finite sets of variables and \(F_i:=\sum _{\boldsymbol \lambda \in \Lambda ^{T_i}}G_{i,\boldsymbol \lambda }\) the flat sums, \(T_i=2^{r-i}\). Then: </p>
+<ol class="enumerate">
+  <li><p>(the promise makes every flat sum vanish, in particular the root) if \(P\equiv 0\) then \(F_i\equiv 0\) for every \(i\); </p>
+</li>
+  <li><p>(one descent step) if \(i{\lt}r\) and \(F_i(\xi )=0\), then \(F_{i+1}(\xi ,a)=0\) for every \(a\in \{ 0,1\} ^{B_{i+1}}\); </p>
+</li>
+  <li><p>(the descent) if \(F_0\equiv 0\) then \(P\equiv 0\). </p>
+</li>
+</ol>
+<p> The proof of 3 uses only the adjacent-level identities, the nonnegative-square template and the terminal identity \(F_r=P\), as the certificate does. The blocks need not be disjoint or cover the variables; if they cover the variables, \(F_0\) is a constant and one evaluation decides (<span class="ttfamily">flatSum_eq_zero_iff_of_cover</span>). (Tested: T4.1, T4.2.) </p>
+</div>
+
+    <a class="latex_link" href="sect0007.html#prop:abstractlift-sem">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Lift.abstractLift_sem">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+</div>
+</div> <!-- content -->
+</div> <!-- wrapper -->
+<script src="js/jquery.min.js" type="text/javascript"></script>
+
+<script src="js/d3.min.js"></script>
+<script src="js/hpcc.min.js"></script>
+<script src="js/d3-graphviz.js"></script>
+
+<script type="text/javascript">
+const graphContainer = d3.select("#graph");
+const width = graphContainer.node().clientWidth;
+const height = graphContainer.node().clientHeight;
+
+
+graphContainer.graphviz({useWorker: true})
+    .width(width)
+    .height(height)
+    .fit(true)
+    .renderDot(`strict digraph "" {	graph [bgcolor=transparent];	node [label="\N",		penwidth=1.8	];	edge [arrowhead=vee];	"def:lift-tuple-split"	[color=green,		fillcolor="#B0ECA3",		label="lift-tuple-split",		shape=box,		style=filled];	"aux:lift-tuple-pair-left-right"	[color=green,		fillcolor="#1CAC78",		label="lift-tuple-pair-left-right",		shape=ellipse,		style=filled];	"def:lift-tuple-split" -> "aux:lift-tuple-pair-left-right";	"aux:lift-rectangular"	[color=green,		fillcolor="#1CAC78",		label="lift-rectangular",		shape=ellipse,		style=filled];	"def:lift-tuple-split" -> "aux:lift-rectangular";	"aux:lift-adjacent"	[color=green,		fillcolor="#1CAC78",		label="lift-adjacent",		shape=ellipse,		style=filled];	"aux:lift-rectangular" -> "aux:lift-adjacent";	"aux:lift-adjacent-drop"	[color=green,		fillcolor="#1CAC78",		label="lift-adjacent-drop",		shape=ellipse,		style=filled];	"aux:lift-adjacent" -> "aux:lift-adjacent-drop";	"aux:lift-sum-expansion"	[color=green,		fillcolor="#1CAC78",		label="lift-sum-expansion",		shape=ellipse,		style=filled];	"aux:lift-adjacent" -> "aux:lift-sum-expansion";	"aux:lift-flat-sum-cons"	[color=green,		fillcolor="#1CAC78",		label="lift-flat-sum-cons",		shape=ellipse,		style=filled];	"aux:lift-adjacent" -> "aux:lift-flat-sum-cons";	"aux:lift-card-tree-var-block-le"	[color=green,		fillcolor="#1CAC78",		label="lift-card-tree-var-block-le",		shape=ellipse,		style=filled];	"def:lift-descent-blocks"	[color=green,		fillcolor="#B0ECA3",		label="lift-descent-blocks",		shape=box,		style=filled];	"aux:lift-descent-blocks-length"	[color=green,		fillcolor="#1CAC78",		label="lift-descent-blocks-length",		shape=ellipse,		style=filled];	"def:lift-descent-blocks" -> "aux:lift-descent-blocks-length"	[style=dashed];	"aux:lift-descent-blocks-disjoint"	[color=green,		fillcolor="#1CAC78",		label="lift-descent-blocks-disjoint",		shape=ellipse,		style=filled];	"def:lift-descent-blocks" -> "aux:lift-descent-blocks-disjoint"	[style=dashed];	"aux:lift-descent-blocks-cover"	[color=green,		fillcolor="#1CAC78",		label="lift-descent-blocks-cover",		shape=ellipse,		style=filled];	"def:lift-descent-blocks" -> "aux:lift-descent-blocks-cover"	[style=dashed];	"aux:lift-descent-blocks-prefix"	[color=green,		fillcolor="#1CAC78",		label="lift-descent-blocks-prefix",		shape=ellipse,		style=filled];	"aux:lift-descent-blocks-length" -> "aux:lift-descent-blocks-prefix";	"aux:lift-level-zero-partition"	[color=green,		fillcolor="#1CAC78",		label="lift-level-zero-partition",		shape=ellipse,		style=filled];	"aux:lift-descent-blocks-cover" -> "aux:lift-level-zero-partition";	"aux:lift-level-partition-congr"	[color=green,		fillcolor="#1CAC78",		label="lift-level-partition-congr",		shape=ellipse,		style=filled];	"aux:lift-descent-blocks-prefix" -> "aux:lift-level-partition-congr";	"aux:lift-sq-lift-const-of-cover"	[color=green,		fillcolor="#1CAC78",		label="lift-sq-lift-const-of-cover",		shape=ellipse,		style=filled];	"aux:lift-parent"	[color=green,		fillcolor="#1CAC78",		label="lift-parent",		shape=ellipse,		style=filled];	"aux:lift-tuple-fn-congr"	[color=green,		fillcolor="#1CAC78",		label="lift-tuple-fn-congr",		shape=ellipse,		style=filled];	"aux:lift-parent" -> "aux:lift-tuple-fn-congr";	"aux:lift-tuple-contraction"	[color=green,		fillcolor="#1CAC78",		label="lift-tuple-contraction",		shape=ellipse,		style=filled];	"aux:lift-parent" -> "aux:lift-tuple-contraction";	"aux:lift-abs-tuple-fn-le"	[color=green,		fillcolor="#1CAC78",		label="lift-abs-tuple-fn-le",		shape=ellipse,		style=filled];	"aux:lift-parent" -> "aux:lift-abs-tuple-fn-le";	"aux:lift-tuple-fn-block-product"	[color=green,		fillcolor="#1CAC78",		label="lift-tuple-fn-block-product",		shape=ellipse,		style=filled];	"aux:lift-tuple-contraction" -> "aux:lift-tuple-fn-block-product";	"aux:lift-agree-off-cons"	[color=green,		fillcolor="#1CAC78",		label="lift-agree-off-cons",		shape=ellipse,		style=filled];	"aux:lift-sq-lift-eq-zero"	[color=green,		fillcolor="#1CAC78",		label="lift-sq-lift-eq-zero",		shape=ellipse,		style=filled];	"aux:lift-agree-off-cons" -> "aux:lift-sq-lift-eq-zero";	"aux:lift-sq-lift-eq-zero-of-cover"	[color=green,		fillcolor="#1CAC78",		label="lift-sq-lift-eq-zero-of-cover",		shape=ellipse,		style=filled];	"aux:lift-sq-lift-eq-zero" -> "aux:lift-sq-lift-eq-zero-of-cover";	"aux:lift-sq-lift-ne-zero"	[color=green,		fillcolor="#1CAC78",		label="lift-sq-lift-ne-zero",		shape=ellipse,		style=filled];	"aux:lift-sq-lift-eq-zero" -> "aux:lift-sq-lift-ne-zero";	"aux:lift-forall-sq-lift-eq-zero"	[color=green,		fillcolor="#1CAC78",		label="lift-forall-sq-lift-eq-zero",		shape=ellipse,		style=filled];	"aux:lift-sq-lift-eq-zero" -> "aux:lift-forall-sq-lift-eq-zero";	"aux:lift-sq-lift-eq-zero-of-cover" -> "aux:lift-level-zero-partition";	"aux:lift-flat-sum-eq-zero-of-cover"	[color=green,		fillcolor="#1CAC78",		label="lift-flat-sum-eq-zero-of-cover",		shape=ellipse,		style=filled];	"aux:lift-sq-lift-eq-zero-of-cover" -> "aux:lift-flat-sum-eq-zero-of-cover";	"aux:lift-sq-lift-pos"	[color=green,		fillcolor="#1CAC78",		label="lift-sq-lift-pos",		shape=ellipse,		style=filled];	"aux:lift-sq-lift-ne-zero" -> "aux:lift-sq-lift-pos";	"prop:abstractlift-sem"	[color=green,		fillcolor="#1CAC78",		label="abstractlift-sem",		shape=ellipse,		style=filled];	"aux:lift-forall-sq-lift-eq-zero" -> "prop:abstractlift-sem";	"aux:lift-tuple-right-pair"	[color=green,		fillcolor="#1CAC78",		label="lift-tuple-right-pair",		shape=ellipse,		style=filled];	"aux:lift-flat-sum-nil"	[color=green,		fillcolor="#1CAC78",		label="lift-flat-sum-nil",		shape=ellipse,		style=filled];	"aux:lift-flat-sum-nil" -> "prop:abstractlift-sem";	"aux:lift-flat-sum-eq-zero-iff"	[color=green,		fillcolor="#1CAC78",		label="lift-flat-sum-eq-zero-iff",		shape=ellipse,		style=filled];	"prop:abstractlift-sem" -> "aux:lift-flat-sum-eq-zero-iff";	"aux:lift-block-factor-congr"	[color=green,		fillcolor="#1CAC78",		label="lift-block-factor-congr",		shape=ellipse,		style=filled];	"aux:lift-agree-off-cover"	[color=green,		fillcolor="#1CAC78",		label="lift-agree-off-cover",		shape=ellipse,		style=filled];	"aux:lift-agree-off-cover" -> "aux:lift-sq-lift-const-of-cover";	"aux:lift-agree-off-cover" -> "aux:lift-sq-lift-eq-zero-of-cover";	"aux:lift-descent-terminal"	[color=green,		fillcolor="#1CAC78",		label="lift-descent-terminal",		shape=ellipse,		style=filled];	"aux:lift-descent-terminal" -> "prop:abstractlift-sem";	"aux:lift-family-unique"	[color=green,		fillcolor="#1CAC78",		label="lift-family-unique",		shape=ellipse,		style=filled];	"aux:lift-join-read-right-retained"	[color=green,		fillcolor="#1CAC78",		label="lift-join-read-right-retained",		shape=ellipse,		style=filled];	"aux:lift-copy-assign-join-right"	[color=green,		fillcolor="#1CAC78",		label="lift-copy-assign-join-right",		shape=ellipse,		style=filled];	"aux:lift-join-read-right-retained" -> "aux:lift-copy-assign-join-right";	"aux:lift-has-origin-join"	[color=green,		fillcolor="#1CAC78",		label="lift-has-origin-join",		shape=ellipse,		style=filled];	"aux:lift-join-read-right-retained" -> "aux:lift-has-origin-join";	"aux:lift-contraction-join"	[color=green,		fillcolor="#1CAC78",		label="lift-contraction-join",		shape=ellipse,		style=filled];	"aux:lift-copy-assign-join-right" -> "aux:lift-contraction-join";	"aux:lift-has-origin-tree"	[color=green,		fillcolor="#1CAC78",		label="lift-has-origin-tree",		shape=ellipse,		style=filled];	"aux:lift-has-origin-join" -> "aux:lift-has-origin-tree";	"aux:lift-contraction-join" -> "aux:lift-tuple-contraction";	"aux:lift-has-origin-tree" -> "aux:lift-tuple-fn-block-product";	"aux:lift-card-tree-var-orig-le"	[color=green,		fillcolor="#1CAC78",		label="lift-card-tree-var-orig-le",		shape=ellipse,		style=filled];	"aux:lift-card-tree-var-orig-le" -> "aux:lift-card-tree-var-block-le";	"def:lift-tuple-const"	[color=green,		fillcolor="#B0ECA3",		label="lift-tuple-const",		shape=box,		style=filled];	"aux:lift-sum-tuple-zero"	[color=green,		fillcolor="#1CAC78",		label="lift-sum-tuple-zero",		shape=ellipse,		style=filled];	"def:lift-tuple-const" -> "aux:lift-sum-tuple-zero"	[style=dashed];	"aux:lift-tuple-fn-single"	[color=green,		fillcolor="#1CAC78",		label="lift-tuple-fn-single",		shape=ellipse,		style=filled];	"def:lift-tuple-const" -> "aux:lift-tuple-fn-single"	[style=dashed];	"aux:lift-terminal"	[color=green,		fillcolor="#1CAC78",		label="lift-terminal",		shape=ellipse,		style=filled];	"aux:lift-sum-tuple-zero" -> "aux:lift-terminal";	"aux:lift-terminal" -> "aux:lift-flat-sum-nil";	"aux:lift-terminal" -> "aux:lift-sum-expansion";	"def:lift-contraction"	[color=green,		fillcolor="#B0ECA3",		label="lift-contraction",		shape=box,		style=filled];	"def:lift-contraction" -> "aux:lift-contraction-join"	[style=dashed];	"aux:lift-contraction-sum"	[color=green,		fillcolor="#1CAC78",		label="lift-contraction-sum",		shape=ellipse,		style=filled];	"def:lift-contraction" -> "aux:lift-contraction-sum"	[style=dashed];	"aux:lift-contraction-const-mul"	[color=green,		fillcolor="#1CAC78",		label="lift-contraction-const-mul",		shape=ellipse,		style=filled];	"def:lift-contraction" -> "aux:lift-contraction-const-mul"	[style=dashed];	"aux:lift-contraction-block-product"	[color=green,		fillcolor="#1CAC78",		label="lift-contraction-block-product",		shape=ellipse,		style=filled];	"def:lift-contraction" -> "aux:lift-contraction-block-product"	[style=dashed];	"aux:lift-contraction-block-product" -> "aux:lift-tuple-fn-block-product";	"aux:lift-sq-sum-nonneg"	[color=green,		fillcolor="#1CAC78",		label="lift-sq-sum-nonneg",		shape=ellipse,		style=filled];	"aux:lift-sq-lift-cons-nonneg"	[color=green,		fillcolor="#1CAC78",		label="lift-sq-lift-cons-nonneg",		shape=ellipse,		style=filled];	"aux:lift-sq-sum-nonneg" -> "aux:lift-sq-lift-cons-nonneg";	"aux:lift-abs-sq-lift-le"	[color=green,		fillcolor="#1CAC78",		label="lift-abs-sq-lift-le",		shape=ellipse,		style=filled];	"aux:lift-sq-lift-cons-nonneg" -> "aux:lift-abs-sq-lift-le";	"aux:lift-sq-lift-nonneg"	[color=green,		fillcolor="#1CAC78",		label="lift-sq-lift-nonneg",		shape=ellipse,		style=filled];	"aux:lift-sq-lift-cons-nonneg" -> "aux:lift-sq-lift-nonneg";	"aux:lift-sq-lift-le-two-pow"	[color=green,		fillcolor="#1CAC78",		label="lift-sq-lift-le-two-pow",		shape=ellipse,		style=filled];	"aux:lift-abs-sq-lift-le" -> "aux:lift-sq-lift-le-two-pow";	"aux:lift-sq-lift-nonneg" -> "aux:lift-sq-lift-pos";	"aux:lift-descent-step-forall"	[color=green,		fillcolor="#1CAC78",		label="lift-descent-step-forall",		shape=ellipse,		style=filled];	"aux:lift-descent-family"	[color=green,		fillcolor="#1CAC78",		label="lift-descent-family",		shape=ellipse,		style=filled];	"aux:lift-descent-step-forall" -> "aux:lift-descent-family";	"aux:lift-descent-family" -> "aux:lift-descent-terminal";	"aux:lift-copy-assign-join-left"	[color=green,		fillcolor="#1CAC78",		label="lift-copy-assign-join-left",		shape=ellipse,		style=filled];	"aux:lift-copy-assign-join-left" -> "aux:lift-contraction-join";	"lem:liftvaluebounds"	[color=green,		fillcolor="#1CAC78",		label=liftvaluebounds,		shape=ellipse,		style=filled];	"aux:lift-sq-lift-le-two-pow" -> "lem:liftvaluebounds";	"aux:lift-exp-le"	[color=green,		fillcolor="#1CAC78",		label="lift-exp-le",		shape=ellipse,		style=filled];	"aux:lift-exp-le" -> "lem:liftvaluebounds";	"aux:lift-level-top"	[color=green,		fillcolor="#1CAC78",		label="lift-level-top",		shape=ellipse,		style=filled];	"aux:lift-level-top" -> "aux:lift-family-unique";	"aux:lift-copy-assign-some"	[color=green,		fillcolor="#1CAC78",		label="lift-copy-assign-some",		shape=ellipse,		style=filled];	"aux:lift-copy-assign-some" -> "aux:lift-block-factor-congr";	"aux:lift-copy-assign-some" -> "aux:lift-copy-assign-join-right";	"aux:lift-copy-assign-some" -> "aux:lift-contraction-block-product";	"aux:lift-copy-assign-some" -> "aux:lift-copy-assign-join-left";	"aux:lift-extend-by-restrict"	[color=green,		fillcolor="#1CAC78",		label="lift-extend-by-restrict",		shape=ellipse,		style=filled];	"aux:lift-extend-by-restrict" -> "aux:lift-descent-step-forall";	"aux:lift-tuple-left-pair"	[color=green,		fillcolor="#1CAC78",		label="lift-tuple-left-pair",		shape=ellipse,		style=filled];	"lem:lift-sem"	[color=green,		fillcolor="#1CAC78",		label="lift-sem",		shape=ellipse,		style=filled];	"aux:lift-adjacent-drop" -> "lem:lift-sem";	"aux:lift-join-read-left-retained"	[color=green,		fillcolor="#1CAC78",		label="lift-join-read-left-retained",		shape=ellipse,		style=filled];	"aux:lift-join-read-left-retained" -> "aux:lift-has-origin-join";	"aux:lift-join-read-left-retained" -> "aux:lift-copy-assign-join-left";	"aux:lift-read-budget-halves"	[color=green,		fillcolor="#1CAC78",		label="lift-read-budget-halves",		shape=ellipse,		style=filled];	"aux:lift-read-budget-right-le"	[color=green,		fillcolor="#1CAC78",		label="lift-read-budget-right-le",		shape=ellipse,		style=filled];	"aux:lift-read-budget-halves" -> "aux:lift-read-budget-right-le";	"aux:lift-read-budget-left-le"	[color=green,		fillcolor="#1CAC78",		label="lift-read-budget-left-le",		shape=ellipse,		style=filled];	"aux:lift-read-budget-halves" -> "aux:lift-read-budget-left-le";	"aux:lift-tuple-heredity-halves"	[color=green,		fillcolor="#1CAC78",		label="lift-tuple-heredity-halves",		shape=ellipse,		style=filled];	"aux:lift-read-budget-right-le" -> "aux:lift-tuple-heredity-halves";	"aux:lift-read-budget-left-le" -> "aux:lift-tuple-heredity-halves";	"aux:lift-extend-by-not-mem"	[color=green,		fillcolor="#1CAC78",		label="lift-extend-by-not-mem",		shape=ellipse,		style=filled];	"aux:lift-extend-by-not-mem" -> "aux:lift-agree-off-cons";	"aux:lift-extend-by-not-mem" -> "aux:lift-copy-assign-join-right";	"aux:lift-extend-by-not-mem" -> "aux:lift-copy-assign-join-left";	"aux:lift-agree-off-extend"	[color=green,		fillcolor="#1CAC78",		label="lift-agree-off-extend",		shape=ellipse,		style=filled];	"aux:lift-extend-by-not-mem" -> "aux:lift-agree-off-extend";	"aux:lift-agree-off-extend" -> "aux:lift-tuple-fn-congr";	"aux:lift-sq-lift-congr"	[color=green,		fillcolor="#1CAC78",		label="lift-sq-lift-congr",		shape=ellipse,		style=filled];	"aux:lift-agree-off-extend" -> "aux:lift-sq-lift-congr";	"aux:lift-sq-lift-congr" -> "aux:lift-level-partition-congr";	"aux:lift-sq-lift-congr" -> "aux:lift-sq-lift-const-of-cover";	"aux:lift-card-block-assign"	[color=green,		fillcolor="#1CAC78",		label="lift-card-block-assign",		shape=ellipse,		style=filled];	"aux:lift-card-block-assign" -> "aux:lift-abs-tuple-fn-le";	"aux:lift-card-block-assign" -> "aux:lift-abs-sq-lift-le";	"aux:lift-sq-lift-const"	[color=green,		fillcolor="#1CAC78",		label="lift-sq-lift-const",		shape=ellipse,		style=filled];	"aux:lift-card-block-assign" -> "aux:lift-sq-lift-const";	"aux:lift-sum-expansion" -> "prop:abstractlift-sem";	"aux:lift-sum-expansion" -> "aux:lift-flat-sum-eq-zero-of-cover";	"aux:lift-sum-expansion" -> "lem:lift-sem";	"aux:lift-flat-sum-eq-sq-lift"	[color=green,		fillcolor="#1CAC78",		label="lift-flat-sum-eq-sq-lift",		shape=ellipse,		style=filled];	"aux:lift-sum-expansion" -> "aux:lift-flat-sum-eq-sq-lift";	"aux:lift-sq-lift-pos" -> "lem:liftvaluebounds";	"aux:lift-parent-pair"	[color=green,		fillcolor="#1CAC78",		label="lift-parent-pair",		shape=ellipse,		style=filled];	"def:lift-tree-orig"	[color=green,		fillcolor="#B0ECA3",		label="lift-tree-orig",		shape=box,		style=filled];	"aux:lift-tree-orig-cons"	[color=green,		fillcolor="#1CAC78",		label="lift-tree-orig-cons",		shape=ellipse,		style=filled];	"def:lift-tree-orig" -> "aux:lift-tree-orig-cons"	[style=dashed];	"aux:lift-tree-orig-cons" -> "aux:lift-has-origin-tree";	"aux:lift-card-tree-var-orig"	[color=green,		fillcolor="#1CAC78",		label="lift-card-tree-var-orig",		shape=ellipse,		style=filled];	"aux:lift-tree-orig-cons" -> "aux:lift-card-tree-var-orig";	"aux:lift-card-tree-var-orig" -> "aux:lift-card-tree-var-orig-le";	"aux:lift-agree-off-refl"	[color=green,		fillcolor="#1CAC78",		label="lift-agree-off-refl",		shape=ellipse,		style=filled];	"aux:lift-agree-off-nil"	[color=green,		fillcolor="#1CAC78",		label="lift-agree-off-nil",		shape=ellipse,		style=filled];	"aux:lift-agree-off-refl" -> "aux:lift-agree-off-nil";	"aux:lift-agree-off-nil" -> "aux:lift-tuple-fn-congr";	"aux:lift-agree-off-nil" -> "aux:lift-sq-lift-eq-zero";	"aux:lift-agree-off-nil" -> "aux:lift-sq-lift-congr";	"aux:lift-square-template"	[color=green,		fillcolor="#1CAC78",		label="lift-square-template",		shape=ellipse,		style=filled];	"aux:lift-descent-step"	[color=green,		fillcolor="#1CAC78",		label="lift-descent-step",		shape=ellipse,		style=filled];	"aux:lift-square-template" -> "aux:lift-descent-step";	"aux:lift-descent-step" -> "aux:lift-descent-step-forall";	"def:lift-copy-assign"	[color=green,		fillcolor="#B0ECA3",		label="lift-copy-assign",		shape=box,		style=filled];	"def:lift-copy-assign" -> "def:lift-contraction"	[style=dashed];	"def:lift-copy-assign" -> "aux:lift-copy-assign-some"	[style=dashed];	"aux:lift-copy-assign-none"	[color=green,		fillcolor="#1CAC78",		label="lift-copy-assign-none",		shape=ellipse,		style=filled];	"def:lift-copy-assign" -> "aux:lift-copy-assign-none"	[style=dashed];	"aux:lift-copy-assign-none" -> "aux:lift-block-factor-congr";	"aux:lift-copy-assign-none" -> "aux:lift-copy-assign-join-right";	"aux:lift-copy-assign-none" -> "aux:lift-contraction-block-product";	"aux:lift-copy-assign-none" -> "aux:lift-copy-assign-join-left";	"aux:lift-exp-drop"	[color=green,		fillcolor="#1CAC78",		label="lift-exp-drop",		shape=ellipse,		style=filled];	"aux:lift-exp-drop" -> "lem:liftvaluebounds";	"def:lift-flat-sum"	[color=green,		fillcolor="#B0ECA3",		label="lift-flat-sum",		shape=box,		style=filled];	"def:lift-flat-sum" -> "aux:lift-flat-sum-nil"	[style=dashed];	"def:lift-flat-sum" -> "aux:lift-flat-sum-eq-zero-of-cover"	[style=dashed];	"def:lift-flat-sum" -> "aux:lift-flat-sum-cons"	[style=dashed];	"def:lift-flat-sum" -> "aux:lift-flat-sum-eq-sq-lift"	[style=dashed];	"aux:lift-flat-sum-drop"	[color=green,		fillcolor="#1CAC78",		label="lift-flat-sum-drop",		shape=ellipse,		style=filled];	"aux:lift-flat-sum-cons" -> "aux:lift-flat-sum-drop";	"aux:lift-flat-sum-drop" -> "prop:abstractlift-sem";	"aux:lift-sum-prod-colour"	[color=green,		fillcolor="#1CAC78",		label="lift-sum-prod-colour",		shape=ellipse,		style=filled];	"aux:lift-sum-prod-colour" -> "aux:lift-contraction-block-product";	"def:lift-leaf"	[color=green,		fillcolor="#B0ECA3",		label="lift-leaf",		shape=box,		style=filled];	"def:lift-tree-read"	[color=green,		fillcolor="#B0ECA3",		label="lift-tree-read",		shape=box,		style=filled];	"def:lift-leaf" -> "def:lift-tree-read"	[style=dashed];	"def:lift-tuple"	[color=green,		fillcolor="#B0ECA3",		label="lift-tuple",		shape=box,		style=filled];	"def:lift-leaf" -> "def:lift-tuple"	[style=dashed];	"aux:lift-leaf-card"	[color=green,		fillcolor="#1CAC78",		label="lift-leaf-card",		shape=ellipse,		style=filled];	"def:lift-leaf" -> "aux:lift-leaf-card"	[style=dashed];	"def:lift-tree-read" -> "aux:lift-tuple-contraction"	[style=dashed];	"aux:lift-tree-read-cons"	[color=green,		fillcolor="#1CAC78",		label="lift-tree-read-cons",		shape=ellipse,		style=filled];	"def:lift-tree-read" -> "aux:lift-tree-read-cons"	[style=dashed];	"def:lift-tuple" -> "def:lift-tuple-const"	[style=dashed];	"def:lift-tuple-right"	[color=green,		fillcolor="#B0ECA3",		label="lift-tuple-right",		shape=box,		style=filled];	"def:lift-tuple" -> "def:lift-tuple-right"	[style=dashed];	"aux:lift-tuple-card"	[color=green,		fillcolor="#1CAC78",		label="lift-tuple-card",		shape=ellipse,		style=filled];	"def:lift-tuple" -> "aux:lift-tuple-card"	[style=dashed];	"def:lift-tuple-pair"	[color=green,		fillcolor="#B0ECA3",		label="lift-tuple-pair",		shape=box,		style=filled];	"def:lift-tuple" -> "def:lift-tuple-pair"	[style=dashed];	"def:lift-tuple-left"	[color=green,		fillcolor="#B0ECA3",		label="lift-tuple-left",		shape=box,		style=filled];	"def:lift-tuple" -> "def:lift-tuple-left"	[style=dashed];	"aux:lift-leaf-card" -> "aux:lift-tuple-heredity-halves";	"aux:lift-leaf-card" -> "aux:lift-tuple-card";	"def:lift-tuple-right" -> "def:lift-tuple-split"	[style=dashed];	"def:lift-tuple-right" -> "aux:lift-tuple-right-pair"	[style=dashed];	"def:lift-tuple-right" -> "aux:lift-read-budget-halves"	[style=dashed];	"def:lift-tuple-fn"	[color=green,		fillcolor="#B0ECA3",		label="lift-tuple-fn",		shape=box,		style=filled];	"def:lift-tuple-right" -> "def:lift-tuple-fn"	[style=dashed];	"def:lift-tuple-fn" -> "aux:lift-adjacent"	[style=dashed];	"def:lift-tuple-fn" -> "aux:lift-parent"	[style=dashed];	"def:lift-tuple-fn" -> "aux:lift-tuple-fn-single"	[style=dashed];	"def:lift-tuple-fn" -> "aux:lift-terminal"	[style=dashed];	"def:lift-tuple-fn" -> "aux:lift-parent-pair"	[style=dashed];	"def:lift-tuple-fn" -> "def:lift-flat-sum"	[style=dashed];	"aux:lift-tuple-fn-nil"	[color=green,		fillcolor="#1CAC78",		label="lift-tuple-fn-nil",		shape=ellipse,		style=filled];	"def:lift-tuple-fn" -> "aux:lift-tuple-fn-nil"	[style=dashed];	"aux:lift-tree-read-cons" -> "aux:lift-has-origin-tree";	"aux:lift-tuple-card" -> "lem:lift-sem";	"def:lift-tuple-pair" -> "def:lift-tuple-split"	[style=dashed];	"def:lift-tuple-pair" -> "aux:lift-tuple-right-pair"	[style=dashed];	"def:lift-tuple-pair" -> "aux:lift-tuple-left-pair"	[style=dashed];	"def:lift-tuple-pair" -> "aux:lift-parent-pair"	[style=dashed];	"def:lift-tuple-left" -> "def:lift-tuple-split"	[style=dashed];	"def:lift-tuple-left" -> "aux:lift-tuple-left-pair"	[style=dashed];	"def:lift-tuple-left" -> "aux:lift-read-budget-halves"	[style=dashed];	"def:lift-tuple-left" -> "def:lift-tuple-fn"	[style=dashed];	"aux:lift-tuple-heredity-cast"	[color=green,		fillcolor="#1CAC78",		label="lift-tuple-heredity-cast",		shape=ellipse,		style=filled];	"lem:tuple-reads"	[color=green,		fillcolor="#9CEC8B",		label="tuple-reads",		shape=ellipse,		style=filled];	"aux:lift-tuple-heredity-cast" -> "lem:tuple-reads";	"def:lift-sq-sum"	[color=green,		fillcolor="#B0ECA3",		label="lift-sq-sum",		shape=box,		style=filled];	"def:lift-sq-sum" -> "aux:lift-sq-sum-nonneg"	[style=dashed];	"def:squarelift"	[color=green,		fillcolor="#B0ECA3",		label=squarelift,		shape=box,		style=filled];	"def:lift-sq-sum" -> "def:squarelift"	[style=dashed];	"aux:lift-sq-sum-eq-zero"	[color=green,		fillcolor="#1CAC78",		label="lift-sq-sum-eq-zero",		shape=ellipse,		style=filled];	"def:lift-sq-sum" -> "aux:lift-sq-sum-eq-zero"	[style=dashed];	"def:squarelift" -> "aux:lift-sq-lift-eq-zero"	[style=dashed];	"def:squarelift" -> "aux:lift-sq-lift-cons-nonneg"	[style=dashed];	"aux:lift-sq-lift-cons"	[color=green,		fillcolor="#1CAC78",		label="lift-sq-lift-cons",		shape=ellipse,		style=filled];	"def:squarelift" -> "aux:lift-sq-lift-cons"	[style=dashed];	"aux:lift-descent-lifted"	[color=green,		fillcolor="#1CAC78",		label="lift-descent-lifted",		shape=ellipse,		style=filled];	"def:squarelift" -> "aux:lift-descent-lifted"	[style=dashed];	"def:lift-level"	[color=green,		fillcolor="#B0ECA3",		label="lift-level",		shape=box,		style=filled];	"def:squarelift" -> "def:lift-level"	[style=dashed];	"aux:lift-sq-lift-nil"	[color=green,		fillcolor="#1CAC78",		label="lift-sq-lift-nil",		shape=ellipse,		style=filled];	"def:squarelift" -> "aux:lift-sq-lift-nil"	[style=dashed];	"aux:lift-sq-sum-eq-zero" -> "aux:lift-sq-lift-eq-zero";	"aux:lift-sq-sum-eq-zero" -> "aux:lift-descent-lifted";	"aux:lift-sq-lift-cons" -> "aux:lift-sq-lift-congr";	"aux:lift-sq-lift-cons" -> "aux:lift-sq-lift-const";	"aux:lift-sq-lift-cons" -> "aux:lift-sum-expansion";	"def:lift-level" -> "aux:lift-level-partition-congr"	[style=dashed];	"def:lift-level" -> "aux:lift-level-zero-partition"	[style=dashed];	"def:lift-level" -> "lem:liftvaluebounds"	[style=dashed];	"def:lift-level" -> "aux:lift-level-top"	[style=dashed];	"def:lift-level" -> "lem:lift-sem"	[style=dashed];	"aux:lift-level-step"	[color=green,		fillcolor="#1CAC78",		label="lift-level-step",		shape=ellipse,		style=filled];	"def:lift-level" -> "aux:lift-level-step"	[style=dashed];	"aux:lift-card-tree-var"	[color=green,		fillcolor="#1CAC78",		label="lift-card-tree-var",		shape=ellipse,		style=filled];	"aux:lift-exists-dir-cast"	[color=green,		fillcolor="#1CAC78",		label="lift-exists-dir-cast",		shape=ellipse,		style=filled];	"aux:lift-exists-dir-cast" -> "aux:lift-tuple-heredity-cast";	"aux:lift-exists-dir"	[color=green,		fillcolor="#1CAC78",		label="lift-exists-dir",		shape=ellipse,		style=filled];	"aux:lift-exists-dir-cast" -> "aux:lift-exists-dir";	"aux:lift-exists-dir" -> "aux:lift-tuple-heredity-halves";	"lem:tuple-heredity"	[color=green,		fillcolor="#1CAC78",		label="tuple-heredity",		shape=ellipse,		style=filled];	"aux:lift-exists-dir" -> "lem:tuple-heredity";	"def:lift-extend-by"	[color=green,		fillcolor="#B0ECA3",		label="lift-extend-by",		shape=box,		style=filled];	"def:lift-extend-by" -> "aux:lift-extend-by-restrict"	[style=dashed];	"def:lift-extend-by" -> "aux:lift-extend-by-not-mem"	[style=dashed];	"def:lift-extend-by" -> "aux:lift-descent-step"	[style=dashed];	"def:lift-extend-by" -> "def:lift-tuple-fn"	[style=dashed];	"def:lift-extend-by" -> "def:lift-sq-sum"	[style=dashed];	"aux:lift-extend-by-mem"	[color=green,		fillcolor="#1CAC78",		label="lift-extend-by-mem",		shape=ellipse,		style=filled];	"def:lift-extend-by" -> "aux:lift-extend-by-mem"	[style=dashed];	"aux:lift-extend-by-mem" -> "aux:lift-agree-off-cons";	"aux:lift-extend-by-mem" -> "aux:lift-copy-assign-join-right";	"aux:lift-extend-by-mem" -> "aux:lift-copy-assign-join-left";	"aux:lift-extend-by-mem" -> "aux:lift-agree-off-extend";	"aux:lift-level-step" -> "aux:lift-family-unique";	"def:lift-has-origin"	[color=green,		fillcolor="#B0ECA3",		label="lift-has-origin",		shape=box,		style=filled];	"def:lift-has-origin" -> "aux:lift-has-origin-join"	[style=dashed];	"def:lift-has-origin" -> "aux:lift-contraction-block-product"	[style=dashed];	"aux:lift-has-origin-injective"	[color=green,		fillcolor="#1CAC78",		label="lift-has-origin-injective",		shape=ellipse,		style=filled];	"def:lift-has-origin" -> "aux:lift-has-origin-injective"	[style=dashed];	"def:lift-exp"	[color=green,		fillcolor="#B0ECA3",		label="lift-exp",		shape=box,		style=filled];	"def:lift-exp" -> "aux:lift-abs-tuple-fn-le"	[style=dashed];	"def:lift-exp" -> "aux:lift-abs-sq-lift-le"	[style=dashed];	"def:lift-exp" -> "aux:lift-exp-le"	[style=dashed];	"def:lift-exp" -> "aux:lift-sq-lift-const"	[style=dashed];	"def:lift-exp" -> "aux:lift-card-tree-var"	[style=dashed];	"aux:lift-exp-eq-sum"	[color=green,		fillcolor="#1CAC78",		label="lift-exp-eq-sum",		shape=ellipse,		style=filled];	"def:lift-exp" -> "aux:lift-exp-eq-sum"	[style=dashed];	"aux:lift-exp-eq-sum" -> "aux:lift-exp-drop";	"aux:lift-join-read-left-some"	[color=green,		fillcolor="#1CAC78",		label="lift-join-read-left-some",		shape=ellipse,		style=filled];	"aux:lift-join-read-left-some" -> "aux:lift-has-origin-join";	"aux:lift-join-read-left-some" -> "aux:lift-copy-assign-join-left";	"aux:lift-join-read-left-root"	[color=green,		fillcolor="#1CAC78",		label="lift-join-read-left-root",		shape=ellipse,		style=filled];	"aux:lift-join-read-left-root" -> "aux:lift-has-origin-join";	"aux:lift-join-read-left-root" -> "aux:lift-copy-assign-join-left";	"aux:lift-card-block-assign-colour"	[color=green,		fillcolor="#1CAC78",		label="lift-card-block-assign-colour",		shape=ellipse,		style=filled];	"def:lift-tree-var"	[color=green,		fillcolor="#B0ECA3",		label="lift-tree-var",		shape=box,		style=filled];	"def:lift-tree-var" -> "def:lift-tree-orig"	[style=dashed];	"def:lift-tree-var" -> "def:lift-tree-read"	[style=dashed];	"def:lift-tree-var" -> "aux:lift-card-tree-var"	[style=dashed];	"aux:lift-sum-sum-arrow"	[color=green,		fillcolor="#1CAC78",		label="lift-sum-sum-arrow",		shape=ellipse,		style=filled];	"aux:lift-sum-sum-arrow" -> "aux:lift-contraction-join";	"aux:lift-read-budget-comp-le"	[color=green,		fillcolor="#1CAC78",		label="lift-read-budget-comp-le",		shape=ellipse,		style=filled];	"aux:lift-read-budget-comp-le" -> "aux:lift-tuple-heredity-cast";	"aux:lift-read-budget-comp-le" -> "lem:tuple-heredity";	"aux:lift-sum-read-budget"	[color=green,		fillcolor="#1CAC78",		label="lift-sum-read-budget",		shape=ellipse,		style=filled];	"aux:lift-sum-read-budget" -> "aux:lift-exists-dir-cast";	"def:lift-join-read"	[color=green,		fillcolor="#B0ECA3",		label="lift-join-read",		shape=box,		style=filled];	"def:lift-join-read" -> "aux:lift-join-read-right-retained"	[style=dashed];	"def:lift-join-read" -> "aux:lift-join-read-left-retained"	[style=dashed];	"def:lift-join-read" -> "def:lift-tree-read"	[style=dashed];	"def:lift-join-read" -> "aux:lift-join-read-left-some"	[style=dashed];	"def:lift-join-read" -> "aux:lift-join-read-left-root"	[style=dashed];	"aux:lift-join-read-right-root"	[color=green,		fillcolor="#1CAC78",		label="lift-join-read-right-root",		shape=ellipse,		style=filled];	"def:lift-join-read" -> "aux:lift-join-read-right-root"	[style=dashed];	"aux:lift-join-read-right-some"	[color=green,		fillcolor="#1CAC78",		label="lift-join-read-right-some",		shape=ellipse,		style=filled];	"def:lift-join-read" -> "aux:lift-join-read-right-some"	[style=dashed];	"aux:lift-join-read-right-root" -> "aux:lift-copy-assign-join-right";	"aux:lift-join-read-right-root" -> "aux:lift-has-origin-join";	"aux:lift-join-read-right-some" -> "aux:lift-copy-assign-join-right";	"aux:lift-join-read-right-some" -> "aux:lift-has-origin-join";	"def:lift-read-budget"	[color=green,		fillcolor="#B0ECA3",		label="lift-read-budget",		shape=box,		style=filled];	"def:lift-read-budget" -> "aux:lift-read-budget-halves"	[style=dashed];	"def:lift-read-budget" -> "aux:lift-read-budget-comp-le"	[style=dashed];	"def:lift-read-budget" -> "aux:lift-sum-read-budget"	[style=dashed];	"def:lift-agree-off"	[color=green,		fillcolor="#B0ECA3",		label="lift-agree-off",		shape=box,		style=filled];	"def:lift-agree-off" -> "aux:lift-descent-blocks-prefix"	[style=dashed];	"def:lift-agree-off" -> "aux:lift-agree-off-cons"	[style=dashed];	"def:lift-agree-off" -> "aux:lift-agree-off-cover"	[style=dashed];	"def:lift-agree-off" -> "aux:lift-agree-off-extend"	[style=dashed];	"def:lift-agree-off" -> "aux:lift-agree-off-refl"	[style=dashed];}`)
+    .on("end", interactive);
+
+latexLabelEscaper = function(label) {
+  return label.replace(/\./g, '\\.').replace(/:/g, '\\:')
+}
+
+clickNode = function() {
+  $("#statements div").hide()
+  var node_id = $('text', this).text();
+  $('.thm').hide();
+  $('#'+latexLabelEscaper(node_id)).show().children().show();
+}
+function interactive() {
+    $("span#legend_title").on("click", function () {
+           $(this).siblings('dl').toggle();
+        })
+
+    d3.selectAll('.node')
+        .attr('pointer-events', 'fill')
+        .on('click', function () {
+           var title = d3.select(this).selectAll('title').text().trim();
+           $('#statements > div').hide()
+           $('.thm').hide();
+           $('#'+latexLabelEscaper(title)+'_modal').show().children().show().children().show();
+           $('#statements').show()
+        });
+
+    d3.selectAll('.dep-closebtn').on('click', function() {
+        var modal =
+            d3.select(this).node().parentNode.parentNode.parentNode ;
+        d3.select(modal).style('display', 'none');
+    });
+}
+
+</script>
+
+</body>
+</html>

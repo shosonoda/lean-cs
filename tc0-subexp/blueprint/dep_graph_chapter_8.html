@@ -1,0 +1,3524 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dependency graph</title>
+  <meta name="generator" content="plasTeX" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles/theme-white.css" />
+  <link rel="stylesheet" href="styles/dep_graph.css" />
+  
+  <script type="text/x-mathjax-config">
+  
+    MathJax.Hub.Config({tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}});
+  
+  </script>
+
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">  </script>
+
+
+<link rel="stylesheet" href="styles/extra_styles.css" />
+
+</head>
+
+<body>
+<header>
+  <a class="toc" href="index.html">Home</a>
+  <h1 id="doc_title">Dependencies</h1>
+</header>
+<div class="wrapper">
+<div class="content">
+  <div id="Legend">
+    <span id="legend_title" class="title">Legend
+    <div class="btn">
+       <div class="bar"></div>
+       <div class="bar"></div>
+       <div class="bar"></div>
+    </div></span> 
+    <dl class="legend">
+      
+      <dt>Boxes</dt><dd>definitions</dd>
+      
+      <dt>Ellipses</dt><dd>theorems and lemmas</dd>
+      
+      <dt>Blue border</dt><dd>the <em>statement</em> of this result is ready to be formalized; all prerequisites are done</dd>
+      
+      <dt>Orange border</dt><dd>the <em>statement</em> of this result is not ready to be formalized; the blueprint needs more work</dd>
+      
+      <dt>Blue background</dt><dd>the <em>proof</em> of this result is ready to be formalized; all prerequisites are done</dd>
+      
+      <dt>Green border</dt><dd>the <em>statement</em> of this result is formalized</dd>
+      
+      <dt>Green background</dt><dd>the <em>proof</em> of this result is formalized</dd>
+      
+      <dt>Dark green background</dt><dd>the <em>proof</em> of this result and all its ancestors are formalized</dd>
+      
+      <dt>Dark green border</dt><dd>this is in Mathlib</dd>
+      
+    </dl>
+  </div>
+    <div id="graph"></div>
+<div id="statements">
+
+    
+    <div class="dep-modal-container" id="aux:tuple-abs-block-leaf_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-abs-block-leaf" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2111</span></div>
+    <div class="thm_thmcontent"><p>   \(|f_{\lambda ,\rho ,g}(\xi )|\le |\mathrm{wt}_{s,g}(\lambda ,\rho ;\xi )|\): the block factor of a leaf is the block weight or \(0\). </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-abs-block-leaf">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Network.abs_blockLeaf_le">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-abs-block-phi_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-abs-block-phi" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2110</span></div>
+    <div class="thm_thmcontent"><p>   \(|\Phi _{s,g}|\le 1\) (a product of \(0/1\) indicators). </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-abs-block-phi">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Network.abs_blockPhi_le_one">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-abs-global-sign_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-abs-global-sign" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2075</span></div>
+    <div class="thm_thmcontent"><p>   \(|\varepsilon |=1\). </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-abs-global-sign">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.abs_globalSign">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-abs-record-sign_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-abs-record-sign" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2076</span></div>
+    <div class="thm_thmcontent"><p>   The sign of a record is \(\pm 1\): \(|\operatorname {sgn}(\rho )|=1\). </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-abs-record-sign">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.abs_recordSign">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-abs-tuple-block_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-abs-tuple-block" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2112</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">Table entries.</b> If the weights of the block \((s,g)\) of the leaves are bounded, \(|\mathrm{wt}_{s,g}(\lambda _p,\rho _p;\cdot )|\le W\) for every leaf \(p\), then the block-local sum satisfies </p>
+<div class="displaymath" id="a0000002055">
+  \[ |S_g(\boldsymbol \lambda ,\boldsymbol \rho ;\xi )|\le 2^{n_g}\, W^{T} \]
+</div>
+<p> (\(n_g\) the number of summed bits of the block, \(T=2^k\)): a sum of \(2^{n_g}\) products of \(T\) block factors. (Tested: T2.4.) </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-abs-tuple-block">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Network.abs_tupleBlock_le">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-alloc-sharp_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-alloc-sharp" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2101</span></div>
+    <div class="thm_thmcontent"><p>   For the sharp cutoffs the allocation factor of one copy is at most \(2^{\# \text{orbits}\, (d^2+3d)}\): \(\prod _\omega (\mathrm{bud}(d_\omega )+1)(2^{d_\omega }+1)^{d_\omega } \le 2^{\# \text{orbits}\, (d^2+3d)}\). (Tested: T2.2.) </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-alloc-sharp">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.prod_alloc_sharp_le">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-binom-entropy-general_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-binom-entropy-general" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2148</span></div>
+    <div class="thm_thmcontent"><p>  <b class="bfseries">Crossing rows and pins, closed form.</b> For \(0\le J\le 2n\): </p>
+<div class="displaymath" id="a0000002094">
+  \[ \sum _{j\le J}\binom nj2^j\le \Bigl(\frac{2e\, n}{J}\Bigr)^{J} \]
+</div>
+<p> (the right-hand side is \(1\) for \(J=0\)). With \(n=TN\) this is the term \(J\log (eTN/\max (1,J))\) of <span class="ttfamily">eq:tuplecost</span>, up to the constant \(2\) inside the logarithm. (Tested: T3.3.) </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-binom-entropy-general">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Kernel.sum_choose_mul_two_pow_le_pow">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-block-bits_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-block-bits" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2105</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">Bits of a block of a tuple network.</b> In an atlas bounded with the constant \(c\) (\(K=L^d\)), for \(k\) descent blocks and \(T=2^k\), every physical block \((s,g)\) has, retained and summed bits together, at most \(T\cdot 2M^+/L\) bits, \(M^+=M+cK^2\): \(L\, (b_g+n_g)\le T\cdot 2M^+\). This is the “\(O(TN/L)\) free or summed bits” of the proof of <span class="ttfamily">lem:tuple</span>. (Tested: T2.3.) </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-block-bits">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.block_bits_tuple_le">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-block-factor-le_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-block-factor-le" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2135</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">Coefficients of the block factors.</b> For every direction \(s\), side \(g\), labels \(x,y\), set \(C\) of rows, pins \(c\) and permutation \(\pi \) (adapted or not), every coefficient of the block factor \(F_g^{C,c}\) is bounded by \(q!\, E_D^{\, q}\): it is a pin test (\(0\) or \(1\)) times a determinant of size \(q/2\) of stripped entries. (Tested: T3.1.) </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-block-factor-le">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Kernel.natAbs_tagCoeffOf_blockFactor_le">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-block-leaf-local_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-block-leaf-local" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2079</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">The block factors are local.</b> For a family of adapted permutations and a record \(\rho \) of \(\lambda \) in direction \(s\), the block factor \(f_{\lambda ,\rho ,g}=\Phi _{s,g}\, \mathrm{wt}_{s,g}(\lambda ,\rho )\) only depends on the variables of the block \(g\) of the layout of the direction \(s\). </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-block-leaf-local">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Network.blockLeaf_congr">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-block-local_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-block-local" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2084</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">The block-local sums of a tuple are local.</b> For a family of adapted permutations and a family \(\boldsymbol \rho \in \prod _p\mathrm{Rec}(s,\lambda _p)\) of records of the leaves, \(S_g(\boldsymbol \lambda ,\boldsymbol \rho ;\xi )\) only depends on the values of \(\xi \) on the block \(g\) of the layout of the direction \(s\) (the retained bits of the physical block \((s,g)\)). (Tested: T2.1, where the tables are tabulated on the block and extended by \(0\).) </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-block-local">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Network.tupleBlock_congr">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-block-term-le_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-block-term-le" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2144</span></div>
+    <div class="thm_thmcontent"><p>   The factor of an orbit \(\omega \) in a physical block is bounded by \(\mathrm{ob}(d_\omega )\): if the direction is active in \(\omega \) the two letters differ and at most one of the two scalars occurs; if it is not active the second scalar is \(1\). </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-block-term-le">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.natAbs_blockTerm_le">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-block-weight-bits_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-block-weight-bits" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2147</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">Bit size of the block weights.</b> For every family of permutations, direction, letter, index, record and assignment, \(|\mathrm{wt}_{s,g}(\lambda ,\rho ;X)|\le 2^{(8d+1)N}\): a determinantal weight of a physical block has at most \((8d+1)N\) magnitude bits. (The paper: “\(O(TN(d+1)^2)\) bits for such a product” of \(T\) copies.) (Tested: T2.4, T3.2.) </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-block-weight-bits">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.abs_blockWeight_le_two_pow">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-block-weight-le_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-block-weight-le" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2145</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">The block weights are bounded.</b> For every family of permutations, direction \(s\), letter \(g\), index \(\lambda \), record \(\rho \) and assignment \(X\): </p>
+<div class="displaymath" id="a0000002090">
+  \[ |\mathrm{wt}_{s,g}(\lambda ,\rho ;X)|\le \mathrm{wb} =\prod _\omega q_\omega !\, E_{d_\omega }^{\, q_\omega }. \]
+</div>
+<p> (Tested: T2.4.) </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-block-weight-le">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.abs_blockWeight_le">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-card-phys-block_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-card-phys-block" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2074</span></div>
+    <div class="thm_thmcontent"><p>   The block of the letter \(g\) of the layout of the direction \(s\) consists of the endpoint bits of the physical block \((s,g)\): it has \(b_{s,g}=|\{ e:\  \ell _U(\mathrm{src}\, e)_s=g\} |+|\{ e:\  \ell _V(\mathrm{tgt}\, e)_s=g\} |\) variables. </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-card-phys-block">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.card_physLayout_block">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-card-records-choose_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-card-records-choose" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2096</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">Number of records of one index, sharp form.</b> For \(\lambda \in \Lambda \) (cutoffs \(w_\omega \)) and every direction \(s\), with \(r=r_s(\lambda )\): </p>
+<div class="displaymath" id="a0000002034">
+  \[ |\mathrm{Rec}(s,\lambda )|\le \binom Nr\, 2^r\cdot \prod _\omega (w_\omega +1)(2^{d_\omega }+1)^{d_\omega }. \]
+</div>
+<p> The crossing rows form a set of exactly \(r\) of the \(N\) cells. (Tested: T2.2.) </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-card-records-choose">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.card_records_le_choose">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-card-summed-assign_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-card-summed-assign" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2103</span></div>
+    <div class="thm_thmcontent"><p>   The sum of the block \(g\) has \(|Y_g|=2^{n_g}\) terms, \(n_g\) the number of summed bits of the block. (Tested: T2.3.) </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-card-summed-assign">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.card_summedAssign">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-card-symmdiff_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-card-symmdiff" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2127</span></div>
+    <div class="thm_thmcontent"><p>   \(|p\oplus p'|\le D\) for positions \(p,p'\in \{ 0,1\} ^D\). </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-card-symmdiff">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Kernel.card_symmDiff_le">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-card-tuple-records_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-card-tuple-records" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2097</span></div>
+    <div class="thm_thmcontent"><p>   The number of the records of a tuple: \(|\mathrm{Rec}(s,\boldsymbol \lambda )|=\prod _p|\mathrm{Rec}(s,\lambda _p)|\). </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-card-tuple-records">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.card_tupleRecords">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-card-tuple-records-choose_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-card-tuple-records-choose" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2099</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">Number of terms of a tuple, sharp form.</b> For a tuple \(\boldsymbol \lambda \in \Lambda ^T\) (cutoffs \(w_\omega \)) and every direction \(s\), with \(R=R_s(\boldsymbol \lambda )\) its read budget: </p>
+<div class="displaymath" id="a0000002038">
+  \[ \prod _p|\mathrm{Rec}(s,\lambda _p)|\le \binom {TN}{R}\, 2^{R}\cdot Q^T,\qquad Q=\prod _\omega (w_\omega +1)(2^{d_\omega }+1)^{d_\omega }. \]
+</div>
+<p> (Vandermonde over the leaves: a choice of \(r_s(\lambda _p)\) cells in each of \(T\) copies of the \(N\) cells is a choice of \(R\) of \(TN\) cells.) (Tested: T2.2.) </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-card-tuple-records-choose">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.card_tupleRecords_le_choose">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-card-tuple-records-halves_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-card-tuple-records-halves" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2098</span></div>
+    <div class="thm_thmcontent"><p>   The records of a tuple of the squaring tree are the pairs of a record of each half: \(|\mathrm{Rec}(s,\boldsymbol \lambda )|=|\mathrm{Rec}(s,\boldsymbol \lambda _L)| \cdot |\mathrm{Rec}(s,\boldsymbol \lambda _R)|\). Hence the right-hand side of the parent identity, written with the lists of the children, has \(2^{|D_1|}\) times the number of terms of the parent. </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-card-tuple-records-halves">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.card_tupleRecords_halves">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-card-tuple-records-le_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-card-tuple-records-le" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2100</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">Number of terms of a tuple.</b> For a tuple \(\boldsymbol \lambda \in \Lambda ^T\) (cutoffs \(w_\omega \)), a direction \(s\) and every \(J\ge R_s(\boldsymbol \lambda )\): </p>
+<div class="displaymath" id="a0000002040">
+  \[ \prod _p|\mathrm{Rec}(s,\lambda _p)|\le \Bigl(\sum _{j\le J}\binom {TN}j2^j\Bigr)\cdot Q^T,\qquad Q=\prod _\omega (w_\omega +1)(2^{d_\omega }+1)^{d_\omega }. \]
+</div>
+<p> This is the count of the proof of <span class="ttfamily">lem:tuple</span>: “the number of possibilities is at most \(\sum _{i\le J}\binom {TN}i2^i\)”, times the allocations. (Tested: T2.2.) </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-card-tuple-records-le">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.card_tupleRecords_le">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-card-tuple-records-sharp_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-card-tuple-records-sharp" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2102</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">Number of terms of a tuple, sharp cutoffs.</b> For a tuple \(\boldsymbol \lambda \in \Lambda ^T\) of indices of the sharp index set, a direction \(s\) and every \(J\ge R_s(\boldsymbol \lambda )\): </p>
+<div class="displaymath" id="a0000002043">
+  \[ \prod _p|\mathrm{Rec}(s,\lambda _p)|\le 2^{\, T\, \# \text{orbits}\, (d^2+3d)}\cdot \sum _{j\le J}\binom {TN}j2^j . \]
+</div>
+<p> (Tested: T2.2.) </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-card-tuple-records-sharp">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.card_tupleRecords_sharp_le">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-cells-eq_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-cells-eq" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2106</span></div>
+    <div class="thm_thmcontent"><p>   The number of entries of one family of tables in the layout of the direction \(s\): \(\mathrm{cells}=\sum _{g\in [L]}2^{b_g}\), \(b_g\) the number of endpoint bits of the physical block \((s,g)\). </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-cells-eq">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.cells_physLayout">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-cells-le_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-cells-le" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2107</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">Table size.</b> In an atlas bounded with the constant \(c\), the layout of every direction has \(\mathrm{cells}\le L\cdot 2^{\lfloor 2(M+cK^2)/L\rfloor }\) (\(K=L^d\)): the tables of a block are indexed by its at most \(2(M+cK^2)/L\) endpoint bits. (No factor \(T\): the summed copies are summed, not tabulated.) </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-cells-le">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.cells_physLayout_le">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-coeff-bound_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-coeff-bound" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2086</span></div>
+    <div class="thm_thmcontent"><p>   The coefficients of the representation of a tuple contraction are \(\pm 1\). </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-coeff-bound">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Network.coeffBound_tupleRep">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-coeff-cons_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-coeff-cons" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2090</span></div>
+    <div class="thm_thmcontent"><p>   For at least one descent block (\(T=2^k\) even) the global signs cancel: the coefficient of \(\boldsymbol \rho \) is \(\prod _p\operatorname {sgn}(\rho _p)\), because \(\varepsilon ^{T}=1\). (Tested: T2.5.) </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-coeff-cons">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Network.coeff_tupleRep_cons">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-contraction-cons_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-contraction-cons" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2089</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">The parent identity</b> <span class="ttfamily">eq:parent</span> for the tuple contractions of a network: \(G_{[D_1,\dots ,D_k],\boldsymbol \lambda }(\xi )=\sum _{a\in \{ 0,1\} ^{D_1}} G_{[D_2,\dots ,D_k],\boldsymbol \lambda _L}(\xi ,a)\,  G_{[D_2,\dots ,D_k],\boldsymbol \lambda _R}(\xi ,a)\). </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-contraction-cons">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Network.tupleContraction_cons">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-contraction-nil_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-contraction-nil" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2088</span></div>
+    <div class="thm_thmcontent"><p>   For no descent block the contracted function of the tuple \((\lambda )\) is the leaf \(B_\lambda \): the terminal level is the case \(k=0\) of the tuple statements. </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-contraction-nil">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Network.tupleContraction_nil">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-entry-norm-le_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-entry-norm-le" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2142</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">The entry norm is singly exponential in \(D\)</b>: \(E_D\le 2^{7D+1}\). (A crude bound by the triangle inequality; by computation \(E_D=2^{\lceil D/2\rceil }\) for \(D\le 14\). The paper: “the sum of the absolute values of its tagged coefficients is at most \(2^{O((d+1)^2)}\)”.) (Tested: T3.2.) </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-entry-norm-le">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Kernel.entryNorm_le">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-entry-norm-pos_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-entry-norm-pos" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2125</span></div>
+    <div class="thm_thmcontent"><p>   \(E_D\ge 1\). </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-entry-norm-pos">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Kernel.one_le_entryNorm">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-eval-terminal-rep_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-eval-terminal-rep" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2081</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">The terminal representation represents the leaf.</b> For a family of adapted permutations, every direction \(s\) and every index \(\lambda \), the representation with one term for every record of \(\lambda \) in direction \(s\) evaluates to \(B_\lambda \): \(G_{r,\lambda }(\xi )=\varepsilon \, \Phi (\xi )\, A_\lambda (\xi )\) for every \(\xi \). (Tested: T1.2.) </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-eval-terminal-rep">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Network.eval_terminalRep">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-eval-tuple-rep_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-eval-tuple-rep" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2085</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">The representation of a tuple contraction.</b> For a family of adapted permutations, descent blocks \(D_1,\dots ,D_k\), a tuple \(\boldsymbol \lambda \) of \(T=2^k\) indices and <em>every</em> direction \(s\), for every \(\xi \): </p>
+<div class="displaymath" id="a0000002020">
+  \[ G_{[D_1,\dots ,D_k],\boldsymbol \lambda }(\xi ) =\sum _{\boldsymbol \rho \in \prod _p\mathrm{Rec}(s,\lambda _p)} \Big(\prod _p\varepsilon \operatorname {sgn}(\rho _p)\Big) \prod _{g\in [L]}S_g(\boldsymbol \lambda ,\boldsymbol \rho ;\xi ), \]
+</div>
+<p> the value of the representation with tables \(S_g\) tabulated on the blocks. (Tested: T2.1.) </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-eval-tuple-rep">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Network.eval_tupleRep">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-exists-good-dir_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-exists-good-dir" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2158</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">A good direction for a tuple</b> (<span class="ttfamily">lem:tuple</span> (i), with the floor). For \(d\ge 1\) and a tuple \(\boldsymbol \lambda \) of \(T=2^k\) indices of the sharp index set there is a direction \(s\) with \(R_s(\boldsymbol \lambda )\le J_k=\lfloor 2TN/\sqrt d\rfloor \). </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-exists-good-dir">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Network.exists_dir_readBudget_le_goodBudget">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-fn-comp_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-fn-comp" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2094</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">Reindexing the leaves.</b> For a map \(f:\Lambda '\to \Lambda \), the tuple functions of the family \((B_{f(\mu )})_{\mu \in \Lambda '}\) are the tuple functions of \((B_\lambda )_\lambda \) at the tuples \(f\circ \boldsymbol \mu \). (Used with the inclusion of the index set \(\Lambda \) in the type of all indices.) </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-fn-comp">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Network.tupleFn_comp">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-good-budget-le_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-good-budget-le" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2152</span></div>
+    <div class="thm_thmcontent"><p>   \(J_k=\lfloor 2TN/\sqrt d\rfloor \le 2TN\) for \(d\ge 1\), \(T=2^k\). </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-good-budget-le">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.goodBudget_le">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-good-size-bound-real_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-good-size-bound-real" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2153</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">The size bound in a good direction, closed form.</b> In an atlas bounded with the constant \(c\), with \(d,L\ge 1\), \(\eta =(1+1/L)/2\), \(M^+=M+cK^2\), \(T=2^k\) and \(J_k=\lfloor 2TN/\sqrt d\rfloor \): </p>
+<div class="displaymath" id="a0000002101">
+  \[ \mathrm{SB}(c,k,J_k)\le 2^{\, T M^+\eta ^d(d^2+3d)}\cdot (e\sqrt d)^{2TN/\sqrt d}\cdot \bigl(1+L\, 2^{2M^+/L}\bigr)\cdot \Bigl((T-1)\frac{2M^+}{L}+T(8d+1)N+2\Bigr). \]
+</div>
+<p> (Tested: T3.3.) </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-good-size-bound-real">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.goodSizeBound_le_real">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-layer-coeff-le_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-layer-coeff-le" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2141</span></div>
+    <div class="thm_thmcontent"><p>   For \(j\le D\): \(|g_j(m)|\le 2\, (D+1)^2\, 2^{4D}\). </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-layer-coeff-le">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Kernel.natAbs_layerCoeff_le">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-leaf-sum-records_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-leaf-sum-records" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2080</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">A leaf as a signed list of block products.</b> For a family of adapted permutations, every direction \(s\) and every index \(\lambda \), </p>
+<div class="displaymath" id="a0000002014">
+  \[ B_\lambda (\xi )=\sum _{\rho \in \mathrm{Rec}(s,\lambda )}\varepsilon \operatorname {sgn}(\rho ) \prod _{g\in [L]}f_{\lambda ,\rho ,g}(\xi ). \]
+</div>
+<p> (Tested: T1.2.) </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-leaf-sum-records">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Network.leaf_eq_sum_records">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-lift-level_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-lift-level" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2160</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">A level of the square lifting of a network, with sizes</b> (Lemma <span class="ttfamily">lem:lift</span>, semantic content, for the network). Let the atlas (words in \([L]^d\), \(d\ge 1\)) be bounded with the constant \(c\), \(\Lambda \) the sharp index set, \(\pi \) a family of adapted permutations, \(B_1,\dots ,B_r\) descent blocks, \(0\le i\le r\), \(T_i=2^{r-i}\) and \(J_i=\lfloor 2T_iN/\sqrt d\rfloor \). There is a choice \(\boldsymbol \lambda \mapsto s(\boldsymbol \lambda )\) of a direction for every tuple \(\boldsymbol \lambda \in \Lambda ^{T_i}\) such that </p>
+<ol class="enumerate">
+  <li><p>\(H_i(\xi )=\sum _{\boldsymbol \lambda \in \Lambda ^{T_i}} \mathrm{eval}\, R_{s(\boldsymbol \lambda )}(\boldsymbol \lambda )(\xi )\) for every \(\xi \); </p>
+</li>
+  <li><p>every representation \(R_{s(\boldsymbol \lambda )}(\boldsymbol \lambda )\) has size at most \(\mathrm{SB}(c,r-i,J_i)\); </p>
+</li>
+  <li><p>there are \(|\Lambda |^{T_i}\le 2^{\, T_i\, \# \mathrm{orb}\, (d^2+3d)}\) tuples. </p>
+</li>
+</ol>
+<p> So \(H_i\) is a flat sum of at most \(2^{T_i\# \mathrm{orb}(d^2+3d)}\) block-product formulas of size at most \(\mathrm{SB}(c,r-i,J_i)\) each. </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-lift-level">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Network.lift_level_sem">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-lift-sem_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-lift-sem" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2095</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">The lifted functions of a network as flat sums of representations</b> (Lemma <span class="ttfamily">lem:lift</span>, semantic identity, for the network). Let \(w_\omega \ge \mathrm{bud}(d_\omega )\), \(\Lambda \) the global index set, \(B_1,\dots ,B_r\) descent blocks and \(\boldsymbol \lambda \mapsto s(\boldsymbol \lambda )\) <em>any</em> choice of a direction for every tuple. Then for every level \(i\) and every \(\xi \), </p>
+<div class="displaymath" id="a0000002032">
+  \[ H_i(\xi )=\sum _{\boldsymbol \lambda \in \Lambda ^{T_i}} \mathrm{eval}\, R_{s(\boldsymbol \lambda )}(\boldsymbol \lambda )(\xi ),\qquad T_i=2^{r-i}, \]
+</div>
+<p> where \(H_i\) is the square-lifted function of \(P=\Phi W\) and \(R_s(\boldsymbol \lambda )\) the representation of the tuple contraction in the direction \(s\). </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-lift-sem">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Network.lift_tuple_sem">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-norm-coeff_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-norm-coeff" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2116</span></div>
+    <div class="thm_thmcontent"><p>   If \(\| f\| _1\le B\), every coefficient of \(f\) satisfies \(|[t^kz^\alpha ]f|\le B\). </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-norm-coeff">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Kernel.NormLE.natAbs_tagCoeffOf_le">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-norm-det_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-norm-det" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2124</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">Leibniz bound.</b> If all entries of an \(n\times n\) matrix \(M\) over \(\mathbb Z[z_1,\dots ,z_D][t]\) satisfy \(\| M_{ij}\| _1\le E\), then \(\| \det M\| _1\le n!\, E^n\). </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-norm-det">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Kernel.NormLE.det">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-norm-entry_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-norm-entry" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2126</span></div>
+    <div class="thm_thmcontent"><p>   For a set \(S\) of directions and \(m\le D\), the polynomial \(z^S\, e_m(t)\) has coefficient norm \(\sum _{j\le D}|g_j(m)|\le E_D\). </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-norm-entry">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Kernel.normLE_tagMon_mul_entryPoly">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-norm-mixed_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-norm-mixed" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2130</span></div>
+    <div class="thm_thmcontent"><p>   Every entry of a mixed matrix \(\mathrm{Mix}_C\) (for any labels and any set \(C\) of rows) is \(0\) or a stripped entry; its coefficient norm is at most \(E_D\). </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-norm-mixed">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Kernel.normLE_mixedMat_apply">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-norm-monomial-mul_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-norm-monomial-mul" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2117</span></div>
+    <div class="thm_thmcontent"><p>   \(\| c\, t^kz^\alpha \cdot g\| _1\le |c|\, b\) if \(\| g\| _1\le b\). </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-norm-monomial-mul">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Kernel.NormLE.monomial_mul">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-norm-mul_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-norm-mul" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2118</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">The coefficient norm is submultiplicative</b>: \(\| f\| _1\le a\) and \(\| g\| _1\le b\) imply \(\| fg\| _1\le ab\). </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-norm-mul">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Kernel.NormLE.mul">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-norm-neg_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-norm-neg" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2120</span></div>
+    <div class="thm_thmcontent"><p>   \(\| {-f}\| _1\le a\) if \(\| f\| _1\le a\). </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-norm-neg">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Kernel.NormLE.neg">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-norm-one_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-norm-one" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2119</span></div>
+    <div class="thm_thmcontent"><p>   \(\| 1\| _1\le 1\). </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-norm-one">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Kernel.NormLE.one">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-norm-pencil_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-norm-pencil" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2131</span></div>
+    <div class="thm_thmcontent"><p>   Every entry of the tagged pencil has coefficient norm at most \(E_D\). </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-norm-pencil">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Kernel.normLE_taggedPencil_apply">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-norm-prod_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-norm-prod" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2122</span></div>
+    <div class="thm_thmcontent"><p>   \(\| \prod _{i\in S}f_i\| _1\le \prod _{i\in S}b_i\) if \(\| f_i\| _1\le b_i\). </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-norm-prod">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Kernel.NormLE.prod">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-norm-stripped_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-norm-stripped" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2128</span></div>
+    <div class="thm_thmcontent"><p>   Every stripped entry \(E^{(s)}_{p,p'}\) of the tagged pencil has coefficient norm at most \(E_D\). </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-norm-stripped">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Kernel.normLE_strippedEntry">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-norm-sum_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-norm-sum" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2121</span></div>
+    <div class="thm_thmcontent"><p>   \(\| \sum _{i\in S}f_i\| _1\le \sum _{i\in S}b_i\) if \(\| f_i\| _1\le b_i\). </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-norm-sum">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Kernel.NormLE.sum">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-norm-units-smul_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-norm-units-smul" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2123</span></div>
+    <div class="thm_thmcontent"><p>   \(\| {\pm f}\| _1\le a\) if \(\| f\| _1\le a\) (multiplication by a sign). </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-norm-units-smul">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Kernel.NormLE.units_smul">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-norm-zero_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-norm-zero" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2129</span></div>
+    <div class="thm_thmcontent"><p>   \(\| 0\| _1\le B\) for every \(B\). </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-norm-zero">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Kernel.normLE_zero">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-orbit-bound-le_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-orbit-bound-le" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2143</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">The coefficient bound of an orbit, closed form</b>: \(\mathrm{ob}(D)=q!\, E_D^{\, q}\le 2^{(8D+1)q}\), \(q=2^D\): every coefficient of the tagged determinant of an orbit and of its block factors has at most \((8D+1)\, q\) magnitude bits. (The paper: \(O(q_\omega (d+1)^2)\) bits.) (Tested: T3.2.) </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-orbit-bound-le">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Kernel.orbitBound_le">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-orbit-bound-mono_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-orbit-bound-mono" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2132</span></div>
+    <div class="thm_thmcontent"><p>   For \(n\le 2^D\): \(n!\, E_D^{\, n}\le (2^D)!\, E_D^{\, 2^D}=\mathrm{ob}(D)\). </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-orbit-bound-mono">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Kernel.factorial_mul_pow_le_orbitBound">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-orbit-bound-pos_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-orbit-bound-pos" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2133</span></div>
+    <div class="thm_thmcontent"><p>   \(\mathrm{ob}(D)\ge 1\). </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-orbit-bound-pos">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Kernel.one_le_orbitBound">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-parent-diff_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-parent-diff" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2092</span></div>
+    <div class="thm_thmcontent"><p>   The difference of the two sides of the parent identity, as a representation in the layout of the physical blocks of the direction \(s\), is identically zero: the hypothesis of the common-layout zero test. </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-parent-diff">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Network.eval_parent_diff">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-parent-reps_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-parent-reps" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2091</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">The parent identity between representations in one layout.</b> For a family of adapted permutations, a direction \(s\), descent blocks \(D_1,\dots ,D_{k+1}\) and a tuple \(\boldsymbol \lambda \) with halves \(\boldsymbol \lambda _L,\boldsymbol \lambda _R\): the representation </p>
+<div class="displaymath" id="a0000002027">
+  \[ \sum _{a\in \{ 0,1\} ^{D_1}}\bigl(R_s(\boldsymbol \lambda _L)\cdot R_s(\boldsymbol \lambda _R)\bigr)^{D_1\mapsto a} \]
+</div>
+<p> (product of the representations of the children in the direction \(s\), summed over the \(2^{|D_1|}\) restrictions of the root block; index set \(\{ 0,1\} ^{D_1}\times \mathrm{Rec}(s,\boldsymbol \lambda _L)\times \mathrm{Rec}(s,\boldsymbol \lambda _R)\)) and the representation \(R_s(\boldsymbol \lambda )\) of the parent are two representations <em>in the same layout</em>, the physical blocks of \(s\), of the same function. This is the equality that the common-layout certificate (<span class="ttfamily">thm:common</span>) is applied to in <span class="ttfamily">lem:lift</span>. </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-parent-reps">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Network.eval_parent_rep">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-phys-layout-inl_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-phys-layout-inl" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2072</span></div>
+    <div class="thm_thmcontent"><p>   The block of the bit \(x_e\) in direction \(s\) is the letter \(\ell _U(\mathrm{src}\, e)_s\). </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-phys-layout-inl">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.physLayout_inl">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-phys-layout-inr_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-phys-layout-inr" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2073</span></div>
+    <div class="thm_thmcontent"><p>   The block of the bit \(y_e\) in direction \(s\) is the letter \(\ell _V(\mathrm{tgt}\, e)_s\). </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-phys-layout-inr">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.physLayout_inr">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-ring-choose-neg_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-ring-choose-neg" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2137</span></div>
+    <div class="thm_thmcontent"><p>  For natural numbers \(a,n\): \(\bigl|\binom {-a}{n}\bigr| =\binom {a+n-1}{n}\le 2^{a+n}\) (generalized binomial coefficient). </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-ring-choose-neg">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Kernel.natAbs_ringChoose_neg_le">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-side-coeff-le_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-side-coeff-le" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2136</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">The two scalars of an orbit are bounded</b>: for every direction (active or not), side, labels, exponent, record and family of permutations, the scalar of an orbit with \(D\) active directions is bounded by \(\mathrm{ob}(D)=q!\, E_D^{\, q}\). (Tested: T3.1.) </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-side-coeff-le">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Kernel.natAbs_sideCoeff_le">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-size-bound-mono-budget_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-size-bound-mono-budget" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2150</span></div>
+    <div class="thm_thmcontent"><p>   The size bound is monotone in the crossing budget: \(\mathrm{SB}(c,k,J)\le \mathrm{SB}(c,k,J')\) for \(J\le J'\). (Tested: T3.4.) </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-size-bound-mono-budget">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.tupleSizeBound_mono_budget">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-size-bound-mono-depth_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-size-bound-mono-depth" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2149</span></div>
+    <div class="thm_thmcontent"><p>   The size bound is monotone in the depth: \(\mathrm{SB}(c,k,J)\le \mathrm{SB}(c,k+1,J)\). (Tested: T3.4.) </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-size-bound-mono-depth">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.tupleSizeBound_mono_depth">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-size-bound-real_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-size-bound-real" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2151</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">The size bound in closed form.</b> In an atlas bounded with the constant \(c\), with \(L\ge 1\), \(\eta =(1+1/L)/2\), \(M^+=M+cK^2\) and \(T=2^k\): </p>
+<div class="displaymath" id="a0000002098">
+  \[ \mathrm{SB}(c,k,J)\le 2^{\, T M^+\eta ^d(d^2+3d)}\cdot \sum _{j\le J}\binom {TN}j2^j\cdot \bigl(1+L\, 2^{2M^+/L}\bigr)\cdot \Bigl((T-1)\frac{2M^+}{L}+T(8d+1)N+2\Bigr) \]
+</div>
+<p> (the number of orbits is at most \(M^+\eta ^d\), and the floor is removed). </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-size-bound-real">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.tupleSizeBound_le_real">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-size-le_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-size-le" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2115</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">Size of a tuple representation, combinatorial form.</b> Let the atlas be bounded with the constant \(c\) (\(K=L^d\), \(\beta :=\lfloor 2(M+cK^2)/L\rfloor \)), \(\boldsymbol \lambda \) a tuple of \(T=2^k\) indices of the sharp index set, \(s\) a direction, \(J\ge R_s(\boldsymbol \lambda )\), and let the block weights of the leaves in direction \(s\) be bounded by \(2^w\). Then the explicit size (number of bits of all coefficients and table entries) of the representation of the tuple contraction satisfies </p>
+<div class="displaymath" id="a0000002059">
+  \[ \mathrm{size}\le 2^{\, T\, \# \text{orbits}\, (d^2+3d)}\cdot \sum _{j\le J}\binom {TN}j2^j \cdot \bigl(1+L\, 2^{\beta }\bigr)\cdot \bigl((T-1)\beta +Tw+2\bigr). \]
+</div>
+<p> (Tested: T2.6.) </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-size-le">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Network.size_tupleRep_le">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-size-le-bound_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-size-le-bound" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2154</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">Size of a tuple representation.</b> In an atlas bounded with the constant \(c\), for a tuple \(\boldsymbol \lambda \) of \(T=2^k\) indices of the sharp index set, <em>every</em> direction \(s\) and every \(J\ge R_s(\boldsymbol \lambda )\), the explicit size of the representation of the tuple contraction in the direction \(s\) is at most \(\mathrm{SB}(c,k,J)\). (Tested: T2.6.) </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-size-le-bound">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Network.size_tupleRep_le_bound">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-sum-target_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-sum-target" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2093</span></div>
+    <div class="thm_thmcontent"><p>   The sum of the target function over the \(2^{2M}\) assignments of the endpoint bits is the number of solutions of the network: \(\sum _{\xi }P(\xi )=Z\). (Tested: T1.1.) </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-sum-target">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Network.sum_target">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-summed-bits-le_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-summed-bits-le" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2104</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">Summed bits of a block.</b> For \(k\) descent blocks (\(T=2^k\)), the physical block \((s,g)\) with \(b_g\) endpoint bits carries at most \((T-1)\, b_g\) summed bits: every endpoint bit has at most \(T-1\) summed copies in the squaring tree, and they all lie in its block. (Tested: T2.3.) </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-summed-bits-le">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.summedBits_le">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-summed-bits-pad_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-summed-bits-pad" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2108</span></div>
+    <div class="thm_thmcontent"><p>   In an atlas bounded with the constant \(c\), every physical block has at most \((T-1)\lfloor 2M^+/L\rfloor \) summed bits (\(k\) descent blocks, \(T=2^k\)). </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-summed-bits-pad">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.summedBits_le_pad">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-swap-coeff-le_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-swap-coeff-le" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2140</span></div>
+    <div class="thm_thmcontent"><p>   For \(j\le D\): \(|g^A_j(m)|\le (D+1)^2\, 2^{4D}\) (triangle inequality on \(g^A_j(m)=\sum _{r=m}^{j}c_{j,r}(-1)^{r-m}\binom {D-m}{r-m}\)). </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-swap-coeff-le">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Kernel.natAbs_swapCoeff_le">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-tab-bound_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-tab-bound" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2113</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">Bound on the tables of a tuple representation.</b> If \(|\mathrm{wt}_{s,g}(\lambda _p,\rho ;\cdot )|\le 2^{w}\) for all leaves \(p\), records \(\rho \in \mathrm{Rec}(s,\lambda _p)\) and letters \(g\), and every block has at most \(n\) summed bits, then all table entries of the representation of the tuple contraction are bounded by \(2^{\, n+Tw}\). (Tested: T2.4.) </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-tab-bound">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Network.tabBound_tupleRep">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-tag-coeff-le_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-tag-coeff-le" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2134</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">Coefficients of the tagged determinant.</b> For all labels \(x,y\) and exponents \(\beta \): \(|A_\beta (x,y)|=|[t^kz^\alpha ]\det M(t,z)|\le q!\, E_D^{\, q}\), \(q=2^D\). (Tested: T3.1.) </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-tag-coeff-le">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Kernel.natAbs_tagCoeff_le">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-target-ite_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-target-ite" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2078</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">The target function is the indicator of the solutions</b>: \(P(\xi )=1\) if the two endpoint bits of every wire agree and their common values satisfy all the local predicates, and \(P(\xi )=0\) otherwise. (Tested: T1.1.) </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-target-ite">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Network.target_eq_ite">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-target-sum-leaf_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-target-sum-leaf" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2077</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">The decomposition of the target function.</b> For cutoffs \(w_\omega \ge \mathrm{bud}(d_\omega )\) and every assignment \(\xi \) of the endpoint bits, </p>
+<div class="displaymath" id="a0000002010">
+  \[ P(\xi )=\sum _{\lambda \in \Lambda }B_\lambda (\xi ),\qquad B_\lambda =\varepsilon \, \Phi \, A_\lambda : \]
+</div>
+<p> the global decomposition of the wire-equality function multiplied by the local predicates. (Tested: T1.1.) </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-target-sum-leaf">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Network.target_eq_sum_leaf">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-terminal-coeff-bound_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-terminal-coeff-bound" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2082</span></div>
+    <div class="thm_thmcontent"><p>   The coefficients of the terminal representation are \(\pm 1\). </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-terminal-coeff-bound">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Network.coeffBound_terminalRep">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-terminal-size_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-terminal-size" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2156</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">Size of the terminal representation.</b> In an atlas bounded with the constant \(c\), for an index \(\lambda \) of the sharp index set, every direction \(s\) and every \(J\ge r_s(\lambda )\), the terminal representation \(G_{r,\lambda }\) in the direction \(s\) has size at most \(\mathrm{SB}(c,0,J)\) (the case \(T=1\) of the size bound). </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-terminal-size">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Network.size_terminalRep_le_bound">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-weight-bound-le_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-weight-bound-le" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2146</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">The weight bound, closed form</b>: \(\mathrm{wb}=\prod _\omega \mathrm{ob}(d_\omega )\le 2^{(8d+1)N}\), \(N\) the number of cells (because \(\sum _\omega q_\omega =N\) and \(d_\omega \le d\)). (Tested: T3.2.) </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-weight-bound-le">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.weightBound_le">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-width-le_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-width-le" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2114</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">Width of a tuple representation.</b> Under the hypotheses of the bound on the tables (weights bounded by \(2^w\), at most \(n\) summed bits per block), the width of the representation of the tuple contraction is at most \(n+Tw+1\): all coefficients are \(\pm 1\) and all table entries satisfy \(|c|{\lt}2^{\, n+Tw+1}\). (Tested: T2.6.) </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-width-le">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Network.width_tupleRep_le">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-width-le-bound_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-width-le-bound" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2155</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">Width of a tuple representation, closed form.</b> In an atlas bounded with the constant \(c\), in every direction and for every tuple of \(T=2^k\) indices, the width of the representation of the tuple contraction is at most \((T-1)\lfloor 2M^+/L\rfloor +T(8d+1)N+1\): all the integers of the representation have polynomially many bits (“all widths are polynomial in the charged size”). </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-width-le-bound">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Network.width_tupleRep_le_bound">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-win-coeff-le_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-win-coeff-le" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2138</span></div>
+    <div class="thm_thmcontent"><p>   The window coefficients are bounded: \(|c_{j,r}|\le (j+1)\, 2^{a_j+2j}\), \(a_j=\lfloor (D-j)/2\rfloor \) (triangle inequality on \(c_{j,r}=\pm \sum _{\ell =r}^{j}(-2)^{\ell -r}\binom {-a_j}{\ell -r}\)). </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-win-coeff-le">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Kernel.natAbs_winCoeff_le">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-win-start-le_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-win-start-le" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2139</span></div>
+    <div class="thm_thmcontent"><p>   \(a_j=\lfloor (D-j)/2\rfloor \le D\). </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-win-start-le">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Kernel.winStart_le">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:tuple-work-le_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:tuple-work-le" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2109</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">Work of the tabulation.</b> To tabulate one term of the representation of a tuple contraction, the table of the block \(g\) needs, for each of its \(2^{b_g}\) entries, a sum of \(2^{n_g}\) products. In an atlas bounded with the constant \(c\), for \(k\) descent blocks and \(T=2^k\): </p>
+<div class="displaymath" id="a0000002051">
+  \[ \sum _{g\in [L]}2^{\, b_g+n_g}\le L\cdot 2^{\lfloor 2TM^+/L\rfloor }. \]
+</div>
+<p> This is the term \(TN/L\) of <span class="ttfamily">eq:tuplecost</span>; the factor \(T\) is needed for the construction time only, not for the size. (Tested: T2.3.) </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#aux:tuple-work-le">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.sum_two_pow_block_bits_le">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:tuple-block_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:tuple-block" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">2070</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">The block-local sums of a tuple.</b> For a direction \(s\), descent blocks \(D_1,\dots ,D_k\), a tuple \(\boldsymbol \lambda \), a family \(\boldsymbol \rho =(\rho _p)_p\) of records and a letter \(g\): </p>
+<div class="displaymath" id="a0000002003">
+  \[ S_g(\boldsymbol \lambda ,\boldsymbol \rho ;\xi ):=\sum _{y\in Y_g}\  \prod _{p} f_{\lambda _p,\rho _p,g}\big(\xi ^{(p)}(\xi ,y)\big), \]
+</div>
+<p> the sum over the assignments of the summed copies of the bits of the physical block \((s,g)\) of the product over the copies of their block factors. It is a function of the retained bits of the block. </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#def:tuple-block">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Network.tupleBlock">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:tuple-block-leaf_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:tuple-block-leaf" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">2067</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">The block factors of a leaf.</b> For a direction \(s\), an index \(\lambda \), a record \(\rho \) and a letter \(g\): </p>
+<div class="displaymath" id="a0000002001">
+  \[ f_{\lambda ,\rho ,g}(\xi ):=\Phi _{s,g}(\xi )\, \mathrm{wt}_{s,g}(\lambda ,\rho ;\xi ), \]
+</div>
+<p> the local predicates of the physical block \((s,g)\) times its determinantal weight. For a record of \(\lambda \) it only depends on the endpoint bits of the block. </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#def:tuple-block-leaf">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Network.blockLeaf">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:tuple-end-u_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:tuple-end-u" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">2052</span></div>
+    <div class="thm_thmcontent"><p>  For an assignment \(\xi \) of the \(2M\) endpoint bits, indexed by \(E\sqcup E\): its part \(x=(\xi _{\mathrm{inl}\, e})_{e\in E}\) on the \(U\)-endpoint bits. </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#def:tuple-end-u">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.endU">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:tuple-end-v_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:tuple-end-v" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">2053</span></div>
+    <div class="thm_thmcontent"><p>  For an assignment \(\xi \) of the \(2M\) endpoint bits, indexed by \(E\sqcup E\): its part \(y=(\xi _{\mathrm{inr}\, e})_{e\in E}\) on the \(V\)-endpoint bits. </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#def:tuple-end-v">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.endV">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:tuple-entry-norm_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:tuple-entry-norm" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">2055</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">The entry norm</b> of the tagged pencil of an orbit with \(D\) active directions: </p>
+<div class="displaymath" id="a0000001998">
+  \[ E_D:=\max \Bigl(1,\  \max _{0\le m\le D}\sum _{j=0}^{D}|g_j(m)|\Bigr), \]
+</div>
+<p> the largest sum of the absolute values of the coefficients of an entry polynomial \(e_m(t)=\sum _jg_j(m)t^j\). It only depends on \(D\) (\(E_D=2^{\lceil D/2\rceil }\) for \(D\le 14\) by computation). </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#def:tuple-entry-norm">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Kernel.entryNorm">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:tuple-good-budget_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:tuple-good-budget" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">2064</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">The crossing budget of a good direction</b> for tuples of length \(T=2^k\): \(J_k:=\lfloor 2\, T\, N/\sqrt d\rfloor \) (\(N\) the number of cells, \(d\) the number of directions). </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#def:tuple-good-budget">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.goodBudget">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:tuple-leaf_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:tuple-leaf" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">2066</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">The leaf functions.</b> For an atlas of the network and an index \(\lambda \), </p>
+<div class="displaymath" id="a0000002000">
+  \[ B_\lambda (\xi ):=\varepsilon \, \Phi (\xi )\, A_\lambda (\xi ), \]
+</div>
+<p> with the global sign \(\varepsilon \) inside (the paper absorbs it in the determinants), so that \(P=\sum _{\lambda \in \Lambda }B_\lambda \). </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#def:tuple-leaf">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Network.leaf">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:tuple-norm-le_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:tuple-norm-le" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">2054</span></div>
+    <div class="thm_thmcontent"><p>  <b class="bfseries">Coefficient norm.</b> For \(f\in \mathbb Z[z_1,\dots ,z_D][t]\) and \(B\in \mathbb N\), the relation \(\| f\| _1\le B\) is defined inductively: \(\| 0\| _1\le 0\); \(\| c\, t^kz^\alpha \| _1\le |c|\); \(\| f\| _1\le a\) and \(\| g\| _1\le b\) imply \(\| f+g\| _1\le a+b\); and \(\| f\| _1\le a\le b\) implies \(\| f\| _1\le b\). It says that \(f\) is a sum of monomials whose coefficients have absolute values of sum at most \(B\); then every coefficient of \(f\) is bounded by \(B\), and the relation is compatible with sums, products and determinants (Leibniz expansion). </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#def:tuple-norm-le">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Kernel.NormLE">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:tuple-orbit-bound_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:tuple-orbit-bound" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">2056</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">The coefficient bound of an orbit</b> with \(D\) active directions (\(q=2^D\) cells): \(\mathrm{ob}(D):=q!\, E_D^{\, q}\), the Leibniz bound for the coefficients of a determinant of size at most \(q\) whose entries have coefficient norm at most \(E_D\). </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#def:tuple-orbit-bound">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Kernel.orbitBound">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:tuple-phys-layout_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:tuple-phys-layout" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">2058</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">The layout of the physical blocks of a direction.</b> For an atlas with words in \([L]^d\) and a direction \(s\in [d]\), the layout \(\mathrm{blk}_s:E\sqcup E\to [L]\) of the \(2M\) endpoint bits: the bit \(x_e\) at the \(U\)-end of the wire \(e\) lies in the block of the letter \(\ell _U(\mathrm{src}\, e)_s\), the bit \(y_e\) at its \(V\)-end in the block of the letter \(\ell _V(\mathrm{tgt}\, e)_s\). The block of the letter \(g\) is the physical block \((s,g)\). </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#def:tuple-phys-layout">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.physLayout">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:tuple-records_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:tuple-records" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">2059</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">The records of a tuple</b> in a direction \(s\): for a tuple \(\boldsymbol \lambda =(\lambda _p)_p\) indexed by a finite set of copies, the families \(\boldsymbol \rho =(\rho _p)_p\) of a record \(\rho _p\in \mathrm{Rec}(s,\lambda _p)\) of every entry: \(\mathrm{Rec}(s,\boldsymbol \lambda ):=\prod _p\mathrm{Rec}(s,\lambda _p)\) (crossing rows, pins and allocations in every orbit of every copy). </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#def:tuple-records">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.tupleRecords">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:tuple-rep_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:tuple-rep" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">2071</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">The representation of a tuple contraction</b> in a direction \(s\): the block-product representation in the layout of the physical blocks of \(s\) with one term for every family \(\boldsymbol \rho \in \prod _p\mathrm{Rec}(s,\lambda _p)\) of records of the leaves, coefficient \(\prod _p\varepsilon \operatorname {sgn}(\rho _p)\in \{ \pm 1\} \) and tables \(S_g(\boldsymbol \lambda ,\boldsymbol \rho ;\cdot )\), tabulated on the assignments of the block \(g\). </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#def:tuple-rep">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Network.tupleRep">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:tuple-size-bound_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:tuple-size-bound" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">2063</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">The size bound of a tuple representation</b> (the explicit form of <span class="ttfamily">eq:tuplecost</span>). For an atlas with words in \([L]^d\), \(N\) cells and \(\# \mathrm{orb}\) orbits, a constant \(c\), a depth \(k\) (\(T=2^k\)) and a crossing budget \(J\), with \(\beta :=\lfloor 2M^+/L\rfloor \): </p>
+<div class="displaymath" id="a0000001999">
+  \[ \mathrm{SB}(c,k,J):=2^{\, T\, \# \mathrm{orb}\, (d^2+3d)}\cdot \sum _{j\le J}\binom {TN}j2^j\cdot \bigl(1+L\, 2^{\beta }\bigr)\cdot \bigl((T-1)\beta +T(8d+1)N+2\bigr). \]
+</div>
+<p> The four factors bound the number of allocations, the number of choices of crossing rows and pins, the number of table entries of a term, and the number of bits of an entry. </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#def:tuple-size-bound">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.tupleSizeBound">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:tuple-summed-assign_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:tuple-summed-assign" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">2061</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">The summed assignments of a physical block.</b> For descent blocks \(D_1,\dots ,D_k\) (finite sets of endpoint bits), a direction \(s\) and a letter \(g\): the set \(Y_g\) of the assignments \(y\) of the summed variables of the squaring tree with \(y_v=0\) unless the original variable of \(v\) lies in the physical block \((s,g)\). There are \(2^{n_g}\) of them, \(n_g\) the number of summed copies of the bits of the block. </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#def:tuple-summed-assign">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.summedAssign">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:tuple-summed-bits_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:tuple-summed-bits" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">2060</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">The summed bits of a physical block.</b> For descent blocks \(D_1,\dots ,D_k\), a direction \(s\) and a letter \(g\): the number \(n_g\) of the summed variables of the squaring tree whose original variable is an endpoint bit of the physical block \((s,g)\) (the summed copies of the bits of the block). </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#def:tuple-summed-bits">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.summedBits">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:tuple-target_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:tuple-target" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">2065</span></div>
+    <div class="thm_thmcontent"><p>   The target function of a network as a function of one assignment \(\xi \in \{ 0,1\} ^{E\sqcup E}\) of the \(2M\) endpoint bits: \(P(\xi ):=\Phi (x,y)\, W(x,y)\) with \(x,y\) the two parts of \(\xi \). </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#def:tuple-target">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Network.target">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:tuple-terminal-rep_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:tuple-terminal-rep" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">2068</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">The terminal representation</b> (\(T=1\)). For a direction \(s\) and an index \(\lambda \): the block-product representation in the layout of the physical blocks of \(s\) with one term for every record \(\rho \in \mathrm{Rec}(s,\lambda )\), coefficient \(\varepsilon \operatorname {sgn}(\rho )\in \{ \pm 1\} \) and tables \(f_{\lambda ,\rho ,g}=\Phi _{s,g}\, \mathrm{wt}_{s,g}(\lambda ,\rho )\), tabulated on the assignments of the block \(g\). It represents \(B_\lambda \); this is the paper’s \(G_{r,\lambda }\). </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#def:tuple-terminal-rep">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Network.terminalRep">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:tuple-weight-bound_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:tuple-weight-bound" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">2057</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">The weight bound of an atlas</b>: \(\mathrm{wb}:=\prod _\omega \mathrm{ob}(d_\omega )=\prod _\omega q_\omega !\,  E_{d_\omega }^{\, q_\omega }\). It bounds every determinantal weight of a physical block, for all directions, indices, records and assignments. </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#def:tuple-weight-bound">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.weightBound">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:tuple-wires-pad_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:tuple-wires-pad" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">2062</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">The padded number of wires</b>: \(M^+:=M+cK^2\), with \(M\) the number of wires, \(K=L^d\) the number of words and \(c\) the constant of a bounded atlas. It bounds the number \(N\) of cells, and \(L\) times the number of row (column) positions of every physical block. </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#def:tuple-wires-pad">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.wiresPad">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:tuplenetwork_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:tuplenetwork" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">2069</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">The contracted function of a tuple network.</b> For an atlas of the network, descent blocks \(D_1,\dots ,D_k\) (finite sets of endpoint bits) and a tuple \(\boldsymbol \lambda =(\lambda _p)_p\) of \(T=2^k\) indices, labelled by the leaves \(p\) of the squaring tree: </p>
+<div class="displaymath" id="a0000002002">
+  \[ G_{[D_1,\dots ,D_k],\boldsymbol \lambda }(\xi ) =\sum _{y}\  \prod _{p}\varepsilon \, \Phi \, A_{\lambda _p}\big(\xi ^{(p)}(\xi ,y)\big), \]
+</div>
+<p> the product of \(T\) copies of the network with the factors \(B_{\lambda _p}=\varepsilon \Phi A_{\lambda _p}\), in which the copy \(p\) reads a bit of \(D_j\) from the assignment chosen at its ancestor of depth \(j-1\) (shared by all copies below that ancestor and summed once) and the other bits from the retained assignment \(\xi \). In Lean it is defined by the recursion <span class="ttfamily">eq:parent</span>, <span class="ttfamily">tupleFn</span>, with the leaves \(B_\lambda \); the contraction form is a theorem of the lifting part. </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#def:tuplenetwork">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Network.tupleContraction">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:terminal-sem_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:terminal-sem" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2083</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">Terminal expansion, semantic content</b> (Lemma <span class="ttfamily">lem:terminal</span> without its certificate; \(T=1\), no summation). Let \(N\) be a Boolean incidence network with an atlas, \(\pi \) a family of adapted permutations, \(w_\omega \ge \mathrm{bud}(d_\omega )\) cutoffs and \(\Lambda \) the global index set. As functions of the \(2M\) endpoint bits \(\xi \in \{ 0,1\} ^{E\sqcup E}\): </p>
+<ol class="enumerate">
+  <li><p>\(P=\sum _{\lambda \in \Lambda }B_\lambda \) with \(B_\lambda =\varepsilon \Phi A_\lambda \); </p>
+</li>
+  <li><p>\(P\) is the \(0/1\) indicator of the solutions (both bits of every wire agree and all local predicates hold); </p>
+</li>
+  <li><p>for <em>every</em> direction \(s\) and index \(\lambda \), \(B_\lambda \) is the value of the explicit block-product representation \(G_{r,\lambda }\) in the layout of the physical blocks of \(s\) with one term for every record \(\rho \in \mathrm{Rec}(s,\lambda )\), coefficient \(\varepsilon \operatorname {sgn}(\rho )=\pm 1\) and tables \(\Phi _{s,g}\, \mathrm{wt}_{s,g}(\lambda ,\rho )\); it has \(|\mathrm{Rec}(s,\lambda )|\) terms; </p>
+</li>
+  <li><p>hence \(P=\sum _{\lambda \in \Lambda }G_{r,\lambda }\) for any choice \(\lambda \mapsto s(\lambda )\) of the direction of every index. </p>
+</li>
+</ol>
+<p> The paper states (4) for “its chosen good direction” with a threshold-Frege certificate; the identity holds for every choice. (Tested: T1.1–T1.3.) </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#lem:terminal-sem">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Network.terminal_sem">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:tuple-cost_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:tuple-cost" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2157</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">The cost of a tuple representation</b> (the explicit form of <span class="ttfamily">eq:tuplecost</span>). Let the atlas (words in \([L]^d\), \(L\ge 1\), \(N\) cells) be bounded with the constant \(c\), \(M^+=M+cK^2\), \(\eta =(1+1/L)/2\), and let \(\boldsymbol \lambda \) be a tuple of \(T=2^k\) indices of the sharp index set. For <em>every</em> direction \(s\) and every \(J\) with \(R_s(\boldsymbol \lambda )\le J\le 2TN\), the representation \(R_s(\boldsymbol \lambda )\) of the tuple contraction satisfies </p>
+<div class="displaymath" id="a0000002106">
+  \[ \mathrm{size}\le \mathrm{SB}(c,k,J)\le 2^{\, T M^+\eta ^d(d^2+3d)}\cdot \Bigl(\frac{2e\, TN}{J}\Bigr)^{J}\cdot \bigl(1+L\, 2^{2M^+/L}\bigr)\cdot \Bigl((T-1)\frac{2M^+}{L}+T(8d+1)N+2\Bigr), \]
+</div>
+<p> that is \(\log _2\mathrm{size}\le TM^+\eta ^d(d^2+3d)+J\log _2(2eTN/J)+2M^+/L +\log _2(L+1)+\log _2\mathrm{poly}(T,M^+,N,d)\): the first three terms of the exponent of <span class="ttfamily">eq:tuplecost</span>. The size is the number of bits of all coefficients and table entries; the fourth term \(2^d(d+1)^2\) of <span class="ttfamily">eq:tuplecost</span> and the factor \(T\) of its third term only concern the construction time (the Leibniz expansions of the orbit determinants and the sums over the summed bits), not the size. (Tested: T2.6, T3.3.) </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#lem:tuple-cost">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Network.tuple_cost">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:tuple-direction_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:tuple-direction" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2159</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">A good direction for a tuple and its halves</b> (<span class="ttfamily">lem:tuple</span> (i)–(iii) as used in <span class="ttfamily">lem:lift</span>). Let the atlas (words in \([L]^d\), \(d\ge 1\)) be bounded with the constant \(c\), \(\pi \) a family of adapted permutations, \(D_1,D_2,\dots ,D_{k+1}\) descent blocks, \(T=2^{k+1}\), and \(\boldsymbol \lambda \) a tuple of \(T\) indices of the sharp index set with halves \(\boldsymbol \lambda _L,\boldsymbol \lambda _R\). There is a direction \(s\) such that, with \(J:=\lfloor 2TN/\sqrt d\rfloor \): </p>
+<ol class="enumerate">
+  <li><p>\(R_s(\boldsymbol \lambda )\le J\), \(R_s(\boldsymbol \lambda _L)\le J\) and \(R_s(\boldsymbol \lambda _R)\le J\) (heredity, with the length \(T\) of the parent); </p>
+</li>
+  <li><p>the representations in the direction \(s\) of the parent (over \(D_1,\dots ,D_{k+1}\)) and of both children (over \(D_2,\dots ,D_{k+1}\)) represent the three tuple contractions; </p>
+</li>
+  <li><p>all three have size at most \(\mathrm{SB}(c,k+1,J)\); </p>
+</li>
+  <li><p>the parent identity <span class="ttfamily">eq:parent</span>: \(G_{\boldsymbol \lambda }(\xi )=\sum _{a\in \{ 0,1\} ^{D_1}} G_{\boldsymbol \lambda _L}(\xi ,a)\, G_{\boldsymbol \lambda _R}(\xi ,a)\). </p>
+</li>
+</ol>
+<p> So the three representations live in one layout (the physical blocks of \(s\)), which is what the common-layout certificate of <span class="ttfamily">eq:parent</span> needs. (Tested: T2.1, T2.2 and T5.1 of the lifting part.) </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#lem:tuple-direction">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Network.tuple_direction">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:tuple-sem_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:tuple-sem" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">2087</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">Block-product representation of a tuple contraction</b> (Lemma <span class="ttfamily">lem:tuple</span> (iii), semantic content). Let \(N\) be a Boolean incidence network with an atlas with words in \([L]^d\), \(\pi \) a family of adapted permutations, \(D_1,\dots ,D_k\) finite sets of endpoint bits (descent blocks), \(T=2^k\) and \(\boldsymbol \lambda =(\lambda _p)_p\) a tuple of \(T\) indices. In <em>any</em> direction \(s\) the contracted function of the tuple network has the explicit integer block-product representation \(R_s(\boldsymbol \lambda )\) in the layout of the physical blocks of \(s\): </p>
+<ol class="enumerate">
+  <li><p>one term for every family \(\boldsymbol \rho =(\rho _p)_p\) of records \(\rho _p\in \mathrm{Rec}(s,\lambda _p)\) (crossing rows, pins, allocations of every orbit of every copy): \(\prod _p|\mathrm{Rec}(s,\lambda _p)|\) terms; </p>
+</li>
+  <li><p>the coefficient of \(\boldsymbol \rho \) is the product of the signs \(\prod _p\varepsilon \operatorname {sgn}(\rho _p)=\pm 1\); </p>
+</li>
+  <li><p>the table of \(\boldsymbol \rho \) in the block \(g\) is the block-local sum \(S_g(\boldsymbol \lambda ,\boldsymbol \rho ;\cdot )=\sum _{y\in Y_g}\prod _p \Phi _{s,g}\mathrm{wt}_{s,g}(\lambda _p,\rho _p)(\xi ^{(p)}(\cdot ,y))\) over the summed copies of the bits of the block, a function of the retained bits of the block; </p>
+</li>
+  <li><p>\(\mathrm{eval}\, R_s(\boldsymbol \lambda )(\xi )=G_{[D_1,\dots ,D_k],\boldsymbol \lambda } (\xi )\) for every \(\xi \). </p>
+</li>
+</ol>
+<p> The descent blocks and the physical blocks are unrelated; no hypothesis on the read budget is needed for the identity (it only enters the number of terms). (Tested: T2.1.) </p>
+</div>
+
+    <a class="latex_link" href="sect0008.html#lem:tuple-sem">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Network.tuple_sem">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+</div>
+</div> <!-- content -->
+</div> <!-- wrapper -->
+<script src="js/jquery.min.js" type="text/javascript"></script>
+
+<script src="js/d3.min.js"></script>
+<script src="js/hpcc.min.js"></script>
+<script src="js/d3-graphviz.js"></script>
+
+<script type="text/javascript">
+const graphContainer = d3.select("#graph");
+const width = graphContainer.node().clientWidth;
+const height = graphContainer.node().clientHeight;
+
+
+graphContainer.graphviz({useWorker: true})
+    .width(width)
+    .height(height)
+    .fit(true)
+    .renderDot(`strict digraph "" {	graph [bgcolor=transparent];	node [label="\N",		penwidth=1.8	];	edge [arrowhead=vee];	"aux:tuple-size-bound-mono-budget"	[color=green,		fillcolor="#1CAC78",		label="tuple-size-bound-mono-budget",		shape=ellipse,		style=filled];	"def:tuple-phys-layout"	[color=green,		fillcolor="#B0ECA3",		label="tuple-phys-layout",		shape=box,		style=filled];	"def:tuple-summed-bits"	[color=green,		fillcolor="#B0ECA3",		label="tuple-summed-bits",		shape=box,		style=filled];	"def:tuple-phys-layout" -> "def:tuple-summed-bits"	[style=dashed];	"aux:tuple-card-phys-block"	[color=green,		fillcolor="#1CAC78",		label="tuple-card-phys-block",		shape=ellipse,		style=filled];	"def:tuple-phys-layout" -> "aux:tuple-card-phys-block"	[style=dashed];	"aux:tuple-block-leaf-local"	[color=green,		fillcolor="#9CEC8B",		label="tuple-block-leaf-local",		shape=ellipse,		style=filled];	"def:tuple-phys-layout" -> "aux:tuple-block-leaf-local"	[style=dashed];	"def:tuple-summed-assign"	[color=green,		fillcolor="#B0ECA3",		label="tuple-summed-assign",		shape=box,		style=filled];	"def:tuple-phys-layout" -> "def:tuple-summed-assign"	[style=dashed];	"aux:tuple-phys-layout-inl"	[color=green,		fillcolor="#1CAC78",		label="tuple-phys-layout-inl",		shape=ellipse,		style=filled];	"def:tuple-phys-layout" -> "aux:tuple-phys-layout-inl"	[style=dashed];	"def:tuple-terminal-rep"	[color=green,		fillcolor="#B0ECA3",		label="tuple-terminal-rep",		shape=box,		style=filled];	"def:tuple-phys-layout" -> "def:tuple-terminal-rep"	[style=dashed];	"aux:tuple-phys-layout-inr"	[color=green,		fillcolor="#1CAC78",		label="tuple-phys-layout-inr",		shape=ellipse,		style=filled];	"def:tuple-phys-layout" -> "aux:tuple-phys-layout-inr"	[style=dashed];	"aux:tuple-summed-bits-le"	[color=green,		fillcolor="#1CAC78",		label="tuple-summed-bits-le",		shape=ellipse,		style=filled];	"def:tuple-summed-bits" -> "aux:tuple-summed-bits-le"	[style=dashed];	"aux:tuple-card-summed-assign"	[color=green,		fillcolor="#1CAC78",		label="tuple-card-summed-assign",		shape=ellipse,		style=filled];	"def:tuple-summed-bits" -> "aux:tuple-card-summed-assign"	[style=dashed];	"aux:tuple-cells-eq"	[color=green,		fillcolor="#1CAC78",		label="tuple-cells-eq",		shape=ellipse,		style=filled];	"aux:tuple-card-phys-block" -> "aux:tuple-cells-eq";	"aux:tuple-card-phys-block" -> "aux:tuple-summed-bits-le";	"aux:tuple-block-local"	[color=green,		fillcolor="#9CEC8B",		label="tuple-block-local",		shape=ellipse,		style=filled];	"aux:tuple-block-leaf-local" -> "aux:tuple-block-local";	"aux:tuple-eval-terminal-rep"	[color=green,		fillcolor="#9CEC8B",		label="tuple-eval-terminal-rep",		shape=ellipse,		style=filled];	"aux:tuple-block-leaf-local" -> "aux:tuple-eval-terminal-rep";	"def:tuple-summed-assign" -> "aux:tuple-card-summed-assign"	[style=dashed];	"def:tuple-block"	[color=green,		fillcolor="#B0ECA3",		label="tuple-block",		shape=box,		style=filled];	"def:tuple-summed-assign" -> "def:tuple-block"	[style=dashed];	"def:tuple-terminal-rep" -> "aux:tuple-eval-terminal-rep"	[style=dashed];	"aux:tuple-terminal-coeff-bound"	[color=green,		fillcolor="#9CEC8B",		label="tuple-terminal-coeff-bound",		shape=ellipse,		style=filled];	"def:tuple-terminal-rep" -> "aux:tuple-terminal-coeff-bound"	[style=dashed];	"lem:tuple-cost"	[color=green,		fillcolor="#9CEC8B",		label="tuple-cost",		shape=ellipse,		style=filled];	"aux:tuple-cells-le"	[color=green,		fillcolor="#9CEC8B",		label="tuple-cells-le",		shape=ellipse,		style=filled];	"aux:tuple-cells-eq" -> "aux:tuple-cells-le";	"aux:tuple-size-le"	[color=green,		fillcolor="#9CEC8B",		label="tuple-size-le",		shape=ellipse,		style=filled];	"aux:tuple-cells-le" -> "aux:tuple-size-le";	"aux:tuple-terminal-size"	[color=green,		fillcolor="#9CEC8B",		label="tuple-terminal-size",		shape=ellipse,		style=filled];	"aux:tuple-cells-le" -> "aux:tuple-terminal-size";	"aux:tuple-width-le"	[color=green,		fillcolor="#9CEC8B",		label="tuple-width-le",		shape=ellipse,		style=filled];	"aux:tuple-width-le" -> "aux:tuple-size-le";	"aux:tuple-width-le-bound"	[color=green,		fillcolor="#9CEC8B",		label="tuple-width-le-bound",		shape=ellipse,		style=filled];	"aux:tuple-width-le" -> "aux:tuple-width-le-bound";	"aux:tuple-size-le-bound"	[color=green,		fillcolor="#9CEC8B",		label="tuple-size-le-bound",		shape=ellipse,		style=filled];	"aux:tuple-size-le" -> "aux:tuple-size-le-bound";	"lem:terminal-sem"	[color=green,		fillcolor="#9CEC8B",		label="terminal-sem",		shape=ellipse,		style=filled];	"lem:tuple-sem"	[color=green,		fillcolor="#9CEC8B",		label="tuple-sem",		shape=ellipse,		style=filled];	"aux:tuple-size-le-bound" -> "lem:tuple-cost";	"lem:tuple-direction"	[color=green,		fillcolor="#9CEC8B",		label="tuple-direction",		shape=ellipse,		style=filled];	"aux:tuple-size-le-bound" -> "lem:tuple-direction";	"aux:tuple-lift-level"	[color=green,		fillcolor="#9CEC8B",		label="tuple-lift-level",		shape=ellipse,		style=filled];	"aux:tuple-size-le-bound" -> "aux:tuple-lift-level";	"aux:tuple-eval-tuple-rep"	[color=green,		fillcolor="#9CEC8B",		label="tuple-eval-tuple-rep",		shape=ellipse,		style=filled];	"aux:tuple-block-local" -> "aux:tuple-eval-tuple-rep";	"aux:tuple-eval-tuple-rep" -> "lem:tuple-sem";	"aux:tuple-eval-tuple-rep" -> "lem:tuple-direction";	"aux:tuple-parent-reps"	[color=green,		fillcolor="#9CEC8B",		label="tuple-parent-reps",		shape=ellipse,		style=filled];	"aux:tuple-eval-tuple-rep" -> "aux:tuple-parent-reps";	"aux:tuple-lift-sem"	[color=green,		fillcolor="#9CEC8B",		label="tuple-lift-sem",		shape=ellipse,		style=filled];	"aux:tuple-eval-tuple-rep" -> "aux:tuple-lift-sem";	"aux:tuple-eval-terminal-rep" -> "lem:terminal-sem";	"aux:tuple-summed-bits-pad"	[color=green,		fillcolor="#9CEC8B",		label="tuple-summed-bits-pad",		shape=ellipse,		style=filled];	"aux:tuple-summed-bits-le" -> "aux:tuple-summed-bits-pad";	"aux:tuple-block-bits"	[color=green,		fillcolor="#9CEC8B",		label="tuple-block-bits",		shape=ellipse,		style=filled];	"aux:tuple-summed-bits-le" -> "aux:tuple-block-bits";	"aux:tuple-abs-tuple-block"	[color=green,		fillcolor="#1CAC78",		label="tuple-abs-tuple-block",		shape=ellipse,		style=filled];	"aux:tuple-card-summed-assign" -> "aux:tuple-abs-tuple-block";	"aux:tuple-coeff-cons"	[color=green,		fillcolor="#9CEC8B",		label="tuple-coeff-cons",		shape=ellipse,		style=filled];	"aux:tuple-summed-bits-pad" -> "aux:tuple-size-le";	"aux:tuple-summed-bits-pad" -> "aux:tuple-width-le-bound";	"aux:tuple-work-le"	[color=green,		fillcolor="#9CEC8B",		label="tuple-work-le",		shape=ellipse,		style=filled];	"aux:tuple-block-bits" -> "aux:tuple-work-le";	"aux:tuple-tab-bound"	[color=green,		fillcolor="#1CAC78",		label="tuple-tab-bound",		shape=ellipse,		style=filled];	"aux:tuple-abs-tuple-block" -> "aux:tuple-tab-bound";	"aux:tuple-parent-diff"	[color=green,		fillcolor="#9CEC8B",		label="tuple-parent-diff",		shape=ellipse,		style=filled];	"aux:tuple-parent-reps" -> "aux:tuple-parent-diff";	"aux:tuple-lift-sem" -> "aux:tuple-lift-level";	"aux:tuple-terminal-coeff-bound" -> "aux:tuple-terminal-size";	"aux:tuple-terminal-coeff-bound" -> "lem:terminal-sem";	"def:tuple-block" -> "aux:tuple-block-local"	[style=dashed];	"def:tuple-block" -> "aux:tuple-abs-tuple-block"	[style=dashed];	"def:tuple-rep"	[color=green,		fillcolor="#B0ECA3",		label="tuple-rep",		shape=box,		style=filled];	"def:tuple-block" -> "def:tuple-rep"	[style=dashed];	"aux:tuple-coeff-bound"	[color=green,		fillcolor="#9CEC8B",		label="tuple-coeff-bound",		shape=ellipse,		style=filled];	"aux:tuple-coeff-bound" -> "aux:tuple-width-le";	"aux:tuple-coeff-bound" -> "lem:tuple-sem";	"def:tuple-rep" -> "aux:tuple-eval-tuple-rep"	[style=dashed];	"def:tuple-rep" -> "aux:tuple-coeff-cons"	[style=dashed];	"def:tuple-rep" -> "aux:tuple-coeff-bound"	[style=dashed];	"def:tuple-rep" -> "aux:tuple-tab-bound"	[style=dashed];	"aux:tuple-tab-bound" -> "aux:tuple-width-le";	"aux:tuple-orbit-bound-mono"	[color=green,		fillcolor="#1CAC78",		label="tuple-orbit-bound-mono",		shape=ellipse,		style=filled];	"aux:tuple-block-factor-le"	[color=green,		fillcolor="#1CAC78",		label="tuple-block-factor-le",		shape=ellipse,		style=filled];	"aux:tuple-orbit-bound-mono" -> "aux:tuple-block-factor-le";	"aux:tuple-side-coeff-le"	[color=green,		fillcolor="#1CAC78",		label="tuple-side-coeff-le",		shape=ellipse,		style=filled];	"aux:tuple-block-factor-le" -> "aux:tuple-side-coeff-le";	"aux:tuple-block-term-le"	[color=green,		fillcolor="#9CEC8B",		label="tuple-block-term-le",		shape=ellipse,		style=filled];	"aux:tuple-side-coeff-le" -> "aux:tuple-block-term-le";	"aux:tuple-norm-coeff"	[color=green,		fillcolor="#1CAC78",		label="tuple-norm-coeff",		shape=ellipse,		style=filled];	"aux:tuple-norm-coeff" -> "aux:tuple-block-factor-le";	"aux:tuple-tag-coeff-le"	[color=green,		fillcolor="#1CAC78",		label="tuple-tag-coeff-le",		shape=ellipse,		style=filled];	"aux:tuple-norm-coeff" -> "aux:tuple-tag-coeff-le";	"aux:tuple-tag-coeff-le" -> "aux:tuple-side-coeff-le";	"def:tuple-end-v"	[color=green,		fillcolor="#B0ECA3",		label="tuple-end-v",		shape=box,		style=filled];	"def:tuple-target"	[color=green,		fillcolor="#B0ECA3",		label="tuple-target",		shape=box,		style=filled];	"def:tuple-end-v" -> "def:tuple-target"	[style=dashed];	"def:tuple-block-leaf"	[color=green,		fillcolor="#B0ECA3",		label="tuple-block-leaf",		shape=box,		style=filled];	"def:tuple-end-v" -> "def:tuple-block-leaf"	[style=dashed];	"def:tuple-leaf"	[color=green,		fillcolor="#B0ECA3",		label="tuple-leaf",		shape=box,		style=filled];	"def:tuple-end-v" -> "def:tuple-leaf"	[style=dashed];	"aux:tuple-target-sum-leaf"	[color=green,		fillcolor="#9CEC8B",		label="tuple-target-sum-leaf",		shape=ellipse,		style=filled];	"def:tuple-target" -> "aux:tuple-target-sum-leaf"	[style=dashed];	"aux:tuple-target-ite"	[color=green,		fillcolor="#9CEC8B",		label="tuple-target-ite",		shape=ellipse,		style=filled];	"def:tuple-target" -> "aux:tuple-target-ite"	[style=dashed];	"aux:tuple-sum-target"	[color=green,		fillcolor="#1CAC78",		label="tuple-sum-target",		shape=ellipse,		style=filled];	"def:tuple-target" -> "aux:tuple-sum-target"	[style=dashed];	"def:tuple-block-leaf" -> "aux:tuple-block-leaf-local"	[style=dashed];	"def:tuple-block-leaf" -> "def:tuple-terminal-rep"	[style=dashed];	"def:tuple-block-leaf" -> "def:tuple-block"	[style=dashed];	"aux:tuple-leaf-sum-records"	[color=green,		fillcolor="#9CEC8B",		label="tuple-leaf-sum-records",		shape=ellipse,		style=filled];	"def:tuple-block-leaf" -> "aux:tuple-leaf-sum-records"	[style=dashed];	"aux:tuple-abs-block-leaf"	[color=green,		fillcolor="#1CAC78",		label="tuple-abs-block-leaf",		shape=ellipse,		style=filled];	"def:tuple-block-leaf" -> "aux:tuple-abs-block-leaf"	[style=dashed];	"def:tuple-leaf" -> "aux:tuple-target-sum-leaf"	[style=dashed];	"def:tuple-leaf" -> "aux:tuple-leaf-sum-records"	[style=dashed];	"def:tuplenetwork"	[color=green,		fillcolor="#B0ECA3",		label=tuplenetwork,		shape=box,		style=filled];	"def:tuple-leaf" -> "def:tuplenetwork"	[style=dashed];	"aux:tuple-target-sum-leaf" -> "lem:terminal-sem";	"aux:tuple-target-sum-leaf" -> "aux:tuple-lift-sem";	"aux:tuple-target-ite" -> "lem:terminal-sem";	"aux:tuple-leaf-sum-records" -> "aux:tuple-eval-tuple-rep";	"aux:tuple-leaf-sum-records" -> "aux:tuple-eval-terminal-rep";	"aux:tuple-abs-block-leaf" -> "aux:tuple-terminal-size";	"aux:tuple-abs-block-leaf" -> "aux:tuple-abs-tuple-block";	"def:tuplenetwork" -> "aux:tuple-eval-tuple-rep"	[style=dashed];	"aux:tuple-contraction-cons"	[color=green,		fillcolor="#1CAC78",		label="tuple-contraction-cons",		shape=ellipse,		style=filled];	"def:tuplenetwork" -> "aux:tuple-contraction-cons"	[style=dashed];	"aux:tuple-contraction-nil"	[color=green,		fillcolor="#1CAC78",		label="tuple-contraction-nil",		shape=ellipse,		style=filled];	"def:tuplenetwork" -> "aux:tuple-contraction-nil"	[style=dashed];	"aux:tuple-card-tuple-records-sharp"	[color=green,		fillcolor="#9CEC8B",		label="tuple-card-tuple-records-sharp",		shape=ellipse,		style=filled];	"aux:tuple-card-tuple-records-sharp" -> "aux:tuple-size-le";	"aux:tuple-norm-sum"	[color=green,		fillcolor="#1CAC78",		label="tuple-norm-sum",		shape=ellipse,		style=filled];	"aux:tuple-norm-det"	[color=green,		fillcolor="#1CAC78",		label="tuple-norm-det",		shape=ellipse,		style=filled];	"aux:tuple-norm-sum" -> "aux:tuple-norm-det";	"aux:tuple-norm-entry"	[color=green,		fillcolor="#1CAC78",		label="tuple-norm-entry",		shape=ellipse,		style=filled];	"aux:tuple-norm-sum" -> "aux:tuple-norm-entry";	"aux:tuple-norm-det" -> "aux:tuple-block-factor-le";	"aux:tuple-norm-det" -> "aux:tuple-tag-coeff-le";	"aux:tuple-norm-stripped"	[color=green,		fillcolor="#1CAC78",		label="tuple-norm-stripped",		shape=ellipse,		style=filled];	"aux:tuple-norm-entry" -> "aux:tuple-norm-stripped";	"aux:tuple-norm-pencil"	[color=green,		fillcolor="#1CAC78",		label="tuple-norm-pencil",		shape=ellipse,		style=filled];	"aux:tuple-norm-entry" -> "aux:tuple-norm-pencil";	"aux:tuple-norm-mixed"	[color=green,		fillcolor="#1CAC78",		label="tuple-norm-mixed",		shape=ellipse,		style=filled];	"aux:tuple-norm-stripped" -> "aux:tuple-norm-mixed";	"aux:tuple-norm-pencil" -> "aux:tuple-tag-coeff-le";	"aux:tuple-card-symmdiff"	[color=green,		fillcolor="#1CAC78",		label="tuple-card-symmdiff",		shape=ellipse,		style=filled];	"aux:tuple-card-symmdiff" -> "aux:tuple-norm-stripped";	"aux:tuple-card-symmdiff" -> "aux:tuple-norm-pencil";	"aux:tuple-norm-mixed" -> "aux:tuple-block-factor-le";	"def:tuple-entry-norm"	[color=green,		fillcolor="#B0ECA3",		label="tuple-entry-norm",		shape=box,		style=filled];	"def:tuple-entry-norm" -> "aux:tuple-norm-entry"	[style=dashed];	"aux:tuple-entry-norm-pos"	[color=green,		fillcolor="#1CAC78",		label="tuple-entry-norm-pos",		shape=ellipse,		style=filled];	"def:tuple-entry-norm" -> "aux:tuple-entry-norm-pos"	[style=dashed];	"aux:tuple-entry-norm-le"	[color=green,		fillcolor="#1CAC78",		label="tuple-entry-norm-le",		shape=ellipse,		style=filled];	"def:tuple-entry-norm" -> "aux:tuple-entry-norm-le"	[style=dashed];	"def:tuple-orbit-bound"	[color=green,		fillcolor="#B0ECA3",		label="tuple-orbit-bound",		shape=box,		style=filled];	"def:tuple-entry-norm" -> "def:tuple-orbit-bound"	[style=dashed];	"aux:tuple-entry-norm-pos" -> "aux:tuple-orbit-bound-mono";	"aux:tuple-orbit-bound-pos"	[color=green,		fillcolor="#1CAC78",		label="tuple-orbit-bound-pos",		shape=ellipse,		style=filled];	"aux:tuple-entry-norm-pos" -> "aux:tuple-orbit-bound-pos";	"aux:tuple-orbit-bound-le"	[color=green,		fillcolor="#1CAC78",		label="tuple-orbit-bound-le",		shape=ellipse,		style=filled];	"aux:tuple-entry-norm-le" -> "aux:tuple-orbit-bound-le";	"def:tuple-orbit-bound" -> "aux:tuple-orbit-bound-mono"	[style=dashed];	"def:tuple-orbit-bound" -> "aux:tuple-tag-coeff-le"	[style=dashed];	"def:tuple-orbit-bound" -> "aux:tuple-orbit-bound-pos"	[style=dashed];	"def:tuple-orbit-bound" -> "aux:tuple-orbit-bound-le"	[style=dashed];	"def:tuple-weight-bound"	[color=green,		fillcolor="#B0ECA3",		label="tuple-weight-bound",		shape=box,		style=filled];	"def:tuple-orbit-bound" -> "def:tuple-weight-bound"	[style=dashed];	"aux:tuple-orbit-bound-pos" -> "aux:tuple-side-coeff-le";	"aux:tuple-weight-bound-le"	[color=green,		fillcolor="#9CEC8B",		label="tuple-weight-bound-le",		shape=ellipse,		style=filled];	"aux:tuple-orbit-bound-le" -> "aux:tuple-weight-bound-le";	"aux:tuple-block-weight-bits"	[color=green,		fillcolor="#9CEC8B",		label="tuple-block-weight-bits",		shape=ellipse,		style=filled];	"aux:tuple-weight-bound-le" -> "aux:tuple-block-weight-bits";	"def:tuple-weight-bound" -> "aux:tuple-weight-bound-le"	[style=dashed];	"aux:tuple-block-weight-le"	[color=green,		fillcolor="#9CEC8B",		label="tuple-block-weight-le",		shape=ellipse,		style=filled];	"def:tuple-weight-bound" -> "aux:tuple-block-weight-le"	[style=dashed];	"aux:tuple-alloc-sharp"	[color=green,		fillcolor="#9CEC8B",		label="tuple-alloc-sharp",		shape=ellipse,		style=filled];	"aux:tuple-alloc-sharp" -> "aux:tuple-terminal-size";	"aux:tuple-alloc-sharp" -> "aux:tuple-card-tuple-records-sharp";	"aux:tuple-block-term-le" -> "aux:tuple-block-weight-le";	"aux:tuple-swap-coeff-le"	[color=green,		fillcolor="#1CAC78",		label="tuple-swap-coeff-le",		shape=ellipse,		style=filled];	"aux:tuple-layer-coeff-le"	[color=green,		fillcolor="#1CAC78",		label="tuple-layer-coeff-le",		shape=ellipse,		style=filled];	"aux:tuple-swap-coeff-le" -> "aux:tuple-layer-coeff-le";	"aux:tuple-layer-coeff-le" -> "aux:tuple-entry-norm-le";	"aux:tuple-block-weight-bits" -> "aux:tuple-width-le-bound";	"aux:tuple-block-weight-bits" -> "aux:tuple-terminal-size";	"aux:tuple-block-weight-bits" -> "aux:tuple-size-le-bound";	"aux:tuple-abs-record-sign"	[color=green,		fillcolor="#1CAC78",		label="tuple-abs-record-sign",		shape=ellipse,		style=filled];	"aux:tuple-abs-record-sign" -> "aux:tuple-terminal-coeff-bound";	"aux:tuple-abs-record-sign" -> "aux:tuple-coeff-bound";	"aux:tuple-block-weight-le" -> "aux:tuple-block-weight-bits";	"aux:tuple-norm-zero"	[color=green,		fillcolor="#1CAC78",		label="tuple-norm-zero",		shape=ellipse,		style=filled];	"aux:tuple-norm-zero" -> "aux:tuple-norm-pencil";	"aux:tuple-norm-zero" -> "aux:tuple-norm-mixed";	"def:tuple-good-budget"	[color=green,		fillcolor="#B0ECA3",		label="tuple-good-budget",		shape=box,		style=filled];	"aux:tuple-good-budget-le"	[color=green,		fillcolor="#1CAC78",		label="tuple-good-budget-le",		shape=ellipse,		style=filled];	"def:tuple-good-budget" -> "aux:tuple-good-budget-le"	[style=dashed];	"aux:tuple-exists-good-dir"	[color=green,		fillcolor="#1CAC78",		label="tuple-exists-good-dir",		shape=ellipse,		style=filled];	"def:tuple-good-budget" -> "aux:tuple-exists-good-dir"	[style=dashed];	"aux:tuple-good-size-bound-real"	[color=green,		fillcolor="#9CEC8B",		label="tuple-good-size-bound-real",		shape=ellipse,		style=filled];	"def:tuple-good-budget" -> "aux:tuple-good-size-bound-real"	[style=dashed];	"aux:tuple-exists-good-dir" -> "lem:tuple-direction";	"aux:tuple-exists-good-dir" -> "aux:tuple-lift-level";	"aux:tuple-contraction-cons" -> "aux:tuple-parent-reps";	"aux:tuple-norm-monomial-mul"	[color=green,		fillcolor="#1CAC78",		label="tuple-norm-monomial-mul",		shape=ellipse,		style=filled];	"aux:tuple-norm-mul"	[color=green,		fillcolor="#1CAC78",		label="tuple-norm-mul",		shape=ellipse,		style=filled];	"aux:tuple-norm-monomial-mul" -> "aux:tuple-norm-mul";	"aux:tuple-norm-prod"	[color=green,		fillcolor="#1CAC78",		label="tuple-norm-prod",		shape=ellipse,		style=filled];	"aux:tuple-norm-mul" -> "aux:tuple-norm-prod";	"aux:tuple-norm-prod" -> "aux:tuple-norm-det";	"aux:tuple-win-coeff-le"	[color=green,		fillcolor="#1CAC78",		label="tuple-win-coeff-le",		shape=ellipse,		style=filled];	"aux:tuple-win-coeff-le" -> "aux:tuple-swap-coeff-le";	"def:tuple-norm-le"	[color=green,		fillcolor="#B0ECA3",		label="tuple-norm-le",		shape=box,		style=filled];	"def:tuple-norm-le" -> "aux:tuple-norm-coeff"	[style=dashed];	"def:tuple-norm-le" -> "aux:tuple-norm-sum"	[style=dashed];	"def:tuple-norm-le" -> "aux:tuple-norm-zero"	[style=dashed];	"def:tuple-norm-le" -> "aux:tuple-norm-monomial-mul"	[style=dashed];	"aux:tuple-norm-one"	[color=green,		fillcolor="#1CAC78",		label="tuple-norm-one",		shape=ellipse,		style=filled];	"def:tuple-norm-le" -> "aux:tuple-norm-one"	[style=dashed];	"aux:tuple-norm-neg"	[color=green,		fillcolor="#1CAC78",		label="tuple-norm-neg",		shape=ellipse,		style=filled];	"def:tuple-norm-le" -> "aux:tuple-norm-neg"	[style=dashed];	"aux:tuple-norm-one" -> "aux:tuple-norm-prod";	"aux:tuple-norm-units-smul"	[color=green,		fillcolor="#1CAC78",		label="tuple-norm-units-smul",		shape=ellipse,		style=filled];	"aux:tuple-norm-neg" -> "aux:tuple-norm-units-smul";	"aux:tuple-norm-units-smul" -> "aux:tuple-norm-det";	"aux:tuple-win-start-le"	[color=green,		fillcolor="#1CAC78",		label="tuple-win-start-le",		shape=ellipse,		style=filled];	"aux:tuple-win-start-le" -> "aux:tuple-swap-coeff-le";	"def:tuple-size-bound"	[color=green,		fillcolor="#B0ECA3",		label="tuple-size-bound",		shape=box,		style=filled];	"def:tuple-size-bound" -> "aux:tuple-size-bound-mono-budget"	[style=dashed];	"def:tuple-size-bound" -> "aux:tuple-terminal-size"	[style=dashed];	"def:tuple-size-bound" -> "aux:tuple-size-le-bound"	[style=dashed];	"aux:tuple-size-bound-real"	[color=green,		fillcolor="#9CEC8B",		label="tuple-size-bound-real",		shape=ellipse,		style=filled];	"def:tuple-size-bound" -> "aux:tuple-size-bound-real"	[style=dashed];	"aux:tuple-size-bound-mono-depth"	[color=green,		fillcolor="#1CAC78",		label="tuple-size-bound-mono-depth",		shape=ellipse,		style=filled];	"def:tuple-size-bound" -> "aux:tuple-size-bound-mono-depth"	[style=dashed];	"aux:tuple-size-bound-real" -> "lem:tuple-cost";	"aux:tuple-size-bound-real" -> "aux:tuple-good-size-bound-real";	"aux:tuple-size-bound-mono-depth" -> "lem:tuple-direction";	"aux:tuple-abs-block-phi"	[color=green,		fillcolor="#1CAC78",		label="tuple-abs-block-phi",		shape=ellipse,		style=filled];	"aux:tuple-abs-block-phi" -> "aux:tuple-abs-block-leaf";	"aux:tuple-card-tuple-records"	[color=green,		fillcolor="#1CAC78",		label="tuple-card-tuple-records",		shape=ellipse,		style=filled];	"aux:tuple-card-tuple-records-halves"	[color=green,		fillcolor="#1CAC78",		label="tuple-card-tuple-records-halves",		shape=ellipse,		style=filled];	"aux:tuple-card-tuple-records" -> "aux:tuple-card-tuple-records-halves";	"aux:tuple-card-tuple-records-choose"	[color=green,		fillcolor="#9CEC8B",		label="tuple-card-tuple-records-choose",		shape=ellipse,		style=filled];	"aux:tuple-card-tuple-records" -> "aux:tuple-card-tuple-records-choose";	"aux:tuple-card-tuple-records-le"	[color=green,		fillcolor="#9CEC8B",		label="tuple-card-tuple-records-le",		shape=ellipse,		style=filled];	"aux:tuple-card-tuple-records-choose" -> "aux:tuple-card-tuple-records-le";	"aux:tuple-card-tuple-records-le" -> "aux:tuple-card-tuple-records-sharp";	"def:tuple-wires-pad"	[color=green,		fillcolor="#B0ECA3",		label="tuple-wires-pad",		shape=box,		style=filled];	"def:tuple-wires-pad" -> "aux:tuple-cells-le"	[style=dashed];	"def:tuple-wires-pad" -> "aux:tuple-summed-bits-pad"	[style=dashed];	"def:tuple-wires-pad" -> "aux:tuple-block-bits"	[style=dashed];	"def:tuple-wires-pad" -> "def:tuple-size-bound"	[style=dashed];	"def:tuple-records"	[color=green,		fillcolor="#B0ECA3",		label="tuple-records",		shape=box,		style=filled];	"def:tuple-records" -> "aux:tuple-block-local"	[style=dashed];	"def:tuple-records" -> "def:tuple-rep"	[style=dashed];	"def:tuple-records" -> "aux:tuple-card-tuple-records"	[style=dashed];	"aux:tuple-abs-global-sign"	[color=green,		fillcolor="#9CEC8B",		label="tuple-abs-global-sign",		shape=ellipse,		style=filled];	"aux:tuple-abs-global-sign" -> "aux:tuple-terminal-coeff-bound";	"aux:tuple-abs-global-sign" -> "aux:tuple-coeff-bound";	"aux:tuple-fn-comp"	[color=green,		fillcolor="#1CAC78",		label="tuple-fn-comp",		shape=ellipse,		style=filled];	"aux:tuple-fn-comp" -> "aux:tuple-lift-sem";	"aux:tuple-binom-entropy-general"	[color=green,		fillcolor="#9CEC8B",		label="tuple-binom-entropy-general",		shape=ellipse,		style=filled];	"aux:tuple-binom-entropy-general" -> "lem:tuple-cost";	"aux:tuple-card-records-choose"	[color=green,		fillcolor="#9CEC8B",		label="tuple-card-records-choose",		shape=ellipse,		style=filled];	"aux:tuple-card-records-choose" -> "aux:tuple-card-tuple-records-choose";	"def:tuple-end-u"	[color=green,		fillcolor="#B0ECA3",		label="tuple-end-u",		shape=box,		style=filled];	"def:tuple-end-u" -> "def:tuple-target"	[style=dashed];	"def:tuple-end-u" -> "def:tuple-block-leaf"	[style=dashed];	"def:tuple-end-u" -> "def:tuple-leaf"	[style=dashed];	"aux:tuple-ring-choose-neg"	[color=green,		fillcolor="#1CAC78",		label="tuple-ring-choose-neg",		shape=ellipse,		style=filled];	"aux:tuple-ring-choose-neg" -> "aux:tuple-win-coeff-le";}`)
+    .on("end", interactive);
+
+latexLabelEscaper = function(label) {
+  return label.replace(/\./g, '\\.').replace(/:/g, '\\:')
+}
+
+clickNode = function() {
+  $("#statements div").hide()
+  var node_id = $('text', this).text();
+  $('.thm').hide();
+  $('#'+latexLabelEscaper(node_id)).show().children().show();
+}
+function interactive() {
+    $("span#legend_title").on("click", function () {
+           $(this).siblings('dl').toggle();
+        })
+
+    d3.selectAll('.node')
+        .attr('pointer-events', 'fill')
+        .on('click', function () {
+           var title = d3.select(this).selectAll('title').text().trim();
+           $('#statements > div').hide()
+           $('.thm').hide();
+           $('#'+latexLabelEscaper(title)+'_modal').show().children().show().children().show();
+           $('#statements').show()
+        });
+
+    d3.selectAll('.dep-closebtn').on('click', function() {
+        var modal =
+            d3.select(this).node().parentNode.parentNode.parentNode ;
+        d3.select(modal).style('display', 'none');
+    });
+}
+
+</script>
+
+</body>
+</html>

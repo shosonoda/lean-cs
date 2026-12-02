@@ -1,0 +1,4336 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dependency graph</title>
+  <meta name="generator" content="plasTeX" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles/theme-white.css" />
+  <link rel="stylesheet" href="styles/dep_graph.css" />
+  
+  <script type="text/x-mathjax-config">
+  
+    MathJax.Hub.Config({tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}});
+  
+  </script>
+
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">  </script>
+
+
+<link rel="stylesheet" href="styles/extra_styles.css" />
+
+</head>
+
+<body>
+<header>
+  <a class="toc" href="index.html">Home</a>
+  <h1 id="doc_title">Dependencies</h1>
+</header>
+<div class="wrapper">
+<div class="content">
+  <div id="Legend">
+    <span id="legend_title" class="title">Legend
+    <div class="btn">
+       <div class="bar"></div>
+       <div class="bar"></div>
+       <div class="bar"></div>
+    </div></span> 
+    <dl class="legend">
+      
+      <dt>Boxes</dt><dd>definitions</dd>
+      
+      <dt>Ellipses</dt><dd>theorems and lemmas</dd>
+      
+      <dt>Blue border</dt><dd>the <em>statement</em> of this result is ready to be formalized; all prerequisites are done</dd>
+      
+      <dt>Orange border</dt><dd>the <em>statement</em> of this result is not ready to be formalized; the blueprint needs more work</dd>
+      
+      <dt>Blue background</dt><dd>the <em>proof</em> of this result is ready to be formalized; all prerequisites are done</dd>
+      
+      <dt>Green border</dt><dd>the <em>statement</em> of this result is formalized</dd>
+      
+      <dt>Green background</dt><dd>the <em>proof</em> of this result is formalized</dd>
+      
+      <dt>Dark green background</dt><dd>the <em>proof</em> of this result and all its ancestors are formalized</dd>
+      
+      <dt>Dark green border</dt><dd>this is in Mathlib</dd>
+      
+    </dl>
+  </div>
+    <div id="graph"></div>
+<div id="statements">
+
+    
+    <div class="dep-modal-container" id="atlas:cor-6-3_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="atlas:cor-6-3" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3260</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">Padded block balance, bundled form</b> (companion Corollary 6.3 in the form used by the sequel). Let an atlas with words in \([L]^d\) have at most \(\lfloor M/K^2\rfloor +c\) copies of every signature (\(K=L^d\)). Then every physical block (a direction \(s\) and a letter \(g\)) has at most \((M+cK^2)/L\) row positions and at most \((M+cK^2)/L\) column positions: </p>
+<div class="displaymath" id="a0000003236">
+  \[ L\cdot \# \{ \text{cells with source letter }g\text{ in direction }s\} \le M+cK^2,\qquad L\cdot \# \{ \text{cells with target letter }g\text{ in direction }s\} \le M+cK^2 . \]
+</div>
+</div>
+
+    <a class="latex_link" href="sect0011.html#atlas:cor-6-3">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.block_balance">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="atlas:cor-6-3-fiber_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="atlas:cor-6-3-fiber" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3259</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">Padded fiber balance</b> (companion Corollary 6.3, for fibers fixing a set of coordinates). Let an atlas with words in \([L]^d\) have at most \(\lfloor M/K^2\rfloor +c\) copies of every signature (\(K=L^d\)). For every set \(J\) of coordinates and all prescribed letters \(w_s\) (\(s\in J\)), the fiber \(F=\{ a:\  a_s=w_s\  (s\in J)\} \) has at most \((M+cK^2)/L^{|J|}\) cells on the source side and as many on the target side: </p>
+<div class="displaymath" id="a0000003234">
+  \[ L^{|J|}\cdot \# \{ \text{cells with source word in }F\} \le M+cK^2,\qquad L^{|J|}\cdot \# \{ \text{cells with target word in }F\} \le M+cK^2 . \]
+</div>
+<p> For \(L=2\) these are the fibers of \(|J|\) binary coordinates of the companion. The hypothesis \(K^2=o(M)\) of the companion is not needed. </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#atlas:cor-6-3-fiber">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.fiber_balance">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="atlas:lem-6-1_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="atlas:lem-6-1" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3205</span></div>
+    <div class="thm_thmcontent"><p>  <b class="bfseries">Weighted rounding, two colours</b> (companion Lemma 6.1). Let \(A\in \mathbb Q_{\ge 0}^{R\times C}\) be a nonnegative rational matrix with every column sum at most \(d\) (\(d\ge 0\)). There is a two-colouring \(\psi :C\to \{ 0,1\} \) of the columns such that for every row \(i\) and each colour \(c\) </p>
+<div class="displaymath" id="a0000003176">
+  \[ \Big|\sum _{j:\, \psi (j)=c}A_{ij}-\tfrac 12\sum _jA_{ij}\Big|\le d . \]
+</div>
+</div>
+
+    <a class="latex_link" href="sect0011.html#atlas:lem-6-1">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.exists_two_coloring">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="atlas:lem-6-1-pow_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="atlas:lem-6-1-pow" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3209</span></div>
+    <div class="thm_thmcontent"><p>  <b class="bfseries">Weighted rounding, \(2^Q\) colours</b> (companion Lemma 6.1, “consequently”). Let \(A\in \mathbb Q_{\ge 0}^{R\times C}\) have every column sum at most \(d\) (\(d\ge 0\)). For every \(Q\) there is a colouring \(\chi :C\to \{ 0,1\} ^Q\) of the columns such that for every row \(i\) and every colour \(k\) </p>
+<div class="displaymath" id="a0000003182">
+  \[ \Big|\sum _{j:\, \chi (j)=k}A_{ij}-\frac1{2^Q}\sum _jA_{ij}\Big| \le d\Big(2-\frac{2}{2^Q}\Big)=d\big(1+\tfrac 12+\dots +2^{-(Q-1)}\big), \]
+</div>
+<p> which is \({\lt}2d\) if \(d{\gt}0\). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#atlas:lem-6-1-pow">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.exists_coloring">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="atlas:thm-5-1_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="atlas:thm-5-1" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3255</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">Exact completion</b> (companion Theorem 5.1). For a fixed labelling with loads \(m_{ab}\), every completion by disjoint regular swap orbits (every atlas with this labelling) has at least </p>
+<div class="displaymath" id="a0000003229">
+  \[ N_{\min }=\sum _\sigma r_\sigma \max _{(a,b):\, \sigma (a,b)=\sigma }m_{ab} \]
+</div>
+<p> cells, and some completion has exactly \(N_{\min }\) cells. </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#atlas:thm-5-1">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.exact_completion">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="atlas:thm-5-1-sq_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="atlas:thm-5-1-sq" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3231</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">Exact completion, second identity</b> (companion Theorem 5.1, for equal alphabets). \(\sum _\sigma r_\sigma ^2=\big(L(2L-1)\big)^d\): coordinatewise there are \(L\) singleton signatures of weight one and \(\binom L2\) doubleton signatures of weight four. </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#atlas:thm-5-1-sq">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.sum_orbitSize_sq">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="atlas:thm-5-1-sum_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="atlas:thm-5-1-sum" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3225</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">Exact completion, first identity</b> (companion Theorem 5.1). \(\sum _\sigma r_\sigma =K^2\), where \(K=L^d\). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#atlas:thm-5-1-sum">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.sum_orbitSize">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="atlas:thm-6-2_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="atlas:thm-6-2" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3277</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">Constant-discrepancy atlas</b> (companion Theorem 6.2, with the constants of the proof). For every bipartite multigraph of maximum degree at most \(\Delta \) with \(M\) edges, every partition \(E=\dot\bigcup _{t\in T}E_t\) and every \(Q\) (\(K=2^Q\)), there is a labelling of \(U\sqcup V\) by the \(K\) binary words of length \(Q\) such that for all \(t,a,b\) </p>
+<div class="displaymath" id="a0000003256">
+  \[ \big|m^{(t)}_{ab}-|E_t|/K^2\big|\le 4\Delta (1-1/K^2),\qquad |r_a-M/K|\le 4\Delta (1-1/K),\qquad |c_b-M/K|\le 4\Delta (1-1/K), \]
+</div>
+<p> \(m^{(t)}_{ab}\le \lfloor |E_t|/K^2\rfloor +4\Delta \), and for every signature map on the word set (in particular for every word permutation and every coordinate bundling of the binary word space) separate completion of the strata has </p>
+<div class="displaymath" id="a0000003257">
+  \[ N=\sum _t\sum _{a,b}\max \{ m^{(t)}_{a'b'}:\  \mathrm{sg}(a',b')=\mathrm{sg}(a,b)\}  \le M+4\Delta |T|K^2 \]
+</div>
+<p> cells. </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#atlas:thm-6-2">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.constant_discrepancy_atlas">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="atlas:thm-6-2-single_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="atlas:thm-6-2-single" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3280</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">Constant-discrepancy atlas, unstratified.</b> Let \(W\) be a set of \(K=2^Q\) words. For every bipartite multigraph of maximum degree at most \(\Delta \) with \(M\) edges there is a labelling of \(U\sqcup V\) by \(W\) such that every ordered pair of words has load \(m_{ab}\le \lfloor M/K^2\rfloor +4\Delta \); consequently, for every signature map on \(W\), the completion has \(N\le M+4\Delta K^2\) cells. </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#atlas:thm-6-2-single">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.exists_labelling_load_le">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="atlas:thm-6-2-words_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="atlas:thm-6-2-words" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3279</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">Constant-discrepancy atlas, arbitrary word set.</b> Let \(W\) be a set of \(K=2^Q\) words (for instance \([L]^d\) with \(L\) a power of two, identified with the binary words by an arbitrary bijection). For every bipartite multigraph of maximum degree at most \(\Delta \) and every partition \(E=\dot\bigcup _tE_t\) there is a labelling of \(U\sqcup V\) by \(W\) with \(m^{(t)}_{ab}\le \lfloor |E_t|/K^2\rfloor +4\Delta \) for all \(t,a,b\). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#atlas:thm-6-2-words">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.exists_labelling_typedLoad_le">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-abs-mul-sub-le_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-abs-mul-sub-le" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3189</span></div>
+    <div class="thm_thmcontent"><p>  If \(a\ge 0\), \(0\le x\le 1\) and \(y\in \{ 0,1\} \) then \(|a(y-x)|\le a\). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-abs-mul-sub-le">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.abs_mul_sub_le">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-averaging_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-averaging" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3199</span></div>
+    <div class="thm_thmcontent"><p>  If \(S\neq \emptyset \) and \(\sum _{i\in S}w_i\le |S|\, d\) then \(w_i\le d\) for some \(i\in S\). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-averaging">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.exists_le_of_sum_le_card_mul">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-balanced-typed_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-balanced-typed" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3276</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">Balanced labelling.</b> For every bipartite multigraph of maximum degree at most \(\Delta \), every partition \(E=\dot\bigcup _tE_t\) and every \(Q\) (\(K=2^Q\)) there is a labelling of \(U\sqcup V\) by binary words of length \(Q\) such that for all \(t,a,b\) </p>
+<div class="displaymath" id="a0000003254">
+  \[ \big|m^{(t)}_{ab}-|E_t|/K^2\big|\le 4\Delta (1-1/K^2),\qquad |r_a-M/K|\le 4\Delta (1-1/K),\qquad |c_b-M/K|\le 4\Delta (1-1/K). \]
+</div>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-balanced-typed">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.exists_balanced_labelling_typed">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-block-bits-cols_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-block-bits-cols" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3286</span></div>
+    <div class="thm_thmcontent"><p>   A block has at most as many original endpoint bits on the \(V\) side as column positions. </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-block-bits-cols">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.card_tgt_letter_le_blockCols">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-block-bits-rows_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-block-bits-rows" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3285</span></div>
+    <div class="thm_thmcontent"><p>   A block has at most as many original endpoint bits on the \(U\) side as row positions: the edges whose \(U\)-endpoint has \(s\)-th letter \(g\) are placed in different cells with source letter \(g\) in direction \(s\). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-block-bits-rows">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.card_src_letter_le_blockRows">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-block-cols-eq_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-block-cols-eq" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3242</span></div>
+    <div class="thm_thmcontent"><p>   The column positions of the block of the direction \(s\) and the letter \(g\) are the cells whose target word lies in the set of the words with \(s\)-th letter \(g\). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-block-cols-eq">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.blockCols_eq_cellsInto">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-block-rows-eq_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-block-rows-eq" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3241</span></div>
+    <div class="thm_thmcontent"><p>   The row positions of the block of the direction \(s\) and the letter \(g\) are the cells whose source word lies in the set of the words with \(s\)-th letter \(g\). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-block-rows-eq">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.blockRows_eq_cellsFrom">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-bounded-num-orbits_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-bounded-num-orbits" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3287</span></div>
+    <div class="thm_thmcontent"><p>   A bounded atlas has at most \(\binom {L+1}{2}^d\big(\lfloor M/K^2\rfloor +c\big)\) orbits: there are \((L(L+1)/2)^d\) signatures, each with at most \(\lfloor M/K^2\rfloor +c\) copies. </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-bounded-num-orbits">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.Bounded.numOrbits_le">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-bounded-of-copies-le_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-bounded-of-copies-le" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3261</span></div>
+    <div class="thm_thmcontent"><p>   An atlas with at most \(\lfloor M/K^2\rfloor +c\) copies of every signature has all the quantitative properties used by Part I with the constant \(c\): \(N\le M+cK^2\) and every block has at most \((M+cK^2)/L\) row positions and column positions. </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-bounded-of-copies-le">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.Bounded.of_copies_le">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-card-binary-word_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-card-binary-word" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3274</span></div>
+    <div class="thm_thmcontent"><p>  There are \(2^Q\) binary words of length \(Q\). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-card-binary-word">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.card_binary_word">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-card-filter-cell_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-card-filter-cell" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3235</span></div>
+    <div class="thm_thmcontent"><p>   The number of cells whose pair of words \((a,b)\) satisfies a property \(P\) is \(\sum _{(a,b):\, P(a,b)}c_{\sigma (a,b)}\). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-card-filter-cell">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.card_filter_cell">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-card-filter-cell-eq_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-card-filter-cell-eq" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3234</span></div>
+    <div class="thm_thmcontent"><p>   Counting the cells with a property of their pair of words can be done in the dependent sum of the definition of the cells. </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-card-filter-cell-eq">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.card_filter_cell_eq">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-card-le-num-cells_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-card-le-num-cells" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3284</span></div>
+    <div class="thm_thmcontent"><p>   \(M\le N\): there are at least as many cells as edges. </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-card-le-num-cells">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.card_le_numCells">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-card-orbit-cells_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-card-orbit-cells" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3248</span></div>
+    <div class="thm_thmcontent"><p>   Every orbit \(\omega \) of signature \(\sigma \) has exactly \(q_\omega =2^{|D_\sigma |}\) cells. </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-card-orbit-cells">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.card_orbit_cells">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-card-orbit-cells-eq_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-card-orbit-cells-eq" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3247</span></div>
+    <div class="thm_thmcontent"><p>   The cells of an orbit of signature \(\sigma \) are in bijection with the ordered pairs of words of signature \(\sigma \). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-card-orbit-cells-eq">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.card_orbit_cells_eq">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-card-sig_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-card-sig" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3232</span></div>
+    <div class="thm_thmcontent"><p>   There are \(\big(L(L+1)/2\big)^d=\binom {L+1}{2}^d\) signatures. </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-card-sig">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.card_sig">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-card-sig-fiber_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-card-sig-fiber" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3222</span></div>
+    <div class="thm_thmcontent"><p>   There are exactly \(r_\sigma =2^{|D_\sigma |}\) ordered pairs of words of signature \(\sigma \): one for each orientation of the unordered pairs of the active directions. </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-card-sig-fiber">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.card_sig_fiber">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-card-sigma-filter_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-card-sigma-filter" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3233</span></div>
+    <div class="thm_thmcontent"><p>  In a disjoint union of sets of sizes \(n_i\) (\(i\in \iota \)), the number of elements whose index satisfies \(p\) is \(\sum _{i:\, p(i)}n_i\). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-card-sigma-filter">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.card_sigma_filter_fst">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-card-sym2-diag_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-card-sym2-diag" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3227</span></div>
+    <div class="thm_thmcontent"><p>  There are \(L\) unordered pairs consisting of twice the same letter. </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-card-sym2-diag">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.card_sym2_diag">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-card-sym2-fiber_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-card-sym2-fiber" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3219</span></div>
+    <div class="thm_thmcontent"><p>  An unordered pair \(z\) of letters has one orientation if its two letters are equal and two otherwise: \(\# \{ (u,v):\  \{ u,v\} =z\} \in \{ 1,2\} \). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-card-sym2-fiber">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.card_sym2_fiber">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-card-sym2-not-diag_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-card-sym2-not-diag" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3228</span></div>
+    <div class="thm_thmcontent"><p>  There are \(\binom L2\) unordered pairs of two different letters. </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-card-sym2-not-diag">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.card_sym2_not_diag">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-card-word_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-card-word" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3215</span></div>
+    <div class="thm_thmcontent"><p>   There are \(K=L^d\) words. </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-card-word">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.card_word">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-card-word-fiber_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-card-word-fiber" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3218</span></div>
+    <div class="thm_thmcontent"><p>   The fiber of the words with prescribed letters at the coordinates of a set \(J\) has \(K/L^{|J|}\) elements: \(L^{|J|}\cdot \# \{ a\in [L]^d:\  a_s=w_s\  (s\in J)\} =L^d\). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-card-word-fiber">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.card_word_fiber">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-cells-from-eq_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-cells-from-eq" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3239</span></div>
+    <div class="thm_thmcontent"><p>   The number of cells with source word in \(F\) is \(\sum _{a\in F}\sum _bc_{\sigma (a,b)}\). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-cells-from-eq">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.cellsFrom_eq">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-cells-from-le_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-cells-from-le" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3256</span></div>
+    <div class="thm_thmcontent"><p>   If every signature has at most \(B\) copies, a set \(F\) of words has at most \(|F|\, K\, B\) cells on the source side. </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-cells-from-le">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.cellsFrom_le">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-cells-into-eq_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-cells-into-eq" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3240</span></div>
+    <div class="thm_thmcontent"><p>   The number of cells with target word in \(F\) is \(\sum _{b\in F}\sum _ac_{\sigma (a,b)}\). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-cells-into-eq">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.cellsInto_eq">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-cells-into-le_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-cells-into-le" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3257</span></div>
+    <div class="thm_thmcontent"><p>   If every signature has at most \(B\) copies, a set \(F\) of words has at most \(|F|\, K\, B\) cells on the target side. </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-cells-into-le">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.cellsInto_le">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-coloring-lt_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-coloring-lt" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3210</span></div>
+    <div class="thm_thmcontent"><p>  In the situation of the weighted rounding lemma with \(d{\gt}0\), the \(2^Q\) colours can be chosen with all errors \({\lt}2d\) (the form stated in the companion). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-coloring-lt">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.exists_coloring_lt">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-colour-false_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-colour-false" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3204</span></div>
+    <div class="thm_thmcontent"><p>  For \(y\in \{ 0,1\} ^C\) and \(a\in \mathbb Q^C\): \(\sum _{j:\, y_j\neq 1}a_j-\tfrac 12\sum _ja_j=-\sum _ja_j(y_j-\tfrac 12)\). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-colour-false">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.sum_filter_false_sub_half">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-colour-true_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-colour-true" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3203</span></div>
+    <div class="thm_thmcontent"><p>  For \(y\in \{ 0,1\} ^C\) and \(a\in \mathbb Q^C\): \(\sum _{j:\, y_j=1}a_j-\tfrac 12\sum _ja_j=\sum _ja_j(y_j-\tfrac 12)\). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-colour-true">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.sum_filter_true_sub_half">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-count-coloring_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-count-coloring" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3270</span></div>
+    <div class="thm_thmcontent"><p>  <b class="bfseries">One side of the design.</b> Let \(f:\mathit{Ev}\to C\) map every edge to an endpoint, with at most \(\Delta \) edges at every vertex of \(C\), and let \(\mathrm{cls}:\mathit{Ev}\to R\) classify the edges. For every \(Q\) there is a colouring \(\chi :C\to \{ 0,1\} ^Q\) such that for every class \(r\) and every colour \(k\) </p>
+<div class="displaymath" id="a0000003247">
+  \[ \Big|\# \{ e:\  \mathrm{cls}(e)=r,\  \chi (f(e))=k\} -\frac{\# \{ e:\  \mathrm{cls}(e)=r\} }{2^Q} \Big|\le 2\Delta \Big(2-\frac2{2^Q}\Big),\qquad \Big|\# \{ e:\  \chi (f(e))=k\} -\frac{|\mathit{Ev}|}{2^Q}\Big|\le 2\Delta \Big(2-\frac2{2^Q}\Big). \]
+</div>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-count-coloring">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.exists_count_coloring">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-count-matrix-class_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-count-matrix-class" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3266</span></div>
+    <div class="thm_thmcontent"><p>   The load of a colour \(k\) in the row of a class \(r\) of the count matrix is the number of edges of class \(r\) whose endpoint has colour \(k\). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-count-matrix-class">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.countMatrix_some_filter_sum">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-count-matrix-col-sum_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-count-matrix-col-sum" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3265</span></div>
+    <div class="thm_thmcontent"><p>   The column of a vertex \(c\) in the count matrix has sum \(2\deg (c)\): the total row counts every edge at \(c\) once, and so do the class rows together. </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-count-matrix-col-sum">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.countMatrix_col_sum">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-count-matrix-nonneg_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-count-matrix-nonneg" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3264</span></div>
+    <div class="thm_thmcontent"><p>   The entries of the count matrix are nonnegative. </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-count-matrix-nonneg">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.countMatrix_nonneg">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-count-matrix-row_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-count-matrix-row" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3267</span></div>
+    <div class="thm_thmcontent"><p>   The sum of the row of a class \(r\) of the count matrix is the number of edges of class \(r\). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-count-matrix-row">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.countMatrix_some_sum">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-count-matrix-total-class_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-count-matrix-total-class" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3268</span></div>
+    <div class="thm_thmcontent"><p>   The load of a colour \(k\) in the total row of the count matrix is the number of edges whose endpoint has colour \(k\). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-count-matrix-total-class">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.countMatrix_none_filter_sum">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-count-matrix-total-row_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-count-matrix-total-row" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3269</span></div>
+    <div class="thm_thmcontent"><p>   The sum of the total row of the count matrix is the number of edges. </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-count-matrix-total-row">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.countMatrix_none_sum">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-dropped-row_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-dropped-row" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3195</span></div>
+    <div class="thm_thmcontent"><p>   Let \(a\ge 0\) be a row, \(x\in [0,1]^C\), and let \(y\in \{ 0,1\} ^C\) agree with \(x\) outside the set \(F\) of the fractional coordinates of \(x\). Then \(\big|\sum _j a_j(y_j-x_j)\big|\le \sum _{j\in F}a_j\). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-dropped-row">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.abs_sum_mul_sub_le">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-exists-minimal_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-exists-minimal" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3254</span></div>
+    <div class="thm_thmcontent"><p>   Every labelling has a minimal atlas: the number of copies of every signature is the signature maximum of the loads, and the edges from word \(a\) to word \(b\) are placed in the copies \(0,\dots ,m_{ab}-1\). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-exists-minimal">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.exists_minimal_atlas">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-exists-minimal-bounded_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-exists-minimal-bounded" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3288</span></div>
+    <div class="thm_thmcontent"><p>   For every bipartite multigraph of maximum degree at most \(\Delta \) with \(M\) edges, every \(d\) and every \(L=2^\ell \) (\(K=L^d\)), there is a minimal atlas with words in \([L]^d\) in which every ordered pair of words has load \(m_{ab}\le \lfloor M/K^2\rfloor +4\Delta \), and which is bounded with the constant \(c=4\Delta \). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-exists-minimal-bounded">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.exists_minimal_bounded_atlas">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-exists-move_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-exists-move" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3194</span></div>
+    <div class="thm_thmcontent"><p>   Let \(x\in [0,1]^C\) and let \(v\neq 0\) be supported on the fractional coordinates of \(x\). Then there is \(t\in \mathbb Q\) such that \(x+tv\in [0,1]^C\) and some fractional coordinate \(j\) of \(x\) has \(x_j+tv_j\in \{ 0,1\} \). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-exists-move">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.exists_move">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-exists-slots_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-exists-slots" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3253</span></div>
+    <div class="thm_thmcontent"><p>  For every map \(\mathrm{lab}:X\to Y\) on a finite set there is a numbering \(\mathrm{slot}:X\to \mathbb N\) which is injective on every fiber of \(\mathrm{lab}\) and satisfies \(\mathrm{slot}(e){\lt}\# \mathrm{lab}^{-1}(\mathrm{lab}(e))\) (the rank of \(e\) in its fiber, for an arbitrary enumeration of \(X\)). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-exists-slots">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.exists_slots">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-fiber-pi_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-fiber-pi" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3216</span></div>
+    <div class="thm_thmcontent"><p>   The set of the words with prescribed letters \(w_s\) at the coordinates \(s\in J\) is the product of the sets \(\{ w_s\} \) (\(s\in J\)) and \([L]\) (\(s\notin J\)). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-fiber-pi">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.filter_forall_mem_eq_piFinset">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-fiber-prod_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-fiber-prod" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3217</span></div>
+    <div class="thm_thmcontent"><p>  For a set \(J\) of coordinates of \([d]\): \(L^{|J|}\cdot \prod _{s\in [d]}(1\text{ if }s\in J,\  L\text{ otherwise})=L^d\). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-fiber-prod">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.pow_card_mul_prod_ite">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-frac-ssubset_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-frac-ssubset" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3193</span></div>
+    <div class="thm_thmcontent"><p>   If \(y\) agrees with \(x\) outside the fractional coordinates of \(x\) and some fractional coordinate \(j_0\) of \(x\) has \(y_{j_0}\in \{ 0,1\} \), then the set of the fractional coordinates of \(y\) is a proper subset of that of \(x\). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-frac-ssubset">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.fracSet_ssubset">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-halving-step_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-halving-step" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3190</span></div>
+    <div class="thm_thmcontent"><p>  If \(|x-y/2|\le d\) and \(|y-T/2^Q|\le d(2-2/2^Q)\) then \(|x-T/2^{Q+1}|\le d(2-2/2^{Q+1})\). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-halving-step">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.abs_sub_le_halving_step">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-integral-point_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-integral-point" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3202</span></div>
+    <div class="thm_thmcontent"><p>  Let \(A\in \mathbb Q_{\ge 0}^{R\times C}\) have all column sums at most \(d\ge 0\). There is \(y\in \{ 0,1\} ^C\) with \(\big|\sum _jA_{ij}(y_j-\tfrac 12)\big|\le d\) for every row \(i\). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-integral-point">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.exists_integral_point">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-kernel-types_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-kernel-types" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3196</span></div>
+    <div class="thm_thmcontent"><p>  A rational matrix with fewer rows than columns has a nonzero kernel vector: if \(|m|{\lt}|n|\) and \(B\in \mathbb Q^{m\times n}\), there is \(w\in \mathbb Q^n\), \(w\neq 0\), with \(\sum _jB_{ij}w_j=0\) for every \(i\). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-kernel-types">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.exists_ne_zero_sum_mul_eq_zero">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-kernel-vector_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-kernel-vector" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3197</span></div>
+    <div class="thm_thmcontent"><p>  If a set \(S\) of rows has fewer elements than a set \(F\) of columns, there is a vector \(v\in \mathbb Q^C\), \(v\neq 0\), supported on \(F\), with \(\sum _jA_{ij}v_j=0\) for every \(i\in S\). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-kernel-vector">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.exists_kernel_vector">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-le-sig-max_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-le-sig-max" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3211</span></div>
+    <div class="thm_thmcontent"><p>   Every multiplicity is at most the signature maximum of its signature: \(m_{ab}\le \widehat m_{\mathrm{sg}(a,b)}\). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-le-sig-max">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.le_sigMax">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-light-row_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-light-row" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3200</span></div>
+    <div class="thm_thmcontent"><p>  Let \(A\ge 0\) have all column sums at most \(d\). If a nonempty set \(S\) of rows has at least as many elements as a nonempty set \(F\) of columns, some row \(i\in S\) has weight \(\sum _{j\in F}A_{ij}\le d\) on \(F\). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-light-row">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.exists_light_row">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-load-le-copies_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-load-le-copies" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3249</span></div>
+    <div class="thm_thmcontent"><p>   In every atlas, \(m_{ab}\le c_{\sigma (a,b)}\): the \(m_{ab}\) edges from word \(a\) to word \(b\) lie in different copies of the orbit of \(\sigma (a,b)\). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-load-le-copies">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.load_le_copies">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-load-nat-div_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-load-nat-div" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3273</span></div>
+    <div class="thm_thmcontent"><p>  For natural numbers with \(K{\gt}0\): if \(mK^2\le M+cK^2\) then \(m\le \lfloor M/K^2\rfloor +c\). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-load-nat-div">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.nat_le_div_add">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-load-nat-mul_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-load-nat-mul" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3272</span></div>
+    <div class="thm_thmcontent"><p>  For natural numbers \(m,M,\Delta \) and \(K{\gt}0\): if \(|m-M/K^2|\le 4\Delta (1-1/K^2)\) then \(mK^2\le M+4\Delta K^2\). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-load-nat-mul">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.nat_mul_le_of_abs_sub_le">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-mem-frac-set_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-mem-frac-set" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3191</span></div>
+    <div class="thm_thmcontent"><p>   \(j\) is a fractional coordinate of \(x\) iff \(0{\lt}x_j{\lt}1\). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-mem-frac-set">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.mem_fracSet">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-not-frac_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-not-frac" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3192</span></div>
+    <div class="thm_thmcontent"><p>   A coordinate of a point of \([0,1]^C\) which is not fractional is \(0\) or \(1\). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-not-frac">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.eq_zero_or_one_of_not_mem_fracSet">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-num-cells-eq_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-num-cells-eq" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3236</span></div>
+    <div class="thm_thmcontent"><p>   \(N=\sum _{a,b}c_{\sigma (a,b)}\): every ordered pair of words has as many cells as its signature has copies. </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-num-cells-eq">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.numCells_eq">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-num-cells-eq-sum-sig_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-num-cells-eq-sum-sig" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3243</span></div>
+    <div class="thm_thmcontent"><p>   \(N=\sum _\sigma r_\sigma c_\sigma \): the copies of the orbit of \(\sigma \) have \(r_\sigma =2^{|D_\sigma |}\) cells each. </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-num-cells-eq-sum-sig">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.numCells_eq_sum_sig">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-num-cells-le_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-num-cells-le" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3258</span></div>
+    <div class="thm_thmcontent"><p>   If every signature has at most \(B\) copies then \(N\le K^2B\). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-num-cells-le">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.numCells_le">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-num-orbits-eq_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-num-orbits-eq" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3244</span></div>
+    <div class="thm_thmcontent"><p>   The number of orbits is \(\sum _\sigma c_\sigma \). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-num-orbits-eq">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.numOrbits_eq">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-num-orbits-le_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-num-orbits-le" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3245</span></div>
+    <div class="thm_thmcontent"><p>   If every signature has at most \(B\) copies, there are at most \(\binom {L+1}{2}^dB\) orbits. </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-num-orbits-le">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.numOrbits_le">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-one-colour_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-one-colour" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3208</span></div>
+    <div class="thm_thmcontent"><p>  With \(Q=0\) there is one colour: the load of the colour is the row sum. </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-one-colour">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.sum_filter_fin_zero">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-orbit-complete_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-orbit-complete" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3246</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">Orbits are complete.</b> For every orbit \(\omega =(\sigma ,i)\) of an atlas and every ordered pair of words \((a,b)\) of signature \(\sigma \) there is exactly one cell of \(\omega \) with source word \(a\) and target word \(b\). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-orbit-complete">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.orbit_complete">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-orbit-size-sq_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-orbit-size-sq" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3226</span></div>
+    <div class="thm_thmcontent"><p>   \(r_\sigma ^2=\prod _{i\in [d]}(1\text{ if }\sigma _i\text{ is a singleton},\  4 \text{ otherwise})\). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-orbit-size-sq">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.orbitSize_sq">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-place-injective_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-place-injective" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3281</span></div>
+    <div class="thm_thmcontent"><p>   Different edges are placed in different cells. </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-place-injective">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.place_injective">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-place-src_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-place-src" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3282</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">Vertex predicates are confined to one block</b> (\(U\) side). For every vertex \(u\in U\) and every direction \(s\), the row positions of all the edges at \(u\) lie in the block of the direction \(s\) and the letter \(\ell _U(u)_s\). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-place-src">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.place_src_of_src_eq">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-place-tgt_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-place-tgt" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3283</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">Vertex predicates are confined to one block</b> (\(V\) side). For every vertex \(v\in V\) and every direction \(s\), the column positions of all the edges at \(v\) lie in the block of the direction \(s\) and the letter \(\ell _V(v)_s\). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-place-tgt">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.place_tgt_of_tgt_eq">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-prod-ite-diag_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-prod-ite-diag" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3221</span></div>
+    <div class="thm_thmcontent"><p>   \(\prod _{i\in [d]}(1\text{ if }\sigma _i\text{ is a singleton},\  2 \text{ otherwise})=2^{|D_\sigma |}=r_\sigma \). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-prod-ite-diag">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.prod_ite_isDiag">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-rank-lt-card_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-rank-lt-card" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3252</span></div>
+    <div class="thm_thmcontent"><p>  The rank of an element \(e\) with \(P(e)\) among the elements with \(P\) is less than the number of these elements. </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-rank-lt-card">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.card_filter_lt_card">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-rank-strict-mono_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-rank-strict-mono" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3251</span></div>
+    <div class="thm_thmcontent"><p>  Ranks are strictly increasing: if \(P(e)\) and \(\mathrm{idx}(e){\lt} \mathrm{idx}(e')\) then fewer elements \(x\) with \(P(x)\) have index below \(\mathrm{idx}(e)\) than below \(\mathrm{idx}(e')\). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-rank-strict-mono">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.card_filter_lt_of_lt">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-refined-class_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-refined-class" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3207</span></div>
+    <div class="thm_thmcontent"><p>  For \(\psi :C\to \{ 0,1\} \), \(\chi :C\to \{ 0,1\} ^Q\) and \(k\in \{ 0,1\} ^{Q+1}\), the columns \(j\) with \((\psi (j),\chi (j))=k\) are those with \(\psi (j)=k_0\) and \(\chi (j)=(k_1,\dots ,k_Q)\): </p>
+<div class="displaymath" id="a0000003179">
+  \[ \sum _{j:\, (\psi (j),\chi (j))=k}a_j =\sum _{j:\, \psi (j)=k_0}[\chi (j)=\mathrm{tail}\, k]\, a_j . \]
+</div>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-refined-class">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.sum_filter_cons">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-refined-colsum_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-refined-colsum" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3206</span></div>
+    <div class="thm_thmcontent"><p>  For a colouring \(\chi :C\to X\) the matrix with rows \(R\times X\) and entries \([\chi (j)=k]\, A_{ij}\) has the same column sums as \(A\). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-refined-colsum">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.sum_prod_indicator">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-rounding-aux_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-rounding-aux" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3201</span></div>
+    <div class="thm_thmcontent"><p>   Let \(A\in \mathbb Q_{\ge 0}^{R\times C}\) have all column sums at most \(d\ge 0\). For every \(x\in [0,1]^C\) and every set \(S\) of rows there is \(y\in \{ 0,1\} ^C\) which agrees with \(x\) outside the fractional coordinates of \(x\) and satisfies \(\big|\sum _jA_{ij}(y_j-x_j)\big|\le d\) for every \(i\in S\). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-rounding-aux">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.rounding_aux">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-sig-fiber-prod_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-sig-fiber-prod" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3220</span></div>
+    <div class="thm_thmcontent"><p>   The ordered pairs of words of signature \(\sigma \) are chosen coordinate by coordinate: \(\# \{ (a,b):\  \sigma (a,b)=\sigma \} =\prod _{i\in [d]}\# \{ (u,v):\  \{ u,v\} =\sigma _i\} \). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-sig-fiber-prod">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.card_sig_fiber_eq_prod">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-sig-max-le_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-sig-max-le" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3212</span></div>
+    <div class="thm_thmcontent"><p>   If \(m_{ab}\le B\) for all \(a,b\) then every signature maximum is at most \(B\). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-sig-max-le">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.sigMax_le">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-sig-max-le-copies_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-sig-max-le-copies" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3250</span></div>
+    <div class="thm_thmcontent"><p>   In every atlas the signature maximum of the loads is at most the number of copies: \(\max \{ m_{ab}:\  \sigma (a,b)=\sigma \} \le c_\sigma \). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-sig-max-le-copies">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.sigMax_le_copies">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-sq-mul-div_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-sq-mul-div" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3214</span></div>
+    <div class="thm_thmcontent"><p>  For natural numbers, \(K^2(\lfloor M/K^2\rfloor +c)\le M+cK^2\). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-sq-mul-div">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.sq_mul_div_add_le">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-sum-card-fiber_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-sum-card-fiber" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3262</span></div>
+    <div class="thm_thmcontent"><p>  For a map \(f:\mathit{Ev}\to X\), a set \(S\subseteq X\) and a property \(p\): \(\sum _{x\in S}\# \{ e:\  f(e)=x,\  p(e)\} =\# \{ e:\  f(e)\in S,\  p(e)\} \). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-sum-card-fiber">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.sum_card_fiber">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-sum-card-sig-fiber_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-sum-card-sig-fiber" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3223</span></div>
+    <div class="thm_thmcontent"><p>   Every ordered pair of words has exactly one signature: \(\sum _\sigma \# \{ (a,b):\  \sigma (a,b)=\sigma \} =K^2\). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-sum-card-sig-fiber">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.sum_card_sig_fiber">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-sum-card-type_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-sum-card-type" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3263</span></div>
+    <div class="thm_thmcontent"><p>  The strata partition the edges: \(\sum _t|E_t|=M\). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-sum-card-type">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.sum_card_type">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-sum-comp-sig_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-sum-comp-sig" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3224</span></div>
+    <div class="thm_thmcontent"><p>   For every function \(c\) of signatures, \(\sum _{a,b}c_{\sigma (a,b)}=\sum _\sigma \# \{ (a,b):\  \sigma (a,b)=\sigma \} \cdot c_\sigma \). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-sum-comp-sig">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.sum_comp_sig">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-sum-ite-mem-left_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-sum-ite-mem-left" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3237</span></div>
+    <div class="thm_thmcontent"><p>  \(\sum _a\sum _b[a\in F]\, f(a,b)=\sum _{a\in F}\sum _bf(a,b)\). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-sum-ite-mem-left">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.sum_sum_ite_mem_left">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-sum-ite-mem-right_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-sum-ite-mem-right" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3238</span></div>
+    <div class="thm_thmcontent"><p>  \(\sum _a\sum _b[b\in F]\, f(a,b)=\sum _{b\in F}\sum _af(a,b)\). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-sum-ite-mem-right">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.sum_sum_ite_mem_right">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-sum-sig-max-le_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-sum-sig-max-le" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3213</span></div>
+    <div class="thm_thmcontent"><p>   If \(m_{ab}\le B\) for all pairs of words of a set \(W\) of \(K\) words, the total padded multiplicity is \(\sum _{a,b}\widehat m_{\mathrm{sg}(a,b)}\le K^2B\), for every signature map \(\mathrm{sg}\). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-sum-sig-max-le">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.sum_sigMax_le">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-sum-sym2-weight_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-sum-sym2-weight" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3230</span></div>
+    <div class="thm_thmcontent"><p>  With weight \(1\) for the \(L\) singleton pairs and weight \(4\) for the \(\binom L2\) doubleton pairs, the total weight of the unordered pairs of letters is \(L(2L-1)\). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-sum-sym2-weight">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.sum_sym2_weight">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-triangle-arith_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-triangle-arith" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3229</span></div>
+    <div class="thm_thmcontent"><p>  \(L+4\binom L2=L(2L-1)\) for every natural number \(L\). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-triangle-arith">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.add_four_mul_choose_two">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-two-rounds_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-two-rounds" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3271</span></div>
+    <div class="thm_thmcontent"><p>  If \(K{\gt}0\), \(|m-r/K|\le \delta \) and \(|r-e/K|\le \delta \) with \(\delta =2D(2-2/K)\), then \(|m-e/K^2|\le \delta (1+1/K)=4D(1-1/K^2)\). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-two-rounds">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.abs_sub_le_two_rounds">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-typed-load-unit_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-typed-load-unit" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3278</span></div>
+    <div class="thm_thmcontent"><p>   With one stratum the stratum load is the load. </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-typed-load-unit">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.typedLoad_unit">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-typed-padding_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-typed-padding" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3275</span></div>
+    <div class="thm_thmcontent"><p>   Let \(W\) be a set of \(K\) words and let the multiplicities of the strata satisfy \(m^{(t)}_{ab}\le \lfloor n_t/K^2\rfloor +c\). Then for every signature map, separate completion of the \(T\) strata has \(\sum _t\sum _{a,b}\widehat m^{(t)}_{\mathrm{sg}(a,b)}\le \sum _tn_t+cTK^2\) cells. </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-typed-padding">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.typed_padding_le">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-wall-time-hit_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-wall-time-hit" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3187</span></div>
+    <div class="thm_thmcontent"><p>   If \(v\neq 0\) and \(t\) is the wall time of \((x,v)\) then \(x+tv\in \{ 0,1\} \). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-wall-time-hit">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.wallTime_hit">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-wall-time-pos_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-wall-time-pos" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3186</span></div>
+    <div class="thm_thmcontent"><p>   If \(0{\lt}x{\lt}1\) and \(v\neq 0\) then the wall time of \((x,v)\) is positive. </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-wall-time-pos">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.wallTime_pos">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-wall-time-safe_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-wall-time-safe" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3188</span></div>
+    <div class="thm_thmcontent"><p>   If \(0\le x\le 1\), \(v\neq 0\) and \(0\le t\le \) the wall time of \((x,v)\), then \(0\le x+tv\le 1\). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-wall-time-safe">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.mem_unit_of_le_wallTime">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="aux:atlas-weight-count_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="aux:atlas-weight-count" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3198</span></div>
+    <div class="thm_thmcontent"><p>  If \(A\ge 0\) has all column sums at most \(d\), then for every set \(S\) of rows and every set \(F\) of columns \(\sum _{i\in S}\sum _{j\in F}A_{ij}\le |F|\, d\). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#aux:atlas-weight-count">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.sum_sum_le_card_mul">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:atlas_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:atlas" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">3170</span></div>
+    <div class="thm_thmcontent"><p>   An <em>atlas</em> of a bipartite multigraph \(G=(U,V,E)\) with words in \([L]^d\) consists of </p>
+<ul class="itemize">
+  <li><p>a labelling of the vertices by words, \(\ell _U:U\to [L]^d\) and \(\ell _V:V\to [L]^d\); </p>
+</li>
+  <li><p>for every signature \(\sigma \), a number \(c_\sigma \) of <em>copies</em> of the orbit of \(\sigma \); </p>
+</li>
+  <li><p>for every edge \(e\), a <em>copy index</em> \(\mathrm{slot}(e){\lt}c_{\sigma (\ell _U(\mathrm{src}\, e),\ell _V(\mathrm{tgt}\, e))}\), </p>
+</li>
+</ul>
+<p> such that two different edges with the same pair of words have different copy indices. This is a <em>completion by disjoint regular swap orbits</em>: the edge \(e\) is placed in the cell with source word \(\ell _U(\mathrm{src}\, e)\) and target word \(\ell _V(\mathrm{tgt}\, e)\) of the copy number \(\mathrm{slot}(e)\) of the orbit of its signature, at most one edge per cell. </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#def:atlas">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:atlas-active_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:atlas-active" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">3166</span></div>
+    <div class="thm_thmcontent"><p>   The <em>active set</em> \(D_\sigma \) of a signature \(\sigma \) is the set of the directions \(s\) in which \(\sigma _s\) consists of two different letters. </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#def:atlas-active">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Sig.active">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:atlas-active-pair_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:atlas-active-pair" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">3167</span></div>
+    <div class="thm_thmcontent"><p>   The active set of an ordered pair of words: \(D(a,b):=\{ s:\  a_s\neq b_s\} \); it is the active set of \(\sigma (a,b)\). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#def:atlas-active-pair">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.activeSet">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:atlas-atlas-load_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:atlas-atlas-load" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">3183</span></div>
+    <div class="thm_thmcontent"><p>   The load \(m_{ab}\) of an ordered pair of words in the labelling of an atlas. </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#def:atlas-atlas-load">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.load">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:atlas-bigraph_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:atlas-bigraph" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">3152</span></div>
+    <div class="thm_thmcontent"><p>  A finite <em>bipartite multigraph</em> \(G=(U,V,E)\) is given by two maps \(\mathrm{src}:E\to U\) and \(\mathrm{tgt}:E\to V\), the \(U\)-endpoint and the \(V\)-endpoint of every edge (wire). The number of edges is \(M:=|E|\); parallel edges are allowed. </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#def:atlas-bigraph">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Bigraph">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:atlas-block-cols_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:atlas-block-cols" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">3182</span></div>
+    <div class="thm_thmcontent"><p>   The number of <em>column positions</em> of the physical block of a direction \(s\) and a letter \(g\): the number of cells whose target word has \(s\)-th letter \(g\). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#def:atlas-block-cols">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.blockCols">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:atlas-block-rows_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:atlas-block-rows" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">3181</span></div>
+    <div class="thm_thmcontent"><p>   The number of <em>row positions</em> of the physical block of a direction \(s\) and a letter \(g\): the number of cells whose source word has \(s\)-th letter \(g\). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#def:atlas-block-rows">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.blockRows">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:atlas-bounded_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:atlas-bounded" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">3185</span></div>
+    <div class="thm_thmcontent"><p>   The quantitative properties of an atlas used by Part I, with one constant \(c\); here \(M=|E|\) and \(K=L^d\): </p>
+<ul class="itemize">
+  <li><p>every signature has at most \(\lfloor M/K^2\rfloor +c\) copies; </p>
+</li>
+  <li><p>the number of cells is \(N\le M+cK^2\); </p>
+</li>
+  <li><p>every physical block (a direction \(s\) and a letter \(g\)) has at most \((M+cK^2)/L\) row positions and at most \((M+cK^2)/L\) column positions. </p>
+</li>
+</ul>
+<p> The first property implies the other two (theorem ‘Atlas.Bounded.of_copies_le‘); they are separate fields so that an atlas with a weaker balance can be used. </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#def:atlas-bounded">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.Bounded">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:atlas-cell_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:atlas-cell" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">3171</span></div>
+    <div class="thm_thmcontent"><p>   A <em>cell</em> of an atlas is a triple \((a,b,i)\) of a <em>source word</em> \(a\), a <em>target word</em> \(b\) and a copy index \(i{\lt}c_{\sigma (a,b)}\). The cells in which no edge is placed are the <em>padded</em> cells. </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#def:atlas-cell">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.Cell">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:atlas-cell-equiv_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:atlas-cell-equiv" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">3173</span></div>
+    <div class="thm_thmcontent"><p>   The cells of an atlas are in bijection with the pairs of an ordered pair of words \((a,b)\) and an index \(i{\lt}c_{\sigma (a,b)}\) (a dependent sum of finite types). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#def:atlas-cell-equiv">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.cellEquiv">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:atlas-cell-orbit_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:atlas-cell-orbit" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">3175</span></div>
+    <div class="thm_thmcontent"><p>   The orbit of a cell \((a,b,i)\) is \((\sigma (a,b),i)\). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#def:atlas-cell-orbit">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.Cell.orbit">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:atlas-cells-from_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:atlas-cells-from" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">3179</span></div>
+    <div class="thm_thmcontent"><p>   For a set \(F\) of words, the number of cells whose source word lies in \(F\) (the padded number of cells of \(F\) on the source side). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#def:atlas-cells-from">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.cellsFrom">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:atlas-cells-into_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:atlas-cells-into" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">3180</span></div>
+    <div class="thm_thmcontent"><p>   For a set \(F\) of words, the number of cells whose target word lies in \(F\) (the padded number of cells of \(F\) on the target side). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#def:atlas-cells-into">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.cellsInto">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:atlas-col-mass_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:atlas-col-mass" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">3159</span></div>
+    <div class="thm_thmcontent"><p>   The endpoint mass of a word \(b\) on the \(V\) side: \(c_b:=\# \{ e:\  \ell _V(\mathrm{tgt}\, e)=b\} =\sum _a m_{ab}\). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#def:atlas-col-mass">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.colMass">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:atlas-count-matrix_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:atlas-count-matrix" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">3162</span></div>
+    <div class="thm_thmcontent"><p>  The matrix to which the rounding lemma is applied on one side of the graph. For a set \(\mathit{Ev}\) of edges with an endpoint map \(f:\mathit{Ev}\to C\) and a classification \(\mathrm{cls}:\mathit{Ev}\to R\), it has one column for every vertex \(c\in C\), one row for every class \(r\in R\) and one more row (the total row): </p>
+<div class="displaymath" id="a0000003154">
+  \[ A_{r,c}:=\# \{ e:\  f(e)=c,\  \mathrm{cls}(e)=r\} ,\qquad A_{\mathrm{tot},c}:=\# \{ e:\  f(e)=c\} . \]
+</div>
+<p> In Lean the rows are indexed by ‘Option R‘ and ‘none‘ is the total row. </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#def:atlas-count-matrix">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.countMatrix">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:atlas-deg-u_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:atlas-deg-u" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">3153</span></div>
+    <div class="thm_thmcontent"><p>   The degree of \(u\in U\): the number of edges \(e\) with \(\mathrm{src}(e)=u\). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#def:atlas-deg-u">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Bigraph.degU">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:atlas-deg-v_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:atlas-deg-v" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">3154</span></div>
+    <div class="thm_thmcontent"><p>   The degree of \(v\in V\): the number of edges \(e\) with \(\mathrm{tgt}(e)=v\). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#def:atlas-deg-v">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Bigraph.degV">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:atlas-frac-set_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:atlas-frac-set" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">3160</span></div>
+    <div class="thm_thmcontent"><p>  For a vector \(x\in \mathbb Q^C\), the set of its <em>fractional</em> coordinates: \(\{ j\in C:\  0{\lt}x_j{\lt}1\} \). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#def:atlas-frac-set">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.fracSet">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:atlas-load_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:atlas-load" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">3156</span></div>
+    <div class="thm_thmcontent"><p>   For a labelling \(\ell _U:U\to W\), \(\ell _V:V\to W\) of the vertices by words, the <em>load</em> of an ordered pair of words \((a,b)\) is </p>
+<div class="displaymath" id="a0000003152">
+  \[ m_{ab}:=\# \{ e\in E:\  \ell _U(\mathrm{src}\, e)=a,\  \ell _V(\mathrm{tgt}\, e)=b\} , \]
+</div>
+<p> the number of edges from word \(a\) to word \(b\). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#def:atlas-load">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.pairLoad">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:atlas-maxdeg_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:atlas-maxdeg" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">3155</span></div>
+    <div class="thm_thmcontent"><p>   \(G\) has <em>maximum degree at most</em> \(\Delta \) if every vertex of \(U\) and every vertex of \(V\) has degree at most \(\Delta \). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#def:atlas-maxdeg">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Bigraph.MaxDegLE">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:atlas-minimal_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:atlas-minimal" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">3184</span></div>
+    <div class="thm_thmcontent"><p>   An atlas is <em>minimal</em> if the number of copies of every signature is the signature maximum of the loads, \(c_\sigma =\max \{ m_{ab}:\  \sigma (a,b)=\sigma \} \). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#def:atlas-minimal">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.IsMinimal">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:atlas-num-cells_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:atlas-num-cells" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">3177</span></div>
+    <div class="thm_thmcontent"><p>   \(N\) is the number of cells of an atlas (edges and padded cells). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#def:atlas-num-cells">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.numCells">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:atlas-num-orbits_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:atlas-num-orbits" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">3178</span></div>
+    <div class="thm_thmcontent"><p>   The number of orbits of an atlas, \(\sum _\sigma c_\sigma \). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#def:atlas-num-orbits">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.numOrbits">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:atlas-orbit_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:atlas-orbit" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">3172</span></div>
+    <div class="thm_thmcontent"><p>   An <em>orbit</em> \(\omega \) of an atlas is a pair \((\sigma ,i)\) of a signature and a copy index \(i{\lt}c_\sigma \). Its size is \(q_\omega :=2^{|D_\sigma |}\). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#def:atlas-orbit">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.Orbit">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:atlas-orbit-equiv_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:atlas-orbit-equiv" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">3174</span></div>
+    <div class="thm_thmcontent"><p>   The orbits of an atlas are in bijection with the pairs of a signature \(\sigma \) and an index \(i{\lt}c_\sigma \). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#def:atlas-orbit-equiv">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.orbitEquiv">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:atlas-orbit-size_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:atlas-orbit-size" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">3168</span></div>
+    <div class="thm_thmcontent"><p>   An orbit of signature \(\sigma \) has \(r_\sigma :=2^{|D_\sigma |}\) cells, one for each orientation of the unordered pairs of the active directions. </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#def:atlas-orbit-size">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Sig.orbitSize">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:atlas-place_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:atlas-place" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">3176</span></div>
+    <div class="thm_thmcontent"><p>   The cell of an edge \(e\): \((\ell _U(\mathrm{src}\, e),\  \ell _V(\mathrm{tgt}\, e),\  \mathrm{slot}(e))\). Its source word is the word of the \(U\)-endpoint of \(e\) and its target word is the word of the \(V\)-endpoint, so that all the endpoint bits of a vertex lie in the blocks of the letters of its word. </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#def:atlas-place">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Atlas.place">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:atlas-row-mass_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:atlas-row-mass" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">3158</span></div>
+    <div class="thm_thmcontent"><p>   The endpoint mass of a word \(a\) on the \(U\) side: \(r_a:=\# \{ e:\  \ell _U(\mathrm{src}\, e)=a\} =\sum _b m_{ab}\). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#def:atlas-row-mass">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.rowMass">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:atlas-sig_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:atlas-sig" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">3164</span></div>
+    <div class="thm_thmcontent"><p>  A <em>signature</em> is a family \(\sigma =(\sigma _s)_{s\in [d]}\) of unordered pairs of letters, one for each direction (a pair may consist of twice the same letter). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#def:atlas-sig">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Sig">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:atlas-sig-max_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:atlas-sig-max" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">3169</span></div>
+    <div class="thm_thmcontent"><p>  For a signature map \(\mathrm{sg}:W\times W\to S\) on a finite word set \(W\) and multiplicities \(m:W\times W\to \mathbb N\), the <em>signature maximum</em> </p>
+<div class="displaymath" id="a0000003155">
+  \[ \widehat m_\sigma :=\max \{ m_{ab}:\  \mathrm{sg}(a,b)=\sigma \}  \]
+</div>
+<p> (and \(0\) if no pair has signature \(\sigma \)). The <em>padded multiplicity</em> of an ordered pair \((a,b)\) is \(\widehat m_{\mathrm{sg}(a,b)}\). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#def:atlas-sig-max">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.sigMax">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:atlas-sig-of_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:atlas-sig-of" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">3165</span></div>
+    <div class="thm_thmcontent"><p>   The signature of an ordered pair of words \((a,b)\) is \(\sigma (a,b):=(\{ a_s,b_s\} )_{s\in [d]}\). </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#def:atlas-sig-of">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.sig">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:atlas-typed-load_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:atlas-typed-load" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">3157</span></div>
+    <div class="thm_thmcontent"><p>   For a partition of the edges into strata, given by a map \(\mathrm{ty}:E\to T\), the <em>stratum load</em> is </p>
+<div class="displaymath" id="a0000003153">
+  \[ m^{(t)}_{ab}:=\# \{ e\in E:\  \mathrm{ty}(e)=t,\  \ell _U(\mathrm{src}\, e)=a, \ell _V(\mathrm{tgt}\, e)=b\} . \]
+</div>
+</div>
+
+    <a class="latex_link" href="sect0011.html#def:atlas-typed-load">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.typedLoad">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:atlas-wall-time_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:atlas-wall-time" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">3161</span></div>
+    <div class="thm_thmcontent"><p>  For a coordinate with value \(x\) moving with velocity \(v\neq 0\), the time at which it reaches the wall of \([0,1]\) it is moving to: \((1-x)/v\) if \(v{\gt}0\) and \(x/(-v)\) otherwise. </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#def:atlas-wall-time">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.wallTime">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:atlas-word_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:atlas-word" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">3163</span></div>
+    <div class="thm_thmcontent"><p>  A <em>word</em> is an element of \([L]^d\): one <em>letter</em> of \([L]\) for each of the \(d\) (bundled) <em>directions</em>. There are \(K:=L^d\) words. </p>
+</div>
+
+    <a class="latex_link" href="sect0011.html#def:atlas-word">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.Word">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:atlasinput_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:atlasinput" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3289</span></div>
+    <div class="thm_thmcontent"><p>   <b class="bfseries">Atlas input</b> (sequel, Theorem ‘thm:atlasinput‘; companion Theorems 5.1, 6.2 and Corollary 6.3). Let \(G=(U,V,E)\) be a bipartite multigraph of maximum degree at most \(\Delta \) with \(M\) edges, let \(d\ge 0\) and let \(L=2^\ell \) be a power of two; \(K:=L^d\). There is an atlas of \(G\) with words in \([L]^d\) (a labelling of the vertices by words and a completion by complete orbits, every orbit being indexed by a signature \(\sigma \) and a copy index and having \(2^{|D_\sigma |}\) cells) such that, with \(c=4\Delta \), </p>
+<ul class="itemize">
+  <li><p>every signature has at most \(\lfloor M/K^2\rfloor +c\) copies; </p>
+</li>
+  <li><p>the number of cells is \(N\le M+cK^2\); </p>
+</li>
+  <li><p>every physical block, obtained by fixing the letter in one direction, has at most \((M+cK^2)/L\) row positions and at most \((M+cK^2)/L\) column positions (hence at most as many original endpoint bits on each side). </p>
+</li>
+</ul>
+</div>
+
+    <a class="latex_link" href="sect0011.html#thm:atlasinput">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Atlas.exists_atlas">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+</div>
+</div> <!-- content -->
+</div> <!-- wrapper -->
+<script src="js/jquery.min.js" type="text/javascript"></script>
+
+<script src="js/d3.min.js"></script>
+<script src="js/hpcc.min.js"></script>
+<script src="js/d3-graphviz.js"></script>
+
+<script type="text/javascript">
+const graphContainer = d3.select("#graph");
+const width = graphContainer.node().clientWidth;
+const height = graphContainer.node().clientHeight;
+
+
+graphContainer.graphviz({useWorker: true})
+    .width(width)
+    .height(height)
+    .fit(true)
+    .renderDot(`strict digraph "" {	graph [bgcolor=transparent];	node [label="\N",		penwidth=1.8	];	edge [arrowhead=vee];	"def:atlas-row-mass"	[color=green,		fillcolor="#B0ECA3",		label="atlas-row-mass",		shape=box,		style=filled];	"aux:atlas-balanced-typed"	[color=green,		fillcolor="#1CAC78",		label="atlas-balanced-typed",		shape=ellipse,		style=filled];	"def:atlas-row-mass" -> "aux:atlas-balanced-typed"	[style=dashed];	"atlas:thm-6-2"	[color=green,		fillcolor="#1CAC78",		label="thm-6-2",		shape=ellipse,		style=filled];	"aux:atlas-balanced-typed" -> "atlas:thm-6-2";	"atlas:thm-6-2-words"	[color=green,		fillcolor="#1CAC78",		label="thm-6-2-words",		shape=ellipse,		style=filled];	"atlas:thm-6-2" -> "atlas:thm-6-2-words";	"atlas:thm-6-2-single"	[color=green,		fillcolor="#1CAC78",		label="thm-6-2-single",		shape=ellipse,		style=filled];	"atlas:thm-6-2-words" -> "atlas:thm-6-2-single";	"aux:atlas-exists-minimal-bounded"	[color=green,		fillcolor="#1CAC78",		label="atlas-exists-minimal-bounded",		shape=ellipse,		style=filled];	"atlas:thm-6-2-single" -> "aux:atlas-exists-minimal-bounded";	"aux:atlas-not-frac"	[color=green,		fillcolor="#1CAC78",		label="atlas-not-frac",		shape=ellipse,		style=filled];	"aux:atlas-rounding-aux"	[color=green,		fillcolor="#1CAC78",		label="atlas-rounding-aux",		shape=ellipse,		style=filled];	"aux:atlas-not-frac" -> "aux:atlas-rounding-aux";	"aux:atlas-integral-point"	[color=green,		fillcolor="#1CAC78",		label="atlas-integral-point",		shape=ellipse,		style=filled];	"aux:atlas-rounding-aux" -> "aux:atlas-integral-point";	"atlas:lem-6-1"	[color=green,		fillcolor="#1CAC78",		label="lem-6-1",		shape=ellipse,		style=filled];	"aux:atlas-integral-point" -> "atlas:lem-6-1";	"aux:atlas-card-le-num-cells"	[color=green,		fillcolor="#1CAC78",		label="atlas-card-le-num-cells",		shape=ellipse,		style=filled];	"aux:atlas-one-colour"	[color=green,		fillcolor="#1CAC78",		label="atlas-one-colour",		shape=ellipse,		style=filled];	"atlas:lem-6-1-pow"	[color=green,		fillcolor="#1CAC78",		label="lem-6-1-pow",		shape=ellipse,		style=filled];	"aux:atlas-one-colour" -> "atlas:lem-6-1-pow";	"aux:atlas-count-coloring"	[color=green,		fillcolor="#1CAC78",		label="atlas-count-coloring",		shape=ellipse,		style=filled];	"atlas:lem-6-1-pow" -> "aux:atlas-count-coloring";	"aux:atlas-coloring-lt"	[color=green,		fillcolor="#1CAC78",		label="atlas-coloring-lt",		shape=ellipse,		style=filled];	"atlas:lem-6-1-pow" -> "aux:atlas-coloring-lt";	"aux:atlas-count-coloring" -> "aux:atlas-balanced-typed";	"aux:atlas-triangle-arith"	[color=green,		fillcolor="#1CAC78",		label="atlas-triangle-arith",		shape=ellipse,		style=filled];	"aux:atlas-sum-sym2-weight"	[color=green,		fillcolor="#1CAC78",		label="atlas-sum-sym2-weight",		shape=ellipse,		style=filled];	"aux:atlas-triangle-arith" -> "aux:atlas-sum-sym2-weight";	"atlas:thm-5-1-sq"	[color=green,		fillcolor="#1CAC78",		label="thm-5-1-sq",		shape=ellipse,		style=filled];	"aux:atlas-sum-sym2-weight" -> "atlas:thm-5-1-sq";	"aux:atlas-card-sig"	[color=green,		fillcolor="#1CAC78",		label="atlas-card-sig",		shape=ellipse,		style=filled];	"aux:atlas-num-orbits-le"	[color=green,		fillcolor="#1CAC78",		label="atlas-num-orbits-le",		shape=ellipse,		style=filled];	"aux:atlas-card-sig" -> "aux:atlas-num-orbits-le";	"aux:atlas-bounded-num-orbits"	[color=green,		fillcolor="#1CAC78",		label="atlas-bounded-num-orbits",		shape=ellipse,		style=filled];	"aux:atlas-num-orbits-le" -> "aux:atlas-bounded-num-orbits";	"aux:atlas-sum-card-fiber"	[color=green,		fillcolor="#1CAC78",		label="atlas-sum-card-fiber",		shape=ellipse,		style=filled];	"aux:atlas-count-matrix-class"	[color=green,		fillcolor="#1CAC78",		label="atlas-count-matrix-class",		shape=ellipse,		style=filled];	"aux:atlas-sum-card-fiber" -> "aux:atlas-count-matrix-class";	"aux:atlas-count-matrix-col-sum"	[color=green,		fillcolor="#1CAC78",		label="atlas-count-matrix-col-sum",		shape=ellipse,		style=filled];	"aux:atlas-sum-card-fiber" -> "aux:atlas-count-matrix-col-sum";	"aux:atlas-count-matrix-row"	[color=green,		fillcolor="#1CAC78",		label="atlas-count-matrix-row",		shape=ellipse,		style=filled];	"aux:atlas-sum-card-fiber" -> "aux:atlas-count-matrix-row";	"aux:atlas-count-matrix-class" -> "aux:atlas-count-coloring";	"aux:atlas-count-matrix-col-sum" -> "aux:atlas-count-coloring";	"aux:atlas-count-matrix-row" -> "aux:atlas-count-coloring";	"aux:atlas-load-nat-div"	[color=green,		fillcolor="#1CAC78",		label="atlas-load-nat-div",		shape=ellipse,		style=filled];	"aux:atlas-load-nat-div" -> "atlas:thm-6-2";	"atlas:lem-6-1" -> "atlas:lem-6-1-pow";	"aux:atlas-card-sym2-fiber"	[color=green,		fillcolor="#1CAC78",		label="atlas-card-sym2-fiber",		shape=ellipse,		style=filled];	"aux:atlas-card-sig-fiber"	[color=green,		fillcolor="#1CAC78",		label="atlas-card-sig-fiber",		shape=ellipse,		style=filled];	"aux:atlas-card-sym2-fiber" -> "aux:atlas-card-sig-fiber";	"aux:atlas-num-cells-eq-sum-sig"	[color=green,		fillcolor="#1CAC78",		label="atlas-num-cells-eq-sum-sig",		shape=ellipse,		style=filled];	"aux:atlas-card-sig-fiber" -> "aux:atlas-num-cells-eq-sum-sig";	"aux:atlas-card-orbit-cells"	[color=green,		fillcolor="#1CAC78",		label="atlas-card-orbit-cells",		shape=ellipse,		style=filled];	"aux:atlas-card-sig-fiber" -> "aux:atlas-card-orbit-cells";	"atlas:thm-5-1-sum"	[color=green,		fillcolor="#1CAC78",		label="thm-5-1-sum",		shape=ellipse,		style=filled];	"aux:atlas-card-sig-fiber" -> "atlas:thm-5-1-sum";	"atlas:thm-5-1"	[color=green,		fillcolor="#1CAC78",		label="thm-5-1",		shape=ellipse,		style=filled];	"aux:atlas-num-cells-eq-sum-sig" -> "atlas:thm-5-1";	"aux:atlas-num-orbits-eq"	[color=green,		fillcolor="#1CAC78",		label="atlas-num-orbits-eq",		shape=ellipse,		style=filled];	"aux:atlas-num-orbits-eq" -> "aux:atlas-num-orbits-le";	"aux:atlas-place-src"	[color=green,		fillcolor="#1CAC78",		label="atlas-place-src",		shape=ellipse,		style=filled];	"thm:atlasinput"	[color=green,		fillcolor="#1CAC78",		label=atlasinput,		shape=ellipse,		style=filled];	"aux:atlas-exists-minimal-bounded" -> "thm:atlasinput";	"def:atlas-atlas-load"	[color=green,		fillcolor="#B0ECA3",		label="atlas-atlas-load",		shape=box,		style=filled];	"def:atlas-minimal"	[color=green,		fillcolor="#B0ECA3",		label="atlas-minimal",		shape=box,		style=filled];	"def:atlas-atlas-load" -> "def:atlas-minimal"	[style=dashed];	"aux:atlas-load-le-copies"	[color=green,		fillcolor="#1CAC78",		label="atlas-load-le-copies",		shape=ellipse,		style=filled];	"def:atlas-atlas-load" -> "aux:atlas-load-le-copies"	[style=dashed];	"aux:atlas-exists-minimal"	[color=green,		fillcolor="#1CAC78",		label="atlas-exists-minimal",		shape=ellipse,		style=filled];	"def:atlas-minimal" -> "aux:atlas-exists-minimal"	[style=dashed];	"aux:atlas-sig-max-le-copies"	[color=green,		fillcolor="#1CAC78",		label="atlas-sig-max-le-copies",		shape=ellipse,		style=filled];	"aux:atlas-load-le-copies" -> "aux:atlas-sig-max-le-copies";	"aux:atlas-exists-minimal" -> "aux:atlas-exists-minimal-bounded";	"aux:atlas-exists-minimal" -> "atlas:thm-5-1";	"aux:atlas-sig-max-le-copies" -> "atlas:thm-5-1";	"aux:atlas-card-sigma-filter"	[color=green,		fillcolor="#1CAC78",		label="atlas-card-sigma-filter",		shape=ellipse,		style=filled];	"aux:atlas-card-filter-cell"	[color=green,		fillcolor="#1CAC78",		label="atlas-card-filter-cell",		shape=ellipse,		style=filled];	"aux:atlas-card-sigma-filter" -> "aux:atlas-card-filter-cell";	"aux:atlas-num-cells-eq"	[color=green,		fillcolor="#1CAC78",		label="atlas-num-cells-eq",		shape=ellipse,		style=filled];	"aux:atlas-card-filter-cell" -> "aux:atlas-num-cells-eq";	"aux:atlas-cells-from-eq"	[color=green,		fillcolor="#1CAC78",		label="atlas-cells-from-eq",		shape=ellipse,		style=filled];	"aux:atlas-card-filter-cell" -> "aux:atlas-cells-from-eq";	"aux:atlas-cells-into-eq"	[color=green,		fillcolor="#1CAC78",		label="atlas-cells-into-eq",		shape=ellipse,		style=filled];	"aux:atlas-card-filter-cell" -> "aux:atlas-cells-into-eq";	"aux:atlas-num-cells-eq" -> "aux:atlas-num-cells-eq-sum-sig";	"aux:atlas-num-cells-le"	[color=green,		fillcolor="#1CAC78",		label="atlas-num-cells-le",		shape=ellipse,		style=filled];	"aux:atlas-num-cells-eq" -> "aux:atlas-num-cells-le";	"aux:atlas-cells-from-le"	[color=green,		fillcolor="#1CAC78",		label="atlas-cells-from-le",		shape=ellipse,		style=filled];	"aux:atlas-cells-from-eq" -> "aux:atlas-cells-from-le";	"aux:atlas-cells-into-le"	[color=green,		fillcolor="#1CAC78",		label="atlas-cells-into-le",		shape=ellipse,		style=filled];	"aux:atlas-cells-into-eq" -> "aux:atlas-cells-into-le";	"aux:atlas-bounded-of-copies-le"	[color=green,		fillcolor="#1CAC78",		label="atlas-bounded-of-copies-le",		shape=ellipse,		style=filled];	"aux:atlas-num-cells-le" -> "aux:atlas-bounded-of-copies-le";	"aux:atlas-bounded-of-copies-le" -> "aux:atlas-exists-minimal-bounded";	"aux:atlas-orbit-size-sq"	[color=green,		fillcolor="#1CAC78",		label="atlas-orbit-size-sq",		shape=ellipse,		style=filled];	"aux:atlas-orbit-size-sq" -> "atlas:thm-5-1-sq";	"def:atlas"	[color=green,		fillcolor="#B0ECA3",		label=atlas,		shape=box,		style=filled];	"def:atlas" -> "def:atlas-atlas-load"	[style=dashed];	"def:atlas-cell"	[color=green,		fillcolor="#B0ECA3",		label="atlas-cell",		shape=box,		style=filled];	"def:atlas" -> "def:atlas-cell"	[style=dashed];	"def:atlas-orbit"	[color=green,		fillcolor="#B0ECA3",		label="atlas-orbit",		shape=box,		style=filled];	"def:atlas" -> "def:atlas-orbit"	[style=dashed];	"def:atlas-place"	[color=green,		fillcolor="#B0ECA3",		label="atlas-place",		shape=box,		style=filled];	"def:atlas-cell" -> "def:atlas-place"	[style=dashed];	"def:atlas-cell-equiv"	[color=green,		fillcolor="#B0ECA3",		label="atlas-cell-equiv",		shape=box,		style=filled];	"def:atlas-cell" -> "def:atlas-cell-equiv"	[style=dashed];	"def:atlas-cell-orbit"	[color=green,		fillcolor="#B0ECA3",		label="atlas-cell-orbit",		shape=box,		style=filled];	"def:atlas-cell" -> "def:atlas-cell-orbit"	[style=dashed];	"def:atlas-orbit" -> "def:atlas-cell-orbit"	[style=dashed];	"def:atlas-orbit-equiv"	[color=green,		fillcolor="#B0ECA3",		label="atlas-orbit-equiv",		shape=box,		style=filled];	"def:atlas-orbit" -> "def:atlas-orbit-equiv"	[style=dashed];	"def:atlas-place" -> "aux:atlas-place-src"	[style=dashed];	"aux:atlas-place-injective"	[color=green,		fillcolor="#1CAC78",		label="atlas-place-injective",		shape=ellipse,		style=filled];	"def:atlas-place" -> "aux:atlas-place-injective"	[style=dashed];	"aux:atlas-place-tgt"	[color=green,		fillcolor="#1CAC78",		label="atlas-place-tgt",		shape=ellipse,		style=filled];	"def:atlas-place" -> "aux:atlas-place-tgt"	[style=dashed];	"aux:atlas-place-injective" -> "aux:atlas-card-le-num-cells";	"aux:atlas-block-bits-rows"	[color=green,		fillcolor="#1CAC78",		label="atlas-block-bits-rows",		shape=ellipse,		style=filled];	"aux:atlas-place-injective" -> "aux:atlas-block-bits-rows";	"aux:atlas-block-bits-cols"	[color=green,		fillcolor="#1CAC78",		label="atlas-block-bits-cols",		shape=ellipse,		style=filled];	"aux:atlas-place-injective" -> "aux:atlas-block-bits-cols";	"aux:atlas-block-cols-eq"	[color=green,		fillcolor="#1CAC78",		label="atlas-block-cols-eq",		shape=ellipse,		style=filled];	"atlas:cor-6-3"	[color=green,		fillcolor="#1CAC78",		label="cor-6-3",		shape=ellipse,		style=filled];	"aux:atlas-block-cols-eq" -> "atlas:cor-6-3";	"atlas:cor-6-3" -> "aux:atlas-bounded-of-copies-le";	"def:atlas-num-cells"	[color=green,		fillcolor="#B0ECA3",		label="atlas-num-cells",		shape=box,		style=filled];	"def:atlas-num-cells" -> "aux:atlas-card-le-num-cells"	[style=dashed];	"def:atlas-num-cells" -> "aux:atlas-num-cells-eq"	[style=dashed];	"def:atlas-bounded"	[color=green,		fillcolor="#B0ECA3",		label="atlas-bounded",		shape=box,		style=filled];	"def:atlas-num-cells" -> "def:atlas-bounded"	[style=dashed];	"def:atlas-bounded" -> "aux:atlas-bounded-num-orbits"	[style=dashed];	"def:atlas-bounded" -> "aux:atlas-bounded-of-copies-le"	[style=dashed];	"aux:atlas-orbit-complete"	[color=green,		fillcolor="#1CAC78",		label="atlas-orbit-complete",		shape=ellipse,		style=filled];	"aux:atlas-card-orbit-cells-eq"	[color=green,		fillcolor="#1CAC78",		label="atlas-card-orbit-cells-eq",		shape=ellipse,		style=filled];	"aux:atlas-orbit-complete" -> "aux:atlas-card-orbit-cells-eq";	"aux:atlas-card-orbit-cells-eq" -> "aux:atlas-card-orbit-cells";	"aux:atlas-card-filter-cell-eq"	[color=green,		fillcolor="#1CAC78",		label="atlas-card-filter-cell-eq",		shape=ellipse,		style=filled];	"aux:atlas-card-filter-cell-eq" -> "aux:atlas-card-filter-cell";	"def:atlas-block-rows"	[color=green,		fillcolor="#B0ECA3",		label="atlas-block-rows",		shape=box,		style=filled];	"def:atlas-block-rows" -> "def:atlas-bounded"	[style=dashed];	"aux:atlas-block-rows-eq"	[color=green,		fillcolor="#1CAC78",		label="atlas-block-rows-eq",		shape=ellipse,		style=filled];	"def:atlas-block-rows" -> "aux:atlas-block-rows-eq"	[style=dashed];	"def:atlas-block-rows" -> "aux:atlas-block-bits-rows"	[style=dashed];	"aux:atlas-block-rows-eq" -> "atlas:cor-6-3";	"def:atlas-num-orbits"	[color=green,		fillcolor="#B0ECA3",		label="atlas-num-orbits",		shape=box,		style=filled];	"def:atlas-num-orbits" -> "aux:atlas-num-orbits-eq"	[style=dashed];	"atlas:cor-6-3-fiber"	[color=green,		fillcolor="#1CAC78",		label="cor-6-3-fiber",		shape=ellipse,		style=filled];	"atlas:cor-6-3-fiber" -> "atlas:cor-6-3";	"def:atlas-block-cols"	[color=green,		fillcolor="#B0ECA3",		label="atlas-block-cols",		shape=box,		style=filled];	"def:atlas-block-cols" -> "aux:atlas-block-cols-eq"	[style=dashed];	"def:atlas-block-cols" -> "def:atlas-bounded"	[style=dashed];	"def:atlas-block-cols" -> "aux:atlas-block-bits-cols"	[style=dashed];	"def:atlas-cell-equiv" -> "def:atlas-num-cells"	[style=dashed];	"def:atlas-cell-equiv" -> "aux:atlas-card-orbit-cells-eq"	[style=dashed];	"def:atlas-cell-equiv" -> "aux:atlas-card-filter-cell-eq"	[style=dashed];	"def:atlas-cell-equiv" -> "def:atlas-block-rows"	[style=dashed];	"def:atlas-cell-equiv" -> "def:atlas-block-cols"	[style=dashed];	"def:atlas-cells-from"	[color=green,		fillcolor="#B0ECA3",		label="atlas-cells-from",		shape=box,		style=filled];	"def:atlas-cell-equiv" -> "def:atlas-cells-from"	[style=dashed];	"def:atlas-cells-into"	[color=green,		fillcolor="#B0ECA3",		label="atlas-cells-into",		shape=box,		style=filled];	"def:atlas-cell-equiv" -> "def:atlas-cells-into"	[style=dashed];	"def:atlas-cell-orbit" -> "aux:atlas-orbit-complete"	[style=dashed];	"def:atlas-orbit-equiv" -> "def:atlas-num-orbits"	[style=dashed];	"def:atlas-cells-from" -> "aux:atlas-cells-from-eq"	[style=dashed];	"def:atlas-cells-from" -> "aux:atlas-block-rows-eq"	[style=dashed];	"def:atlas-cells-into" -> "aux:atlas-cells-into-eq"	[style=dashed];	"def:atlas-cells-into" -> "aux:atlas-block-cols-eq"	[style=dashed];	"aux:atlas-cells-into-le" -> "atlas:cor-6-3-fiber";	"aux:atlas-cells-from-le" -> "atlas:cor-6-3-fiber";	"aux:atlas-kernel-vector"	[color=green,		fillcolor="#1CAC78",		label="atlas-kernel-vector",		shape=ellipse,		style=filled];	"aux:atlas-kernel-vector" -> "aux:atlas-rounding-aux";	"aux:atlas-rank-strict-mono"	[color=green,		fillcolor="#1CAC78",		label="atlas-rank-strict-mono",		shape=ellipse,		style=filled];	"aux:atlas-exists-slots"	[color=green,		fillcolor="#1CAC78",		label="atlas-exists-slots",		shape=ellipse,		style=filled];	"aux:atlas-rank-strict-mono" -> "aux:atlas-exists-slots";	"aux:atlas-exists-slots" -> "aux:atlas-exists-minimal";	"aux:atlas-sum-card-sig-fiber"	[color=green,		fillcolor="#1CAC78",		label="atlas-sum-card-sig-fiber",		shape=ellipse,		style=filled];	"aux:atlas-sum-card-sig-fiber" -> "atlas:thm-5-1-sum";	"def:atlas-deg-u"	[color=green,		fillcolor="#B0ECA3",		label="atlas-deg-u",		shape=box,		style=filled];	"def:atlas-maxdeg"	[color=green,		fillcolor="#B0ECA3",		label="atlas-maxdeg",		shape=box,		style=filled];	"def:atlas-deg-u" -> "def:atlas-maxdeg"	[style=dashed];	"def:atlas-maxdeg" -> "aux:atlas-balanced-typed"	[style=dashed];	"def:atlas-word"	[color=green,		fillcolor="#B0ECA3",		label="atlas-word",		shape=box,		style=filled];	"def:atlas-sig-of"	[color=green,		fillcolor="#B0ECA3",		label="atlas-sig-of",		shape=box,		style=filled];	"def:atlas-word" -> "def:atlas-sig-of"	[style=dashed];	"aux:atlas-card-word"	[color=green,		fillcolor="#1CAC78",		label="atlas-card-word",		shape=ellipse,		style=filled];	"def:atlas-word" -> "aux:atlas-card-word"	[style=dashed];	"def:atlas-active-pair"	[color=green,		fillcolor="#B0ECA3",		label="atlas-active-pair",		shape=box,		style=filled];	"def:atlas-word" -> "def:atlas-active-pair"	[style=dashed];	"aux:atlas-fiber-pi"	[color=green,		fillcolor="#1CAC78",		label="atlas-fiber-pi",		shape=ellipse,		style=filled];	"def:atlas-word" -> "aux:atlas-fiber-pi"	[style=dashed];	"def:atlas-sig-of" -> "def:atlas"	[style=dashed];	"def:atlas-sig-of" -> "aux:atlas-sum-card-sig-fiber"	[style=dashed];	"aux:atlas-sum-comp-sig"	[color=green,		fillcolor="#1CAC78",		label="atlas-sum-comp-sig",		shape=ellipse,		style=filled];	"def:atlas-sig-of" -> "aux:atlas-sum-comp-sig"	[style=dashed];	"aux:atlas-sig-fiber-prod"	[color=green,		fillcolor="#1CAC78",		label="atlas-sig-fiber-prod",		shape=ellipse,		style=filled];	"def:atlas-sig-of" -> "aux:atlas-sig-fiber-prod"	[style=dashed];	"aux:atlas-card-word" -> "aux:atlas-num-cells-le";	"aux:atlas-card-word" -> "aux:atlas-cells-into-le";	"aux:atlas-card-word" -> "aux:atlas-cells-from-le";	"aux:atlas-card-word" -> "aux:atlas-sum-card-sig-fiber";	"aux:atlas-card-word-fiber"	[color=green,		fillcolor="#1CAC78",		label="atlas-card-word-fiber",		shape=ellipse,		style=filled];	"aux:atlas-fiber-pi" -> "aux:atlas-card-word-fiber";	"aux:atlas-sum-comp-sig" -> "aux:atlas-num-cells-eq-sum-sig";	"aux:atlas-sig-fiber-prod" -> "aux:atlas-card-sig-fiber";	"aux:atlas-card-word-fiber" -> "atlas:cor-6-3-fiber";	"aux:atlas-frac-ssubset"	[color=green,		fillcolor="#1CAC78",		label="atlas-frac-ssubset",		shape=ellipse,		style=filled];	"aux:atlas-frac-ssubset" -> "aux:atlas-rounding-aux";	"def:atlas-typed-load"	[color=green,		fillcolor="#B0ECA3",		label="atlas-typed-load",		shape=box,		style=filled];	"def:atlas-typed-load" -> "aux:atlas-balanced-typed"	[style=dashed];	"aux:atlas-typed-load-unit"	[color=green,		fillcolor="#1CAC78",		label="atlas-typed-load-unit",		shape=ellipse,		style=filled];	"def:atlas-typed-load" -> "aux:atlas-typed-load-unit"	[style=dashed];	"aux:atlas-typed-load-unit" -> "atlas:thm-6-2-single";	"aux:atlas-sum-sig-max-le"	[color=green,		fillcolor="#1CAC78",		label="atlas-sum-sig-max-le",		shape=ellipse,		style=filled];	"aux:atlas-typed-padding"	[color=green,		fillcolor="#1CAC78",		label="atlas-typed-padding",		shape=ellipse,		style=filled];	"aux:atlas-sum-sig-max-le" -> "aux:atlas-typed-padding";	"aux:atlas-typed-padding" -> "atlas:thm-6-2";	"aux:atlas-card-sym2-diag"	[color=green,		fillcolor="#1CAC78",		label="atlas-card-sym2-diag",		shape=ellipse,		style=filled];	"aux:atlas-card-sym2-diag" -> "aux:atlas-sum-sym2-weight";	"aux:atlas-sum-ite-mem-left"	[color=green,		fillcolor="#1CAC78",		label="atlas-sum-ite-mem-left",		shape=ellipse,		style=filled];	"aux:atlas-sum-ite-mem-left" -> "aux:atlas-cells-from-eq";	"aux:atlas-sum-ite-mem-right"	[color=green,		fillcolor="#1CAC78",		label="atlas-sum-ite-mem-right",		shape=ellipse,		style=filled];	"aux:atlas-sum-ite-mem-left" -> "aux:atlas-sum-ite-mem-right";	"aux:atlas-sum-ite-mem-right" -> "aux:atlas-cells-into-eq";	"aux:atlas-count-matrix-nonneg"	[color=green,		fillcolor="#1CAC78",		label="atlas-count-matrix-nonneg",		shape=ellipse,		style=filled];	"aux:atlas-count-matrix-nonneg" -> "aux:atlas-count-coloring";	"aux:atlas-count-matrix-total-class"	[color=green,		fillcolor="#1CAC78",		label="atlas-count-matrix-total-class",		shape=ellipse,		style=filled];	"aux:atlas-count-matrix-total-class" -> "aux:atlas-count-coloring";	"aux:atlas-card-binary-word"	[color=green,		fillcolor="#1CAC78",		label="atlas-card-binary-word",		shape=ellipse,		style=filled];	"aux:atlas-card-binary-word" -> "atlas:thm-6-2";	"aux:atlas-rank-lt-card"	[color=green,		fillcolor="#1CAC78",		label="atlas-rank-lt-card",		shape=ellipse,		style=filled];	"aux:atlas-rank-lt-card" -> "aux:atlas-exists-slots";	"aux:atlas-colour-true"	[color=green,		fillcolor="#1CAC78",		label="atlas-colour-true",		shape=ellipse,		style=filled];	"aux:atlas-colour-true" -> "atlas:lem-6-1";	"def:atlas-frac-set"	[color=green,		fillcolor="#B0ECA3",		label="atlas-frac-set",		shape=box,		style=filled];	"aux:atlas-mem-frac-set"	[color=green,		fillcolor="#1CAC78",		label="atlas-mem-frac-set",		shape=ellipse,		style=filled];	"def:atlas-frac-set" -> "aux:atlas-mem-frac-set"	[style=dashed];	"aux:atlas-dropped-row"	[color=green,		fillcolor="#1CAC78",		label="atlas-dropped-row",		shape=ellipse,		style=filled];	"def:atlas-frac-set" -> "aux:atlas-dropped-row"	[style=dashed];	"aux:atlas-mem-frac-set" -> "aux:atlas-not-frac";	"aux:atlas-mem-frac-set" -> "aux:atlas-frac-ssubset";	"aux:atlas-exists-move"	[color=green,		fillcolor="#1CAC78",		label="atlas-exists-move",		shape=ellipse,		style=filled];	"aux:atlas-mem-frac-set" -> "aux:atlas-exists-move";	"aux:atlas-dropped-row" -> "aux:atlas-rounding-aux";	"aux:atlas-exists-move" -> "aux:atlas-rounding-aux";	"aux:atlas-halving-step"	[color=green,		fillcolor="#1CAC78",		label="atlas-halving-step",		shape=ellipse,		style=filled];	"aux:atlas-halving-step" -> "atlas:lem-6-1-pow";	"aux:atlas-count-matrix-total-row"	[color=green,		fillcolor="#1CAC78",		label="atlas-count-matrix-total-row",		shape=ellipse,		style=filled];	"aux:atlas-count-matrix-total-row" -> "aux:atlas-count-coloring";	"aux:atlas-wall-time-safe"	[color=green,		fillcolor="#1CAC78",		label="atlas-wall-time-safe",		shape=ellipse,		style=filled];	"aux:atlas-wall-time-safe" -> "aux:atlas-exists-move";	"aux:atlas-refined-class"	[color=green,		fillcolor="#1CAC78",		label="atlas-refined-class",		shape=ellipse,		style=filled];	"aux:atlas-refined-class" -> "atlas:lem-6-1-pow";	"aux:atlas-two-rounds"	[color=green,		fillcolor="#1CAC78",		label="atlas-two-rounds",		shape=ellipse,		style=filled];	"aux:atlas-two-rounds" -> "aux:atlas-balanced-typed";	"def:atlas-orbit-size"	[color=green,		fillcolor="#B0ECA3",		label="atlas-orbit-size",		shape=box,		style=filled];	"def:atlas-orbit-size" -> "aux:atlas-orbit-size-sq"	[style=dashed];	"aux:atlas-prod-ite-diag"	[color=green,		fillcolor="#1CAC78",		label="atlas-prod-ite-diag",		shape=ellipse,		style=filled];	"def:atlas-orbit-size" -> "aux:atlas-prod-ite-diag"	[style=dashed];	"aux:atlas-prod-ite-diag" -> "aux:atlas-card-sig-fiber";	"aux:atlas-wall-time-hit"	[color=green,		fillcolor="#1CAC78",		label="atlas-wall-time-hit",		shape=ellipse,		style=filled];	"aux:atlas-wall-time-hit" -> "aux:atlas-exists-move";	"aux:atlas-sq-mul-div"	[color=green,		fillcolor="#1CAC78",		label="atlas-sq-mul-div",		shape=ellipse,		style=filled];	"aux:atlas-sq-mul-div" -> "atlas:cor-6-3-fiber";	"aux:atlas-sq-mul-div" -> "aux:atlas-typed-padding";	"def:atlas-count-matrix"	[color=green,		fillcolor="#B0ECA3",		label="atlas-count-matrix",		shape=box,		style=filled];	"def:atlas-count-matrix" -> "aux:atlas-count-matrix-class"	[style=dashed];	"def:atlas-count-matrix" -> "aux:atlas-count-matrix-col-sum"	[style=dashed];	"def:atlas-count-matrix" -> "aux:atlas-count-matrix-row"	[style=dashed];	"def:atlas-count-matrix" -> "aux:atlas-count-matrix-nonneg"	[style=dashed];	"def:atlas-count-matrix" -> "aux:atlas-count-matrix-total-class"	[style=dashed];	"def:atlas-count-matrix" -> "aux:atlas-count-matrix-total-row"	[style=dashed];	"def:atlas-bigraph"	[color=green,		fillcolor="#B0ECA3",		label="atlas-bigraph",		shape=box,		style=filled];	"def:atlas-bigraph" -> "def:atlas-row-mass"	[style=dashed];	"def:atlas-bigraph" -> "def:atlas"	[style=dashed];	"def:atlas-bigraph" -> "def:atlas-deg-u"	[style=dashed];	"def:atlas-bigraph" -> "def:atlas-typed-load"	[style=dashed];	"def:atlas-deg-v"	[color=green,		fillcolor="#B0ECA3",		label="atlas-deg-v",		shape=box,		style=filled];	"def:atlas-bigraph" -> "def:atlas-deg-v"	[style=dashed];	"def:atlas-col-mass"	[color=green,		fillcolor="#B0ECA3",		label="atlas-col-mass",		shape=box,		style=filled];	"def:atlas-bigraph" -> "def:atlas-col-mass"	[style=dashed];	"def:atlas-load"	[color=green,		fillcolor="#B0ECA3",		label="atlas-load",		shape=box,		style=filled];	"def:atlas-bigraph" -> "def:atlas-load"	[style=dashed];	"def:atlas-deg-v" -> "def:atlas-maxdeg"	[style=dashed];	"def:atlas-col-mass" -> "aux:atlas-balanced-typed"	[style=dashed];	"def:atlas-load" -> "def:atlas-atlas-load"	[style=dashed];	"def:atlas-load" -> "aux:atlas-typed-load-unit"	[style=dashed];	"aux:atlas-colour-false"	[color=green,		fillcolor="#1CAC78",		label="atlas-colour-false",		shape=ellipse,		style=filled];	"aux:atlas-colour-false" -> "atlas:lem-6-1";	"aux:atlas-light-row"	[color=green,		fillcolor="#1CAC78",		label="atlas-light-row",		shape=ellipse,		style=filled];	"aux:atlas-light-row" -> "aux:atlas-rounding-aux";	"aux:atlas-kernel-types"	[color=green,		fillcolor="#1CAC78",		label="atlas-kernel-types",		shape=ellipse,		style=filled];	"aux:atlas-kernel-types" -> "aux:atlas-kernel-vector";	"aux:atlas-weight-count"	[color=green,		fillcolor="#1CAC78",		label="atlas-weight-count",		shape=ellipse,		style=filled];	"aux:atlas-weight-count" -> "aux:atlas-light-row";	"aux:atlas-averaging"	[color=green,		fillcolor="#1CAC78",		label="atlas-averaging",		shape=ellipse,		style=filled];	"aux:atlas-averaging" -> "aux:atlas-light-row";	"def:atlas-active"	[color=green,		fillcolor="#B0ECA3",		label="atlas-active",		shape=box,		style=filled];	"def:atlas-active" -> "def:atlas-orbit-size"	[style=dashed];	"aux:atlas-card-sym2-not-diag"	[color=green,		fillcolor="#1CAC78",		label="atlas-card-sym2-not-diag",		shape=ellipse,		style=filled];	"aux:atlas-card-sym2-not-diag" -> "aux:atlas-sum-sym2-weight";	"aux:atlas-abs-mul-sub-le"	[color=green,		fillcolor="#1CAC78",		label="atlas-abs-mul-sub-le",		shape=ellipse,		style=filled];	"aux:atlas-abs-mul-sub-le" -> "aux:atlas-dropped-row";	"aux:atlas-le-sig-max"	[color=green,		fillcolor="#1CAC78",		label="atlas-le-sig-max",		shape=ellipse,		style=filled];	"aux:atlas-le-sig-max" -> "aux:atlas-exists-minimal";	"aux:atlas-fiber-prod"	[color=green,		fillcolor="#1CAC78",		label="atlas-fiber-prod",		shape=ellipse,		style=filled];	"aux:atlas-fiber-prod" -> "aux:atlas-card-word-fiber";	"def:atlas-wall-time"	[color=green,		fillcolor="#B0ECA3",		label="atlas-wall-time",		shape=box,		style=filled];	"def:atlas-wall-time" -> "aux:atlas-wall-time-safe"	[style=dashed];	"def:atlas-wall-time" -> "aux:atlas-wall-time-hit"	[style=dashed];	"aux:atlas-wall-time-pos"	[color=green,		fillcolor="#1CAC78",		label="atlas-wall-time-pos",		shape=ellipse,		style=filled];	"def:atlas-wall-time" -> "aux:atlas-wall-time-pos"	[style=dashed];	"aux:atlas-wall-time-pos" -> "aux:atlas-exists-move";	"def:atlas-sig-max"	[color=green,		fillcolor="#B0ECA3",		label="atlas-sig-max",		shape=box,		style=filled];	"def:atlas-sig-max" -> "def:atlas-minimal"	[style=dashed];	"def:atlas-sig-max" -> "aux:atlas-sig-max-le-copies"	[style=dashed];	"def:atlas-sig-max" -> "aux:atlas-le-sig-max"	[style=dashed];	"aux:atlas-sig-max-le"	[color=green,		fillcolor="#1CAC78",		label="atlas-sig-max-le",		shape=ellipse,		style=filled];	"def:atlas-sig-max" -> "aux:atlas-sig-max-le"	[style=dashed];	"aux:atlas-sig-max-le" -> "aux:atlas-sum-sig-max-le";	"aux:atlas-refined-colsum"	[color=green,		fillcolor="#1CAC78",		label="atlas-refined-colsum",		shape=ellipse,		style=filled];	"aux:atlas-refined-colsum" -> "atlas:lem-6-1-pow";	"aux:atlas-sum-card-type"	[color=green,		fillcolor="#1CAC78",		label="atlas-sum-card-type",		shape=ellipse,		style=filled];	"aux:atlas-sum-card-type" -> "atlas:thm-6-2";	"aux:atlas-load-nat-mul"	[color=green,		fillcolor="#1CAC78",		label="atlas-load-nat-mul",		shape=ellipse,		style=filled];	"aux:atlas-load-nat-mul" -> "atlas:thm-6-2";	"def:atlas-sig"	[color=green,		fillcolor="#B0ECA3",		label="atlas-sig",		shape=box,		style=filled];	"def:atlas-sig" -> "aux:atlas-card-sig"	[style=dashed];	"def:atlas-sig" -> "def:atlas-sig-of"	[style=dashed];	"def:atlas-sig" -> "def:atlas-active"	[style=dashed];}`)
+    .on("end", interactive);
+
+latexLabelEscaper = function(label) {
+  return label.replace(/\./g, '\\.').replace(/:/g, '\\:')
+}
+
+clickNode = function() {
+  $("#statements div").hide()
+  var node_id = $('text', this).text();
+  $('.thm').hide();
+  $('#'+latexLabelEscaper(node_id)).show().children().show();
+}
+function interactive() {
+    $("span#legend_title").on("click", function () {
+           $(this).siblings('dl').toggle();
+        })
+
+    d3.selectAll('.node')
+        .attr('pointer-events', 'fill')
+        .on('click', function () {
+           var title = d3.select(this).selectAll('title').text().trim();
+           $('#statements > div').hide()
+           $('.thm').hide();
+           $('#'+latexLabelEscaper(title)+'_modal').show().children().show().children().show();
+           $('#statements').show()
+        });
+
+    d3.selectAll('.dep-closebtn').on('click', function() {
+        var modal =
+            d3.select(this).node().parentNode.parentNode.parentNode ;
+        d3.select(modal).style('display', 'none');
+    });
+}
+
+</script>
+
+</body>
+</html>

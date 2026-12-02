@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Introduction</title>
+<link rel="next" href="sect0002.html" title="Proof conventions" />
+<link rel="prev" href="index.html" title="Uniform Subexponential Threshold-Frege Refutations" />
+<link rel="up" href="index.html" title="Uniform Subexponential Threshold-Frege Refutations" />
+<link rel="stylesheet" href="styles/theme-white.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/showmore.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">Uniform Subexponential Threshold-Frege Refutations</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class=" active current">
+  <a href="sect0001.html"><span class="toc_ref">1</span> <span class="toc_entry">Introduction</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html"><span class="toc_ref">2</span> <span class="toc_entry">Proof conventions</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0002.html#a0000000016"><span class="toc_ref">2.1</span> <span class="toc_entry">CNF formulas</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000017"><span class="toc_ref">2.2</span> <span class="toc_entry">Threshold formulas</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000018"><span class="toc_ref">2.3</span> <span class="toc_entry">The threshold calculus PTK</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000019"><span class="toc_ref">2.4</span> <span class="toc_entry">The bounds of the main theorem</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000020"><span class="toc_ref">2.5</span> <span class="toc_entry">Soundness</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000021"><span class="toc_ref">2.6</span> <span class="toc_entry">Substitution</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000022"><span class="toc_ref">2.7</span> <span class="toc_entry">Composition of derivations</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000023"><span class="toc_ref">2.8</span> <span class="toc_entry">Case splits</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000024"><span class="toc_ref">2.9</span> <span class="toc_entry">The threshold connective</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000025"><span class="toc_ref">2.10</span> <span class="toc_entry">Congruence and permutation</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000026"><span class="toc_ref">2.11</span> <span class="toc_entry">Small tautologies</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000027"><span class="toc_ref">2.12</span> <span class="toc_entry">Local branching</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0003.html"><span class="toc_ref">3</span> <span class="toc_entry">The arithmetic package and the main statement</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0003.html#a0000000028"><span class="toc_ref">3.1</span> <span class="toc_entry">Integer interfaces and the arithmetic package</span></a>
+ </li>
+<li class="">
+  <a href="sect0003.html#a0000000029"><span class="toc_ref">3.2</span> <span class="toc_entry">The main statements</span></a>
+ </li>
+<li class="">
+  <a href="sect0003.html#a0000000030"><span class="toc_ref">3.3</span> <span class="toc_entry">Sanity of the definitions</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0004.html"><span class="toc_ref">4</span> <span class="toc_entry">The semantic kernel</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0004.html#a0000000031"><span class="toc_ref">4.1</span> <span class="toc_entry">Definitions</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html#a0000000032"><span class="toc_ref">4.2</span> <span class="toc_entry">Parity windows</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html#a0000000033"><span class="toc_ref">4.3</span> <span class="toc_entry">Swap operators and characters</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html#a0000000034"><span class="toc_ref">4.4</span> <span class="toc_entry">Degree of the determinant of a layered pencil</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html#a0000000035"><span class="toc_ref">4.5</span> <span class="toc_entry">The degree bound</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html#a0000000036"><span class="toc_ref">4.6</span> <span class="toc_entry">The tagged decomposition</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html#a0000000037"><span class="toc_ref">4.7</span> <span class="toc_entry">Splitting determinants</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html#a0000000038"><span class="toc_ref">4.8</span> <span class="toc_entry">Row splitting along a direction</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0005.html"><span class="toc_ref">5</span> <span class="toc_entry">Certified arithmetic</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0005.html#a0000000039"><span class="toc_ref">5.1</span> <span class="toc_entry">The calculus</span></a>
+ </li>
+<li class="">
+  <a href="sect0005.html#a0000000040"><span class="toc_ref">5.2</span> <span class="toc_entry">Soundness</span></a>
+ </li>
+<li class="">
+  <a href="sect0005.html#a0000000041"><span class="toc_ref">5.3</span> <span class="toc_entry">Derived rules</span></a>
+ </li>
+<li class="">
+  <a href="sect0005.html#a0000000042"><span class="toc_ref">5.4</span> <span class="toc_entry">Examples from the semantic layer</span></a>
+ </li>
+<li class="">
+  <a href="sect0005.html#a0000000043"><span class="toc_ref">5.5</span> <span class="toc_entry">Renaming of variables</span></a>
+ </li>
+<li class="">
+  <a href="sect0005.html#a0000000044"><span class="toc_ref">5.6</span> <span class="toc_entry">Literals, restrictions and case splits</span></a>
+ </li>
+<li class="">
+  <a href="sect0005.html#a0000000045"><span class="toc_ref">5.7</span> <span class="toc_entry">Sums and products over lists</span></a>
+ </li>
+<li class="">
+  <a href="sect0005.html#a0000000046"><span class="toc_ref">5.8</span> <span class="toc_entry">The encoding into threshold formulas</span></a>
+ </li>
+<li class="">
+  <a href="sect0005.html#a0000000047"><span class="toc_ref">5.9</span> <span class="toc_entry">The compile theorem</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0006.html"><span class="toc_ref">6</span> <span class="toc_entry">Block-product representations</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0006.html#a0000000048"><span class="toc_ref">6.1</span> <span class="toc_entry">Fraction-free bases</span></a>
+ </li>
+<li class="">
+  <a href="sect0006.html#a0000000049"><span class="toc_ref">6.2</span> <span class="toc_entry">Representations and layouts</span></a>
+ </li>
+<li class="">
+  <a href="sect0006.html#a0000000050"><span class="toc_ref">6.3</span> <span class="toc_entry">Prefix bases</span></a>
+ </li>
+<li class="">
+  <a href="sect0006.html#a0000000051"><span class="toc_ref">6.4</span> <span class="toc_entry">The common-layout test</span></a>
+ </li>
+<li class="">
+  <a href="sect0006.html#a0000000052"><span class="toc_ref">6.5</span> <span class="toc_entry">The two-layout test</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0007.html"><span class="toc_ref">7</span> <span class="toc_entry">Square lifting</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0007.html#a0000000053"><span class="toc_ref">7.1</span> <span class="toc_entry">Definitions</span></a>
+ </li>
+<li class="">
+  <a href="sect0007.html#a0000000054"><span class="toc_ref">7.2</span> <span class="toc_entry">Values of the lifted functions</span></a>
+ </li>
+<li class="">
+  <a href="sect0007.html#a0000000055"><span class="toc_ref">7.3</span> <span class="toc_entry">Expansion over tuples</span></a>
+ </li>
+<li class="">
+  <a href="sect0007.html#a0000000056"><span class="toc_ref">7.4</span> <span class="toc_entry">Descent</span></a>
+ </li>
+<li class="">
+  <a href="sect0007.html#a0000000057"><span class="toc_ref">7.5</span> <span class="toc_entry">Tuple functions as contractions</span></a>
+ </li>
+<li class="">
+  <a href="sect0007.html#a0000000058"><span class="toc_ref">7.6</span> <span class="toc_entry">Heredity of the read budget</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0008.html"><span class="toc_ref">8</span> <span class="toc_entry">Tuple contractions of the incidence network</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0008.html#a0000000059"><span class="toc_ref">8.1</span> <span class="toc_entry">Definitions</span></a>
+ </li>
+<li class="">
+  <a href="sect0008.html#a0000000060"><span class="toc_ref">8.2</span> <span class="toc_entry">The terminal expansion</span></a>
+ </li>
+<li class="">
+  <a href="sect0008.html#a0000000061"><span class="toc_ref">8.3</span> <span class="toc_entry">Representations of tuple functions</span></a>
+ </li>
+<li class="">
+  <a href="sect0008.html#a0000000062"><span class="toc_ref">8.4</span> <span class="toc_entry">Counting terms and bits</span></a>
+ </li>
+<li class="">
+  <a href="sect0008.html#a0000000063"><span class="toc_ref">8.5</span> <span class="toc_entry">Bounds on the block weights</span></a>
+ </li>
+<li class="">
+  <a href="sect0008.html#a0000000064"><span class="toc_ref">8.6</span> <span class="toc_entry">The size of a tuple representation</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0009.html"><span class="toc_ref">9</span> <span class="toc_entry">The certified layer</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0009.html#a0000000065"><span class="toc_ref">9.1</span> <span class="toc_entry">Representations as expressions</span></a>
+ </li>
+<li class="">
+  <a href="sect0009.html#a0000000066"><span class="toc_ref">9.2</span> <span class="toc_entry">The algebra of representations</span></a>
+ </li>
+<li class="">
+  <a href="sect0009.html#a0000000067"><span class="toc_ref">9.3</span> <span class="toc_entry">Restrictions of tables</span></a>
+ </li>
+<li class="">
+  <a href="sect0009.html#a0000000068"><span class="toc_ref">9.4</span> <span class="toc_entry">Prefix bases and the common-layout certificate</span></a>
+ </li>
+<li class="">
+  <a href="sect0009.html#a0000000069"><span class="toc_ref">9.5</span> <span class="toc_entry">The two-layout certificate</span></a>
+ </li>
+<li class="">
+  <a href="sect0009.html#a0000000070"><span class="toc_ref">9.6</span> <span class="toc_entry">The decomposition over the orbits and the terminal expansion</span></a>
+ </li>
+<li class="">
+  <a href="sect0009.html#a0000000071"><span class="toc_ref">9.7</span> <span class="toc_entry">Adjacent levels of the lifting</span></a>
+ </li>
+<li class="">
+  <a href="sect0009.html#a0000000072"><span class="toc_ref">9.8</span> <span class="toc_entry">Descent</span></a>
+ </li>
+<li class="">
+  <a href="sect0009.html#a0000000073"><span class="toc_ref">9.9</span> <span class="toc_entry">From the network to the formula</span></a>
+ </li>
+<li class="">
+  <a href="sect0009.html#a0000000074"><span class="toc_ref">9.10</span> <span class="toc_entry">Validity of the certified statements</span></a>
+ </li>
+<li class="">
+  <a href="sect0009.html#a0000000075"><span class="toc_ref">9.11</span> <span class="toc_entry">The bounded-occurrence case and the main theorem</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0010.html"><span class="toc_ref">10</span> <span class="toc_entry">Quantitative sparsification</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0010.html#a0000000076"><span class="toc_ref">10.1</span> <span class="toc_entry">Definitions</span></a>
+ </li>
+<li class="">
+  <a href="sect0010.html#a0000000077"><span class="toc_ref">10.2</span> <span class="toc_entry">One branching step</span></a>
+ </li>
+<li class="">
+  <a href="sect0010.html#a0000000078"><span class="toc_ref">10.3</span> <span class="toc_entry">The tree: coverage and leaf sparsity</span></a>
+ </li>
+<li class="">
+  <a href="sect0010.html#a0000000079"><span class="toc_ref">10.4</span> <span class="toc_entry">Path length and number of leaves</span></a>
+ </li>
+<li class="">
+  <a href="sect0010.html#a0000000080"><span class="toc_ref">10.5</span> <span class="toc_entry">The exponent</span></a>
+ </li>
+<li class="">
+  <a href="sect0010.html#a0000000081"><span class="toc_ref">10.6</span> <span class="toc_entry">\(g_k(n)=o(n)\)</span></a>
+ </li>
+<li class="">
+  <a href="sect0010.html#a0000000082"><span class="toc_ref">10.7</span> <span class="toc_entry">From the leaves of the branching tree to the formula</span></a>
+ </li>
+<li class="">
+  <a href="sect0010.html#a0000000083"><span class="toc_ref">10.8</span> <span class="toc_entry">Reduction to bounded occurrence</span></a>
+ </li>
+<li class="">
+  <a href="sect0010.html#a0000000084"><span class="toc_ref">10.9</span> <span class="toc_entry">Clause splitting and occurring variables</span></a>
+ </li>
+<li class="">
+  <a href="sect0010.html#a0000000085"><span class="toc_ref">10.10</span> <span class="toc_entry">The main theorem from its bounded-occurrence case</span></a>
+ </li>
+<li class="">
+  <a href="sect0010.html#a0000000086"><span class="toc_ref">10.11</span> <span class="toc_entry">The parameters of the bounded-degree theorem</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0011.html"><span class="toc_ref">11</span> <span class="toc_entry">The atlas</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0011.html#a0000000087"><span class="toc_ref">11.1</span> <span class="toc_entry">Definitions</span></a>
+ </li>
+<li class="">
+  <a href="sect0011.html#a0000000088"><span class="toc_ref">11.2</span> <span class="toc_entry">Rounding</span></a>
+ </li>
+<li class="">
+  <a href="sect0011.html#a0000000089"><span class="toc_ref">11.3</span> <span class="toc_entry">Fibers, blocks and orbit completion</span></a>
+ </li>
+<li class="">
+  <a href="sect0011.html#a0000000090"><span class="toc_ref">11.4</span> <span class="toc_entry">Design</span></a>
+ </li>
+<li class="">
+  <a href="sect0011.html#a0000000091"><span class="toc_ref">11.5</span> <span class="toc_entry">Interface</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0012.html"><span class="toc_ref">12</span> <span class="toc_entry">The global decomposition and the counting identity</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0012.html#a0000000092"><span class="toc_ref">12.1</span> <span class="toc_entry">Incidence networks</span></a>
+ </li>
+<li class="">
+  <a href="sect0012.html#a0000000093"><span class="toc_ref">12.2</span> <span class="toc_entry">Definitions over an atlas</span></a>
+ </li>
+<li class="">
+  <a href="sect0012.html#a0000000094"><span class="toc_ref">12.3</span> <span class="toc_entry">The cube of an orbit</span></a>
+ </li>
+<li class="">
+  <a href="sect0012.html#a0000000095"><span class="toc_ref">12.4</span> <span class="toc_entry">The decomposition over the orbits</span></a>
+ </li>
+<li class="">
+  <a href="sect0012.html#a0000000096"><span class="toc_ref">12.5</span> <span class="toc_entry">Reads, a good direction and the entropy of the index set</span></a>
+ </li>
+<li class="">
+  <a href="sect0012.html#a0000000097"><span class="toc_ref">12.6</span> <span class="toc_entry">Row splitting with allocations</span></a>
+ </li>
+<li class="">
+  <a href="sect0012.html#a0000000098"><span class="toc_ref">12.7</span> <span class="toc_entry">Records and block weights</span></a>
+ </li>
+<li class="">
+  <a href="sect0012.html#a0000000099"><span class="toc_ref">12.8</span> <span class="toc_entry">The counting identity</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0013.html"><span class="toc_ref">13</span> <span class="toc_entry">The arithmetic package</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0013.html#a0000000100"><span class="toc_ref">13.1</span> <span class="toc_entry">The parts of the package</span></a>
+ </li>
+<li class="">
+  <a href="sect0013.html#a0000000101"><span class="toc_ref">13.2</span> <span class="toc_entry">Carry-lookahead addition: the formulas and their semantics</span></a>
+ </li>
+<li class="">
+  <a href="sect0013.html#a0000000102"><span class="toc_ref">13.3</span> <span class="toc_entry">The laws of addition: statements and tools</span></a>
+ </li>
+<li class="">
+  <a href="sect0013.html#a0000000103"><span class="toc_ref">13.4</span> <span class="toc_entry">The laws of addition: derivations, and the addition package</span></a>
+ </li>
+<li class="">
+  <a href="sect0013.html#a0000000104"><span class="toc_ref">13.5</span> <span class="toc_entry">Tests of the addition formulas</span></a>
+ </li>
+<li class="">
+  <a href="sect0013.html#a0000000105"><span class="toc_ref">13.6</span> <span class="toc_entry">Tallies and iterated addition: the formulas and their semantics</span></a>
+ </li>
+<li class="">
+  <a href="sect0013.html#a0000000106"><span class="toc_ref">13.7</span> <span class="toc_entry">The laws of iterated addition: derivations, and the sum package</span></a>
+ </li>
+<li class="">
+  <a href="sect0013.html#a0000000107"><span class="toc_ref">13.8</span> <span class="toc_entry">Multiplication: formulas and semantics</span></a>
+ </li>
+<li class="">
+  <a href="sect0013.html#a0000000108"><span class="toc_ref">13.9</span> <span class="toc_entry">The laws of multiplication: derivations, and the multiplication package</span></a>
+ </li>
+<li class="">
+  <a href="sect0013.html#a0000000109"><span class="toc_ref">13.10</span> <span class="toc_entry">A lower bound for the primorial</span></a>
+ </li>
+<li class="">
+  <a href="sect0013.html#a0000000110"><span class="toc_ref">13.11</span> <span class="toc_entry">Chinese-remainder data</span></a>
+ </li>
+<li class="">
+  <a href="sect0013.html#a0000000111"><span class="toc_ref">13.12</span> <span class="toc_entry">Tables, reconstruction and the iterated product</span></a>
+ </li>
+<li class="">
+  <a href="sect0013.html#a0000000112"><span class="toc_ref">13.13</span> <span class="toc_entry">Tests of the Chinese-remainder data</span></a>
+ </li>
+<li class="">
+  <a href="sect0013.html#a0000000113"><span class="toc_ref">13.14</span> <span class="toc_entry">Residues and reduction modulo constants: formulas and semantics</span></a>
+ </li>
+<li class="">
+  <a href="sect0013.html#a0000000114"><span class="toc_ref">13.15</span> <span class="toc_entry">The iterated product by Chinese remaindering: formulas and semantics</span></a>
+ </li>
+<li class="">
+  <a href="sect0013.html#a0000000115"><span class="toc_ref">13.16</span> <span class="toc_entry">Tools for indicator families</span></a>
+ </li>
+<li class="">
+  <a href="sect0013.html#a0000000116"><span class="toc_ref">13.17</span> <span class="toc_entry">The iterated product and multiplication: laws and their validity</span></a>
+ </li>
+<li class="">
+  <a href="sect0013.html#a0000000117"><span class="toc_ref">13.18</span> <span class="toc_entry">The laws of residues and of reduction modulo constants: derivations</span></a>
+ </li>
+<li class="">
+  <a href="sect0013.html#a0000000118"><span class="toc_ref">13.19</span> <span class="toc_entry">The laws of the iterated product: derivations</span></a>
+ </li>
+<li class="">
+  <a href="sect0013.html#a0000000119"><span class="toc_ref">13.20</span> <span class="toc_entry">The arithmetic package, and the main theorem without hypothesis</span></a>
+ </li>
+<li class="">
+  <a href="sect0013.html#a0000000120"><span class="toc_ref">13.21</span> <span class="toc_entry">The main theorem, strengthened</span></a>
+ </li>
+<li class="">
+  <a href="sect0013.html#a0000000121"><span class="toc_ref">13.22</span> <span class="toc_entry">Extensions: derivations, constraint systems, occurring variables</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0014.html"><span class="toc_ref">14</span> <span class="toc_entry">The uniform form</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0014.html#a0000000122"><span class="toc_ref">14.1</span> <span class="toc_entry">The statement</span></a>
+ </li>
+<li class="">
+  <a href="sect0014.html#a0000000123"><span class="toc_ref">14.2</span> <span class="toc_entry">The theorem</span></a>
+ </li>
+<li class="">
+  <a href="sect0014.html#a0000000124"><span class="toc_ref">14.3</span> <span class="toc_entry">Theorems A and B</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li ><a href="dep_graph_chapter_1.html">Chapter 1 graph</a></li>
+<li ><a href="dep_graph_chapter_2.html">Chapter 2 graph</a></li>
+<li ><a href="dep_graph_chapter_3.html">Chapter 3 graph</a></li>
+<li ><a href="dep_graph_chapter_4.html">Chapter 4 graph</a></li>
+<li ><a href="dep_graph_chapter_5.html">Chapter 5 graph</a></li>
+<li ><a href="dep_graph_chapter_6.html">Chapter 6 graph</a></li>
+<li ><a href="dep_graph_chapter_7.html">Chapter 7 graph</a></li>
+<li ><a href="dep_graph_chapter_8.html">Chapter 8 graph</a></li>
+<li ><a href="dep_graph_chapter_9.html">Chapter 9 graph</a></li>
+<li ><a href="dep_graph_chapter_10.html">Chapter 10 graph</a></li>
+<li ><a href="dep_graph_chapter_11.html">Chapter 11 graph</a></li>
+<li ><a href="dep_graph_chapter_12.html">Chapter 12 graph</a></li>
+<li ><a href="dep_graph_chapter_13.html">Chapter 13 graph</a></li>
+<li ><a href="dep_graph_chapter_14.html">Chapter 14 graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="a0000000002">1 Introduction</h1>
+<p>This blueprint is generated from the <span class="ttfamily">@[blueprint]</span> annotations in the Lean sources of the formalization of <em>Uniform Subexponential Threshold-Frege Refutations</em>. The labels are those of the paper; statements of the companion paper carry the prefix <span class="ttfamily">atlas:</span> and auxiliary statements the prefix <span class="ttfamily">aux:</span>. </p>
+<p>The main theorem (<span class="ttfamily">thm:main</span>, proved as <span class="ttfamily">thm:main-proof</span>) is proved with no <span class="ttfamily">sorry</span> and from the standard axioms only. It was first proved relative to an explicit hypothesis, the arithmetic package <span class="ttfamily">ArithPackage</span> (bounded-depth threshold formulas for the addition, multiplication, iterated addition and iterated multiplication of integers, with constant-depth polynomial-size derivations of their basic laws); an instance of the package is constructed in the chapter on the arithmetic package, and the main theorem without any hypothesis, its strengthened forms and its extensions are in the last sections of that chapter. These theorems assert the existence of refutations with bounds on their depth and size. </p>
+<p>The main results are in the last chapter, the uniform form: one deterministic multi-tape Turing machine writes a refutation of every unsatisfiable CNF, and the number of its steps and the size of the refutation obey the same bounds (Theorems A and B). The chapter shows the vocabulary of the statements and the final theorems; the modules of the proof are in the library under <span class="ttfamily">TC0SubExp/Uniform/</span>. The theorems are stated for unsatisfiable CNFs, the formulas that have refutations. </p>
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <svg  id="showmore-minus" class="icon icon-eye-minus showmore"><use xlink:href="symbol-defs.svg#icon-eye-minus"></use></svg>
+
+  <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
+
+  <a href="index.html" title="Uniform Subexponential Threshold-Frege Refutations"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="index.html" title="Uniform Subexponential Threshold-Frege Refutations"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+  <a href="sect0002.html" title="Proof conventions"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+<script type="text/javascript" src="js/js.cookie.min.js"></script>
+<script type="text/javascript" src="js/showmore.js"></script>
+</body>
+</html>

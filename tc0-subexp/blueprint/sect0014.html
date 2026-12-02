@@ -1,0 +1,1681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The uniform form</title>
+<link rel="prev" href="sect0013.html" title="The arithmetic package" />
+<link rel="up" href="index.html" title="Uniform Subexponential Threshold-Frege Refutations" />
+<link rel="stylesheet" href="styles/theme-white.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/showmore.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">Uniform Subexponential Threshold-Frege Refutations</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class="">
+  <a href="sect0001.html"><span class="toc_ref">1</span> <span class="toc_entry">Introduction</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html"><span class="toc_ref">2</span> <span class="toc_entry">Proof conventions</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0002.html#a0000000016"><span class="toc_ref">2.1</span> <span class="toc_entry">CNF formulas</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000017"><span class="toc_ref">2.2</span> <span class="toc_entry">Threshold formulas</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000018"><span class="toc_ref">2.3</span> <span class="toc_entry">The threshold calculus PTK</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000019"><span class="toc_ref">2.4</span> <span class="toc_entry">The bounds of the main theorem</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000020"><span class="toc_ref">2.5</span> <span class="toc_entry">Soundness</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000021"><span class="toc_ref">2.6</span> <span class="toc_entry">Substitution</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000022"><span class="toc_ref">2.7</span> <span class="toc_entry">Composition of derivations</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000023"><span class="toc_ref">2.8</span> <span class="toc_entry">Case splits</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000024"><span class="toc_ref">2.9</span> <span class="toc_entry">The threshold connective</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000025"><span class="toc_ref">2.10</span> <span class="toc_entry">Congruence and permutation</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000026"><span class="toc_ref">2.11</span> <span class="toc_entry">Small tautologies</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000027"><span class="toc_ref">2.12</span> <span class="toc_entry">Local branching</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0003.html"><span class="toc_ref">3</span> <span class="toc_entry">The arithmetic package and the main statement</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0003.html#a0000000028"><span class="toc_ref">3.1</span> <span class="toc_entry">Integer interfaces and the arithmetic package</span></a>
+ </li>
+<li class="">
+  <a href="sect0003.html#a0000000029"><span class="toc_ref">3.2</span> <span class="toc_entry">The main statements</span></a>
+ </li>
+<li class="">
+  <a href="sect0003.html#a0000000030"><span class="toc_ref">3.3</span> <span class="toc_entry">Sanity of the definitions</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0004.html"><span class="toc_ref">4</span> <span class="toc_entry">The semantic kernel</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0004.html#a0000000031"><span class="toc_ref">4.1</span> <span class="toc_entry">Definitions</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html#a0000000032"><span class="toc_ref">4.2</span> <span class="toc_entry">Parity windows</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html#a0000000033"><span class="toc_ref">4.3</span> <span class="toc_entry">Swap operators and characters</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html#a0000000034"><span class="toc_ref">4.4</span> <span class="toc_entry">Degree of the determinant of a layered pencil</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html#a0000000035"><span class="toc_ref">4.5</span> <span class="toc_entry">The degree bound</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html#a0000000036"><span class="toc_ref">4.6</span> <span class="toc_entry">The tagged decomposition</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html#a0000000037"><span class="toc_ref">4.7</span> <span class="toc_entry">Splitting determinants</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html#a0000000038"><span class="toc_ref">4.8</span> <span class="toc_entry">Row splitting along a direction</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0005.html"><span class="toc_ref">5</span> <span class="toc_entry">Certified arithmetic</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0005.html#a0000000039"><span class="toc_ref">5.1</span> <span class="toc_entry">The calculus</span></a>
+ </li>
+<li class="">
+  <a href="sect0005.html#a0000000040"><span class="toc_ref">5.2</span> <span class="toc_entry">Soundness</span></a>
+ </li>
+<li class="">
+  <a href="sect0005.html#a0000000041"><span class="toc_ref">5.3</span> <span class="toc_entry">Derived rules</span></a>
+ </li>
+<li class="">
+  <a href="sect0005.html#a0000000042"><span class="toc_ref">5.4</span> <span class="toc_entry">Examples from the semantic layer</span></a>
+ </li>
+<li class="">
+  <a href="sect0005.html#a0000000043"><span class="toc_ref">5.5</span> <span class="toc_entry">Renaming of variables</span></a>
+ </li>
+<li class="">
+  <a href="sect0005.html#a0000000044"><span class="toc_ref">5.6</span> <span class="toc_entry">Literals, restrictions and case splits</span></a>
+ </li>
+<li class="">
+  <a href="sect0005.html#a0000000045"><span class="toc_ref">5.7</span> <span class="toc_entry">Sums and products over lists</span></a>
+ </li>
+<li class="">
+  <a href="sect0005.html#a0000000046"><span class="toc_ref">5.8</span> <span class="toc_entry">The encoding into threshold formulas</span></a>
+ </li>
+<li class="">
+  <a href="sect0005.html#a0000000047"><span class="toc_ref">5.9</span> <span class="toc_entry">The compile theorem</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0006.html"><span class="toc_ref">6</span> <span class="toc_entry">Block-product representations</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0006.html#a0000000048"><span class="toc_ref">6.1</span> <span class="toc_entry">Fraction-free bases</span></a>
+ </li>
+<li class="">
+  <a href="sect0006.html#a0000000049"><span class="toc_ref">6.2</span> <span class="toc_entry">Representations and layouts</span></a>
+ </li>
+<li class="">
+  <a href="sect0006.html#a0000000050"><span class="toc_ref">6.3</span> <span class="toc_entry">Prefix bases</span></a>
+ </li>
+<li class="">
+  <a href="sect0006.html#a0000000051"><span class="toc_ref">6.4</span> <span class="toc_entry">The common-layout test</span></a>
+ </li>
+<li class="">
+  <a href="sect0006.html#a0000000052"><span class="toc_ref">6.5</span> <span class="toc_entry">The two-layout test</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0007.html"><span class="toc_ref">7</span> <span class="toc_entry">Square lifting</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0007.html#a0000000053"><span class="toc_ref">7.1</span> <span class="toc_entry">Definitions</span></a>
+ </li>
+<li class="">
+  <a href="sect0007.html#a0000000054"><span class="toc_ref">7.2</span> <span class="toc_entry">Values of the lifted functions</span></a>
+ </li>
+<li class="">
+  <a href="sect0007.html#a0000000055"><span class="toc_ref">7.3</span> <span class="toc_entry">Expansion over tuples</span></a>
+ </li>
+<li class="">
+  <a href="sect0007.html#a0000000056"><span class="toc_ref">7.4</span> <span class="toc_entry">Descent</span></a>
+ </li>
+<li class="">
+  <a href="sect0007.html#a0000000057"><span class="toc_ref">7.5</span> <span class="toc_entry">Tuple functions as contractions</span></a>
+ </li>
+<li class="">
+  <a href="sect0007.html#a0000000058"><span class="toc_ref">7.6</span> <span class="toc_entry">Heredity of the read budget</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0008.html"><span class="toc_ref">8</span> <span class="toc_entry">Tuple contractions of the incidence network</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0008.html#a0000000059"><span class="toc_ref">8.1</span> <span class="toc_entry">Definitions</span></a>
+ </li>
+<li class="">
+  <a href="sect0008.html#a0000000060"><span class="toc_ref">8.2</span> <span class="toc_entry">The terminal expansion</span></a>
+ </li>
+<li class="">
+  <a href="sect0008.html#a0000000061"><span class="toc_ref">8.3</span> <span class="toc_entry">Representations of tuple functions</span></a>
+ </li>
+<li class="">
+  <a href="sect0008.html#a0000000062"><span class="toc_ref">8.4</span> <span class="toc_entry">Counting terms and bits</span></a>
+ </li>
+<li class="">
+  <a href="sect0008.html#a0000000063"><span class="toc_ref">8.5</span> <span class="toc_entry">Bounds on the block weights</span></a>
+ </li>
+<li class="">
+  <a href="sect0008.html#a0000000064"><span class="toc_ref">8.6</span> <span class="toc_entry">The size of a tuple representation</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0009.html"><span class="toc_ref">9</span> <span class="toc_entry">The certified layer</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0009.html#a0000000065"><span class="toc_ref">9.1</span> <span class="toc_entry">Representations as expressions</span></a>
+ </li>
+<li class="">
+  <a href="sect0009.html#a0000000066"><span class="toc_ref">9.2</span> <span class="toc_entry">The algebra of representations</span></a>
+ </li>
+<li class="">
+  <a href="sect0009.html#a0000000067"><span class="toc_ref">9.3</span> <span class="toc_entry">Restrictions of tables</span></a>
+ </li>
+<li class="">
+  <a href="sect0009.html#a0000000068"><span class="toc_ref">9.4</span> <span class="toc_entry">Prefix bases and the common-layout certificate</span></a>
+ </li>
+<li class="">
+  <a href="sect0009.html#a0000000069"><span class="toc_ref">9.5</span> <span class="toc_entry">The two-layout certificate</span></a>
+ </li>
+<li class="">
+  <a href="sect0009.html#a0000000070"><span class="toc_ref">9.6</span> <span class="toc_entry">The decomposition over the orbits and the terminal expansion</span></a>
+ </li>
+<li class="">
+  <a href="sect0009.html#a0000000071"><span class="toc_ref">9.7</span> <span class="toc_entry">Adjacent levels of the lifting</span></a>
+ </li>
+<li class="">
+  <a href="sect0009.html#a0000000072"><span class="toc_ref">9.8</span> <span class="toc_entry">Descent</span></a>
+ </li>
+<li class="">
+  <a href="sect0009.html#a0000000073"><span class="toc_ref">9.9</span> <span class="toc_entry">From the network to the formula</span></a>
+ </li>
+<li class="">
+  <a href="sect0009.html#a0000000074"><span class="toc_ref">9.10</span> <span class="toc_entry">Validity of the certified statements</span></a>
+ </li>
+<li class="">
+  <a href="sect0009.html#a0000000075"><span class="toc_ref">9.11</span> <span class="toc_entry">The bounded-occurrence case and the main theorem</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0010.html"><span class="toc_ref">10</span> <span class="toc_entry">Quantitative sparsification</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0010.html#a0000000076"><span class="toc_ref">10.1</span> <span class="toc_entry">Definitions</span></a>
+ </li>
+<li class="">
+  <a href="sect0010.html#a0000000077"><span class="toc_ref">10.2</span> <span class="toc_entry">One branching step</span></a>
+ </li>
+<li class="">
+  <a href="sect0010.html#a0000000078"><span class="toc_ref">10.3</span> <span class="toc_entry">The tree: coverage and leaf sparsity</span></a>
+ </li>
+<li class="">
+  <a href="sect0010.html#a0000000079"><span class="toc_ref">10.4</span> <span class="toc_entry">Path length and number of leaves</span></a>
+ </li>
+<li class="">
+  <a href="sect0010.html#a0000000080"><span class="toc_ref">10.5</span> <span class="toc_entry">The exponent</span></a>
+ </li>
+<li class="">
+  <a href="sect0010.html#a0000000081"><span class="toc_ref">10.6</span> <span class="toc_entry">\(g_k(n)=o(n)\)</span></a>
+ </li>
+<li class="">
+  <a href="sect0010.html#a0000000082"><span class="toc_ref">10.7</span> <span class="toc_entry">From the leaves of the branching tree to the formula</span></a>
+ </li>
+<li class="">
+  <a href="sect0010.html#a0000000083"><span class="toc_ref">10.8</span> <span class="toc_entry">Reduction to bounded occurrence</span></a>
+ </li>
+<li class="">
+  <a href="sect0010.html#a0000000084"><span class="toc_ref">10.9</span> <span class="toc_entry">Clause splitting and occurring variables</span></a>
+ </li>
+<li class="">
+  <a href="sect0010.html#a0000000085"><span class="toc_ref">10.10</span> <span class="toc_entry">The main theorem from its bounded-occurrence case</span></a>
+ </li>
+<li class="">
+  <a href="sect0010.html#a0000000086"><span class="toc_ref">10.11</span> <span class="toc_entry">The parameters of the bounded-degree theorem</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0011.html"><span class="toc_ref">11</span> <span class="toc_entry">The atlas</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0011.html#a0000000087"><span class="toc_ref">11.1</span> <span class="toc_entry">Definitions</span></a>
+ </li>
+<li class="">
+  <a href="sect0011.html#a0000000088"><span class="toc_ref">11.2</span> <span class="toc_entry">Rounding</span></a>
+ </li>
+<li class="">
+  <a href="sect0011.html#a0000000089"><span class="toc_ref">11.3</span> <span class="toc_entry">Fibers, blocks and orbit completion</span></a>
+ </li>
+<li class="">
+  <a href="sect0011.html#a0000000090"><span class="toc_ref">11.4</span> <span class="toc_entry">Design</span></a>
+ </li>
+<li class="">
+  <a href="sect0011.html#a0000000091"><span class="toc_ref">11.5</span> <span class="toc_entry">Interface</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0012.html"><span class="toc_ref">12</span> <span class="toc_entry">The global decomposition and the counting identity</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0012.html#a0000000092"><span class="toc_ref">12.1</span> <span class="toc_entry">Incidence networks</span></a>
+ </li>
+<li class="">
+  <a href="sect0012.html#a0000000093"><span class="toc_ref">12.2</span> <span class="toc_entry">Definitions over an atlas</span></a>
+ </li>
+<li class="">
+  <a href="sect0012.html#a0000000094"><span class="toc_ref">12.3</span> <span class="toc_entry">The cube of an orbit</span></a>
+ </li>
+<li class="">
+  <a href="sect0012.html#a0000000095"><span class="toc_ref">12.4</span> <span class="toc_entry">The decomposition over the orbits</span></a>
+ </li>
+<li class="">
+  <a href="sect0012.html#a0000000096"><span class="toc_ref">12.5</span> <span class="toc_entry">Reads, a good direction and the entropy of the index set</span></a>
+ </li>
+<li class="">
+  <a href="sect0012.html#a0000000097"><span class="toc_ref">12.6</span> <span class="toc_entry">Row splitting with allocations</span></a>
+ </li>
+<li class="">
+  <a href="sect0012.html#a0000000098"><span class="toc_ref">12.7</span> <span class="toc_entry">Records and block weights</span></a>
+ </li>
+<li class="">
+  <a href="sect0012.html#a0000000099"><span class="toc_ref">12.8</span> <span class="toc_entry">The counting identity</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0013.html"><span class="toc_ref">13</span> <span class="toc_entry">The arithmetic package</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0013.html#a0000000100"><span class="toc_ref">13.1</span> <span class="toc_entry">The parts of the package</span></a>
+ </li>
+<li class="">
+  <a href="sect0013.html#a0000000101"><span class="toc_ref">13.2</span> <span class="toc_entry">Carry-lookahead addition: the formulas and their semantics</span></a>
+ </li>
+<li class="">
+  <a href="sect0013.html#a0000000102"><span class="toc_ref">13.3</span> <span class="toc_entry">The laws of addition: statements and tools</span></a>
+ </li>
+<li class="">
+  <a href="sect0013.html#a0000000103"><span class="toc_ref">13.4</span> <span class="toc_entry">The laws of addition: derivations, and the addition package</span></a>
+ </li>
+<li class="">
+  <a href="sect0013.html#a0000000104"><span class="toc_ref">13.5</span> <span class="toc_entry">Tests of the addition formulas</span></a>
+ </li>
+<li class="">
+  <a href="sect0013.html#a0000000105"><span class="toc_ref">13.6</span> <span class="toc_entry">Tallies and iterated addition: the formulas and their semantics</span></a>
+ </li>
+<li class="">
+  <a href="sect0013.html#a0000000106"><span class="toc_ref">13.7</span> <span class="toc_entry">The laws of iterated addition: derivations, and the sum package</span></a>
+ </li>
+<li class="">
+  <a href="sect0013.html#a0000000107"><span class="toc_ref">13.8</span> <span class="toc_entry">Multiplication: formulas and semantics</span></a>
+ </li>
+<li class="">
+  <a href="sect0013.html#a0000000108"><span class="toc_ref">13.9</span> <span class="toc_entry">The laws of multiplication: derivations, and the multiplication package</span></a>
+ </li>
+<li class="">
+  <a href="sect0013.html#a0000000109"><span class="toc_ref">13.10</span> <span class="toc_entry">A lower bound for the primorial</span></a>
+ </li>
+<li class="">
+  <a href="sect0013.html#a0000000110"><span class="toc_ref">13.11</span> <span class="toc_entry">Chinese-remainder data</span></a>
+ </li>
+<li class="">
+  <a href="sect0013.html#a0000000111"><span class="toc_ref">13.12</span> <span class="toc_entry">Tables, reconstruction and the iterated product</span></a>
+ </li>
+<li class="">
+  <a href="sect0013.html#a0000000112"><span class="toc_ref">13.13</span> <span class="toc_entry">Tests of the Chinese-remainder data</span></a>
+ </li>
+<li class="">
+  <a href="sect0013.html#a0000000113"><span class="toc_ref">13.14</span> <span class="toc_entry">Residues and reduction modulo constants: formulas and semantics</span></a>
+ </li>
+<li class="">
+  <a href="sect0013.html#a0000000114"><span class="toc_ref">13.15</span> <span class="toc_entry">The iterated product by Chinese remaindering: formulas and semantics</span></a>
+ </li>
+<li class="">
+  <a href="sect0013.html#a0000000115"><span class="toc_ref">13.16</span> <span class="toc_entry">Tools for indicator families</span></a>
+ </li>
+<li class="">
+  <a href="sect0013.html#a0000000116"><span class="toc_ref">13.17</span> <span class="toc_entry">The iterated product and multiplication: laws and their validity</span></a>
+ </li>
+<li class="">
+  <a href="sect0013.html#a0000000117"><span class="toc_ref">13.18</span> <span class="toc_entry">The laws of residues and of reduction modulo constants: derivations</span></a>
+ </li>
+<li class="">
+  <a href="sect0013.html#a0000000118"><span class="toc_ref">13.19</span> <span class="toc_entry">The laws of the iterated product: derivations</span></a>
+ </li>
+<li class="">
+  <a href="sect0013.html#a0000000119"><span class="toc_ref">13.20</span> <span class="toc_entry">The arithmetic package, and the main theorem without hypothesis</span></a>
+ </li>
+<li class="">
+  <a href="sect0013.html#a0000000120"><span class="toc_ref">13.21</span> <span class="toc_entry">The main theorem, strengthened</span></a>
+ </li>
+<li class="">
+  <a href="sect0013.html#a0000000121"><span class="toc_ref">13.22</span> <span class="toc_entry">Extensions: derivations, constraint systems, occurring variables</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class=" active current">
+  <a href="sect0014.html"><span class="toc_ref">14</span> <span class="toc_entry">The uniform form</span></a>
+  <span class="expand-toc">▼</span>
+  <ul class="sub-toc-1 active">
+     <li class="">
+  <a href="sect0014.html#a0000000122"><span class="toc_ref">14.1</span> <span class="toc_entry">The statement</span></a>
+ </li>
+<li class="">
+  <a href="sect0014.html#a0000000123"><span class="toc_ref">14.2</span> <span class="toc_entry">The theorem</span></a>
+ </li>
+<li class="">
+  <a href="sect0014.html#a0000000124"><span class="toc_ref">14.3</span> <span class="toc_entry">Theorems A and B</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li ><a href="dep_graph_chapter_1.html">Chapter 1 graph</a></li>
+<li ><a href="dep_graph_chapter_2.html">Chapter 2 graph</a></li>
+<li ><a href="dep_graph_chapter_3.html">Chapter 3 graph</a></li>
+<li ><a href="dep_graph_chapter_4.html">Chapter 4 graph</a></li>
+<li ><a href="dep_graph_chapter_5.html">Chapter 5 graph</a></li>
+<li ><a href="dep_graph_chapter_6.html">Chapter 6 graph</a></li>
+<li ><a href="dep_graph_chapter_7.html">Chapter 7 graph</a></li>
+<li ><a href="dep_graph_chapter_8.html">Chapter 8 graph</a></li>
+<li ><a href="dep_graph_chapter_9.html">Chapter 9 graph</a></li>
+<li ><a href="dep_graph_chapter_10.html">Chapter 10 graph</a></li>
+<li ><a href="dep_graph_chapter_11.html">Chapter 11 graph</a></li>
+<li ><a href="dep_graph_chapter_12.html">Chapter 12 graph</a></li>
+<li ><a href="dep_graph_chapter_13.html">Chapter 13 graph</a></li>
+<li ><a href="dep_graph_chapter_14.html">Chapter 14 graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="a0000000015">14 The uniform form</h1>
+<h1 id="a0000000122">14.1 The statement</h1>
+<p> The encodings of CNF formulas and of PTK proofs as words over the Booleans, the two time bounds (the size form in the number of literal occurrences and the width form), the predicate “the machine, started on this word, halts within \(t\) steps with that word on its output tape” for the multi-tape machines of Mathlib (<span class="ttfamily">Turing.FinTM2</span>, finite alphabets), and the statement <span class="ttfamily">UniformMainTheorem</span>: there is one machine that, for every unsatisfiable CNF \(F\), writes a PTK refutation of \(F\) of depth at most \(4546\) within the size bound and, for every \(k\) at least the width of \(F\), within the width bound. The statement is about unsatisfiable CNFs: the machine searches for a refutation, and a procedure that halts on every input is obtained by running a decision procedure for satisfiability first.  </p>
+<div class="definition_thmwrapper theorem-style-definition" id="uni:target-tok">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">5675</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0014.html#uni:target-tok">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Uniform.Tok" class="lean_decl">TC0SubExp.Uniform.Tok</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>  The words of the uniformity theorem are written with ten <em>tokens</em>: the binary digits <span class="ttfamily">zero</span> and <span class="ttfamily">one</span>; <span class="ttfamily">stop</span> (end of a number); <span class="ttfamily">var</span> (a variable follows); <span class="ttfamily">neg</span> (negation); <span class="ttfamily">thr</span> (a threshold connective follows); <span class="ttfamily">open</span> and <span class="ttfamily">close</span> (the brackets around the arguments of a threshold); <span class="ttfamily">arrow</span> (the arrow of a sequent); <span class="ttfamily">line</span> (end of a sequent, end of a clause). </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="uni:target-tok-bits">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">5676</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0014.html#uni:target-tok-bits">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0014.html#uni:target-tok">Definition 5675</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Uniform.Tok.bits" class="lean_decl">TC0SubExp.Uniform.Tok.bits</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   Each token is written as four bits, the binary digits (lowest first) of its number in the list <span class="ttfamily">zero</span>, <span class="ttfamily">one</span>, <span class="ttfamily">stop</span>, <span class="ttfamily">var</span>, <span class="ttfamily">neg</span>, <span class="ttfamily">thr</span>, <span class="ttfamily">open</span>, <span class="ttfamily">close</span>, <span class="ttfamily">arrow</span>, <span class="ttfamily">line</span> (numbered from \(0\) to \(9\)): \(0000\), \(1000\), \(0100\), \(1100\), \(0010\), \(1010\), \(0110\), \(1110\), \(0001\), \(1001\). </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="uni:target-bits-of">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">5677</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0014.html#uni:target-bits-of">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0014.html#uni:target-tok">Definition 5675</a></li>
+          
+          <li><a href="sect0014.html#uni:target-tok-bits">Definition 5676</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Uniform.bitsOf" class="lean_decl">TC0SubExp.Uniform.bitsOf</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   A word of tokens is written as a word of bits by writing the four bits of each token one after the other. </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="uni:target-enc-nat">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">5678</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0014.html#uni:target-enc-nat">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0014.html#uni:target-tok">Definition 5675</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Uniform.encNat" class="lean_decl">TC0SubExp.Uniform.encNat</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   A natural number \(k\) is written as its binary digits, the lowest first and without leading zeros (so \(0\) has no digit), followed by the token <span class="ttfamily">stop</span>. </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="uni:target-enc-lit">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">5679</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0014.html#uni:target-enc-lit">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0014.html#uni:target-tok">Definition 5675</a></li>
+          
+          <li><a href="sect0002.html#def:cnf-lit">Definition 1</a></li>
+          
+          <li><a href="sect0014.html#uni:target-enc-nat">Definition 5678</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Uniform.encLit" class="lean_decl">TC0SubExp.Uniform.encLit</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   A literal \((i,b)\) is written as the number \(i\) followed by one digit: <span class="ttfamily">one</span> for \(x_i\) (\(b=1\)), <span class="ttfamily">zero</span> for \(\neg x_i\) (\(b=0\)). </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="uni:target-enc-clause">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">5680</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0014.html#uni:target-enc-clause">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0014.html#uni:target-tok">Definition 5675</a></li>
+          
+          <li><a href="sect0002.html#def:cnf-lit">Definition 1</a></li>
+          
+          <li><a href="sect0014.html#uni:target-enc-lit">Definition 5679</a></li>
+          
+          <li><a href="sect0002.html#def:cnf-clause">Definition 2</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Uniform.encClause" class="lean_decl">TC0SubExp.Uniform.encClause</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   A clause is written as its literals, in the order of the list, followed by the token <span class="ttfamily">line</span>. </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="uni:target-enc-cnf">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">5681</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0014.html#uni:target-enc-cnf">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0014.html#uni:target-tok">Definition 5675</a></li>
+          
+          <li><a href="sect0014.html#uni:target-enc-clause">Definition 5680</a></li>
+          
+          <li><a href="sect0002.html#def:cnf">Definition 3</a></li>
+          
+          <li><a href="sect0014.html#uni:target-bits-of">Definition 5677</a></li>
+          
+          <li><a href="sect0002.html#def:cnf-clause">Definition 2</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Uniform.encCNF" class="lean_decl">TC0SubExp.Uniform.encCNF</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   <em>The input word.</em> A CNF \(F\) on \(n\) declared variables with clauses \(C_1,\dots ,C_m\) is written as \(n\) tokens <span class="ttfamily">one</span>, the token <span class="ttfamily">stop</span>, and the words of \(C_1,\dots ,C_m\); this word of tokens is then written in bits. The number of declared variables is in unary, so the word has more than \(|F|\) tokens, where \(|F|\) is the encoding length of \(F\); it has at most \((|F|+2)^2\) tokens. </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="uni:target-enc-formula">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">5682</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0014.html#uni:target-enc-formula">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0014.html#uni:target-tok">Definition 5675</a></li>
+          
+          <li><a href="sect0002.html#def:formula">Definition 25</a></li>
+          
+          <li><a href="sect0014.html#uni:target-enc-nat">Definition 5678</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Uniform.encFormula" class="lean_decl">TC0SubExp.Uniform.encFormula</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   A formula over the variables \(x_0,\dots ,x_{n-1}\) is written in prefix form: \(x_i\) as <span class="ttfamily">var</span> followed by the number \(i\); \(\neg A\) as <span class="ttfamily">neg</span> followed by the word of \(A\); the threshold formula with index \(j\) and arguments \(A_1,\dots ,A_m\) as <span class="ttfamily">thr</span>, the number \(j\), <span class="ttfamily">open</span>, the words of \(A_1,\dots ,A_m\) one after the other, <span class="ttfamily">close</span>. </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="uni:target-enc-sequent">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">5683</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0014.html#uni:target-enc-sequent">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0014.html#uni:target-tok">Definition 5675</a></li>
+          
+          <li><a href="sect0002.html#def:ptk-sequent">Definition 81</a></li>
+          
+          <li><a href="sect0002.html#def:formula">Definition 25</a></li>
+          
+          <li><a href="sect0014.html#uni:target-enc-nat">Definition 5678</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Uniform.encSequent" class="lean_decl">TC0SubExp.Uniform.encSequent</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   A sequent \(\Gamma \Rightarrow \Delta \) is written as the words of the formulas of \(\Gamma \), the token <span class="ttfamily">arrow</span>, the words of the formulas of \(\Delta \), and the token <span class="ttfamily">line</span>. </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="uni:target-enc-proof">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">5684</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0014.html#uni:target-enc-proof">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0014.html#uni:target-tok">Definition 5675</a></li>
+          
+          <li><a href="sect0002.html#def:ptk-sequent">Definition 81</a></li>
+          
+          <li><a href="sect0002.html#def:ptk-derivation-lines">Definition 93</a></li>
+          
+          <li><a href="sect0014.html#uni:target-enc-sequent">Definition 5683</a></li>
+          
+          <li><a href="sect0014.html#uni:target-bits-of">Definition 5677</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Uniform.encProof" class="lean_decl">TC0SubExp.Uniform.encProof</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   <em>The output word.</em> A list of sequents (the lines of a proof) is written as the words of its sequents one after the other; this word of tokens is then written in bits. Every symbol counted by the size of the proof is at least one token. </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="uni:target-outputs-within">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">5685</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0014.html#uni:target-outputs-within">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Uniform.OutputsWithin" class="lean_decl">TC0SubExp.Uniform.OutputsWithin</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>  Let \(M\) be a multi-stack Turing machine of Mathlib (‘Turing.FinTM2‘) whose input and output stacks have the alphabet \(\{ 0,1\} \). <em>\(M\) outputs \(y\) on \(x\) within \(t\) steps</em> if \(M\), started with the word \(x\) on its input stack (first bit on top) and all other stacks empty, halts after at most \(t\) steps with the word \(y\) on its output stack (first bit on top) and all other stacks empty. </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="uni:target-size-bound">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">5686</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0014.html#uni:target-size-bound">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:cnf-numlits">Definition 12</a></li>
+          
+          <li><a href="sect0002.html#def:cnf-enclength">Definition 13</a></li>
+          
+          <li><a href="sect0002.html#def:cnf">Definition 3</a></li>
+          
+          <li><a href="sect0002.html#def:bounds-sparse">Definition 135</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Uniform.sizeBound" class="lean_decl">TC0SubExp.Uniform.sizeBound</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   For a constant \(C_0\) and a CNF \(F\) with \(m\) literal occurrences and encoding length \(|F|\): \(\; 2^{C_0\, m/\log _2\log _2(m+4)}\, (|F|+2)^{C_0}\). </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="uni:target-width-bound">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">5687</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0014.html#uni:target-width-bound">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:bounds-g">Definition 134</a></li>
+          
+          <li><a href="sect0002.html#def:cnf-enclength">Definition 13</a></li>
+          
+          <li><a href="sect0002.html#def:cnf">Definition 3</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Uniform.widthBound" class="lean_decl">TC0SubExp.Uniform.widthBound</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   For constants \(C(k)\), a width bound \(k\) and a CNF \(F\) on \(n\) declared variables: \(\; 2^{C(k)\, g_k(n)}\, (|F|+2)^{C(k)}\). </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="uni:main-theorem">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">5688</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0014.html#uni:main-theorem">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:ptk-derivation-lines">Definition 93</a></li>
+          
+          <li><a href="sect0002.html#def:cnf-width">Definition 9</a></li>
+          
+          <li><a href="sect0002.html#def:cnf-satisfiable">Definition 7</a></li>
+          
+          <li><a href="sect0014.html#uni:target-enc-cnf">Definition 5681</a></li>
+          
+          <li><a href="sect0002.html#def:refutation-depth">Definition 100</a></li>
+          
+          <li><a href="sect0014.html#uni:target-outputs-within">Definition 5685</a></li>
+          
+          <li><a href="sect0002.html#def:cnf">Definition 3</a></li>
+          
+          <li><a href="sect0014.html#uni:target-size-bound">Definition 5686</a></li>
+          
+          <li><a href="sect0002.html#def:refutation">Definition 98</a></li>
+          
+          <li><a href="sect0014.html#uni:target-width-bound">Definition 5687</a></li>
+          
+          <li><a href="sect0014.html#uni:target-enc-proof">Definition 5684</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Uniform.UniformMainTheorem" class="lean_decl">TC0SubExp.Uniform.UniformMainTheorem</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   <em>Uniform threshold-Frege construction (machine form).</em> There are a multi-stack Turing machine \(M\) of Mathlib (‘Turing.FinTM2‘) with finite alphabets, a constant \(C_0\in \mathbb N\) and a function \(C\colon \mathbb N\to \mathbb N\) such that for every \(n\ge 0\) and every unsatisfiable CNF \(F\) on \(n\) declared variables there are a PTK refutation \(\pi \) of \(F\) and a number \(t\) with </p>
+<ol class="enumerate">
+  <li><p>\(\mathrm{depth}(\pi )\le 4546\); </p>
+</li>
+  <li><p>\(M\), started on the input word of \(F\), halts after at most \(t\) steps with the output word of the lines of \(\pi \); </p>
+</li>
+  <li><p>\(t\le 2^{C_0\, m/\log _2\log _2(m+4)}\, (|F|+2)^{C_0}\), where \(m\) is the number of literal occurrences of \(F\); </p>
+</li>
+  <li><p>\(t\le 2^{C(k)\, g_k(n)}\, (|F|+2)^{C(k)}\) for every \(k\ge 0\) such that \(F\) has width at most \(k\). </p>
+</li>
+</ol>
+<p> Nothing is claimed for satisfiable formulas and for words that are not words of CNFs. </p>
+
+  </div>
+</div>
+<h1 id="a0000000123">14.2 The theorem</h1>
+<p> The final theorem is stated here by hand, with a link to the Lean declaration; the modules of its proof (about 330, under <span class="ttfamily">TC0SubExp/Uniform/</span>, <span class="ttfamily">TC0SubExp/ToTuring/</span> and <span class="ttfamily">TC0SubExp/ToCslib/</span>) are part of the library and are checked with it, but they are not listed in this blueprint. </p>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:uniform-lean">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">5689</span>
+    <span class="theorem_thmtitle">The uniform form</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0014.html#thm:uniform-lean">#</a>
+    
+    <a class="icon proof" href="sect0014.html#a0000005309"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0014.html#uni:main-theorem">Definition 5688</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Uniform.uniformMainTheorem" class="lean_decl">TC0SubExp.Uniform.uniformMainTheorem</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  The statement <span class="ttfamily">UniformMainTheorem</span> holds: there are a deterministic multi-tape Turing machine with finite alphabets, a constant \(C_0\) and constants \(C(k)\) such that for every unsatisfiable CNF \(F\) the machine, started on the word of \(F\), halts within \(t\) steps with the word of a PTK refutation of \(F\) of depth at most \(4546\) on its output tape, where \(t\) is at most the size bound with the constant \(C_0\) and, for every \(k\) at least the width of \(F\), at most the width bound with the constant \(C(k)\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000005309">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>The derivations of the existence proof are turned into named generators with polynomial-time certificates on a machine model: the arithmetic package, the compilation of the certified calculus into PTK at a constant depth, and the certificate layer (certified derivations are lists of steps; semantic objects enter as first-order views with specifications). The side computations are functions with specifications and certificates (integer elimination, prefix bases, the rounding walk and the colourings of the atlas, determinants of tagged pencils, the tables of the tuple representations). The bounded-occurrence generator applies the typed certificate of the incidence network to a gated input: numeric tests on the input decide whether its parameters fit the pad, an input that fails them is replaced by the empty formula, and a pad above an explicit threshold passes them. The clause splitting, the branching tree and the occurrence reduction are generators on erased data. The machine doubles a pad, builds the candidates and outputs the first one that a verified checker accepts; the constants occur only in the proof of the time bound. </p>
+
+  </div>
+</div>
+<h1 id="a0000000124">14.3 Theorems A and B</h1>
+<p> The two forms in which the paper announces the uniform theorem, with the size of the written refutation beside the time. The size \(|\pi |\) counts the symbol occurrences of \(\pi \), and \(|F|\) is the number of declared variables plus the number of clauses plus the number of literal occurrences of \(F\). </p>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:uniform-a">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">5690</span>
+    <span class="theorem_thmtitle">Theorem A: arbitrary CNFs</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0014.html#thm:uniform-a">#</a>
+    
+    <a class="icon proof" href="sect0014.html#a0000005310"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0014.html#thm:uniform-lean">Theorem 5689</a></li>
+          
+          <li><a href="sect0014.html#thm:uniform-lean">Theorem 5689</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Uniform.uniformTheorem_arbitrary" class="lean_decl">TC0SubExp.Uniform.uniformTheorem_arbitrary</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  There are a deterministic multi-tape Turing machine with finite alphabets and a constant \(C\) such that for every unsatisfiable CNF \(F=C_1\wedge \dots \wedge C_m\), with \(L:=\sum _{i=1}^m|C_i|\) literal occurrences, the machine, started on the word of \(F\), halts within \(t\) steps with the word of a PTK refutation \(\pi \) of \(F\) of depth at most \(4546\) on its output tape, and </p>
+<div class="displaymath" id="a0000005311">
+  \[  t\le 2^{C\, L/\log _2\log _2(L+4)}\, (|F|+2)^{C},\qquad |\pi |\le 2^{C\, L/\log _2\log _2(L+4)}\, (|F|+2)^{C}.  \]
+</div>
+<p> No bound on the width of the clauses or on the number of occurrences of a variable is assumed. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000005310">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> The machine of the uniform form. A machine of Mathlib pushes at most a constant number \(K\) of symbols per step, so the output word is at most \(K\, t\) symbols longer than the input word; the output word has four bits for every symbol of \(\pi \), and the input word has at most \(4(|F|+2)^2\) bits. The constant grows by \(K+4\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:uniform-b">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">5691</span>
+    <span class="theorem_thmtitle">Theorem B: fixed width</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0014.html#thm:uniform-b">#</a>
+    
+    <a class="icon proof" href="sect0014.html#a0000005312"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0014.html#thm:uniform-lean">Theorem 5689</a></li>
+          
+          <li><a href="sect0003.html#thm:g-little-o">Definition 530</a></li>
+          
+          <li><a href="sect0014.html#thm:uniform-lean">Theorem 5689</a></li>
+          
+          <li><a href="sect0003.html#thm:g-little-o">Definition 530</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-cs/tc0-subexp/docs/find/#doc/TC0SubExp.Uniform.uniformTheorem_fixedWidth" class="lean_decl">TC0SubExp.Uniform.uniformTheorem_fixedWidth</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  There is a deterministic multi-tape Turing machine with finite alphabets such that for every \(k\ge 0\) there are a constant \(C\) and a function \(f\colon \mathbb N\to \mathbb R\) with \(f(n)=o(n)\) as \(n\to \infty \) with the following property: for every unsatisfiable CNF \(F\) on \(n\) declared variables in which every clause has at most \(k\) literals, the machine, started on the word of \(F\), halts within \(t\) steps with the word of a PTK refutation \(\pi \) of \(F\) of depth at most \(4546\) on its output tape, and </p>
+<div class="displaymath" id="a0000005313">
+  \[  t\le 2^{f(n)}\, (|F|+2)^{C},\qquad |\pi |\le 2^{f(n)}\, (|F|+2)^{C}.  \]
+</div>
+<p> The machine and the depth do not depend on \(k\); \(C\) and \(f\) depend on \(k\) only. No bound on the number of clauses or on the number of occurrences of a variable is assumed. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000005312">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> As for Theorem A, with the width bound of the uniform form and \(f(n)=C\, g_k(n)\); \(g_k(n)=o(n)\). </p>
+
+  </div>
+</div>
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <svg  id="showmore-minus" class="icon icon-eye-minus showmore"><use xlink:href="symbol-defs.svg#icon-eye-minus"></use></svg>
+
+  <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
+
+  <a href="sect0013.html" title="The arithmetic package"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="index.html" title="Uniform Subexponential Threshold-Frege Refutations"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+<script type="text/javascript" src="js/js.cookie.min.js"></script>
+<script type="text/javascript" src="js/showmore.js"></script>
+</body>
+</html>
