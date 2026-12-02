@@ -21,7 +21,8 @@ paper announces it, with the size of the written refutation beside the time.
   declared variables the time and the size are at most `2 ^ f(n) · (|F| + 2) ^ C`. Here
   `f(n) = C · g_k(n)` and `g_k(n) = o(n)` is `g_isLittleO`.
 
-All three are in the promise form: they speak of unsatisfiable CNFs only. The machine is a
+All three are statements about unsatisfiable CNFs, the formulas that have refutations. The
+machine is a
 multi-stack machine of Mathlib with finite alphabets; a refutation is a `PTK` refutation (the
 threshold sequent calculus of the library), its depth counts every connective and its size
 every symbol occurrence; `|F| = F.encLength` is the number of declared variables plus the
@@ -103,8 +104,7 @@ occurrences of a variable. -/
     the input word of $F$, halts after at most $t$ steps with the output word of $\pi$, and
     \[ t\le2^{C\,L/\log_2\log_2(L+4)}(|F|+2)^{C},\qquad
        |\pi|\le2^{C\,L/\log_2\log_2(L+4)}(|F|+2)^{C}. \]
-    No bound on the width of the clauses or on the occurrences of the variables is assumed.
-    Nothing is claimed for satisfiable formulas. -/)]
+    No bound on the width of the clauses or on the occurrences of the variables is assumed. -/)]
 theorem uniformTheorem_arbitrary :
     ∃ (M : TM2ComputableAux Bool Bool) (C : ℕ), (∀ i, Finite (M.tm.Γ i)) ∧
       ∀ (n : ℕ) (F : CNF n), ¬ F.Satisfiable →
@@ -136,7 +136,7 @@ clauses or on the number of occurrences of a variable. -/
     \[ t\le2^{f(n)}(|F|+2)^{C},\qquad|\pi|\le2^{f(n)}(|F|+2)^{C}. \]
     The machine and the depth do not depend on $k$; $C$ and $f$ depend on $k$ only
     ($f(n)=C\,g_k(n)$). No bound on the number of clauses or on the occurrences of the
-    variables is assumed. Nothing is claimed for satisfiable formulas. -/)]
+    variables is assumed. -/)]
 theorem uniformTheorem_fixedWidth :
     ∃ M : TM2ComputableAux Bool Bool, (∀ i, Finite (M.tm.Γ i)) ∧
       ∀ k : ℕ, ∃ (C : ℕ) (f : ℕ → ℝ), f =o[atTop] (fun n : ℕ => (n : ℝ)) ∧

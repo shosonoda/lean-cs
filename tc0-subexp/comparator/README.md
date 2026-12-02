@@ -95,6 +95,9 @@ for the thirteen theorems of `config.json`. Tools: Comparator `865edc1`, lean4ex
 `fake-landrun` (macOS, **no sandbox**); 377 s with the library already built (518 modules). A
 sandboxed run has not been made.
 
+The same day, after a change of comments in one module (commit `982fd97`), the run was repeated
+with the same result (362 s).
+
 Earlier: 2026-12-02, commit `b76b966` (branch `tc0-paper`): `./script/comparator.sh` ends with
 
 ```
