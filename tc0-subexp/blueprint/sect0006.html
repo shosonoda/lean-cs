@@ -476,7 +476,7 @@
 
 <div class="main-text">
 <h1 id="a0000000007">6 Block-product representations</h1>
-<p>The semantic part of Section 4 of the sequel: explicit integer block-product representations over a layout, restriction, fraction-free prefix bases (Lemma <span class="ttfamily">lem:basis</span>), the common-layout zero test (Theorem <span class="ttfamily">thm:common</span>) and the two-layout test (Theorem <span class="ttfamily">thm:two</span>), as identities over \(\mathbb Z\) without division. The certificates (threshold-Frege proofs of these identities) are not part of this chapter. </p>
+<p>The statements of the paper on block-product representations: explicit integer representations over a layout, restriction, fraction-free prefix bases (Lemma <span class="ttfamily">lem:basis</span>), the common-layout zero test (Theorem <span class="ttfamily">thm:common</span>) and the two-layout test (Theorem <span class="ttfamily">thm:two</span>), as identities over \(\mathbb Z\) without division; the nodes are those with the suffix <span class="ttfamily">-sem</span>. The certificates (derivations of these identities) are in the chapter on the certified layer. </p>
 <h1 id="a0000000048">6.1 Fraction-free bases</h1>
 <div class="theorem_thmwrapper theorem-style-plain" id="aux:bp-ff-identity">
   <div class="theorem_thmheading">
@@ -1352,7 +1352,6 @@
 <div class="displaymath" id="a0000001727">
   \[ f(X)=\sum _{i\in I}u_i\prod _{j{\lt}L}f_{ij}(X_j)=u^Tv_L(X),\qquad v_{j+1}(X_{\le j}):=D_j(X_j)\, v_j,\quad v_0:=\mathbf1,\quad D_j(a):=\operatorname {diag}(f_{ij}(a))_{i\in I}. \]
 </div>
-<p> (Paper: blocks \(1,\dots ,L\) and \(I=\{ 1,\dots ,s\} \).) </p>
 
   </div>
 </div>
@@ -1675,7 +1674,7 @@
         </div>
   </div>
   <div class="definition_thmcontent">
-  <p>   <b class="bfseries">Restriction</b> \(f^\rho \) of a representation by a partial assignment \(\rho \): the same coefficients and the re-tabulated local factors \(f^\rho _{ij}(a):=f_{ij}(a[\rho ])\), as tables on the same block \(X_j\) which do not depend on the variables fixed by \(\rho \). The layout is unchanged. (Paper: the tables are tabulated on the remaining variables of the block; here the fixed variables are kept as dummy variables, so that all restrictions have the same layout.) </p>
+  <p>   <b class="bfseries">Restriction</b> \(f^\rho \) of a representation by a partial assignment \(\rho \): the same coefficients and the re-tabulated local factors \(f^\rho _{ij}(a):=f_{ij}(a[\rho ])\), as tables on the same block \(X_j\) which do not depend on the variables fixed by \(\rho \). The layout is unchanged: the fixed variables are kept as dummy variables, so that all restrictions have the same layout. </p>
 
   </div>
 </div>
@@ -2516,7 +2515,7 @@
 <div class="displaymath" id="a0000001728">
   \[ \mathrm{size}:=s\, (1+\mathrm{cells})\, (B+1) \]
 </div>
-<p> of its \(s\) coefficients and \(s\cdot \mathrm{cells}\) table entries, each written with a sign bit and \(B\) magnitude bits. (Paper: “the size parameter includes all tables, constants and variable indices”; padding all integers to the common width changes the size at most quadratically.) </p>
+<p> of its \(s\) coefficients and \(s\cdot \mathrm{cells}\) table entries, each written with a sign bit and \(B\) magnitude bits. </p>
 
   </div>
 </div>
@@ -3000,11 +2999,11 @@
         </div>
   </div>
   <div class="definition_thmcontent">
-  <p>   <b class="bfseries">Transition test</b> of level \(j\) for a function \(g:\{ 0,1\} ^X\to \mathbb Z\), a representation with prefix bases \(B_j\) (length \(j\)) and \(B_{j+1}\) (length \(j+1\)): for every basis prefix \(p_{j,k}\) and every assignment \(x\) (of which the block \(j\) is the paper’s \(a\) and the blocks \({\gt}j\) its suffix \(z\)), </p>
+  <p>   <b class="bfseries">Transition test</b> of level \(j\) for a function \(g:\{ 0,1\} ^X\to \mathbb Z\), a representation with prefix bases \(B_j\) (length \(j\)) and \(B_{j+1}\) (length \(j+1\)): for every basis prefix \(p_{j,k}\) and every assignment \(x\) (of which the block \(j\) and the blocks \({\gt}j\) matter), </p>
 <div class="displaymath" id="a0000001729">
   \[ \Delta _{j+1}\, g(p_{j,k},x_{\ge j})=\sum _h\bigl(M_{j+1}D_j(x)B_j\bigr)_{hk}\,  g(p_{j+1,h},x_{{\gt}j}). \]
 </div>
-<p> (Paper: equation <span class="ttfamily">eq:transition</span>, with the blocks numbered from \(1\).) </p>
+<p> This is the transition test of the paper, whose blocks are numbered from \(1\). </p>
 
   </div>
 </div>
@@ -3089,7 +3088,7 @@
         </div>
   </div>
   <div class="definition_thmcontent">
-  <p>   <b class="bfseries">The transition test as a zero test in the layout of \(g\).</b> Let \(g\) be given by a representation \(G\) in any layout of the same variables. For a basis prefix \(p_{j,k}\) and an assignment \(y\) (of which only the block \(j\), the paper’s \(a\), matters), the representation, in the layout of \(G\), </p>
+  <p>   <b class="bfseries">The transition test as a zero test in the layout of \(g\).</b> Let \(g\) be given by a representation \(G\) in any layout of the same variables. For a basis prefix \(p_{j,k}\) and an assignment \(y\) (of which only the block \(j\) matters), the representation, in the layout of \(G\), </p>
 <div class="displaymath" id="a0000001730">
   \[ \Delta _{j+1}\, G^{(p_{j,k},\, y_j)}-\sum _h\bigl(M_{j+1}D_j(y)B_j\bigr)_{hk}\,  G^{p_{j+1,h}} \]
 </div>
@@ -10919,7 +10918,6 @@
 <div class="displaymath" id="a0000001824">
   \[ M_{j+1}\, D_j(x)\, B_j\, c_j(x)=\Delta _j\, c_{j+1}(x). \]
 </div>
-<p> (Paper, proof of <span class="ttfamily">thm:two</span>: \(M_jD_j(X_j)B_{j-1}c_{j-1}=\Delta _{j-1}c_j\).) </p>
 
   </div>
 </div>
@@ -13627,7 +13625,7 @@
 <div class="displaymath" id="a0000001859">
   \[ \Delta _j\, g(x)=\sum _hc_{j,h}(x)\, g(p_{j,h},x_{\ge j}),\qquad c_j=M_jv_j . \]
 </div>
-<p> (The paper’s induction cancels \(\Delta _{j-1}\) at every step; here the product \(\prod _{i{\lt}j}\Delta _i\ne 0\) is cancelled once.) </p>
+<p> The product \(\prod _{i{\lt}j}\Delta _i\ne 0\) is cancelled once. </p>
 
   </div>
 </div>
@@ -13729,7 +13727,7 @@
   <div class="theorem_thmcontent">
   <p>   <b class="bfseries">Two-layout identity test, semantic part</b> (Theorem <span class="ttfamily">thm:two</span>). Let \(f\) have an explicit integer block-product representation with at least one term in the layout \(X_0,\dots ,X_{L-1}\), let \((B_j,\Delta _j,M_j)_{j\le L}\) be prefix bases of \(f\) (any choice), and let \(g:\{ 0,1\} ^X\to \mathbb Z\) be <em>any</em> function. Then \(f=g\) if and only if </p>
 <ol class="enumerate">
-  <li><p>for every \(j{\lt}L\), every basis prefix \(p_{j,k}\) and every assignment \(x\) (block \(j\): the paper’s \(a\); blocks \({\gt}j\): the suffix \(z\)) </p>
+  <li><p>for every \(j{\lt}L\), every basis prefix \(p_{j,k}\) and every assignment \(x\) (only the blocks \(\ge j\) of \(x\) matter) </p>
 <div class="displaymath" id="a0000001861">
   \[ \Delta _{j+1}\, g(p_{j,k},x_{\ge j}) =\sum _h\bigl(M_{j+1}D_j(x)B_j\bigr)_{hk}\, g(p_{j+1,h},x_{{\gt}j}), \]
 </div>
@@ -13826,7 +13824,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   <b class="bfseries">The hypothesis “at least one term” is necessary.</b> For a representation without terms, \(f=0\), all prefix bases are empty and every function \(g\) passes all transition tests and the final test. (Paper: the empty list is handled by a direct constant proof.) </p>
+  <p>   <b class="bfseries">The hypothesis “at least one term” is necessary.</b> For a representation without terms, \(f=0\), all prefix bases are empty and every function \(g\) passes all transition tests and the final test. </p>
 
   </div>
 </div>

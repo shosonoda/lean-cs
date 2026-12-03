@@ -476,7 +476,7 @@
 
 <div class="main-text">
 <h1 id="a0000000006">5 Certified arithmetic</h1>
-<p>The precise form of Lemma <span class="ttfamily">lem:arith</span>: a calculus of certified arithmetic derivations (integer expressions with table terms, sums and products; sequents of literals, equalities and nonnegativity statements; truth-table, equality, ring, recurrence and order axioms; cut and sharing), its soundness, derived rules (rectangular distributivity, cancellation of a nonzero constant, a vanishing sum of squares), and the compile theorem: given an arithmetic package, a certified derivation of cost \(s\) and bounded operation depth yields a threshold-Frege derivation of constant depth and size polynomial in \(s\). All statements of this chapter are proved. </p>
+<p>The calculus behind Theorem <span class="ttfamily">lem:arith</span>: a calculus of certified arithmetic derivations (integer expressions with table terms, sums and products; sequents of literals, equalities and nonnegativity statements; truth-table, equality, ring, recurrence and order axioms; cut and sharing), its soundness, derived rules (rectangular distributivity, cancellation of a nonzero constant, a vanishing sum of squares), and the compile theorem: given an arithmetic package, a certified derivation of cost \(s\) and bounded operation depth yields a threshold-Frege derivation of constant depth and size polynomial in \(s\). All statements of this chapter are proved. </p>
 <h1 id="a0000000039">5.1 The calculus</h1>
 <div class="definition_thmwrapper theorem-style-definition" id="def:cert-expr">
   <div class="definition_thmheading">
@@ -524,7 +524,7 @@
   <li><p><em>table terms</em> \(\mathrm{Tab}_f(x_1,\dots ,x_q)\), for a list of variables \(x_1,\dots ,x_q\in V\) and a truth table \(f\colon \{ 0,1\} ^q\to \mathbb Z\); </p>
 </li>
 </ul>
-<p> by negation \(-a\), binary sum \(a+b\), binary product \(a\cdot b\), and by the iterated sum \(\sum (e_1,\dots ,e_m)\) and the iterated product \(\prod (e_1,\dots ,e_m)\) of a finite list (\(m\ge 0\)). (Paper, Lemma <span class="ttfamily">lem:arith</span>: “integer expressions built from bit inputs and integer constants by addition, subtraction, multiplication, iterated sums and iterated products”; the table terms are the explicit truth tables of Section 4.) </p>
+<p> by negation \(-a\), binary sum \(a+b\), binary product \(a\cdot b\), and by the iterated sum \(\sum (e_1,\dots ,e_m)\) and the iterated product \(\prod (e_1,\dots ,e_m)\) of a finite list (\(m\ge 0\)). </p>
 
   </div>
 </div>
@@ -947,7 +947,7 @@
         </div>
   </div>
   <div class="definition_thmcontent">
-  <p>   The <em>width</em> \(w(e)\ge 1\) of an expression (its number of magnitude bits) is defined by recursion: \(w(\underline c)=\max (1,\beta (|c|))\) with \(\beta \) the number of binary digits; \(w(\mathrm{Tab}_f(\mathbf x))=\max (1,w(f))\); \(w(-a)=w(a)\); \(w(a+b)=\max (w(a),w(b))+1\); \(w(a\cdot b)=2\max (w(a),w(b))\); and for a list of \(m\) expressions with \(B=\max (1,\max _iw(e_i))\): \(w(\sum (e_1,\dots ,e_m))=B+\lceil \log _2(m+1)\rceil \) and \(w(\prod (e_1,\dots ,e_m))=mB+1\). These are the output widths of the templates \(\mathsf{Add}\), \(\mathsf{Mul}\), \(\mathsf{Sum}_m\), \(\mathsf{Prod}_m\) applied to operands padded to a common width. (Paper: the “exact bounded integer interface” and Lemma <span class="ttfamily">lem:lengthbudget</span>.) </p>
+  <p>   The <em>width</em> \(w(e)\ge 1\) of an expression (its number of magnitude bits) is defined by recursion: \(w(\underline c)=\max (1,\beta (|c|))\) with \(\beta \) the number of binary digits; \(w(\mathrm{Tab}_f(\mathbf x))=\max (1,w(f))\); \(w(-a)=w(a)\); \(w(a+b)=\max (w(a),w(b))+1\); \(w(a\cdot b)=2\max (w(a),w(b))\); and for a list of \(m\) expressions with \(B=\max (1,\max _iw(e_i))\): \(w(\sum (e_1,\dots ,e_m))=B+\lceil \log _2(m+1)\rceil \) and \(w(\prod (e_1,\dots ,e_m))=mB+1\). These are the output widths of the templates \(\mathsf{Add}\), \(\mathsf{Mul}\), \(\mathsf{Sum}_m\), \(\mathsf{Prod}_m\) applied to operands padded to a common width. </p>
 
   </div>
 </div>
@@ -1205,7 +1205,7 @@
         </div>
   </div>
   <div class="definition_thmcontent">
-  <p>   The <em>operation depth</em> \(\mathrm{od}(e)\) (the paper’s “sum–product depth”): \(0\) for constants and table terms, and one more than the largest operation depth of the arguments for \(-\), \(+\), \(\cdot \), \(\sum \), \(\prod \) (\(1\) for an empty sum or product). </p>
+  <p>   The <em>operation depth</em> \(\mathrm{od}(e)\) (the sum–product depth): \(0\) for constants and table terms, and one more than the largest operation depth of the arguments for \(-\), \(+\), \(\cdot \), \(\sum \), \(\prod \) (\(1\) for an empty sum or product). </p>
 
   </div>
 </div>
@@ -1502,7 +1502,7 @@
         </div>
   </div>
   <div class="definition_thmcontent">
-  <p>   The <em>restriction</em> \(e^\rho \) of an expression by a partial assignment \(\rho \): every table term \(\mathrm{Tab}_f(\mathbf x)\) is replaced by \(\mathrm{Tab}_{f^\rho }(\mathbf x)\) with \(f^\rho (a):=f(a[\rho ])\), a table on the same variables which does not depend on the variables fixed by \(\rho \); the operations are unchanged. Then \(\mathrm{eval}_\sigma (e^\rho )=\mathrm{eval}_{\sigma [\rho ]}(e)\). (Paper: \(f^\rho \) of Lemma <span class="ttfamily">lem:tablerestrict</span>; as for block-product representations the layout is kept.) </p>
+  <p>   The <em>restriction</em> \(e^\rho \) of an expression by a partial assignment \(\rho \): every table term \(\mathrm{Tab}_f(\mathbf x)\) is replaced by \(\mathrm{Tab}_{f^\rho }(\mathbf x)\) with \(f^\rho (a):=f(a[\rho ])\), a table on the same variables which does not depend on the variables fixed by \(\rho \); the operations are unchanged. Then \(\mathrm{eval}_\sigma (e^\rho )=\mathrm{eval}_{\sigma [\rho ]}(e)\). </p>
 
   </div>
 </div>
@@ -3950,7 +3950,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   <b class="bfseries">Widths bound the values.</b> For every integer expression \(e\) and every assignment \(\sigma \): \(|\mathrm{eval}_\sigma (e)|{\lt}2^{w(e)}\). Hence a sign bit and \(w(e)\) magnitude bits represent the value of \(e\) exactly, for all inputs: no expression of the calculus overflows, and no side condition on the values is ever needed. (Paper: Lemma <span class="ttfamily">lem:lengthbudget</span> and the “sufficient padded lengths for arbitrary values at the abstract interface”.) </p>
+  <p>   <b class="bfseries">Widths bound the values.</b> For every integer expression \(e\) and every assignment \(\sigma \): \(|\mathrm{eval}_\sigma (e)|{\lt}2^{w(e)}\). Hence a sign bit and \(w(e)\) magnitude bits represent the value of \(e\) exactly, for all inputs: no expression of the calculus overflows, and no side condition on the values is ever needed. </p>
 
   </div>
 </div>
@@ -4382,7 +4382,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   <b class="bfseries">Length budget.</b> For every integer expression \(e\): \(w(e)\le |e|^{\mathrm{od}(e)+1}\). Hence in a derivation of operation depth \(c\) and cost \(s\) every expression has at most \(s^{c+1}\) magnitude bits: the hypothesis “all intermediate magnitudes have at most \(s\) bits” of Lemma <span class="ttfamily">lem:arith</span> is automatic for bounded operation depth, and need not be charged separately. (The paper’s Lemma <span class="ttfamily">lem:lengthbudget</span> gives a bound linear in the charged leaf lengths for the exact values; the widths used here are those of the templates on arbitrary inputs, which are larger but still polynomial.) </p>
+  <p>   <b class="bfseries">Length budget.</b> For every integer expression \(e\): \(w(e)\le |e|^{\mathrm{od}(e)+1}\). Hence in a derivation of operation depth \(c\) and cost \(s\) every expression has at most \(s^{c+1}\) magnitude bits, so that the bit lengths need not be charged separately in Theorem <span class="ttfamily">lem:arith</span>. The widths used here are those of the templates on arbitrary inputs. </p>
 
   </div>
 </div>
@@ -4556,7 +4556,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   <em>Restriction is substitution</em> (semantic form of Lemma <span class="ttfamily">lem:tablerestrict</span>): \(\mathrm{eval}_\sigma (e^\rho )=\mathrm{eval}_{\sigma [\rho ]}(e)\), where \(\sigma [\rho ]\) is \(\rho \) on the variables fixed by \(\rho \) and \(\sigma \) elsewhere. In particular \(e^\rho \) and \(e\) have the same value under every assignment that agrees with \(\rho \). </p>
+  <p>   <em>Restriction is substitution</em> (semantic form): \(\mathrm{eval}_\sigma (e^\rho )=\mathrm{eval}_{\sigma [\rho ]}(e)\), where \(\sigma [\rho ]\) is \(\rho \) on the variables fixed by \(\rho \) and \(\sigma \) elsewhere. In particular \(e^\rho \) and \(e\) have the same value under every assignment that agrees with \(\rho \). </p>
 
   </div>
 </div>
@@ -7317,7 +7317,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   <em>Congruence of iterated sums.</em> Let \(l\) be a list of \(m\) indices and \(\mathsf{Cert}[c,t_j]\vdash \Gamma \Rightarrow a_j=b_j\) for every \(j\in l\), with all \(a_j,b_j\) of operation depth \({\lt}c\). Then, with \(A=\sum _j|a_j|\) and \(B=\sum _j|b_j|\), \(\mathsf{Cert}[c,\  \sum _jt_j+(2m+2)(2(A+B)+|\Gamma |+m+4)]\vdash \Gamma \Rightarrow \sum (a_j)_{j\in l}=\sum (b_j)_{j\in l}\). (Paper, Lemma <span class="ttfamily">lem:arith</span>, step kind (2): “equality of indexed sums by entrywise equality”.) </p>
+  <p>   <em>Congruence of iterated sums.</em> Let \(l\) be a list of \(m\) indices and \(\mathsf{Cert}[c,t_j]\vdash \Gamma \Rightarrow a_j=b_j\) for every \(j\in l\), with all \(a_j,b_j\) of operation depth \({\lt}c\). Then, with \(A=\sum _j|a_j|\) and \(B=\sum _j|b_j|\), \(\mathsf{Cert}[c,\  \sum _jt_j+(2m+2)(2(A+B)+|\Gamma |+m+4)]\vdash \Gamma \Rightarrow \sum (a_j)_{j\in l}=\sum (b_j)_{j\in l}\). </p>
 
   </div>
 </div>
@@ -7549,7 +7549,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   <em>Truth-table equality.</em> If the variables of \(a\) and \(b\) lie in a list \(X\) of \(q\) variables, \(\mathrm{eval}_\sigma (a)=\mathrm{eval}_\sigma (b)\) for all \(\sigma \), and \(\mathrm{od}(a),\mathrm{od}(b)\le c\), then \(\mathsf{Cert}[c,\  2^q(|a|+|b|+2)]\vdash \  \Rightarrow a=b\). (Paper: “a true integer-valued equality on at most \(2q_\omega \) Boolean inputs; construct its truth-table proof”.) </p>
+  <p>   <em>Truth-table equality.</em> If the variables of \(a\) and \(b\) lie in a list \(X\) of \(q\) variables, \(\mathrm{eval}_\sigma (a)=\mathrm{eval}_\sigma (b)\) for all \(\sigma \), and \(\mathrm{od}(a),\mathrm{od}(b)\le c\), then \(\mathsf{Cert}[c,\  2^q(|a|+|b|+2)]\vdash \  \Rightarrow a=b\). </p>
 
   </div>
 </div>
@@ -8315,7 +8315,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   <em>Cancellation of a nonzero constant.</em> For an integer \(k\ne 0\), from \(\mathsf{Cert}[c,s]\vdash \Gamma \Rightarrow \underline k\cdot a=\underline0\): \(\mathsf{Cert}[c,\  s+12(|a|+|\underline k|)+8|\Gamma |+72]\vdash \Gamma \Rightarrow a=\underline0\). The fact \(\underline k\ne \underline0\) is a truth-table axiom on no variables. (Paper: “cancel the nonzero \(\Delta _L\)”.) </p>
+  <p>   <em>Cancellation of a nonzero constant.</em> For an integer \(k\ne 0\), from \(\mathsf{Cert}[c,s]\vdash \Gamma \Rightarrow \underline k\cdot a=\underline0\): \(\mathsf{Cert}[c,\  s+12(|a|+|\underline k|)+8|\Gamma |+72]\vdash \Gamma \Rightarrow a=\underline0\). The fact \(\underline k\ne \underline0\) is a truth-table axiom on no variables. </p>
 
   </div>
 </div>
@@ -8433,7 +8433,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   <em>Case split on a bit.</em> From \(\mathsf{Cert}[c,s_1]\vdash (v=1),\Gamma \Rightarrow \Delta \) and \(\mathsf{Cert}[c,s_0]\vdash (v=0),\Gamma \Rightarrow \Delta \): \(\mathsf{Cert}[c,\  s_1+s_0+4\, \mathrm{wt}(\Gamma \Rightarrow \Delta )+12]\vdash \Gamma \Rightarrow \Delta \). Iterated over \(q\) variables this is the case tree of the paper (“for each prefix, the next bit is either zero or one”), with \(2^q\) leaves. </p>
+  <p>   <em>Case split on a bit.</em> From \(\mathsf{Cert}[c,s_1]\vdash (v=1),\Gamma \Rightarrow \Delta \) and \(\mathsf{Cert}[c,s_0]\vdash (v=0),\Gamma \Rightarrow \Delta \): \(\mathsf{Cert}[c,\  s_1+s_0+4\, \mathrm{wt}(\Gamma \Rightarrow \Delta )+12]\vdash \Gamma \Rightarrow \Delta \). Iterated over \(q\) variables this is the case tree with \(2^q\) leaves. </p>
 
   </div>
 </div>
@@ -8626,7 +8626,6 @@
 <div class="displaymath" id="a0000000979">
   \[  \mathsf{Cert}\Bigl[c,\  \sum _{j\in l}2^{|X_j|}(|a_j|+|b_j|+2)+(2m+2)(2(A+B)+m+4)\Bigr] \vdash \  \Rightarrow \prod (a_j)_{j\in l}=\prod (b_j)_{j\in l}.  \]
 </div>
-<p> (Paper, proof of Lemma <span class="ttfamily">lem:orb</span>: “\(W_\omega =\sum _\beta A_{\omega ,\beta }\) is a true integer-valued equality on at most \(2q_\omega \) Boolean inputs. Construct its truth-table proof. Multiplying these identities …”.) </p>
 
   </div>
 </div>
@@ -8938,7 +8937,7 @@
 <div class="displaymath" id="a0000000984">
   \[  \mathsf{Cert}\bigl[c,\  2^q\, \mathrm{wt}(\Gamma \Rightarrow \mathrm{Tab}_f(\mathbf x)=\mathrm{Tab}_{f^\rho }(\mathbf x))\bigr]\vdash \Gamma \Rightarrow \mathrm{Tab}_f(\mathbf x)=\mathrm{Tab}_{f^\rho }(\mathbf x),  \]
 </div>
-<p> a single truth-table axiom. (Paper, Lemma <span class="ttfamily">lem:tablerestrict</span>: “for each block and each assignment to its remaining variables, the old table after substitution and the restricted table select the same integer entry”. For a compound expression the same judgement follows by the congruence axioms from its table terms.) </p>
+<p> a single truth-table axiom. </p>
 
   </div>
 </div>
@@ -9562,7 +9561,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   <em>Scalar distributivity</em> (Lemma <span class="ttfamily">lem:arraytemplates</span> (3), \(c\sum _ia_i=\sum _ica_i\)). Let \(b_1,\dots ,b_n\) and \(a\) be expressions with \(\max (\mathrm{od}(a),\max _j\mathrm{od}(b_j))+4\le c\), and \(W\ge \sum _j|b_j|+n(|a|+1)+|a|+4\). Then </p>
+  <p>   <em>Scalar distributivity</em> (\(c\sum _ia_i=\sum _ica_i\)). Let \(b_1,\dots ,b_n\) and \(a\) be expressions with \(\max (\mathrm{od}(a),\max _j\mathrm{od}(b_j))+4\le c\), and \(W\ge \sum _j|b_j|+n(|a|+1)+|a|+4\). Then </p>
 <div class="displaymath" id="a0000000991">
   \[  \mathsf{Cert}[c,\  5000\, (n+1)\, W]\vdash \  \Rightarrow a\cdot \sum (b_1,\dots ,b_n)=\sum (a\cdot b_1,\dots ,a\cdot b_n).  \]
 </div>
@@ -9902,7 +9901,7 @@
 <div class="displaymath" id="a0000000995">
   \[  \mathsf{Cert}[c,\  20000\, (m+1)(n+1)\, N]\vdash \  \Rightarrow \Bigl(\sum (a_1,\dots ,a_m)\Bigr)\cdot \Bigl(\sum (b_1,\dots ,b_n)\Bigr) =\sum \Bigl(\sum (a_i\cdot b_1,\dots ,a_i\cdot b_n)\Bigr)_{i\le m}.  \]
 </div>
-<p> The derivation uses only the recurrence (I) for sums, the ring axioms (R) and the equality axioms (E): right distributivity for the outer sum, then scalar distributivity in every entry. All expressions of the derivation have operation depth \(\le d+5\), independently of \(m\) and \(n\). (Paper: Lemma <span class="ttfamily">lem:arraytemplates</span> (3), \((\sum _ia_i)(\sum _jb_j)=\sum _{i,j}a_ib_j\); used in Theorem <span class="ttfamily">thm:two</span>, Lemma <span class="ttfamily">lem:lift</span> and in \(\Delta f=(u^TB)(Mv)\).) </p>
+<p> The derivation uses only the recurrence (I) for sums, the ring axioms (R) and the equality axioms (E): right distributivity for the outer sum, then scalar distributivity in every entry. All expressions of the derivation have operation depth \(\le d+5\), independently of \(m\) and \(n\). </p>
 
   </div>
 </div>
@@ -10260,7 +10259,7 @@
 <div class="displaymath" id="a0000000999">
   \[  \mathsf{Cert}[c,\  s+500\, (m+1)^2\, W]\vdash _{\mathcal H}\  \Rightarrow g_j=\underline0.  \]
 </div>
-<p> Derivation, for the last entry and then by induction on the prefix: the sum is \(S+g_m\cdot g_m\) with \(S\) the sum of the first \(m-1\) squares (recurrence (I)); \(0\le S\) and \(0\le g_m\cdot g_m\); hence \(S=\underline0\) and \(g_m\cdot g_m=\underline0\) by (O), and \(g_m=\underline0\) because there are no zero divisors. (Paper: template (5) of Lemma <span class="ttfamily">lem:arraytemplates</span>, \(\sum _{i{\lt}m}v_i^2=0\Rightarrow v_j=0\), as used in the descent \(H_i=0\Rightarrow H_{i+1}(\xi ,a)=0\) of Proposition <span class="ttfamily">prop:abstractlift</span>; in the semantic layer: <span class="ttfamily">Lift.descent_step</span>.) </p>
+<p> Derivation, for the last entry and then by induction on the prefix: the sum is \(S+g_m\cdot g_m\) with \(S\) the sum of the first \(m-1\) squares (recurrence (I)); \(0\le S\) and \(0\le g_m\cdot g_m\); hence \(S=\underline0\) and \(g_m\cdot g_m=\underline0\) by (O), and \(g_m=\underline0\) because there are no zero divisors. </p>
 
   </div>
 </div>
@@ -13460,7 +13459,7 @@
 <div class="displaymath" id="a0000001032">
   \[ \mathsf{Cert}[c,s]\vdash _{\mathcal H^\theta }J^\theta ,\qquad \mathcal H^\theta :=\{ I^\theta : I\in \mathcal H\} , \]
 </div>
-<p> with the <em>same</em> operation depth and the <em>same</em> cost. (Paper, proof of the sparse case of Theorem <span class="ttfamily">thm:main</span>: “substitute the corresponding original variable for every endpoint in every proof line”; here the substitution is made in the certified derivation, before it is compiled.) </p>
+<p> with the <em>same</em> operation depth and the <em>same</em> cost. </p>
 
   </div>
 </div>
@@ -16324,7 +16323,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   <em>Restriction of a table under a context.</em> Let \(T=\mathrm{Tab}_f(\mathbf x)\) be a table term, \(\rho \) a partial assignment, and \(\Gamma \) a list of atoms of operation depth \(\le c\) that contains the literal \(v=\rho (v)\) for every variable \(v\) of \(\mathbf x\) fixed by \(\rho \). Then \(\mathsf{Cert}[c,\  2|T|^2+2|T|+|\Gamma |+2]\vdash _{\mathcal H} \Gamma \Rightarrow T=T^\rho \): one truth-table axiom on \(\mathbf x\), whose antecedent is the list of the literals \(v=\rho (v)\) for the fixed \(v\in \mathbf x\), and a weakening. (Paper, Lemma <span class="ttfamily">lem:tablerestrict</span>: “the old table after substitution and the restricted table select the same integer entry”.) </p>
+  <p>   <em>Restriction of a table under a context.</em> Let \(T=\mathrm{Tab}_f(\mathbf x)\) be a table term, \(\rho \) a partial assignment, and \(\Gamma \) a list of atoms of operation depth \(\le c\) that contains the literal \(v=\rho (v)\) for every variable \(v\) of \(\mathbf x\) fixed by \(\rho \). Then \(\mathsf{Cert}[c,\  2|T|^2+2|T|+|\Gamma |+2]\vdash _{\mathcal H} \Gamma \Rightarrow T=T^\rho \): one truth-table axiom on \(\mathbf x\), whose antecedent is the list of the literals \(v=\rho (v)\) for the fixed \(v\in \mathbf x\), and a weakening. </p>
 
   </div>
 </div>
@@ -16570,7 +16569,7 @@
 <div class="displaymath" id="a0000001066">
   \[ \mathsf{Cert}\bigl[c,\  40\, |e|\, (|e|+|\Gamma |+1)\bigr]\vdash _{\mathcal H} \Gamma \Rightarrow e=e^\rho . \]
 </div>
-<p> The derivation has the operation depth of \(e\): one truth-table axiom per table term of \(e\), and the congruence rules through \(-\), \(+\), \(\cdot \), \(\sum \), \(\prod \). (Paper: “formula congruence under its defining literals”; Lemma <span class="ttfamily">lem:tablerestrict</span> for an arbitrary expression.) </p>
+<p> The derivation has the operation depth of \(e\): one truth-table axiom per table term of \(e\), and the congruence rules through \(-\), \(+\), \(\cdot \), \(\sum \), \(\prod \). </p>
 
   </div>
 </div>
@@ -17211,7 +17210,6 @@
 <div class="displaymath" id="a0000001078">
   \[ \mathsf{Cert}\Bigl[c,\  \sum _{b\in \{ 0,1\} ^q}t(b)+2^q\bigl(4(\mathrm{wt}(\Gamma \Rightarrow \Delta )+q)+12\bigr)\Bigr]\vdash _{\mathcal H}\Gamma \Rightarrow \Delta . \]
 </div>
-<p> (Paper: “for each prefix, the next bit is either zero or one”: the case tree with \(2^q\) leaves; “the exhaustive case deduction and cuts”.) </p>
 
   </div>
 </div>
@@ -17617,7 +17615,7 @@
 <div class="displaymath" id="a0000001084">
   \[ \mathsf{Cert}\bigl[c,\  2^q\bigl(s+100\, (|e|+|d|+|\Gamma |+q)^2\bigr)\bigr] \vdash _{\mathcal H}\Gamma \Rightarrow e=d . \]
 </div>
-<p> In every case \(X=a\): weakening by the literals, congruence under literals (\(e=e^{\rho _a}\)) and transitivity; then the case split over \(X\). (Paper, proof of Proposition <span class="ttfamily">prop:abstractlift</span>: from the restricted zeros \(H_{i+1}(\xi ,a)=0\) for all \(a\) to \(H_{i+1}=0\), “the exhaustive case deduction and cuts”; also step (2) of Theorem <span class="ttfamily">thm:two</span>.) </p>
+<p> In every case \(X=a\): weakening by the literals, congruence under literals (\(e=e^{\rho _a}\)) and transitivity; then the case split over \(X\). </p>
 
   </div>
 </div>
@@ -19604,7 +19602,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   <em>Closed evaluation.</em> Let \(a\), \(b\) be closed expressions (no variable occurrence) with the same value, of operation depth \(\le c\). Then \(\mathsf{Cert}[c,\  2(|a|+|b|)+|\Gamma |+4]\vdash _{\mathcal H}\Gamma \Rightarrow a=b\): a truth-table axiom on the empty list of variables (cost \(2^0\) times its weight) and a weakening. No operation depth is added. (Paper: “the resulting constants are checked by explicit integer computation”.) </p>
+  <p>   <em>Closed evaluation.</em> Let \(a\), \(b\) be closed expressions (no variable occurrence) with the same value, of operation depth \(\le c\). Then \(\mathsf{Cert}[c,\  2(|a|+|b|)+|\Gamma |+4]\vdash _{\mathcal H}\Gamma \Rightarrow a=b\): a truth-table axiom on the empty list of variables (cost \(2^0\) times its weight) and a weakening. No operation depth is added. </p>
 
   </div>
 </div>
@@ -23885,7 +23883,7 @@
 <div class="displaymath" id="a0000001148">
   \[ \mathsf{Cert}[c,\  700(n+m+1)(S+m+|\Gamma |+4)]\vdash \Gamma \Rightarrow \sum \bigl(\sum (l_1),\dots ,\sum (l_m)\bigr)=\sum (l_1,\dots ,l_m). \]
 </div>
-<p> The identity has operation depth \(d+2\) and the derivation \(d+3\). Read from right to left it groups a flat sum. (Paper: the regrouping of flat sums and products by orbit, by physical block and by tuple, e.g. in Lemmas <span class="ttfamily">lem:orb</span>, <span class="ttfamily">lem:terminal</span> and <span class="ttfamily">lem:lift</span>.) </p>
+<p> The identity has operation depth \(d+2\) and the derivation \(d+3\). Read from right to left it groups a flat sum. </p>
 
   </div>
 </div>
@@ -24873,7 +24871,7 @@
 <div class="displaymath" id="a0000001166">
   \[ \mathsf{Cert}[c,\  2500((m+1)(n+1))^2(N+n+|\Gamma |+4)]\vdash \Gamma \Rightarrow \sum \Bigl(\sum (a_{ij})_{j\in l_2}\Bigr)_{i\in l_1}= \sum \Bigl(\sum (a_{ij})_{i\in l_1}\Bigr)_{j\in l_2}. \]
 </div>
-<p> The identity has operation depth \(d+2\), the derivation \(d+3\). (Paper: the exchanges of sums in \(\Delta f=(u^TB)(Mv)\) and in the adjacent-level identity of Lemma <span class="ttfamily">lem:lift</span>.) </p>
+<p> The identity has operation depth \(d+2\), the derivation \(d+3\). </p>
 
   </div>
 </div>
@@ -26240,7 +26238,7 @@
 <div class="displaymath" id="a0000001180">
   \[ \mathsf{Cert}[c,\  s+2000(|a|+|b|+|\underline k|+|\Gamma |+2)]\vdash \Gamma \Rightarrow a=b. \]
 </div>
-<p> Derivation: \(\underline k\cdot (a+(-b))=\underline k\cdot a+\underline k\cdot (-b)= \underline k\cdot b+\underline k\cdot (-b)=\underline k\cdot (b+(-b))= \underline k\cdot \underline0=\underline0\) (the last step is a closed evaluation), hence \(a+(-b)=\underline0\) by the cancellation of a nonzero constant in a product equal to zero, and \(a=b\). The premise has operation depth \(d+1\), the derivation \(d+3\). (Paper: “cancel the nonzero \(\Delta _L\)”, Theorems <span class="ttfamily">thm:common</span> and <span class="ttfamily">thm:two</span>.) </p>
+<p> Derivation: \(\underline k\cdot (a+(-b))=\underline k\cdot a+\underline k\cdot (-b)= \underline k\cdot b+\underline k\cdot (-b)=\underline k\cdot (b+(-b))= \underline k\cdot \underline0=\underline0\) (the last step is a closed evaluation), hence \(a+(-b)=\underline0\) by the cancellation of a nonzero constant in a product equal to zero, and \(a=b\). The premise has operation depth \(d+1\), the derivation \(d+3\). </p>
 
   </div>
 </div>
@@ -27150,7 +27148,7 @@
         </div>
   </div>
   <div class="definition_thmcontent">
-  <p>   The <em>interface of a table term</em> \(\mathrm{Tab}_f(\mathbf x)\) at width \(B\): the sign bit is the formula of the table \(a\mapsto [f(a){\lt}0]\) and the \(i\)-th magnitude bit the formula of the table \(a\mapsto \) (\(i\)-th binary digit of \(|f(a)|\)). For \(B\ge w(f)\) it is canonical and has the value \(f(\sigma \mathbf x)\) under every \(\sigma \). (Paper: “a table represented by a disjunction of assignment indicators”.) </p>
+  <p>   The <em>interface of a table term</em> \(\mathrm{Tab}_f(\mathbf x)\) at width \(B\): the sign bit is the formula of the table \(a\mapsto [f(a){\lt}0]\) and the \(i\)-th magnitude bit the formula of the table \(a\mapsto \) (\(i\)-th binary digit of \(|f(a)|\)). For \(B\ge w(f)\) it is canonical and has the value \(f(\sigma \mathbf x)\) under every \(\sigma \). </p>
 
   </div>
 </div>
@@ -27529,7 +27527,7 @@
 <div class="displaymath" id="a0000001191">
   \[  \mathrm{Eq}(x,y):=(x^\pm \leftrightarrow y^\pm )\wedge \bigwedge _{i{\lt}W}\bigl(\mathrm{pad}_W(x)_i\leftrightarrow \mathrm{pad}_W(y)_i\bigr).  \]
 </div>
-<p> It is true under \(\sigma \) iff all sequents of the equality judgement \(x\doteq y\) are true under \(\sigma \); for canonical interfaces, iff \(\mathrm{val}_\sigma (x)=\mathrm{val}_\sigma (y)\). (Paper: “equality, inequality and zero are formulas in these bits”.) </p>
+<p> It is true under \(\sigma \) iff all sequents of the equality judgement \(x\doteq y\) are true under \(\sigma \); for canonical interfaces, iff \(\mathrm{val}_\sigma (x)=\mathrm{val}_\sigma (y)\). </p>
 
   </div>
 </div>
@@ -46386,7 +46384,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   For every arithmetic package and every \(c\) there is \(K\) such that for every expression \(e\) of operation depth \(\le c\) the canonicality sequent of \([\! [e]\! ]\) has a PTK derivation without hypotheses of depth \(\le D(d_0,c)\) and size \(\le K\, |e|^K\). (Paper, Lemma <span class="ttfamily">lem:canonical</span>: “composing these leaf certificates and the output canonicality implications proves \(\mathrm{Can}\) for every integer expression used by the compiler”.) </p>
+  <p>   For every arithmetic package and every \(c\) there is \(K\) such that for every expression \(e\) of operation depth \(\le c\) the canonicality sequent of \([\! [e]\! ]\) has a PTK derivation without hypotheses of depth \(\le D(d_0,c)\) and size \(\le K\, |e|^K\). </p>
 
   </div>
 </div>
@@ -50056,7 +50054,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   <em>(TT) compiles.</em> For every arithmetic package and every \(c\) there is \(K\) such that every truth-table axiom compiles with constant \(K\): a valid judgement on \(q\) variables has a PTK derivation of size \(K(2^q\, \mathrm{wt})^K\). (Paper: “under each complete assignment prove the truth-table equality of the local expressions by gate evaluation on constant inputs … cost \(2^q\mathrm{poly}(s)\)”.) </p>
+  <p>   <em>(TT) compiles.</em> For every arithmetic package and every \(c\) there is \(K\) such that every truth-table axiom compiles with constant \(K\): a valid judgement on \(q\) variables has a PTK derivation of size \(K(2^q\, \mathrm{wt})^K\). </p>
 
   </div>
 </div>
@@ -78528,7 +78526,7 @@
 <div class="displaymath" id="a0000001711">
   \[  \mathsf{Cert}[c,s]\vdash _{\mathcal H}J\quad \Longrightarrow \quad \mathsf{PTK}\bigl[(c+2)(d_0+2)+8,\  K\, s^K\bigr]\vdash _{[\! [\mathcal H]\! ]}[\! [J]\! ].  \]
 </div>
-<p> Here \([\! [J]\! ]\) is the PTK sequent of \(J\): literals are literals, an equality \(a=b\) is the formula \(\mathrm{Eq}([\! [a]\! ],[\! [b]\! ])\) on the sign–magnitude bit formulas of the two expressions, and \(0\le a\) is the negated sign bit. The depth depends only on the operation depth \(c\) of the expressions of the derivation and on the templates, not on the number of steps, on the lengths of the sums and products, or on the bit lengths; the size is polynomial in the cost \(s\), which counts the total size of the displayed expressions and \(2^q\) for each truth table on \(q\) variables. (Paper, Lemma <span class="ttfamily">lem:arith</span>: “If the total array/expression description and the derivation have size at most \(s\), and all intermediate magnitudes have at most \(s\) bits, the derivation has a \(\mathrm{poly}(s)\)-size threshold-Frege implementation of fixed depth depending only on \(c\) and the fixed templates.” The hypothesis on the magnitudes is automatic here: the width of an expression of operation depth \(c\) is at most \(|e|^{c+1}\), see <span class="ttfamily">Expr.width_le_size_pow</span>.) </p>
+<p> Here \([\! [J]\! ]\) is the PTK sequent of \(J\): literals are literals, an equality \(a=b\) is the formula \(\mathrm{Eq}([\! [a]\! ],[\! [b]\! ])\) on the sign–magnitude bit formulas of the two expressions, and \(0\le a\) is the negated sign bit. The depth depends only on the operation depth \(c\) of the expressions of the derivation and on the templates, not on the number of steps, on the lengths of the sums and products, or on the bit lengths; the size is polynomial in the cost \(s\), which counts the total size of the displayed expressions and \(2^q\) for each truth table on \(q\) variables. No hypothesis on the magnitudes is needed: the width of an expression of operation depth \(c\) is at most \(|e|^{c+1}\), see <span class="ttfamily">Expr.width_le_size_pow</span>. </p>
 
   </div>
 </div>

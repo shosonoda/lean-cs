@@ -476,7 +476,7 @@
 
 <div class="main-text">
 <h1 id="a0000000013">12 The global decomposition and the counting identity</h1>
-<p>The semantic part of Lemma <span class="ttfamily">lem:orb</span> (the wire function of a network as a signed sum over a global index set, the bound on the reads, the entropy of the index set) and of the counting identity of the companion (Theorem 21.3 without machines): the number of solutions of a Boolean incidence network is a signed sum, over indices and row-splitting records, of products of block-local sums. The objects the manuscripts leave undefined (dummy labels, the cube of an orbit, physical blocks, signs) are fixed in the definitions of this chapter. </p>
+<p>Lemma <span class="ttfamily">lem:orb</span> (the wire function of a network as a signed sum over a global index set, the bound on the reads, the entropy of the index set) and the counting identity of the companion paper, without machines: the number of solutions of a Boolean incidence network is a signed sum, over indices and row-splitting records, of products of block-local sums. The dummy labels, the cube of an orbit, the physical blocks and the signs are fixed in the definitions of this chapter. </p>
 <h1 id="a0000000092">12.1 Incidence networks</h1>
 <div class="definition_thmwrapper theorem-style-definition" id="def:network">
   <div class="definition_thmheading">
@@ -1052,7 +1052,7 @@
 <div class="displaymath" id="a0000003272">
   \[ Z:=\sum _{X}\Phi (X)\, W(X)=\sum _{x\in \{ 0,1\} ^E}\  \sum _{y\in \{ 0,1\} ^E}\Phi (x,y)\, W(x,y) \in \mathbb Z, \]
 </div>
-<p> the sum over all the \(2^{2M}\) assignments of the endpoint bits (the companion’s \(Z_G\)). </p>
+<p> the sum over all the \(2^{2M}\) assignments of the endpoint bits. </p>
 
   </div>
 </div>
@@ -1566,7 +1566,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   Only the assignments with \(x=y\) contribute: \(\sum _X\Phi (X)W(X)=\sum _{z\in \{ 0,1\} ^E}\Phi (z,z)\). (Tested: T1.1.) </p>
+  <p>   Only the assignments with \(x=y\) contribute: \(\sum _X\Phi (X)W(X)=\sum _{z\in \{ 0,1\} ^E}\Phi (z,z)\). </p>
 
   </div>
 </div>
@@ -1658,7 +1658,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   The number of solutions \(Z=\sum _X\Phi (X)W(X)\) of a network is the number of the assignments \(z\in \{ 0,1\} ^E\) of one bit per wire that satisfy all the local predicates. (Tested: T1.1.) </p>
+  <p>   The number of solutions \(Z=\sum _X\Phi (X)W(X)\) of a network is the number of the assignments \(z\in \{ 0,1\} ^E\) of one bit per wire that satisfy all the local predicates. </p>
 
   </div>
 </div>
@@ -1831,7 +1831,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   The incidence network of a CNF has one wire for every literal occurrence. (Tested: T5.1.) </p>
+  <p>   The incidence network of a CNF has one wire for every literal occurrence. </p>
 
   </div>
 </div>
@@ -2741,7 +2741,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   <b class="bfseries">A CNF of bounded occurrence gives a bounded-degree network.</b> If \(F\) has width at most \(k\) and every variable occurs in at most \(\Delta \) clauses, its incidence network has maximum degree at most \(k\Delta \): a clause vertex has at most \(k\) wires, and a variable vertex has at most \(k\) wires for each of the at most \(\Delta \) clauses that mention it (a clause may repeat a variable). (Tested: T5.1.) </p>
+  <p>   <b class="bfseries">A CNF of bounded occurrence gives a bounded-degree network.</b> If \(F\) has width at most \(k\) and every variable occurs in at most \(\Delta \) clauses, its incidence network has maximum degree at most \(k\Delta \): a clause vertex has at most \(k\) wires, and a variable vertex has at most \(k\) wires for each of the at most \(\Delta \) clauses that mention it (a clause may repeat a variable). </p>
 
   </div>
 </div>
@@ -3728,7 +3728,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   <b class="bfseries">Counting through the incidence network.</b> The number of satisfying assignments of a CNF \(F\) on \(n\) declared variables is \(2^{u}\) times the number of solutions of its incidence network, where \(u\) is the number of the declared variables that do not occur in \(F\). (Tested: T5.1.) </p>
+  <p>   <b class="bfseries">Counting through the incidence network.</b> The number of satisfying assignments of a CNF \(F\) on \(n\) declared variables is \(2^{u}\) times the number of solutions of its incidence network, where \(u\) is the number of the declared variables that do not occur in \(F\). </p>
 
   </div>
 </div>
@@ -5124,7 +5124,7 @@
 <div class="displaymath" id="a0000003306">
   \[ A_\lambda (X):=\prod _\omega [t^{k_\omega }z^{\alpha _\omega }]\det M_\omega (t,z) \in \mathbb Z,\qquad \beta _\omega =(k_\omega ,\alpha _\omega ), \]
 </div>
-<p> where \(M_\omega \) is the tagged pencil of the orbit \(\omega \) for the labels \(x^\omega ,y^\omega \). The orbit signs are <em>not</em> absorbed: the paper’s \(A_\lambda \) is \(\varepsilon \, A_\lambda \) with the global sign \(\varepsilon \). </p>
+<p> where \(M_\omega \) is the tagged pencil of the orbit \(\omega \) for the labels \(x^\omega ,y^\omega \). The orbit signs are <em>not</em> absorbed: the global sign \(\varepsilon \) is a separate factor. </p>
 
   </div>
 </div>
@@ -5490,7 +5490,7 @@
         </div>
   </div>
   <div class="definition_thmcontent">
-  <p>   The cutoffs of the paper: \(w_\omega :=\lceil 2q_\omega (\sqrt{d_\omega }+1)\rceil \), \(q_\omega =2^{d_\omega }\). </p>
+  <p>   The cutoffs \(w_\omega :=\lceil 2q_\omega (\sqrt{d_\omega }+1)\rceil \), \(q_\omega =2^{d_\omega }\). </p>
 
   </div>
 </div>
@@ -6762,7 +6762,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   The local index is the inverse of the enumeration of the active directions: \(s\) has local index \(i\) in \(\sigma \) iff \(\mathrm{dir}_\sigma (i)=s\). (Tested: T1.2.) </p>
+  <p>   The local index is the inverse of the enumeration of the active directions: \(s\) has local index \(i\) in \(\sigma \) iff \(\mathrm{dir}_\sigma (i)=s\). </p>
 
   </div>
 </div>
@@ -6844,7 +6844,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   A direction has no local index iff it is not active. (Tested: T1.2.) </p>
+  <p>   A direction has no local index iff it is not active. </p>
 
   </div>
 </div>
@@ -6926,7 +6926,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   The enumerated directions are active, and the enumeration is strictly increasing. (Tested: T1.2.) </p>
+  <p>   The enumerated directions are active, and the enumeration is strictly increasing. </p>
 
   </div>
 </div>
@@ -7194,7 +7194,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   The letters of the source word of a position: in the \(i\)-th active direction it is the larger letter of the pair if \(p_i=1\) and the smaller one if \(p_i=0\). Hence the row and the column at position \(p\) lie in the physical block of this letter, and \(p_i\) (the side of \(p\) in the row splitting) tells which of the two blocks of the orbit it is. (Tested: T1.2.) </p>
+  <p>   The letters of the source word of a position: in the \(i\)-th active direction it is the larger letter of the pair if \(p_i=1\) and the smaller one if \(p_i=0\). Hence the row and the column at position \(p\) lie in the physical block of this letter, and \(p_i\) (the side of \(p\) in the row splitting) tells which of the two blocks of the orbit it is. </p>
 
   </div>
 </div>
@@ -7470,7 +7470,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   In a direction \(s\) that is not active all the words of the orbit have the same letter, the unique letter of \(\sigma _s\). (Tested: T1.2.) </p>
+  <p>   In a direction \(s\) that is not active all the words of the orbit have the same letter, the unique letter of \(\sigma _s\). </p>
 
   </div>
 </div>
@@ -7572,7 +7572,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   The source and target words of a position of the cube of \(\sigma \) form an ordered pair of signature \(\sigma \). (Tested: T1.2.) </p>
+  <p>   The source and target words of a position of the cube of \(\sigma \) form an ordered pair of signature \(\sigma \). </p>
 
   </div>
 </div>
@@ -7754,7 +7754,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   The position of the source word of \(p\) is \(p\). (Tested: T1.2.) </p>
+  <p>   The position of the source word of \(p\) is \(p\). </p>
 
   </div>
 </div>
@@ -8008,7 +8008,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   An ordered pair of words \((a,b)\) is recovered from the position of \(a\) in the cube of its signature: the source word of that position is \(a\) and its target word is \(b\). Together with the two previous statements: the ordered pairs of signature \(\sigma \) are in bijection with the positions of the cube \(\{ 0,1\} ^{|D_\sigma |}\). (Tested: T1.2.) </p>
+  <p>   An ordered pair of words \((a,b)\) is recovered from the position of \(a\) in the cube of its signature: the source word of that position is \(a\) and its target word is \(b\). Together with the two previous statements: the ordered pairs of signature \(\sigma \) are in bijection with the positions of the cube \(\{ 0,1\} ^{|D_\sigma |}\). </p>
 
   </div>
 </div>
@@ -8194,7 +8194,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   The target word of a cell is at the antipodal position: \(\mathrm{pos}_{\sigma (a,b)}(b)=\overline{\mathrm{pos}_{\sigma (a,b)}(a)}\). (Tested: T1.2.) </p>
+  <p>   The target word of a cell is at the antipodal position: \(\mathrm{pos}_{\sigma (a,b)}(b)=\overline{\mathrm{pos}_{\sigma (a,b)}(a)}\). </p>
 
   </div>
 </div>
@@ -8282,7 +8282,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   An orbit has at most \(d\) active directions. (Tested: T2.4.) </p>
+  <p>   An orbit has at most \(d\) active directions. </p>
 
   </div>
 </div>
@@ -8394,7 +8394,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   <b class="bfseries">The cells of an orbit are the positions of its cube.</b> For every orbit \(\omega \) and every position \(p\in \{ 0,1\} ^{d_\omega }\) there is exactly one cell of \(\omega \) whose source word is at position \(p\). (Tested: T1.3.) </p>
+  <p>   <b class="bfseries">The cells of an orbit are the positions of its cube.</b> For every orbit \(\omega \) and every position \(p\in \{ 0,1\} ^{d_\omega }\) there is exactly one cell of \(\omega \) whose source word is at position \(p\). </p>
 
   </div>
 </div>
@@ -8496,7 +8496,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   The words of a cell are the source and target words of its position. (Tested: T1.3.) </p>
+  <p>   The words of a cell are the source and target words of its position. </p>
 
   </div>
 </div>
@@ -8592,7 +8592,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   \(N=\sum _\omega q_\omega =\sum _\omega 2^{d_\omega }\). (Tested: T1.3.) </p>
+  <p>   \(N=\sum _\omega q_\omega =\sum _\omega 2^{d_\omega }\). </p>
 
   </div>
 </div>
@@ -9006,7 +9006,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   The row of the cell of a wire \(e\) is labelled \(x_e\): \(x^{\omega }_{p}=x_e\) for the orbit \(\omega \) and the position \(p\) of the cell of \(e\). (Tested: T1.4.) </p>
+  <p>   The row of the cell of a wire \(e\) is labelled \(x_e\): \(x^{\omega }_{p}=x_e\) for the orbit \(\omega \) and the position \(p\) of the cell of \(e\). </p>
 
   </div>
 </div>
@@ -9116,7 +9116,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   The column of the cell of a wire \(e\), at the antipodal position, is labelled \(y_e\): \(y^{\omega }_{\bar p}=y_e\) for the orbit \(\omega \) and the position \(p\) of the cell of \(e\). (Tested: T1.4.) </p>
+  <p>   The column of the cell of a wire \(e\), at the antipodal position, is labelled \(y_e\): \(y^{\omega }_{\bar p}=y_e\) for the orbit \(\omega \) and the position \(p\) of the cell of \(e\). </p>
 
   </div>
 </div>
@@ -9216,7 +9216,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   <b class="bfseries">Dummy labels.</b> If the cell of the orbit \(\omega \) at position \(p\) is padded (no wire is placed in it), its row is labelled \(0\). (Tested: T1.4.) </p>
+  <p>   <b class="bfseries">Dummy labels.</b> If the cell of the orbit \(\omega \) at position \(p\) is padded (no wire is placed in it), its row is labelled \(0\). </p>
 
   </div>
 </div>
@@ -9322,7 +9322,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   <b class="bfseries">Dummy labels.</b> If the cell of the orbit \(\omega \) at position \(p\) is padded, its column (at the antipodal position \(\bar p\)) is labelled \(0\). (Tested: T1.4.) </p>
+  <p>   <b class="bfseries">Dummy labels.</b> If the cell of the orbit \(\omega \) at position \(p\) is padded, its column (at the antipodal position \(\bar p\)) is labelled \(0\). </p>
 
   </div>
 </div>
@@ -9426,7 +9426,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   <b class="bfseries">Rows lie in physical blocks.</b> The label of the row at position \(p\) of an orbit only depends on the \(U\)-endpoint bits of the physical block \((s,g)\), where \(g\) is the \(s\)-th letter of the source word of \(p\). (Tested: T1.7.) </p>
+  <p>   <b class="bfseries">Rows lie in physical blocks.</b> The label of the row at position \(p\) of an orbit only depends on the \(U\)-endpoint bits of the physical block \((s,g)\), where \(g\) is the \(s\)-th letter of the source word of \(p\). </p>
 
   </div>
 </div>
@@ -9530,7 +9530,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   <b class="bfseries">Columns lie in physical blocks.</b> The label of the column at position \(p\) of an orbit only depends on the \(V\)-endpoint bits of the physical block \((s,g)\), where \(g\) is the \(s\)-th letter of the source word of \(p\) (the target word of the cell of this column). (Tested: T1.7.) </p>
+  <p>   <b class="bfseries">Columns lie in physical blocks.</b> The label of the column at position \(p\) of an orbit only depends on the \(V\)-endpoint bits of the physical block \((s,g)\), where \(g\) is the \(s\)-th letter of the source word of \(p\) (the target word of the cell of this column). </p>
 
   </div>
 </div>
@@ -10537,7 +10537,7 @@
 <div class="displaymath" id="a0000003359">
   \[ W(X)=\prod _\omega W_\omega (X),\qquad W_\omega (X)=\prod _{p}[x^\omega _p=y^\omega _{\bar p}] , \]
 </div>
-<p> exactly: every wire is the cell of one position of one orbit, and a padded cell contributes the factor \([0=0]=1\). (Tested: T1.5.) </p>
+<p> exactly: every wire is the cell of one position of one orbit, and a padded cell contributes the factor \([0=0]=1\). </p>
 
   </div>
 </div>
@@ -10633,7 +10633,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   \(\varepsilon ^2=1\) for the global sign \(\varepsilon \) of an atlas (a product of signs of permutations). (Tested: T1.6.) </p>
+  <p>   \(\varepsilon ^2=1\) for the global sign \(\varepsilon \) of an atlas (a product of signs of permutations). </p>
 
   </div>
 </div>
@@ -10731,7 +10731,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   The value of the global sign: \(\varepsilon =(-1)^{\# \{ \omega :\  d_\omega =1\} }\), because the antipodal map of the cube \(\{ 0,1\} ^D\) is a product of \(2^{D-1}\) transpositions for \(D\ge 1\). (Not needed for the other statements.) (Tested: T1.6.) </p>
+  <p>   The value of the global sign: \(\varepsilon =(-1)^{\# \{ \omega :\  d_\omega =1\} }\), because the antipodal map of the cube \(\{ 0,1\} ^D\) is a product of \(2^{D-1}\) transpositions for \(D\ge 1\). (Not needed for the other statements.) </p>
 
   </div>
 </div>
@@ -10845,7 +10845,7 @@
 <div class="displaymath" id="a0000003363">
   \[ W(X)=\varepsilon \prod _\omega \det \tilde M_\omega (1), \]
 </div>
-<p> where \(\tilde M_\omega (t)\) is the masked layer pencil of the orbit \(\omega \) for the labels \(x^\omega ,y^\omega \) and \(\varepsilon =\prod _\omega \operatorname {sgn}(p\mapsto \bar p)\) is the global sign. (Tested: T1.6.) </p>
+<p> where \(\tilde M_\omega (t)\) is the masked layer pencil of the orbit \(\omega \) for the labels \(x^\omega ,y^\omega \) and \(\varepsilon =\prod _\omega \operatorname {sgn}(p\mapsto \bar p)\) is the global sign. </p>
 
   </div>
 </div>
@@ -10961,7 +10961,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   The global decomposition with the sign on the left: for cutoffs \(w_\omega \ge \mathrm{bud}(d_\omega )\), \(\varepsilon \, W(X)=\sum _{\lambda \in \Lambda }\prod _\omega [t^{k_\omega }z^{\alpha _\omega }] \det M_\omega (t,z)\). (Tested: T2.1.) </p>
+  <p>   The global decomposition with the sign on the left: for cutoffs \(w_\omega \ge \mathrm{bud}(d_\omega )\), \(\varepsilon \, W(X)=\sum _{\lambda \in \Lambda }\prod _\omega [t^{k_\omega }z^{\alpha _\omega }] \det M_\omega (t,z)\). </p>
 
   </div>
 </div>
@@ -11061,11 +11061,11 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   <b class="bfseries">Global decomposition</b> (Lemma <span class="ttfamily">lem:orb</span>, the identity). Let an atlas of the network be given, with orbits \(\omega \) of dimensions \(d_\omega \), and let \(w_\omega \ge \mathrm{bud}(d_\omega )\) be cutoffs (for instance the sharp budget, or the paper’s \(\lceil 2q_\omega (\sqrt{d_\omega }+1)\rceil \)). With \(\Lambda =\prod _\omega \Lambda (d_\omega ,w_\omega )\), for every assignment \(X\) of the endpoint bits, </p>
+  <p>   <b class="bfseries">Global decomposition</b> (Lemma <span class="ttfamily">lem:orb</span>, the identity). Let an atlas of the network be given, with orbits \(\omega \) of dimensions \(d_\omega \), and let \(w_\omega \ge \mathrm{bud}(d_\omega )\) be cutoffs (for instance the sharp budget, or \(\lceil 2q_\omega (\sqrt{d_\omega }+1)\rceil \)). With \(\Lambda =\prod _\omega \Lambda (d_\omega ,w_\omega )\), for every assignment \(X\) of the endpoint bits, </p>
 <div class="displaymath" id="a0000003366">
   \[ W(X)=\sum _{\lambda \in \Lambda }\varepsilon \, A_\lambda (X),\qquad A_\lambda (X)=\prod _\omega [t^{k_\omega }z^{\alpha _\omega }]\det M_\omega (t,z), \]
 </div>
-<p> where \(M_\omega \) is the tagged pencil of \(\omega \) for the labels \(x^\omega ,y^\omega \) (padded rows and columns labelled \(0\)) and \(\varepsilon =\prod _\omega \operatorname {sgn}(p\mapsto \bar p)\). The paper absorbs \(\varepsilon \) in the determinants. (Tested: T2.1.) </p>
+<p> where \(M_\omega \) is the tagged pencil of \(\omega \) for the labels \(x^\omega ,y^\omega \) (padded rows and columns labelled \(0\)) and \(\varepsilon =\prod _\omega \operatorname {sgn}(p\mapsto \bar p)\). </p>
 
   </div>
 </div>
@@ -11165,7 +11165,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   The global decomposition with the paper’s index set: \(W=\sum _{\lambda \in \Lambda }\varepsilon A_\lambda \) for \(w_\omega =\lceil 2q_\omega (\sqrt{d_\omega }+1)\rceil \). (Tested: T2.1.) </p>
+  <p>   The global decomposition for the cutoffs \(w_\omega =\lceil 2q_\omega (\sqrt{d_\omega }+1)\rceil \): \(W=\sum _{\lambda \in \Lambda }\varepsilon A_\lambda \). </p>
 
   </div>
 </div>
@@ -11244,7 +11244,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   \(|\Lambda (D,W)|\le (W+1)(2^D+1)^D\). (Tested: T2.4.) </p>
+  <p>   \(|\Lambda (D,W)|\le (W+1)(2^D+1)^D\). </p>
 
   </div>
 </div>
@@ -11326,7 +11326,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   The sharp budget is at most the trivial degree bound: \(\mathrm{bud}(D)\le D\, 2^D\). (Tested: T2.4.) </p>
+  <p>   The sharp budget is at most the trivial degree bound: \(\mathrm{bud}(D)\le D\, 2^D\). </p>
 
   </div>
 </div>
@@ -11410,7 +11410,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   For \(D\le d\): \(|\Lambda (D,\mathrm{bud}(D))|\le 2^{d^2+3d}\). (Tested: T2.4.) </p>
+  <p>   For \(D\le d\): \(|\Lambda (D,\mathrm{bud}(D))|\le 2^{d^2+3d}\). </p>
 
   </div>
 </div>
@@ -11504,7 +11504,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   The total read of an index is the total tag degree: \(\sum _sr_s(\lambda )=\sum _\omega |\alpha _\omega |_1\). (Tested: T2.2.) </p>
+  <p>   The total read of an index is the total tag degree: \(\sum _sr_s(\lambda )=\sum _\omega |\alpha _\omega |_1\). </p>
 
   </div>
 </div>
@@ -11606,7 +11606,7 @@
 <div class="displaymath" id="a0000003373">
   \[ \sum _{s\in [d]}r_s(\lambda )\le \sum _\omega w_\omega , \]
 </div>
-<p> because \(|\alpha _\omega |_1\le k_\omega \le w_\omega \). Closed forms of the right-hand side: the next two statements. (Tested: T2.2.) </p>
+<p> because \(|\alpha _\omega |_1\le k_\omega \le w_\omega \). Closed forms of the right-hand side: the next two statements. </p>
 
   </div>
 </div>
@@ -11704,7 +11704,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   The total sharp budget: \(\sum _\omega \mathrm{bud}(d_\omega )\le 2N\sqrt d\), where \(N\) is the number of cells (from \(\mathrm{bud}(D)\le 2\cdot 2^D\sqrt D\), \(d_\omega \le d\) and \(\sum _\omega 2^{d_\omega }=N\)). (Tested: T2.2.) </p>
+  <p>   The total sharp budget: \(\sum _\omega \mathrm{bud}(d_\omega )\le 2N\sqrt d\), where \(N\) is the number of cells (from \(\mathrm{bud}(D)\le 2\cdot 2^D\sqrt D\), \(d_\omega \le d\) and \(\sum _\omega 2^{d_\omega }=N\)). </p>
 
   </div>
 </div>
@@ -11802,7 +11802,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   The total budget of the paper: \(\sum _\omega \lceil 2q_\omega (\sqrt{d_\omega }+1)\rceil \le 2N(\sqrt d+1)+\# \text{orbits}\). (Tested: T2.2.) </p>
+  <p>   The total budget of the cutoffs: \(\sum _\omega \lceil 2q_\omega (\sqrt{d_\omega }+1)\rceil \le 2N(\sqrt d+1)+\# \text{orbits}\). </p>
 
   </div>
 </div>
@@ -11902,7 +11902,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   Read bound, closed form: for the sharp cutoffs and every \(\lambda \in \Lambda \), \(\sum _sr_s(\lambda )\le 2N\sqrt d\) (the paper: \(O(N\sqrt{d+1})\)). (Tested: T2.2.) </p>
+  <p>   Read bound, closed form: for the sharp cutoffs and every \(\lambda \in \Lambda \), \(\sum _sr_s(\lambda )\le 2N\sqrt d\). </p>
 
   </div>
 </div>
@@ -12000,7 +12000,6 @@
 <div class="displaymath" id="a0000003378">
   \[ r_s(\lambda )\le \frac1d\sum _\omega w_\omega . \]
 </div>
-<p> (Tested: T2.3.) </p>
 
   </div>
 </div>
@@ -12100,7 +12099,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   A good direction, closed form: if \(d\ge 1\), for the sharp cutoffs every \(\lambda \in \Lambda \) has a direction \(s\) with \(r_s(\lambda )\le 2N/\sqrt d\) (the paper’s “good direction”, \(R_s\le C\, TN/\sqrt d\) with \(T=1\) and \(C=2\)). (Tested: T2.3.) </p>
+  <p>   A good direction, closed form: if \(d\ge 1\), for the sharp cutoffs every \(\lambda \in \Lambda \) has a direction \(s\) with \(r_s(\lambda )\le 2N/\sqrt d\) (Lemma <span class="ttfamily">lem:orb</span>(iii)). </p>
 
   </div>
 </div>
@@ -12196,7 +12195,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   A choice of a good direction for every index: if \(d\ge 1\) there is a map \(\lambda \mapsto s(\lambda )\) with \(d\, r_{s(\lambda )}(\lambda )\le \sum _\omega w_\omega \) for all \(\lambda \in \Lambda \). (Tested: T4.2.) </p>
+  <p>   A choice of a good direction for every index: if \(d\ge 1\) there is a map \(\lambda \mapsto s(\lambda )\) with \(d\, r_{s(\lambda )}(\lambda )\le \sum _\omega w_\omega \) for all \(\lambda \in \Lambda \). </p>
 
   </div>
 </div>
@@ -12290,7 +12289,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   \(|\Lambda |=\prod _\omega |\Lambda _\omega |\). (Tested: T2.4.) </p>
+  <p>   \(|\Lambda |=\prod _\omega |\Lambda _\omega |\). </p>
 
   </div>
 </div>
@@ -12398,7 +12397,7 @@
 <div class="displaymath" id="a0000003383">
   \[ \log _2|\Lambda |\le \# \text{orbits}\cdot (d^2+3d), \]
 </div>
-<p> because \(|\Lambda (D,\mathrm{bud}(D))|\le (D2^D+1)(2^D+1)^D\le 2^{d^2+3d}\) for \(D\le d\). With the atlas bound \(\# \text{orbits}\le \binom {L+1}{2}^d(\lfloor M/K^2\rfloor +c)\) this is the paper’s \(O((M+K^2)\, d^2\, ((1+1/L)/2)^d)\) (next statement). (Tested: T2.4.) </p>
+<p> because \(|\Lambda (D,\mathrm{bud}(D))|\le (D2^D+1)(2^D+1)^D\le 2^{d^2+3d}\) for \(D\le d\). With the atlas bound \(\# \text{orbits}\le \binom {L+1}{2}^d(\lfloor M/K^2\rfloor +c)\) this gives the bound of Lemma <span class="ttfamily">lem:orb</span>(iv) (next statement). </p>
 
   </div>
 </div>
@@ -12732,7 +12731,6 @@
 <div class="displaymath" id="a0000003388">
   \[ \log _2|\Lambda |\le (M+cK^2)\, \eta ^d\, (d^2+3d). \]
 </div>
-<p> (Tested: T5.2.) </p>
 
   </div>
 </div>
@@ -12968,7 +12966,7 @@
 <div class="displaymath" id="a0000003393">
   \[ \sum _{j\le J}\binom Nj2^j\le (e\sqrt d)^{2N/\sqrt d} =2^{(2N/\sqrt d)\log _2(e\sqrt d)} . \]
 </div>
-<p> (With \(s=\sqrt d\ge 1\) and \(x=2N/s\): \(\binom Nj2^j\le (2N)^j/j!=s^jx^j/j!\le s^Jx^j/j!\) for \(j\le J\), so the sum is at most \(s^Je^x\le s^xe^x\), since \(J\le x\). It holds for every \(N\), with equality only for \(N=0\).) (Tested: T5.3.) </p>
+<p> (With \(s=\sqrt d\ge 1\) and \(x=2N/s\): \(\binom Nj2^j\le (2N)^j/j!=s^jx^j/j!\le s^Jx^j/j!\) for \(j\le J\), so the sum is at most \(s^Je^x\le s^xe^x\), since \(J\le x\). It holds for every \(N\), with equality only for \(N=0\).) </p>
 
   </div>
 </div>
@@ -13055,7 +13053,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   There is a family of adapted permutations. (Tested: T3.1, by the explicit family that exchanges the \(j\)-th crossing row of one block with the \(j\)-th crossing row of the other.) </p>
+  <p>   There is a family of adapted permutations. </p>
 
   </div>
 </div>
@@ -14368,7 +14366,7 @@
 <div class="displaymath" id="a0000003418">
   \[ [t^kz^\alpha ]\det M(t,z)=\sum _{(C,c,a)}\operatorname {sgn}\pi _i(C)\;  [t^{k^0}z^{\alpha ^0}]F_0^{C,c}\; [t^{k-k^0}z^{\alpha '}]F_1^{C,c}, \]
 </div>
-<p> the sum over the records: balanced sets \(C\) with \(|C|=\alpha _i\), pins \(c\in \{ 0,1\} ^C\) and allocations \(a=(k^0,\alpha ^0)\); \(\alpha '\) is \(\alpha -\alpha ^0\) with the \(i\)-th coordinate set to \(0\). (If the direction is not active there is one record and the identity is trivial.) It follows from the row splitting of the determinant by extracting the coefficient of \(t^kz^\alpha \) from \(z_i^{|C|}F_0F_1\), in which \(F_0,F_1\) do not involve \(z_i\). (Tested: T3.1.) </p>
+<p> the sum over the records: balanced sets \(C\) with \(|C|=\alpha _i\), pins \(c\in \{ 0,1\} ^C\) and allocations \(a=(k^0,\alpha ^0)\); \(\alpha '\) is \(\alpha -\alpha ^0\) with the \(i\)-th coordinate set to \(0\). (If the direction is not active there is one record and the identity is trivial.) It follows from the row splitting of the determinant by extracting the coefficient of \(t^kz^\alpha \) from \(z_i^{|C|}F_0F_1\), in which \(F_0,F_1\) do not involve \(z_i\). </p>
 
   </div>
 </div>
@@ -14643,7 +14641,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   Parity of the reads. A balanced set of crossing rows has an even number of elements, so there is no record when \(\alpha _i\) is odd: every monomial \(t^kz^\alpha \) of the tagged determinant has all its exponents \(\alpha _i\) even. (Tested: T3.1.) </p>
+  <p>   Parity of the reads. A balanced set of crossing rows has an even number of elements, so there is no record when \(\alpha _i\) is odd: every monomial \(t^kz^\alpha \) of the tagged determinant has all its exponents \(\alpha _i\) even. </p>
 
   </div>
 </div>
@@ -14737,7 +14735,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   <b class="bfseries">Locality of the side coefficients.</b> If \(\pi _i(C)\) is adapted to \(C\), the scalar of the side \(g\) of the direction \(i\) only depends on the labels \(x_p,y_p\) of the positions with \(p_i=g\). (Tested: T3.2.) </p>
+  <p>   <b class="bfseries">Locality of the side coefficients.</b> If \(\pi _i(C)\) is adapted to \(C\), the scalar of the side \(g\) of the direction \(i\) only depends on the labels \(x_p,y_p\) of the positions with \(p_i=g\). </p>
 
   </div>
 </div>
@@ -14819,7 +14817,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   If the direction is not active in an orbit, the orbit has exactly one (trivial) record. (Tested: T4.2.) </p>
+  <p>   If the direction is not active in an orbit, the orbit has exactly one (trivial) record. </p>
 
   </div>
 </div>
@@ -15172,7 +15170,7 @@
 <div class="displaymath" id="a0000003429">
   \[ \binom {2^D}{\alpha _i}\, 2^{\alpha _i}\, (W+1)(2^D+1)^D \]
 </div>
-<p> records (crossing sets, pins, allocations). (Tested: T4.2.) </p>
+<p> records (crossing sets, pins, allocations). </p>
 
   </div>
 </div>
@@ -15428,7 +15426,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   <b class="bfseries">Locality of the block weights.</b> For a family of adapted permutations and a record \(\rho \) of \(\lambda \) in direction \(s\), the weight of the physical block \((s,g)\) only depends on the endpoint bits of this block: the bits \(x_e\) of the wires whose \(U\)-endpoint has \(s\)-th letter \(g\) and the bits \(y_e\) of the wires whose \(V\)-endpoint has \(s\)-th letter \(g\). (Tested: T3.4.) </p>
+  <p>   <b class="bfseries">Locality of the block weights.</b> For a family of adapted permutations and a record \(\rho \) of \(\lambda \) in direction \(s\), the weight of the physical block \((s,g)\) only depends on the endpoint bits of this block: the bits \(x_e\) of the wires whose \(U\)-endpoint has \(s\)-th letter \(g\) and the bits \(y_e\) of the wires whose \(V\)-endpoint has \(s\)-th letter \(g\). </p>
 
   </div>
 </div>
@@ -15768,7 +15766,7 @@
 <div class="displaymath" id="a0000003435">
   \[ A_\lambda (X)=\sum _{\rho }\operatorname {sgn}(\rho )\prod _{g\in [L]} \mathrm{wt}_{s,g}(\lambda ,\rho ;X), \]
 </div>
-<p> the sum over the records \(\rho \) of \(\lambda \) in direction \(s\) and the product over the physical blocks of \(s\) (the row splitting of every orbit in which \(s\) is active, multiplied over the orbits). (Tested: T3.3.) </p>
+<p> the sum over the records \(\rho \) of \(\lambda \) in direction \(s\) and the product over the physical blocks of \(s\) (the row splitting of every orbit in which \(s\) is active, multiplied over the orbits). </p>
 
   </div>
 </div>
@@ -15925,7 +15923,7 @@
 <div class="displaymath" id="a0000003439">
   \[ \sum _{X}\prod _{g\in [L]}h_g(X)=\prod _{g\in [L]}\  \sum _{X_g}h_g(X_g), \]
 </div>
-<p> the inner sums over the assignments of the bits of one block: every endpoint bit lies in exactly one block of the direction \(s\). (Tested: T3.6.) </p>
+<p> the inner sums over the assignments of the bits of one block: every endpoint bit lies in exactly one block of the direction \(s\). </p>
 
   </div>
 </div>
@@ -16073,7 +16071,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   A physical block with \(b\) endpoint bits has \(2^b\) assignments. (Tested: T3.6, T4.2.) </p>
+  <p>   A physical block with \(b\) endpoint bits has \(2^b\) assignments. </p>
 
   </div>
 </div>
@@ -16169,7 +16167,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   <b class="bfseries">Size of the blocks.</b> In an atlas bounded with the constant \(c\), every physical block has at most \(2(M+cK^2)/L\) endpoint bits (\(K=L^d\)). (Tested: T4.2.) </p>
+  <p>   <b class="bfseries">Size of the blocks.</b> In an atlas bounded with the constant \(c\), every physical block has at most \(2(M+cK^2)/L\) endpoint bits (\(K=L^d\)). </p>
 
   </div>
 </div>
@@ -16269,7 +16267,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   The number of the records of an index in a direction is the product of the numbers of the records of the orbits. (Tested: T4.2.) </p>
+  <p>   The number of the records of an index in a direction is the product of the numbers of the records of the orbits. </p>
 
   </div>
 </div>
@@ -16626,7 +16624,7 @@
 <div class="displaymath" id="a0000003450">
   \[ \Bigl(\sum _{j\le J}\binom Nj2^j\Bigr)\cdot \prod _\omega (w_\omega +1)(2^{d_\omega }+1)^{d_\omega } \]
 </div>
-<p> records in direction \(s\): the crossing rows form a set of \(r_s(\lambda )\) of the \(N\) cells, each with a pin, and every orbit has at most \(|\Lambda _\omega |\)-many allocations. (Tested: T4.2.) </p>
+<p> records in direction \(s\): the crossing rows form a set of \(r_s(\lambda )\) of the \(N\) cells, each with a pin, and every orbit has at most \(|\Lambda _\omega |\)-many allocations. </p>
 
   </div>
 </div>
@@ -16824,7 +16822,6 @@
 <div class="displaymath" id="a0000003453">
   \[ 2^{\, 2\, \# \text{orbits}\, (d^2+3d)}\cdot \sum _{j\le J}\binom Nj2^j . \]
 </div>
-<p> (Tested: T4.2.) </p>
 
   </div>
 </div>
@@ -16919,7 +16916,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   <b class="bfseries">Vertex predicates are confined to one block.</b> For every direction \(s\), \(\Phi (X)=\prod _{g\in [L]}\Phi _{s,g}(X)\), and \(\Phi _{s,g}\) only depends on the endpoint bits of the physical block \((s,g)\). (Tested: T3.5.) </p>
+  <p>   <b class="bfseries">Vertex predicates are confined to one block.</b> For every direction \(s\), \(\Phi (X)=\prod _{g\in [L]}\Phi _{s,g}(X)\), and \(\Phi _{s,g}\) only depends on the endpoint bits of the physical block \((s,g)\). </p>
 
   </div>
 </div>
@@ -17009,7 +17006,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   \(\Phi _{s,g}(X)\) only depends on the endpoint bits of the physical block \((s,g)\). (Tested: T3.5.) </p>
+  <p>   \(\Phi _{s,g}(X)\) only depends on the endpoint bits of the physical block \((s,g)\). </p>
 
   </div>
 </div>
@@ -17119,7 +17116,7 @@
 <div class="displaymath" id="a0000003457">
   \[ \Phi (X)\, A_\lambda (X)=\sum _{\rho }\operatorname {sgn}(\rho )\prod _{g\in [L]} \Phi _{s,g}(X)\, \mathrm{wt}_{s,g}(\lambda ,\rho ;X), \]
 </div>
-<p> where the factor of the block \(g\) only depends on the endpoint bits of the physical block \((s,g)\): an explicit integer block-product representation in the layout of the physical blocks of the direction \(s\), with one term for every record. (Tested: T3.3.) </p>
+<p> where the factor of the block \(g\) only depends on the endpoint bits of the physical block \((s,g)\): an explicit integer block-product representation in the layout of the physical blocks of the direction \(s\), with one term for every record. </p>
 
   </div>
 </div>
@@ -17237,7 +17234,7 @@
 <div class="displaymath" id="a0000003459">
   \[ \sum _X\Phi (X)\, A_\lambda (X)=\sum _{\rho }\operatorname {sgn}(\rho )\prod _{g\in [L]} S_{s,g}(\lambda ,\rho ),\qquad S_{s,g}(\lambda ,\rho )=\sum _{X_g}\Phi _{s,g}(X_g)\, \mathrm{wt}_{s,g}(\lambda ,\rho ;X_g), \]
 </div>
-<p> the sum over the records \(\rho \) of \(\lambda \) in direction \(s\) (crossing rows, pins, allocations). Every factor \(S_{s,g}\) is a sum over the assignments of the bits of one physical block. (Tested: T3.7.) </p>
+<p> the sum over the records \(\rho \) of \(\lambda \) in direction \(s\) (crossing rows, pins, allocations). Every factor \(S_{s,g}\) is a sum over the assignments of the bits of one physical block. </p>
 
   </div>
 </div>
@@ -17357,11 +17354,11 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   <b class="bfseries">Counting identity</b> (K7; companion Theorem 21.3 without machines, in the organization of Lemma <span class="ttfamily">lem:tuple</span> with \(T=1\)). Let \(N\) be a Boolean incidence network, \(A\) an atlas of its bipartite multigraph with words in \([L]^d\), \(\pi \) a family of adapted permutations, \(w_\omega \ge \mathrm{bud}(d_\omega )\) cutoffs, and \(\lambda \mapsto s(\lambda )\in [d]\) <em>any</em> choice of a direction for every index. Then the number of solutions of the network is </p>
+  <p>   <b class="bfseries">Counting identity</b> (K7; in the organization of Lemma <span class="ttfamily">lem:tuple</span> with \(T=1\)). Let \(N\) be a Boolean incidence network, \(A\) an atlas of its bipartite multigraph with words in \([L]^d\), \(\pi \) a family of adapted permutations, \(w_\omega \ge \mathrm{bud}(d_\omega )\) cutoffs, and \(\lambda \mapsto s(\lambda )\in [d]\) <em>any</em> choice of a direction for every index. Then the number of solutions of the network is </p>
 <div class="displaymath" id="a0000003461">
   \[ Z=\sum _X\Phi (X)W(X)=\varepsilon \sum _{\lambda \in \Lambda } \sum _{\rho \in \mathrm{Rec}(s(\lambda ),\lambda )}\operatorname {sgn}(\rho ) \prod _{g\in [L]}S_{s(\lambda ),g}(\lambda ,\rho ), \]
 </div>
-<p> a signed sum, over the indices \(\lambda \) and the row-splitting records \(\rho \) (crossing rows, pins, allocations) of \(\lambda \) in its direction, of products over the \(L\) physical blocks of that direction of block-local sums. Both sides are finite sums over explicit finite sets. The number of terms is bounded in the statements on the number of terms, the number of bits of a block in the statement on the size of the blocks. (Tested: T4.1, T4.3.) </p>
+<p> a signed sum, over the indices \(\lambda \) and the row-splitting records \(\rho \) (crossing rows, pins, allocations) of \(\lambda \) in its direction, of products over the \(L\) physical blocks of that direction of block-local sums. Both sides are finite sums over explicit finite sets. The number of terms is bounded in the statements on the number of terms, the number of bits of a block in the statement on the size of the blocks. </p>
 
   </div>
 </div>
@@ -17499,7 +17496,6 @@
 <div class="displaymath" id="a0000003463">
   \[ 2^{\, 2\, \# \text{orbits}\, (d^2+3d)}\cdot \sum _{j\le J}\binom {N_{\mathrm{cells}}}j2^j, \qquad J=\lfloor 2N_{\mathrm{cells}}/\sqrt d\rfloor . \]
 </div>
-<p> (Tested componentwise: T4.1 and T4.2 on random atlases; the atlas of <span class="ttfamily">thm:atlasinput</span> itself is not constructed by the scripts.) </p>
 
   </div>
 </div>
@@ -18641,7 +18637,7 @@
 <div class="displaymath" id="a0000003486">
   \[ Z=\varepsilon _A\sum _{\lambda \in \Lambda }\  \sum _{\rho \in \mathrm{Rec}(s(\lambda ),\lambda )} \operatorname {sgn}(\rho )\prod _{g\in [L]}S_{s(\lambda ),g}(\lambda ,\rho ) \]
 </div>
-<p> holds with at most \(C\, 2^{\varepsilon M}\) terms \((\lambda ,\rho )\), every block-local sum \(S_{s,g}\) being a sum over the assignments of at most \(\varepsilon M+C\) endpoint bits. (Derivation: \(\ell \ge 1\) with \(2/L\le \varepsilon \), then \(d\ge 1\) with \(2(d^2+3d)(3/4)^d+\tfrac {2}{\sqrt d}\log _2(e\sqrt d)\le \varepsilon \), using \(\sum _{j\le J}\binom Nj2^j\le (e\sqrt d)^{2N/\sqrt d}\) for \(J=\lfloor 2N/\sqrt d\rfloor \).) The statement bounds the sizes of explicit index sets; no cost model and no bound on the size of the integers is part of it. (No instance with a saving can be computed; the arithmetic of the bound was checked numerically in T5.3 before the proof.) </p>
+<p> holds with at most \(C\, 2^{\varepsilon M}\) terms \((\lambda ,\rho )\), every block-local sum \(S_{s,g}\) being a sum over the assignments of at most \(\varepsilon M+C\) endpoint bits. (Derivation: \(\ell \ge 1\) with \(2/L\le \varepsilon \), then \(d\ge 1\) with \(2(d^2+3d)(3/4)^d+\tfrac {2}{\sqrt d}\log _2(e\sqrt d)\le \varepsilon \), using \(\sum _{j\le J}\binom Nj2^j\le (e\sqrt d)^{2N/\sqrt d}\) for \(J=\lfloor 2N/\sqrt d\rfloor \).) The statement bounds the sizes of explicit index sets; no cost model and no bound on the size of the integers is part of it. (No instance with a saving can be computed; the arithmetic of the bound was checked numerically before the proof.) </p>
 
   </div>
 </div>

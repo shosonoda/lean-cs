@@ -10615,7 +10615,6 @@
 <div class="displaymath" id="a0000000770">
   \[ \sum _{j=1}^{D}\min \bigl\{ 2^D,2\, \# \{ c : |c|\notin I_{j-1}\} \bigr\} \le 2\cdot 2^D\sqrt D . \]
 </div>
-<p> (The paper’s bound is \(2q(\sqrt{d'}+1)\); the summand \(+1\) is not needed.) </p>
 
   </div>
 </div>
@@ -10701,9 +10700,9 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   Degree bound in the form of Theorem <span class="ttfamily">thm:integerinput</span>: for all labels \(x,y\), with \(q=2^{d'}\) and \(D=d'\), </p>
+  <p>   Degree bound with the cutoff \(\lceil 2q(\sqrt D+1)\rceil \): for all labels \(x,y\), with \(q=2^D\), </p>
 <div class="displaymath" id="a0000000772">
-  \[ \deg _t\det \tilde M(t)\le w_\omega :=\bigl\lceil 2q(\sqrt{d'}+1)\bigr\rceil . \]
+  \[ \deg _t\det \tilde M(t)\le \bigl\lceil 2q(\sqrt D+1)\bigr\rceil . \]
 </div>
 
   </div>
@@ -11228,7 +11227,6 @@
 <div class="displaymath" id="a0000000776">
   \[ \Lambda (D,W):=\{ \beta =(k,\alpha ) : 0\le k\le W,\  0\le \alpha _s\le q\  (s\in [D]), |\alpha |_1\le k\} . \]
 </div>
-<p> The paper’s \(\Lambda _\omega \) is \(\Lambda (d',w_\omega )\) with \(w_\omega =\lceil 2q(\sqrt{d'}+1)\rceil \). </p>
 
   </div>
 </div>
@@ -11297,7 +11295,6 @@
 <div class="displaymath" id="a0000000777">
   \[ A_\beta (x,y):=[t^kz^\alpha ]\det M(t,z)\in \mathbb Z . \]
 </div>
-<p> (The paper absorbs the orbit sign \(\operatorname {sgn}(p\mapsto \bar p)\) in the determinant; here it is kept as an explicit factor in the statements.) </p>
 
   </div>
 </div>
@@ -14854,7 +14851,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   Lemma 21.2 (a). For a cutoff \(W\ge \mathrm{bud}(D)\), the truncation \(P_W(z)=\sum _{k\le W}[t^k]\det M(t,z)\) satisfies \(P_W(\mathbf1)=\det \tilde M(1)\): the truncation in \(t\) does not change the value at \(z=\mathbf1\), \(t=1\). </p>
+  <p>   Truncation (a). For a cutoff \(W\ge \mathrm{bud}(D)\), the truncation \(P_W(z)=\sum _{k\le W}[t^k]\det M(t,z)\) satisfies \(P_W(\mathbf1)=\det \tilde M(1)\): the truncation in \(t\) does not change the value at \(z=\mathbf1\), \(t=1\). </p>
 
   </div>
 </div>
@@ -14938,7 +14935,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   Lemma 21.2 (b). For every cutoff \(W\), the truncation \(P_W\) has total degree at most \(W\) in \(z\), because every monomial \(t^kz^\alpha \) of the determinant has \(|\alpha |_1\le k\). </p>
+  <p>   Truncation (b). For every cutoff \(W\), the truncation \(P_W\) has total degree at most \(W\) in \(z\), because every monomial \(t^kz^\alpha \) of the determinant has \(|\alpha |_1\le k\). </p>
 
   </div>
 </div>
@@ -15032,11 +15029,10 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   Lemma 21.2 for one orbit (integer read-degree projection). Let \(W\ge \mathrm{bud}(D)\) and \(P_W(z):=\mathrm{Trunc}_{t,\le W}\det M(t,z)\big|_{t=1}\). Then </p>
+  <p>   Truncation for one orbit (integer read-degree projection). Let \(W\ge \mathrm{bud}(D)\) and \(P_W(z):=\mathrm{Trunc}_{t,\le W}\det M(t,z)\big|_{t=1}\). Then </p>
 <div class="displaymath" id="a0000000825">
   \[ P_W(\mathbf1)=\operatorname {sgn}(p\mapsto \bar p)\prod _{p}[x_p=y_{\bar p}] \qquad \text{and}\qquad \deg P_W\le W . \]
 </div>
-<p> (The companion takes \(W=\lceil 2q(\sqrt{d'}+1)\rceil \ge \mathrm{bud}(D)\).) </p>
 
   </div>
 </div>
@@ -15516,7 +15512,7 @@
 <div class="displaymath" id="a0000000833">
   \[ \operatorname {sgn}(p\mapsto \bar p)\prod _{p}[x_p=y_{\bar p}] =\sum _{(k,\alpha )\in \Lambda (D,W)}[t^kz^\alpha ]\det M(t,z). \]
 </div>
-<p> Zero coefficients are allowed. Differences with the paper’s \(\Lambda _\omega \): the cutoff \(W\) is a parameter (any \(W\ge \mathrm{bud}(D)\); the paper takes \(w_\omega =\lceil 2q(\sqrt{d'}+1)\rceil \), see the next statement), and the orbit sign is kept on the left-hand side instead of being absorbed in the determinant. </p>
+<p> Zero coefficients are allowed. </p>
 
   </div>
 </div>
@@ -15528,7 +15524,7 @@
     <span class="expand-proof">▶</span>
   </div>
   <div class="proof_content">
-  <p> Both sides are \(P_W(\mathbf1)\): the left one by Lemma 21.2 (a), the right one layer by layer. </p>
+  <p> Both sides are \(P_W(\mathbf1)\): the left one by the truncation lemma (a), the right one layer by layer. </p>
 
   </div>
 </div>
@@ -15686,9 +15682,9 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   Tagged decomposition with the paper’s index set: for \(w_\omega =\lceil 2q(\sqrt{d'}+1)\rceil \), \(q=2^{d'}\), \(D=d'\), and \(\Lambda _\omega =\{ (k,\alpha ):0\le k\le w_\omega ,\  0\le \alpha _s\le q,\  |\alpha |_1\le k\} \), </p>
+  <p>   Tagged decomposition for the cutoff \(w=\lceil 2q(\sqrt D+1)\rceil \), \(q=2^D\), and \(\Lambda =\{ (k,\alpha ):0\le k\le w,\  0\le \alpha _s\le q,\  |\alpha |_1\le k\} \), </p>
 <div class="displaymath" id="a0000000836">
-  \[ \operatorname {sgn}(p\mapsto \bar p)\prod _{p}[x_p=y_{\bar p}] =\sum _{(k,\alpha )\in \Lambda _\omega }[t^kz^\alpha ]\det M_\omega (t,z). \]
+  \[ \operatorname {sgn}(p\mapsto \bar p)\prod _{p}[x_p=y_{\bar p}] =\sum _{(k,\alpha )\in \Lambda }[t^kz^\alpha ]\det M(t,z). \]
 </div>
 
   </div>
@@ -15779,7 +15775,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   The same decomposition with the orbit sign absorbed in the coefficients, as in the paper: for \(W\ge \mathrm{bud}(D)\) and \(A_\beta :=\operatorname {sgn}(p\mapsto \bar p)\, [t^kz^\alpha ]\det M(t,z)\), </p>
+  <p>   The same decomposition with the orbit sign absorbed in the coefficients: for \(W\ge \mathrm{bud}(D)\) and \(A_\beta :=\operatorname {sgn}(p\mapsto \bar p)\, [t^kz^\alpha ]\det M(t,z)\), </p>
 <div class="displaymath" id="a0000000838">
   \[ \prod _{p}[x_p=y_{\bar p}]=\sum _{\beta \in \Lambda (D,W)}A_\beta . \]
 </div>

@@ -12724,7 +12724,7 @@
 <div class="displaymath" id="a0000002826">
   \[  \# \{ \text{leaves of }\mathcal T(F,\alpha )\} \le 2^{\, 3(k-1)p\, u\, \log _2(\alpha +1)/\alpha }.  \]
 </div>
-<p> For \(u=2n\) literals this is \(2^{6(k-1)p\, n\log _2(\alpha +1)/\alpha }\), the bound \(2^{O_k(n\log (\alpha +1)/\alpha )}\) of the manuscript with the explicit constant \(C_k=6(k-1)2^{k-2}\). </p>
+<p> For \(u=2n\) literals this is \(2^{6(k-1)p\, n\log _2(\alpha +1)/\alpha }\), the bound \(2^{O_k(n\log (\alpha +1)/\alpha )}\) with the explicit constant \(C_k=6(k-1)2^{k-2}\). </p>
 
   </div>
 </div>
@@ -15939,7 +15939,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   <em>(Monotonicity of the bounded-occurrence exponent.)</em> The function \(n\mapsto n/\log _2\log _2(n+4)\) is nondecreasing on \(\mathbb N\), from \(n=0\) on (the manuscript uses the eventual monotonicity of \(x/\log \log (x+4)\)). </p>
+  <p>   <em>(Monotonicity of the bounded-occurrence exponent.)</em> The function \(n\mapsto n/\log _2\log _2(n+4)\) is nondecreasing on \(\mathbb N\), from \(n=0\) on. </p>
 
   </div>
 </div>
@@ -18887,7 +18887,7 @@
 <div class="displaymath" id="a0000002908">
   \[  \sum _{\lambda }c(\mathcal G_\lambda )+(\# \text{leaves}-1)\, P_{\rm node}(k,M) +P_{\rm root}(k,M,w),  \]
 </div>
-<p> where \(\lambda \) runs over the leaves of the tree, \(\mathcal G_\lambda \) is the formula at the leaf \(\lambda \) and \(w\) is the width of \(F_0\). This is the form \(\sum _\lambda s_\lambda +(\# \text{nodes})\cdot \mathrm{poly}\) of the manuscript. </p>
+<p> where \(\lambda \) runs over the leaves of the tree, \(\mathcal G_\lambda \) is the formula at the leaf \(\lambda \) and \(w\) is the width of \(F_0\). </p>
 
   </div>
 </div>
@@ -20830,7 +20830,7 @@
         </div>
   </div>
   <div class="definition_thmcontent">
-  <p>   The <em>equality clauses</em> of a pair \((p,q)\) of variables are the two binary clauses \((\neg x_p\vee x_q)\) and \((\neg x_q\vee x_p)\); their conjunction is \(x_p=x_q\). (The second clause is the paper’s \((x_p\vee \neg x_q)\) with its literals in the other order.) </p>
+  <p>   The <em>equality clauses</em> of a pair \((p,q)\) of variables are the two binary clauses \((\neg x_p\vee x_q)\) and \((\neg x_q\vee x_p)\); their conjunction is \(x_p=x_q\). (The second clause is \((x_p\vee \neg x_q)\) with its literals in the other order.) </p>
 
   </div>
 </div>
@@ -34410,7 +34410,7 @@
   <li><p>for every \(\Delta \) such that every variable occurs in at most \(\Delta \) clauses of \(F\): \(|\pi |\le 2^{C'(\Delta )\, n/\log _2\log _2(n+4)}(|F|+2)^{C'(\Delta )}\), \(C'(\Delta )=\max (c\, k\, \Delta ,\  4c+4)\). </p>
 </li>
 </ol>
-<p> (\(\pi \) is the smaller of the refutation of the general case and the refutation of the bounded-occurrence case; this replaces the alternation of two computations in the paper.) </p>
+<p> (\(\pi \) is the smaller of the refutation of the general case and the refutation of the bounded-occurrence case.) </p>
 
   </div>
 </div>
@@ -34900,7 +34900,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   <em>(\(\mathrm{SparseCase}\) from a bound in the number of incidences.)</em> Assume that for every \(k\ge 2\) there are \(D,c\) such that every unsatisfiable CNF \(H\) of width at most \(k\) and occurrence number at most five, with \(M\) literal occurrences, has a PTK refutation of depth at most \(D\) and size at most \(2^{c\, M/\log _2\log _2(M+4)}(|H|+2)^{c}\) (the form of the paper: <em>size on \(m\) incidences</em>). Then \(\mathrm{SparseCase}\) holds, with the constant \(5kc\): on \(m\) declared variables \(M\le 5km\). </p>
+  <p>   <em>(\(\mathrm{SparseCase}\) from a bound in the number of incidences.)</em> Assume that for every \(k\ge 2\) there are \(D,c\) such that every unsatisfiable CNF \(H\) of width at most \(k\) and occurrence number at most five, with \(M\) literal occurrences, has a PTK refutation of depth at most \(D\) and size at most \(2^{c\, M/\log _2\log _2(M+4)}(|H|+2)^{c}\) (size on \(m\) incidences). Then \(\mathrm{SparseCase}\) holds, with the constant \(5kc\): on \(m\) declared variables \(M\le 5km\). </p>
 
   </div>
 </div>
@@ -34917,7 +34917,7 @@
   </div>
 </div>
 <h1 id="a0000000086">10.11 The parameters of the bounded-degree theorem</h1>
-<p> The semantic parameter arithmetic of Theorem <span class="ttfamily">thm:network</span>: with the parameters of the sequel (\(L=2^{\lceil \log \log (M+4)\rceil }\), \(d=\lfloor \log M/(3\log L)\rfloor \), \(r=\max (1,\lfloor \tfrac 18\log d\rfloor )\), \(b=\lceil 2M/r\rceil \)) and \(M\ge 2^{2^{14}}\), the total size of the representations of all tuples of all levels, to any fixed power, times \(2^{O(b)}\), is at most \(2^{C\, M/\log \log (M+4)}\) with an explicit constant.  </p>
+<p> The semantic parameter arithmetic of Theorem <span class="ttfamily">thm:network</span>: with the parameters of the paper (\(L=2^{\lceil \log \log (M+4)\rceil }\), \(d=\lfloor \log M/(3\log L)\rfloor \), \(r=\max (1,\lfloor \tfrac 18\log d\rfloor )\), \(b=\lceil 2M/r\rceil \)) and \(M\ge 2^{2^{14}}\), the total size of the representations of all tuples of all levels, to any fixed power, times \(2^{O(b)}\), is at most \(2^{C\, M/\log \log (M+4)}\) with an explicit constant.  </p>
 <div class="definition_thmwrapper theorem-style-definition" id="def:network-params-ell">
   <div class="definition_thmheading">
     <span class="definition_thmcaption">
@@ -37025,7 +37025,6 @@
 <div class="displaymath" id="a0000003108">
   \[ r\cdot E_{\mathrm{orb}}\le M^+=M+cK^2 . \]
 </div>
-<p> (The paper: \(T\log |\Lambda |=O(TNd^2\eta ^d)=o(N/\log d)\).) </p>
 
   </div>
 </div>
@@ -37189,7 +37188,7 @@
 <div class="displaymath" id="a0000003111">
   \[ (e\sqrt d)^{\, 2\cdot 2^kN/\sqrt d}\le 2^{\, 4N/r}. \]
 </div>
-<p> Indeed \(2^k/\sqrt d\le T/T^4=8^{-r}\), \(e\sqrt d\le 4\cdot 2^{4r+4}=2^{4r+6}\), and \((4r+6)\, r\le 2\cdot 8^r\). The left-hand side is the closed form of the number \(\sum _{j\le J}\binom {2^kN}j2^j\), \(J=\lfloor 2\cdot 2^kN/\sqrt d\rfloor \), of choices of crossing rows and pins in a good direction. (The paper: the enumeration exponent \(O(TN\log d/\sqrt d)=o(N/\log d)\).) </p>
+<p> Indeed \(2^k/\sqrt d\le T/T^4=8^{-r}\), \(e\sqrt d\le 4\cdot 2^{4r+4}=2^{4r+6}\), and \((4r+6)\, r\le 2\cdot 8^r\). The left-hand side is the closed form of the number \(\sum _{j\le J}\binom {2^kN}j2^j\), \(J=\lfloor 2\cdot 2^kN/\sqrt d\rfloor \), of choices of crossing rows and pins in a good direction. </p>
 
   </div>
 </div>

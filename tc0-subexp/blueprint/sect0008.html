@@ -476,7 +476,7 @@
 
 <div class="main-text">
 <h1 id="a0000000009">8 Tuple contractions of the incidence network</h1>
-<p>The semantic part of Lemma <span class="ttfamily">lem:terminal</span> and of Lemma <span class="ttfamily">lem:tuple</span> (iii): the incidence network as an instance of the lifting setting (variables: the two endpoint bits of every wire; leaves \(B_\lambda =\varepsilon \, \Phi A_\lambda \)), the leaves and the tuple functions as explicit block-product representations in the physical blocks of any direction, the number of their terms, the width of their tables, and their size in a good direction. </p>
+<p>Lemma <span class="ttfamily">lem:terminal</span> and the bound of Lemma <span class="ttfamily">lem:tuple</span> for an atlas: the incidence network as an instance of the lifting setting (variables: the two endpoint bits of every wire; leaves \(B_\lambda =\varepsilon \, \Phi A_\lambda \)), the leaves and the tuple functions as explicit block-product representations in the physical blocks of any direction, the number of their terms, the width of their tables, and their size in a good direction. </p>
 <h1 id="a0000000059">8.1 Definitions</h1>
 <div class="definition_thmwrapper theorem-style-definition" id="def:tuple-end-u">
   <div class="definition_thmheading">
@@ -1224,7 +1224,7 @@
         </div>
   </div>
   <div class="definition_thmcontent">
-  <p>   <b class="bfseries">The size bound of a tuple representation</b> (the explicit form of <span class="ttfamily">eq:tuplecost</span>). For an atlas with words in \([L]^d\), \(N\) cells and \(\# \mathrm{orb}\) orbits, a constant \(c\), a depth \(k\) (\(T=2^k\)) and a crossing budget \(J\), with \(\beta :=\lfloor 2M^+/L\rfloor \): </p>
+  <p>   <b class="bfseries">The size bound of a tuple representation</b> (the bound <span class="ttfamily">sec10:eq-SB</span>). For an atlas with words in \([L]^d\), \(N\) cells and \(\# \mathrm{orb}\) orbits, a constant \(c\), a depth \(k\) (\(T=2^k\)) and a crossing budget \(J\), with \(\beta :=\lfloor 2M^+/L\rfloor \): </p>
 <div class="displaymath" id="a0000001999">
   \[ \mathrm{SB}(c,k,J):=2^{\, T\, \# \mathrm{orb}\, (d^2+3d)}\cdot \sum _{j\le J}\binom {TN}j2^j\cdot \bigl(1+L\, 2^{\beta }\bigr)\cdot \bigl((T-1)\beta +T(8d+1)N+2\bigr). \]
 </div>
@@ -1447,7 +1447,7 @@
 <div class="displaymath" id="a0000002000">
   \[ B_\lambda (\xi ):=\varepsilon \, \Phi (\xi )\, A_\lambda (\xi ), \]
 </div>
-<p> with the global sign \(\varepsilon \) inside (the paper absorbs it in the determinants), so that \(P=\sum _{\lambda \in \Lambda }B_\lambda \). </p>
+<p> with the global sign \(\varepsilon \) inside, so that \(P=\sum _{\lambda \in \Lambda }B_\lambda \). </p>
 
   </div>
 </div>
@@ -1619,7 +1619,7 @@
         </div>
   </div>
   <div class="definition_thmcontent">
-  <p>   <b class="bfseries">The terminal representation</b> (\(T=1\)). For a direction \(s\) and an index \(\lambda \): the block-product representation in the layout of the physical blocks of \(s\) with one term for every record \(\rho \in \mathrm{Rec}(s,\lambda )\), coefficient \(\varepsilon \operatorname {sgn}(\rho )\in \{ \pm 1\} \) and tables \(f_{\lambda ,\rho ,g}=\Phi _{s,g}\, \mathrm{wt}_{s,g}(\lambda ,\rho )\), tabulated on the assignments of the block \(g\). It represents \(B_\lambda \); this is the paper’s \(G_{r,\lambda }\). </p>
+  <p>   <b class="bfseries">The terminal representation</b> (\(T=1\)). For a direction \(s\) and an index \(\lambda \): the block-product representation in the layout of the physical blocks of \(s\) with one term for every record \(\rho \in \mathrm{Rec}(s,\lambda )\), coefficient \(\varepsilon \operatorname {sgn}(\rho )\in \{ \pm 1\} \) and tables \(f_{\lambda ,\rho ,g}=\Phi _{s,g}\, \mathrm{wt}_{s,g}(\lambda ,\rho )\), tabulated on the assignments of the block \(g\). It represents \(B_\lambda \). </p>
 
   </div>
 </div>
@@ -1698,7 +1698,7 @@
 <div class="displaymath" id="a0000002002">
   \[ G_{[D_1,\dots ,D_k],\boldsymbol \lambda }(\xi ) =\sum _{y}\  \prod _{p}\varepsilon \, \Phi \, A_{\lambda _p}\big(\xi ^{(p)}(\xi ,y)\big), \]
 </div>
-<p> the product of \(T\) copies of the network with the factors \(B_{\lambda _p}=\varepsilon \Phi A_{\lambda _p}\), in which the copy \(p\) reads a bit of \(D_j\) from the assignment chosen at its ancestor of depth \(j-1\) (shared by all copies below that ancestor and summed once) and the other bits from the retained assignment \(\xi \). In Lean it is defined by the recursion <span class="ttfamily">eq:parent</span>, <span class="ttfamily">tupleFn</span>, with the leaves \(B_\lambda \); the contraction form is a theorem of the lifting part. </p>
+<p> the product of \(T\) copies of the network with the factors \(B_{\lambda _p}=\varepsilon \Phi A_{\lambda _p}\), in which the copy \(p\) reads a bit of \(D_j\) from the assignment chosen at its ancestor of depth \(j-1\) (shared by all copies below that ancestor and summed once) and the other bits from the retained assignment \(\xi \). In Lean it is defined by the recursion <span class="ttfamily">sec10:eq-parent</span>, <span class="ttfamily">tupleFn</span>, with the leaves \(B_\lambda \); the contraction form is a theorem of the lifting part. </p>
 
   </div>
 </div>
@@ -2425,7 +2425,7 @@
 <div class="displaymath" id="a0000002010">
   \[ P(\xi )=\sum _{\lambda \in \Lambda }B_\lambda (\xi ),\qquad B_\lambda =\varepsilon \, \Phi \, A_\lambda : \]
 </div>
-<p> the global decomposition of the wire-equality function multiplied by the local predicates. (Tested: T1.1.) </p>
+<p> the global decomposition of the wire-equality function multiplied by the local predicates. </p>
 
   </div>
 </div>
@@ -2527,7 +2527,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   <b class="bfseries">The target function is the indicator of the solutions</b>: \(P(\xi )=1\) if the two endpoint bits of every wire agree and their common values satisfy all the local predicates, and \(P(\xi )=0\) otherwise. (Tested: T1.1.) </p>
+  <p>   <b class="bfseries">The target function is the indicator of the solutions</b>: \(P(\xi )=1\) if the two endpoint bits of every wire agree and their common values satisfy all the local predicates, and \(P(\xi )=0\) otherwise. </p>
 
   </div>
 </div>
@@ -2755,7 +2755,6 @@
 <div class="displaymath" id="a0000002014">
   \[ B_\lambda (\xi )=\sum _{\rho \in \mathrm{Rec}(s,\lambda )}\varepsilon \operatorname {sgn}(\rho ) \prod _{g\in [L]}f_{\lambda ,\rho ,g}(\xi ). \]
 </div>
-<p> (Tested: T1.2.) </p>
 
   </div>
 </div>
@@ -2871,7 +2870,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   <b class="bfseries">The terminal representation represents the leaf.</b> For a family of adapted permutations, every direction \(s\) and every index \(\lambda \), the representation with one term for every record of \(\lambda \) in direction \(s\) evaluates to \(B_\lambda \): \(G_{r,\lambda }(\xi )=\varepsilon \, \Phi (\xi )\, A_\lambda (\xi )\) for every \(\xi \). (Tested: T1.2.) </p>
+  <p>   <b class="bfseries">The terminal representation represents the leaf.</b> For a family of adapted permutations, every direction \(s\) and every index \(\lambda \), the representation with one term for every record of \(\lambda \) in direction \(s\) evaluates to \(B_\lambda \): \(G_{r,\lambda }(\xi )=\varepsilon \, \Phi (\xi )\, A_\lambda (\xi )\) for every \(\xi \). </p>
 
   </div>
 </div>
@@ -3114,7 +3113,7 @@
   <li><p>hence \(P=\sum _{\lambda \in \Lambda }G_{r,\lambda }\) for any choice \(\lambda \mapsto s(\lambda )\) of the direction of every index. </p>
 </li>
 </ol>
-<p> The paper states (4) for “its chosen good direction” with a threshold-Frege certificate; the identity holds for every choice. (Tested: T1.1–T1.3.) </p>
+<p> The identity holds for every choice of the directions. </p>
 
   </div>
 </div>
@@ -3233,7 +3232,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   <b class="bfseries">The block-local sums of a tuple are local.</b> For a family of adapted permutations and a family \(\boldsymbol \rho \in \prod _p\mathrm{Rec}(s,\lambda _p)\) of records of the leaves, \(S_g(\boldsymbol \lambda ,\boldsymbol \rho ;\xi )\) only depends on the values of \(\xi \) on the block \(g\) of the layout of the direction \(s\) (the retained bits of the physical block \((s,g)\)). (Tested: T2.1, where the tables are tabulated on the block and extended by \(0\).) </p>
+  <p>   <b class="bfseries">The block-local sums of a tuple are local.</b> For a family of adapted permutations and a family \(\boldsymbol \rho \in \prod _p\mathrm{Rec}(s,\lambda _p)\) of records of the leaves, \(S_g(\boldsymbol \lambda ,\boldsymbol \rho ;\xi )\) only depends on the values of \(\xi \) on the block \(g\) of the layout of the direction \(s\) (the retained bits of the physical block \((s,g)\)). </p>
 
   </div>
 </div>
@@ -3387,7 +3386,7 @@
 <div class="displaymath" id="a0000002020">
   \[ G_{[D_1,\dots ,D_k],\boldsymbol \lambda }(\xi ) =\sum _{\boldsymbol \rho \in \prod _p\mathrm{Rec}(s,\lambda _p)} \Big(\prod _p\varepsilon \operatorname {sgn}(\rho _p)\Big) \prod _{g\in [L]}S_g(\boldsymbol \lambda ,\boldsymbol \rho ;\xi ), \]
 </div>
-<p> the value of the representation with tables \(S_g\) tabulated on the blocks. (Tested: T2.1.) </p>
+<p> the value of the representation with tables \(S_g\) tabulated on the blocks. </p>
 
   </div>
 </div>
@@ -3616,7 +3615,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   <b class="bfseries">Block-product representation of a tuple contraction</b> (Lemma <span class="ttfamily">lem:tuple</span> (iii), semantic content). Let \(N\) be a Boolean incidence network with an atlas with words in \([L]^d\), \(\pi \) a family of adapted permutations, \(D_1,\dots ,D_k\) finite sets of endpoint bits (descent blocks), \(T=2^k\) and \(\boldsymbol \lambda =(\lambda _p)_p\) a tuple of \(T\) indices. In <em>any</em> direction \(s\) the contracted function of the tuple network has the explicit integer block-product representation \(R_s(\boldsymbol \lambda )\) in the layout of the physical blocks of \(s\): </p>
+  <p>   <b class="bfseries">Block-product representation of a tuple contraction</b> (Proposition <span class="ttfamily">sec10:tuplerep</span>, semantic content). Let \(N\) be a Boolean incidence network with an atlas with words in \([L]^d\), \(\pi \) a family of adapted permutations, \(D_1,\dots ,D_k\) finite sets of endpoint bits (descent blocks), \(T=2^k\) and \(\boldsymbol \lambda =(\lambda _p)_p\) a tuple of \(T\) indices. In <em>any</em> direction \(s\) the contracted function of the tuple network has the explicit integer block-product representation \(R_s(\boldsymbol \lambda )\) in the layout of the physical blocks of \(s\): </p>
 <ol class="enumerate">
   <li><p>one term for every family \(\boldsymbol \rho =(\rho _p)_p\) of records \(\rho _p\in \mathrm{Rec}(s,\lambda _p)\) (crossing rows, pins, allocations of every orbit of every copy): \(\prod _p|\mathrm{Rec}(s,\lambda _p)|\) terms; </p>
 </li>
@@ -3627,7 +3626,7 @@
   <li><p>\(\mathrm{eval}\, R_s(\boldsymbol \lambda )(\xi )=G_{[D_1,\dots ,D_k],\boldsymbol \lambda } (\xi )\) for every \(\xi \). </p>
 </li>
 </ol>
-<p> The descent blocks and the physical blocks are unrelated; no hypothesis on the read budget is needed for the identity (it only enters the number of terms). (Tested: T2.1.) </p>
+<p> The descent blocks and the physical blocks are unrelated; no hypothesis on the read budget is needed for the identity (it only enters the number of terms). </p>
 
   </div>
 </div>
@@ -3813,7 +3812,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   <b class="bfseries">The parent identity</b> <span class="ttfamily">eq:parent</span> for the tuple contractions of a network: \(G_{[D_1,\dots ,D_k],\boldsymbol \lambda }(\xi )=\sum _{a\in \{ 0,1\} ^{D_1}} G_{[D_2,\dots ,D_k],\boldsymbol \lambda _L}(\xi ,a)\,  G_{[D_2,\dots ,D_k],\boldsymbol \lambda _R}(\xi ,a)\). </p>
+  <p>   <b class="bfseries">The parent identity</b> <span class="ttfamily">sec10:eq-parent</span> for the tuple contractions of a network: \(G_{[D_1,\dots ,D_k],\boldsymbol \lambda }(\xi )=\sum _{a\in \{ 0,1\} ^{D_1}} G_{[D_2,\dots ,D_k],\boldsymbol \lambda _L}(\xi ,a)\,  G_{[D_2,\dots ,D_k],\boldsymbol \lambda _R}(\xi ,a)\). </p>
 
   </div>
 </div>
@@ -3921,7 +3920,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   For at least one descent block (\(T=2^k\) even) the global signs cancel: the coefficient of \(\boldsymbol \rho \) is \(\prod _p\operatorname {sgn}(\rho _p)\), because \(\varepsilon ^{T}=1\). (Tested: T2.5.) </p>
+  <p>   For at least one descent block (\(T=2^k\) even) the global signs cancel: the coefficient of \(\boldsymbol \rho \) is \(\prod _p\operatorname {sgn}(\rho _p)\), because \(\varepsilon ^{T}=1\). </p>
 
   </div>
 </div>
@@ -4253,7 +4252,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   The sum of the target function over the \(2^{2M}\) assignments of the endpoint bits is the number of solutions of the network: \(\sum _{\xi }P(\xi )=Z\). (Tested: T1.1.) </p>
+  <p>   The sum of the target function over the \(2^{2M}\) assignments of the endpoint bits is the number of solutions of the network: \(\sum _{\xi }P(\xi )=Z\). </p>
 
   </div>
 </div>
@@ -4601,7 +4600,7 @@
 <div class="displaymath" id="a0000002034">
   \[ |\mathrm{Rec}(s,\lambda )|\le \binom Nr\, 2^r\cdot \prod _\omega (w_\omega +1)(2^{d_\omega }+1)^{d_\omega }. \]
 </div>
-<p> The crossing rows form a set of exactly \(r\) of the \(N\) cells. (Tested: T2.2.) </p>
+<p> The crossing rows form a set of exactly \(r\) of the \(N\) cells. </p>
 
   </div>
 </div>
@@ -4901,7 +4900,7 @@
 <div class="displaymath" id="a0000002038">
   \[ \prod _p|\mathrm{Rec}(s,\lambda _p)|\le \binom {TN}{R}\, 2^{R}\cdot Q^T,\qquad Q=\prod _\omega (w_\omega +1)(2^{d_\omega }+1)^{d_\omega }. \]
 </div>
-<p> (Vandermonde over the leaves: a choice of \(r_s(\lambda _p)\) cells in each of \(T\) copies of the \(N\) cells is a choice of \(R\) of \(TN\) cells.) (Tested: T2.2.) </p>
+<p> (Vandermonde over the leaves: a choice of \(r_s(\lambda _p)\) cells in each of \(T\) copies of the \(N\) cells is a choice of \(R\) of \(TN\) cells.) </p>
 
   </div>
 </div>
@@ -5009,7 +5008,6 @@
 <div class="displaymath" id="a0000002040">
   \[ \prod _p|\mathrm{Rec}(s,\lambda _p)|\le \Bigl(\sum _{j\le J}\binom {TN}j2^j\Bigr)\cdot Q^T,\qquad Q=\prod _\omega (w_\omega +1)(2^{d_\omega }+1)^{d_\omega }. \]
 </div>
-<p> This is the count of the proof of <span class="ttfamily">lem:tuple</span>: “the number of possibilities is at most \(\sum _{i\le J}\binom {TN}i2^i\)”, times the allocations. (Tested: T2.2.) </p>
 
   </div>
 </div>
@@ -5105,7 +5103,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   For the sharp cutoffs the allocation factor of one copy is at most \(2^{\# \text{orbits}\, (d^2+3d)}\): \(\prod _\omega (\mathrm{bud}(d_\omega )+1)(2^{d_\omega }+1)^{d_\omega } \le 2^{\# \text{orbits}\, (d^2+3d)}\). (Tested: T2.2.) </p>
+  <p>   For the sharp cutoffs the allocation factor of one copy is at most \(2^{\# \text{orbits}\, (d^2+3d)}\): \(\prod _\omega (\mathrm{bud}(d_\omega )+1)(2^{d_\omega }+1)^{d_\omega } \le 2^{\# \text{orbits}\, (d^2+3d)}\). </p>
 
   </div>
 </div>
@@ -5219,7 +5217,6 @@
 <div class="displaymath" id="a0000002043">
   \[ \prod _p|\mathrm{Rec}(s,\lambda _p)|\le 2^{\, T\, \# \text{orbits}\, (d^2+3d)}\cdot \sum _{j\le J}\binom {TN}j2^j . \]
 </div>
-<p> (Tested: T2.2.) </p>
 
   </div>
 </div>
@@ -5311,7 +5308,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   The sum of the block \(g\) has \(|Y_g|=2^{n_g}\) terms, \(n_g\) the number of summed bits of the block. (Tested: T2.3.) </p>
+  <p>   The sum of the block \(g\) has \(|Y_g|=2^{n_g}\) terms, \(n_g\) the number of summed bits of the block. </p>
 
   </div>
 </div>
@@ -5403,7 +5400,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   <b class="bfseries">Summed bits of a block.</b> For \(k\) descent blocks (\(T=2^k\)), the physical block \((s,g)\) with \(b_g\) endpoint bits carries at most \((T-1)\, b_g\) summed bits: every endpoint bit has at most \(T-1\) summed copies in the squaring tree, and they all lie in its block. (Tested: T2.3.) </p>
+  <p>   <b class="bfseries">Summed bits of a block.</b> For \(k\) descent blocks (\(T=2^k\)), the physical block \((s,g)\) with \(b_g\) endpoint bits carries at most \((T-1)\, b_g\) summed bits: every endpoint bit has at most \(T-1\) summed copies in the squaring tree, and they all lie in its block. </p>
 
   </div>
 </div>
@@ -5497,7 +5494,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   <b class="bfseries">Bits of a block of a tuple network.</b> In an atlas bounded with the constant \(c\) (\(K=L^d\)), for \(k\) descent blocks and \(T=2^k\), every physical block \((s,g)\) has, retained and summed bits together, at most \(T\cdot 2M^+/L\) bits, \(M^+=M+cK^2\): \(L\, (b_g+n_g)\le T\cdot 2M^+\). This is the “\(O(TN/L)\) free or summed bits” of the proof of <span class="ttfamily">lem:tuple</span>. (Tested: T2.3.) </p>
+  <p>   <b class="bfseries">Bits of a block of a tuple network.</b> In an atlas bounded with the constant \(c\) (\(K=L^d\)), for \(k\) descent blocks and \(T=2^k\), every physical block \((s,g)\) has, retained and summed bits together, at most \(T\cdot 2M^+/L\) bits, \(M^+=M+cK^2\): \(L\, (b_g+n_g)\le T\cdot 2M^+\). </p>
 
   </div>
 </div>
@@ -5873,7 +5870,6 @@
 <div class="displaymath" id="a0000002051">
   \[ \sum _{g\in [L]}2^{\, b_g+n_g}\le L\cdot 2^{\lfloor 2TM^+/L\rfloor }. \]
 </div>
-<p> This is the term \(TN/L\) of <span class="ttfamily">eq:tuplecost</span>; the factor \(T\) is needed for the construction time only, not for the size. (Tested: T2.3.) </p>
 
   </div>
 </div>
@@ -6185,7 +6181,7 @@
 <div class="displaymath" id="a0000002055">
   \[ |S_g(\boldsymbol \lambda ,\boldsymbol \rho ;\xi )|\le 2^{n_g}\, W^{T} \]
 </div>
-<p> (\(n_g\) the number of summed bits of the block, \(T=2^k\)): a sum of \(2^{n_g}\) products of \(T\) block factors. (Tested: T2.4.) </p>
+<p> (\(n_g\) the number of summed bits of the block, \(T=2^k\)): a sum of \(2^{n_g}\) products of \(T\) block factors. </p>
 
   </div>
 </div>
@@ -6299,7 +6295,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   <b class="bfseries">Bound on the tables of a tuple representation.</b> If \(|\mathrm{wt}_{s,g}(\lambda _p,\rho ;\cdot )|\le 2^{w}\) for all leaves \(p\), records \(\rho \in \mathrm{Rec}(s,\lambda _p)\) and letters \(g\), and every block has at most \(n\) summed bits, then all table entries of the representation of the tuple contraction are bounded by \(2^{\, n+Tw}\). (Tested: T2.4.) </p>
+  <p>   <b class="bfseries">Bound on the tables of a tuple representation.</b> If \(|\mathrm{wt}_{s,g}(\lambda _p,\rho ;\cdot )|\le 2^{w}\) for all leaves \(p\), records \(\rho \in \mathrm{Rec}(s,\lambda _p)\) and letters \(g\), and every block has at most \(n\) summed bits, then all table entries of the representation of the tuple contraction are bounded by \(2^{\, n+Tw}\). </p>
 
   </div>
 </div>
@@ -6413,7 +6409,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   <b class="bfseries">Width of a tuple representation.</b> Under the hypotheses of the bound on the tables (weights bounded by \(2^w\), at most \(n\) summed bits per block), the width of the representation of the tuple contraction is at most \(n+Tw+1\): all coefficients are \(\pm 1\) and all table entries satisfy \(|c|{\lt}2^{\, n+Tw+1}\). (Tested: T2.6.) </p>
+  <p>   <b class="bfseries">Width of a tuple representation.</b> Under the hypotheses of the bound on the tables (weights bounded by \(2^w\), at most \(n\) summed bits per block), the width of the representation of the tuple contraction is at most \(n+Tw+1\): all coefficients are \(\pm 1\) and all table entries satisfy \(|c|{\lt}2^{\, n+Tw+1}\). </p>
 
   </div>
 </div>
@@ -6553,7 +6549,6 @@
 <div class="displaymath" id="a0000002059">
   \[ \mathrm{size}\le 2^{\, T\, \# \text{orbits}\, (d^2+3d)}\cdot \sum _{j\le J}\binom {TN}j2^j \cdot \bigl(1+L\, 2^{\beta }\bigr)\cdot \bigl((T-1)\beta +Tw+2\bigr). \]
 </div>
-<p> (Tested: T2.6.) </p>
 
   </div>
 </div>
@@ -8148,7 +8143,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   <b class="bfseries">Coefficients of the tagged determinant.</b> For all labels \(x,y\) and exponents \(\beta \): \(|A_\beta (x,y)|=|[t^kz^\alpha ]\det M(t,z)|\le q!\, E_D^{\, q}\), \(q=2^D\). (Tested: T3.1.) </p>
+  <p>   <b class="bfseries">Coefficients of the tagged determinant.</b> For all labels \(x,y\) and exponents \(\beta \): \(|A_\beta (x,y)|=|[t^kz^\alpha ]\det M(t,z)|\le q!\, E_D^{\, q}\), \(q=2^D\). </p>
 
   </div>
 </div>
@@ -8262,7 +8257,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   <b class="bfseries">Coefficients of the block factors.</b> For every direction \(s\), side \(g\), labels \(x,y\), set \(C\) of rows, pins \(c\) and permutation \(\pi \) (adapted or not), every coefficient of the block factor \(F_g^{C,c}\) is bounded by \(q!\, E_D^{\, q}\): it is a pin test (\(0\) or \(1\)) times a determinant of size \(q/2\) of stripped entries. (Tested: T3.1.) </p>
+  <p>   <b class="bfseries">Coefficients of the block factors.</b> For every direction \(s\), side \(g\), labels \(x,y\), set \(C\) of rows, pins \(c\) and permutation \(\pi \) (adapted or not), every coefficient of the block factor \(F_g^{C,c}\) is bounded by \(q!\, E_D^{\, q}\): it is a pin test (\(0\) or \(1\)) times a determinant of size \(q/2\) of stripped entries. </p>
 
   </div>
 </div>
@@ -8356,7 +8351,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   <b class="bfseries">The two scalars of an orbit are bounded</b>: for every direction (active or not), side, labels, exponent, record and family of permutations, the scalar of an orbit with \(D\) active directions is bounded by \(\mathrm{ob}(D)=q!\, E_D^{\, q}\). (Tested: T3.1.) </p>
+  <p>   <b class="bfseries">The two scalars of an orbit are bounded</b>: for every direction (active or not), side, labels, exponent, record and family of permutations, the scalar of an orbit with \(D\) active directions is bounded by \(\mathrm{ob}(D)=q!\, E_D^{\, q}\). </p>
 
   </div>
 </div>
@@ -8824,7 +8819,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   <b class="bfseries">The entry norm is singly exponential in \(D\)</b>: \(E_D\le 2^{7D+1}\). (A crude bound by the triangle inequality; by computation \(E_D=2^{\lceil D/2\rceil }\) for \(D\le 14\). The paper: “the sum of the absolute values of its tagged coefficients is at most \(2^{O((d+1)^2)}\)”.) (Tested: T3.2.) </p>
+  <p>   <b class="bfseries">The entry norm is singly exponential in \(D\)</b>: \(E_D\le 2^{7D+1}\). (A crude bound by the triangle inequality; by computation \(E_D=2^{\lceil D/2\rceil }\) for \(D\le 14\).) </p>
 
   </div>
 </div>
@@ -8906,7 +8901,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   <b class="bfseries">The coefficient bound of an orbit, closed form</b>: \(\mathrm{ob}(D)=q!\, E_D^{\, q}\le 2^{(8D+1)q}\), \(q=2^D\): every coefficient of the tagged determinant of an orbit and of its block factors has at most \((8D+1)\, q\) magnitude bits. (The paper: \(O(q_\omega (d+1)^2)\) bits.) (Tested: T3.2.) </p>
+  <p>   <b class="bfseries">The coefficient bound of an orbit, closed form</b>: \(\mathrm{ob}(D)=q!\, E_D^{\, q}\le 2^{(8D+1)q}\), \(q=2^D\): every coefficient of the tagged determinant of an orbit and of its block factors has at most \((8D+1)\, q\) magnitude bits. </p>
 
   </div>
 </div>
@@ -9131,7 +9126,6 @@
 <div class="displaymath" id="a0000002090">
   \[ |\mathrm{wt}_{s,g}(\lambda ,\rho ;X)|\le \mathrm{wb} =\prod _\omega q_\omega !\, E_{d_\omega }^{\, q_\omega }. \]
 </div>
-<p> (Tested: T2.4.) </p>
 
   </div>
 </div>
@@ -9231,7 +9225,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   <b class="bfseries">The weight bound, closed form</b>: \(\mathrm{wb}=\prod _\omega \mathrm{ob}(d_\omega )\le 2^{(8d+1)N}\), \(N\) the number of cells (because \(\sum _\omega q_\omega =N\) and \(d_\omega \le d\)). (Tested: T3.2.) </p>
+  <p>   <b class="bfseries">The weight bound, closed form</b>: \(\mathrm{wb}=\prod _\omega \mathrm{ob}(d_\omega )\le 2^{(8d+1)N}\), \(N\) the number of cells (because \(\sum _\omega q_\omega =N\) and \(d_\omega \le d\)). </p>
 
   </div>
 </div>
@@ -9327,7 +9321,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   <b class="bfseries">Bit size of the block weights.</b> For every family of permutations, direction, letter, index, record and assignment, \(|\mathrm{wt}_{s,g}(\lambda ,\rho ;X)|\le 2^{(8d+1)N}\): a determinantal weight of a physical block has at most \((8d+1)N\) magnitude bits. (The paper: “\(O(TN(d+1)^2)\) bits for such a product” of \(T\) copies.) (Tested: T2.4, T3.2.) </p>
+  <p>   <b class="bfseries">Bit size of the block weights.</b> For every family of permutations, direction, letter, index, record and assignment, \(|\mathrm{wt}_{s,g}(\lambda ,\rho ;X)|\le 2^{(8d+1)N}\): a determinantal weight of a physical block has at most \((8d+1)N\) magnitude bits. </p>
 
   </div>
 </div>
@@ -9390,7 +9384,7 @@
 <div class="displaymath" id="a0000002094">
   \[ \sum _{j\le J}\binom nj2^j\le \Bigl(\frac{2e\, n}{J}\Bigr)^{J} \]
 </div>
-<p> (the right-hand side is \(1\) for \(J=0\)). With \(n=TN\) this is the term \(J\log (eTN/\max (1,J))\) of <span class="ttfamily">eq:tuplecost</span>, up to the constant \(2\) inside the logarithm. (Tested: T3.3.) </p>
+<p> (the right-hand side is \(1\) for \(J=0\)). With \(n=TN\) this is the factor \((2eTN/J)^J\) of <span class="ttfamily">sec10:eq-SBclosed</span>. </p>
 
   </div>
 </div>
@@ -9478,7 +9472,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   The size bound is monotone in the depth: \(\mathrm{SB}(c,k,J)\le \mathrm{SB}(c,k+1,J)\). (Tested: T3.4.) </p>
+  <p>   The size bound is monotone in the depth: \(\mathrm{SB}(c,k,J)\le \mathrm{SB}(c,k+1,J)\). </p>
 
   </div>
 </div>
@@ -9566,7 +9560,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   The size bound is monotone in the crossing budget: \(\mathrm{SB}(c,k,J)\le \mathrm{SB}(c,k,J')\) for \(J\le J'\). (Tested: T3.4.) </p>
+  <p>   The size bound is monotone in the crossing budget: \(\mathrm{SB}(c,k,J)\le \mathrm{SB}(c,k,J')\) for \(J\le J'\). </p>
 
   </div>
 </div>
@@ -9846,7 +9840,6 @@
 <div class="displaymath" id="a0000002101">
   \[ \mathrm{SB}(c,k,J_k)\le 2^{\, T M^+\eta ^d(d^2+3d)}\cdot (e\sqrt d)^{2TN/\sqrt d}\cdot \bigl(1+L\, 2^{2M^+/L}\bigr)\cdot \Bigl((T-1)\frac{2M^+}{L}+T(8d+1)N+2\Bigr). \]
 </div>
-<p> (Tested: T3.3.) </p>
 
   </div>
 </div>
@@ -9966,7 +9959,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   <b class="bfseries">Size of a tuple representation.</b> In an atlas bounded with the constant \(c\), for a tuple \(\boldsymbol \lambda \) of \(T=2^k\) indices of the sharp index set, <em>every</em> direction \(s\) and every \(J\ge R_s(\boldsymbol \lambda )\), the explicit size of the representation of the tuple contraction in the direction \(s\) is at most \(\mathrm{SB}(c,k,J)\). (Tested: T2.6.) </p>
+  <p>   <b class="bfseries">Size of a tuple representation.</b> In an atlas bounded with the constant \(c\), for a tuple \(\boldsymbol \lambda \) of \(T=2^k\) indices of the sharp index set, <em>every</em> direction \(s\) and every \(J\ge R_s(\boldsymbol \lambda )\), the explicit size of the representation of the tuple contraction in the direction \(s\) is at most \(\mathrm{SB}(c,k,J)\). </p>
 
   </div>
 </div>
@@ -10350,11 +10343,11 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   <b class="bfseries">The cost of a tuple representation</b> (the explicit form of <span class="ttfamily">eq:tuplecost</span>). Let the atlas (words in \([L]^d\), \(L\ge 1\), \(N\) cells) be bounded with the constant \(c\), \(M^+=M+cK^2\), \(\eta =(1+1/L)/2\), and let \(\boldsymbol \lambda \) be a tuple of \(T=2^k\) indices of the sharp index set. For <em>every</em> direction \(s\) and every \(J\) with \(R_s(\boldsymbol \lambda )\le J\le 2TN\), the representation \(R_s(\boldsymbol \lambda )\) of the tuple contraction satisfies </p>
+  <p>   <b class="bfseries">The cost of a tuple representation</b> (the bounds <span class="ttfamily">sec10:eq-SB</span> and <span class="ttfamily">sec10:eq-SBclosed</span>). Let the atlas (words in \([L]^d\), \(L\ge 1\), \(N\) cells) be bounded with the constant \(c\), \(M^+=M+cK^2\), \(\eta =(1+1/L)/2\), and let \(\boldsymbol \lambda \) be a tuple of \(T=2^k\) indices of the sharp index set. For <em>every</em> direction \(s\) and every \(J\) with \(R_s(\boldsymbol \lambda )\le J\le 2TN\), the representation \(R_s(\boldsymbol \lambda )\) of the tuple contraction satisfies </p>
 <div class="displaymath" id="a0000002106">
   \[ \mathrm{size}\le \mathrm{SB}(c,k,J)\le 2^{\, T M^+\eta ^d(d^2+3d)}\cdot \Bigl(\frac{2e\, TN}{J}\Bigr)^{J}\cdot \bigl(1+L\, 2^{2M^+/L}\bigr)\cdot \Bigl((T-1)\frac{2M^+}{L}+T(8d+1)N+2\Bigr), \]
 </div>
-<p> that is \(\log _2\mathrm{size}\le TM^+\eta ^d(d^2+3d)+J\log _2(2eTN/J)+2M^+/L +\log _2(L+1)+\log _2\mathrm{poly}(T,M^+,N,d)\): the first three terms of the exponent of <span class="ttfamily">eq:tuplecost</span>. The size is the number of bits of all coefficients and table entries; the fourth term \(2^d(d+1)^2\) of <span class="ttfamily">eq:tuplecost</span> and the factor \(T\) of its third term only concern the construction time (the Leibniz expansions of the orbit determinants and the sums over the summed bits), not the size. (Tested: T2.6, T3.3.) </p>
+<p> that is \(\log _2\mathrm{size}\le TM^+\eta ^d(d^2+3d)+J\log _2(2eTN/J)+2M^+/L +\log _2(L+1)+\log _2\mathrm{poly}(T,M^+,N,d)\). The size is the number of bits of all coefficients and table entries. </p>
 
   </div>
 </div>
@@ -10457,7 +10450,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   <b class="bfseries">A good direction for a tuple</b> (<span class="ttfamily">lem:tuple</span> (i), with the floor). For \(d\ge 1\) and a tuple \(\boldsymbol \lambda \) of \(T=2^k\) indices of the sharp index set there is a direction \(s\) with \(R_s(\boldsymbol \lambda )\le J_k=\lfloor 2TN/\sqrt d\rfloor \). </p>
+  <p>   <b class="bfseries">A good direction for a tuple</b> (<span class="ttfamily">lem:tuple</span>, with the floor). For \(d\ge 1\) and a tuple \(\boldsymbol \lambda \) of \(T=2^k\) indices of the sharp index set there is a direction \(s\) with \(R_s(\boldsymbol \lambda )\le J_k=\lfloor 2TN/\sqrt d\rfloor \). </p>
 
   </div>
 </div>
@@ -10595,7 +10588,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   <b class="bfseries">A good direction for a tuple and its halves</b> (<span class="ttfamily">lem:tuple</span> (i)–(iii) as used in <span class="ttfamily">lem:lift</span>). Let the atlas (words in \([L]^d\), \(d\ge 1\)) be bounded with the constant \(c\), \(\pi \) a family of adapted permutations, \(D_1,D_2,\dots ,D_{k+1}\) descent blocks, \(T=2^{k+1}\), and \(\boldsymbol \lambda \) a tuple of \(T\) indices of the sharp index set with halves \(\boldsymbol \lambda _L,\boldsymbol \lambda _R\). There is a direction \(s\) such that, with \(J:=\lfloor 2TN/\sqrt d\rfloor \): </p>
+  <p>   <b class="bfseries">A good direction for a tuple and its halves</b> (<span class="ttfamily">sec10:direction</span> as used in <span class="ttfamily">lem:lift</span>). Let the atlas (words in \([L]^d\), \(d\ge 1\)) be bounded with the constant \(c\), \(\pi \) a family of adapted permutations, \(D_1,D_2,\dots ,D_{k+1}\) descent blocks, \(T=2^{k+1}\), and \(\boldsymbol \lambda \) a tuple of \(T\) indices of the sharp index set with halves \(\boldsymbol \lambda _L,\boldsymbol \lambda _R\). There is a direction \(s\) such that, with \(J:=\lfloor 2TN/\sqrt d\rfloor \): </p>
 <ol class="enumerate">
   <li><p>\(R_s(\boldsymbol \lambda )\le J\), \(R_s(\boldsymbol \lambda _L)\le J\) and \(R_s(\boldsymbol \lambda _R)\le J\) (heredity, with the length \(T\) of the parent); </p>
 </li>
@@ -10603,10 +10596,10 @@
 </li>
   <li><p>all three have size at most \(\mathrm{SB}(c,k+1,J)\); </p>
 </li>
-  <li><p>the parent identity <span class="ttfamily">eq:parent</span>: \(G_{\boldsymbol \lambda }(\xi )=\sum _{a\in \{ 0,1\} ^{D_1}} G_{\boldsymbol \lambda _L}(\xi ,a)\, G_{\boldsymbol \lambda _R}(\xi ,a)\). </p>
+  <li><p>the parent identity <span class="ttfamily">sec10:eq-parent</span>: \(G_{\boldsymbol \lambda }(\xi )=\sum _{a\in \{ 0,1\} ^{D_1}} G_{\boldsymbol \lambda _L}(\xi ,a)\, G_{\boldsymbol \lambda _R}(\xi ,a)\). </p>
 </li>
 </ol>
-<p> So the three representations live in one layout (the physical blocks of \(s\)), which is what the common-layout certificate of <span class="ttfamily">eq:parent</span> needs. (Tested: T2.1, T2.2 and T5.1 of the lifting part.) </p>
+<p> So the three representations live in one layout (the physical blocks of \(s\)), which is what the common-layout certificate of <span class="ttfamily">sec10:eq-parent</span> needs. </p>
 
   </div>
 </div>

@@ -536,7 +536,7 @@
         </div>
   </div>
   <div class="definition_thmcontent">
-  <p>   An <em>interface with magnitude length \(B\)</em> (a <em>\(B\)-interface</em>) over a set \(V\) of propositional variables is a tuple \(x=(x^\pm ;x_0,\dots ,x_{B-1})\) of PTK formulas over \(V\): the <em>sign bit</em> \(x^\pm \) (true means negative) and the <em>magnitude bits</em> \(x_0,\dots ,x_{B-1}\), least significant first. (Paper: Definition <em>Exact bounded integer interface</em>; the paper requires \(B\ge 1\), here \(B=0\) is allowed as a type and excluded in the hypotheses of the arithmetic package.) </p>
+  <p>   An <em>interface with magnitude length \(B\)</em> (a <em>\(B\)-interface</em>) over a set \(V\) of propositional variables is a tuple \(x=(x^\pm ;x_0,\dots ,x_{B-1})\) of PTK formulas over \(V\): the <em>sign bit</em> \(x^\pm \) (true means negative) and the <em>magnitude bits</em> \(x_0,\dots ,x_{B-1}\), least significant first. (Definition <span class="ttfamily">sec04:interface</span> of the paper.) </p>
 
   </div>
 </div>
@@ -944,7 +944,7 @@
 <div class="displaymath" id="a0000000532">
   \[  \Bigl(\bigwedge _{i{\lt}B}\neg \sigma (x_i)\Bigr)\to \neg \sigma (x^\pm ),  \]
 </div>
-<p> i.e. if the paper’s formula \(\mathrm{Can}_B(x^\pm ,\mathbf x):=(\bigwedge _{i{\lt}B}\neg x_i)\to \neg x^\pm \) is true under \(\sigma \): negative zero is excluded. For \(B=0\) this means that the sign bit is false. </p>
+<p> i.e. if the formula \(\mathrm{Can}_B(x^\pm ,\mathbf x):=(\bigwedge _{i{\lt}B}\neg x_i)\to \neg x^\pm \) is true under \(\sigma \): negative zero is excluded. For \(B=0\) this means that the sign bit is false. </p>
 
   </div>
 </div>
@@ -1015,7 +1015,7 @@
         </div>
   </div>
   <div class="definition_thmcontent">
-  <p>   The paper’s canonicality formula \(\mathrm{Can}_B(x^\pm ,\mathbf x):=(\bigwedge _{i{\lt}B}\neg x_i)\to \neg x^\pm \) as a PTK formula, the implication \(P\to Q\) being written \(\neg P\vee Q\): \(T_{2,1}\bigl(\neg T_{B,B}(\neg x_0,\dots ,\neg x_{B-1}),\  \neg x^\pm \bigr)\). </p>
+  <p>   The canonicality formula \(\mathrm{Can}_B(x^\pm ,\mathbf x):=(\bigwedge _{i{\lt}B}\neg x_i)\to \neg x^\pm \) as a PTK formula, the implication \(P\to Q\) being written \(\neg P\vee Q\): \(T_{2,1}\bigl(\neg T_{B,B}(\neg x_0,\dots ,\neg x_{B-1}),\  \neg x^\pm \bigr)\). </p>
 
   </div>
 </div>
@@ -1088,7 +1088,7 @@
 <div class="displaymath" id="a0000000533">
   \[  x^\pm \Rightarrow x_0,\dots ,x_{B-1}.  \]
 </div>
-<p> It is true under \(\sigma \) iff \(x\) is canonical under \(\sigma \) (it is the contrapositive of the paper’s formula \(\mathrm{Can}_B\), without connectives). </p>
+<p> It is true under \(\sigma \) iff \(x\) is canonical under \(\sigma \) (it is the contrapositive of the formula \(\mathrm{Can}_B\), without connectives). </p>
 
   </div>
 </div>
@@ -4575,7 +4575,7 @@
   <li><p>(recurrences) The laws \(\mathsf{Sum}_{m+1}(x_0,\dots ,x_m)\doteq \mathsf{Add}(\mathsf{Sum}_m(x_0,\dots ,x_{m-1}),x_m)\) and \(\mathsf{Prod}_{m+1}(x_0,\dots ,x_m)\doteq \mathsf{Mul}(\mathsf{Prod}_m(x_0,\dots ,x_{m-1}),x_m)\) are derivable with depth \(d_0\) and size \(s_{m+1,B}\). </p>
 </li>
 </ul>
-<p> Every law has the canonicality sequents of all its formal inputs among its hypotheses. The existence of an arithmetic package is not proved in this project; the paper derives it from the bounded-arithmetic literature (propositional translation of \(VTC^0\): Cook–Nguyen, Nguyen–Cook; iterated multiplication: Jeřábek 2022, Theorem 8.6; as cited by the paper, not checked against the sources). </p>
+<p> Every law has the canonicality sequents of all its formal inputs among its hypotheses. An arithmetic package exists (Theorem <span class="ttfamily">thm:arithpackage</span>): it is constructed in the library as <span class="ttfamily">ArithImpl.arithPackage</span>, with \(d_0=250\). </p>
 
   </div>
 </div>
@@ -4668,7 +4668,7 @@
   <li><p>for every \(\Delta \ge 0\) such that every variable occurs in at most \(\Delta \) clauses of \(F\): \(|\pi |\le 2^{C'(\Delta )\, n/\log _2\log _2(n+4)}\, (|F|+2)^{C'(\Delta )}\). </p>
 </li>
 </ol>
-<p> The same refutation satisfies 1–3; \(D\) and \(C\) depend only on \(k\) (and on \(\mathcal A\)), and \(C'(\Delta )\) only on \(k\) and \(\Delta \). This is the paper’s Theorem 1.1 with existence in place of <em>a uniform algorithm outputs</em>, explicit constants in place of \(O_k\), \(O_{k,\Delta }\) and \(\mathrm{poly}\), \(|F|\) the encoding length (variables \(+\) clauses \(+\) literal occurrences), and depth and size as defined for PTK (every connective counts for the depth, all symbol occurrences for the size). The package \(\mathcal A\) does not occur in the statement. </p>
+<p> The same refutation satisfies 1–3; \(D\) and \(C\) depend only on \(k\) (and on \(\mathcal A\)), and \(C'(\Delta )\) only on \(k\) and \(\Delta \). The constants are explicit, \(|F|\) is the encoding length (variables \(+\) clauses \(+\) literal occurrences), and depth and size are those of PTK (every connective counts for the depth, all symbol occurrences for the size). The package \(\mathcal A\) does not occur in the statement. </p>
 
   </div>
 </div>
@@ -4733,7 +4733,7 @@
         </div>
   </div>
   <div class="definition_thmcontent">
-  <p>   <em>Uniform threshold-Frege construction (existence form, relative to the arithmetic package).</em> For every arithmetic package \(\mathcal A\) the main statement relative to \(\mathcal A\) holds: for every fixed width bound \(k\ge 2\) there exist a constant \(D\) and constants \(C\), \(C'(\Delta )\) such that every unsatisfiable CNF \(F\) of width at most \(k\) on \(n\) declared variables has a depth-\(D\) PTK refutation of symbol size at most </p>
+  <p>   <em>Earlier form of the main theorem (relative to an arithmetic package).</em> For every arithmetic package \(\mathcal A\) the main statement relative to \(\mathcal A\) holds: for every fixed width bound \(k\ge 2\) there exist a constant \(D\) and constants \(C\), \(C'(\Delta )\) such that every unsatisfiable CNF \(F\) of width at most \(k\) on \(n\) declared variables has a depth-\(D\) PTK refutation of symbol size at most </p>
 <div class="displaymath" id="a0000000535">
   \[  2^{C\, g_k(n)}\, (|F|+2)^{C}, \qquad g_k(n)=n\frac{(\log _2(\ell _n+1))^{p_k/(p_k+1)}}{\ell _n^{1/(p_k+1)}},\quad p_k=2^{k-2},\quad \ell _n=\lceil \log _2\log _2(n+16)\rceil ,  \]
 </div>
@@ -6083,7 +6083,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   The paper’s canonicality formula \((\bigwedge _{i{\lt}B}\neg x_i)\to \neg x^\pm \) is true under \(\sigma \) iff \(x\) is canonical under \(\sigma \). </p>
+  <p>   The canonicality formula \((\bigwedge _{i{\lt}B}\neg x_i)\to \neg x^\pm \) is true under \(\sigma \) iff \(x\) is canonical under \(\sigma \). </p>
 
   </div>
 </div>

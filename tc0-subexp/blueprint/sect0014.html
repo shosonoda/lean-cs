@@ -476,7 +476,7 @@
 <div class="main-text">
 <h1 id="a0000000015">14 The uniform form</h1>
 <h1 id="a0000000122">14.1 The statement</h1>
-<p> The encodings of CNF formulas and of PTK proofs as words over the Booleans, the two time bounds (the size form in the number of literal occurrences and the width form), the predicate “the machine, started on this word, halts within \(t\) steps with that word on its output tape” for the multi-tape machines of Mathlib (<span class="ttfamily">Turing.FinTM2</span>, finite alphabets), and the statement <span class="ttfamily">UniformMainTheorem</span>: there is one machine that, for every unsatisfiable CNF \(F\), writes a PTK refutation of \(F\) of depth at most \(4546\) within the size bound and, for every \(k\) at least the width of \(F\), within the width bound. The statement is about unsatisfiable CNFs: the machine searches for a refutation, and a procedure that halts on every input is obtained by running a decision procedure for satisfiability first.  </p>
+<p> The encodings of CNF formulas and of PTK proofs as words over the Booleans, the two time bounds (the size form in the number of literal occurrences and the width form), the predicate “the machine, started on this word, halts within \(t\) steps with that word on its output stack” for the multi-stack machines of Mathlib (<span class="ttfamily">Turing.FinTM2</span>, finite alphabets), and the statement <span class="ttfamily">UniformMainTheorem</span>: there is one machine that, for every unsatisfiable CNF \(F\), writes a PTK refutation of \(F\) of depth at most \(4546\) within the size bound and, for every \(k\) at least the width of \(F\), within the width bound. The statement is about unsatisfiable CNFs: the machine searches for a refutation, and a procedure that halts on every input is obtained by running a decision procedure for satisfiability first.  </p>
 <div class="definition_thmwrapper theorem-style-definition" id="uni:target-tok">
   <div class="definition_thmheading">
     <span class="definition_thmcaption">
@@ -1463,7 +1463,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>  The statement <span class="ttfamily">UniformMainTheorem</span> holds: there are a deterministic multi-tape Turing machine with finite alphabets, a constant \(C_0\) and constants \(C(k)\) such that for every unsatisfiable CNF \(F\) the machine, started on the word of \(F\), halts within \(t\) steps with the word of a PTK refutation of \(F\) of depth at most \(4546\) on its output tape, where \(t\) is at most the size bound with the constant \(C_0\) and, for every \(k\) at least the width of \(F\), at most the width bound with the constant \(C(k)\). </p>
+  <p>  The statement <span class="ttfamily">UniformMainTheorem</span> holds: there are a deterministic multi-stack Turing machine with finite alphabets, a constant \(C_0\) and constants \(C(k)\) such that for every unsatisfiable CNF \(F\) the machine, started on the word of \(F\), halts within \(t\) steps with the word of a PTK refutation of \(F\) of depth at most \(4546\) on its output stack, where \(t\) is at most the size bound with the constant \(C_0\) and, for every \(k\) at least the width of \(F\), at most the width bound with the constant \(C(k)\). </p>
 
   </div>
 </div>
@@ -1546,7 +1546,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>  There are a deterministic multi-tape Turing machine with finite alphabets and a constant \(C\) such that for every unsatisfiable CNF \(F=C_1\wedge \dots \wedge C_m\), with \(L:=\sum _{i=1}^m|C_i|\) literal occurrences, the machine, started on the word of \(F\), halts within \(t\) steps with the word of a PTK refutation \(\pi \) of \(F\) of depth at most \(4546\) on its output tape, and </p>
+  <p>  There are a deterministic multi-stack Turing machine with finite alphabets and a constant \(C\) such that for every unsatisfiable CNF \(F=C_1\wedge \dots \wedge C_m\), with \(L:=\sum _{i=1}^m|C_i|\) literal occurrences, the machine, started on the word of \(F\), halts within \(t\) steps with the word of a PTK refutation \(\pi \) of \(F\) of depth at most \(4546\) on its output stack, and </p>
 <div class="displaymath" id="a0000005311">
   \[  t\le 2^{C\, L/\log _2\log _2(L+4)}\, (|F|+2)^{C},\qquad |\pi |\le 2^{C\, L/\log _2\log _2(L+4)}\, (|F|+2)^{C}.  \]
 </div>
@@ -1635,7 +1635,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>  There is a deterministic multi-tape Turing machine with finite alphabets such that for every \(k\ge 0\) there are a constant \(C\) and a function \(f\colon \mathbb N\to \mathbb R\) with \(f(n)=o(n)\) as \(n\to \infty \) with the following property: for every unsatisfiable CNF \(F\) on \(n\) declared variables in which every clause has at most \(k\) literals, the machine, started on the word of \(F\), halts within \(t\) steps with the word of a PTK refutation \(\pi \) of \(F\) of depth at most \(4546\) on its output tape, and </p>
+  <p>  There is a deterministic multi-stack Turing machine with finite alphabets such that for every \(k\ge 0\) there are a constant \(C\) and a function \(f\colon \mathbb N\to \mathbb R\) with \(f(n)=o(n)\) as \(n\to \infty \) with the following property: for every unsatisfiable CNF \(F\) on \(n\) declared variables in which every clause has at most \(k\) literals, the machine, started on the word of \(F\), halts within \(t\) steps with the word of a PTK refutation \(\pi \) of \(F\) of depth at most \(4546\) on its output stack, and </p>
 <div class="displaymath" id="a0000005313">
   \[  t\le 2^{f(n)}\, (|F|+2)^{C},\qquad |\pi |\le 2^{f(n)}\, (|F|+2)^{C}.  \]
 </div>

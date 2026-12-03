@@ -646,7 +646,7 @@
         </div>
   </div>
   <div class="definition_thmcontent">
-  <p>  \(c_\ast :=16\): the bound for the operation depth of all certified derivations of the layer (Sections 3–6 of the paper). It does not depend on the network, on the atlas or on the number \(r\) of lifting levels. The expressions that occur in the statements have operation depth at most \(6\); the analysis of the derivations gives \(11\); the value \(16\) leaves a margin for the derived rules. </p>
+  <p>  \(c_\ast :=16\): the bound for the operation depth of all certified derivations of the layer (the table of certificates of Section <span class="ttfamily">sec:network</span>). It does not depend on the network, on the atlas or on the number \(r\) of lifting levels. The expressions that occur in the statements have operation depth at most \(6\); the analysis of the derivations gives \(11\); the value \(16\) leaves a margin for the derived rules. </p>
 
   </div>
 </div>
@@ -829,7 +829,7 @@
 <div class="displaymath" id="a0000002110">
   \[ \mathrm{SqSum}_S(e):=\sum \bigl((e^{S\mapsto a})\cdot (e^{S\mapsto a})\bigr)_{a\in \{ 0,1\} ^S}, \]
 </div>
-<p> the sum of the squares of the \(2^{|S|}\) restrictions of \(e\), in the enumeration of \(\{ 0,1\} ^S\) given by the instance (restriction of the certified calculus: the tables are re-tabulated on the same variables). Its value under \(\sigma \) is \(\sum _a\mathrm{eval}_{\sigma [S\mapsto a]}(e)^2\); its operation depth is \(\mathrm{od}(e)+2\). (Paper: the right-hand side of \(H_i(\xi )=\sum _{a\in \{ 0,1\} ^{B_{i+1}}}H_{i+1}(\xi ,a)^2\).) </p>
+<p> the sum of the squares of the \(2^{|S|}\) restrictions of \(e\), in the enumeration of \(\{ 0,1\} ^S\) given by the instance (restriction of the certified calculus: the tables are re-tabulated on the same variables). Its value under \(\sigma \) is \(\sum _a\mathrm{eval}_{\sigma [S\mapsto a]}(e)^2\); its operation depth is \(\mathrm{od}(e)+2\). </p>
 
   </div>
 </div>
@@ -1313,7 +1313,7 @@
 <div class="displaymath" id="a0000002112">
   \[ [\! [F]\! ]:=\sum \Bigl(\underline{u_i}\cdot \prod \bigl(\mathrm{Tab}_{f_{ij}}(X_j)\bigr)_{j{\lt}L} \Bigr)_{i\in I}, \]
 </div>
-<p> a sum over the terms of a constant times a product over the blocks of table terms: an expression of the certified calculus of operation depth \(3\), of value \(f(\sigma )\) and of size at most \(4\, \mathrm{size}(F)+1\). (Paper: “Equivalently \(f=\sum _{i}u_i\prod _jf_{ij}\)”; the bit formulas of \(f\) are those of this expression.) </p>
+<p> a sum over the terms of a constant times a product over the blocks of table terms: an expression of the certified calculus of operation depth \(3\), of value \(f(\sigma )\) and of size at most \(4\, \mathrm{size}(F)+1\). The bit formulas of \(f\) are those of this expression. </p>
 
   </div>
 </div>
@@ -1528,7 +1528,7 @@
         </div>
   </div>
   <div class="definition_thmcontent">
-  <p>   The list \(X_\omega \) of the endpoint bits of the wires placed in the cells of the orbit \(\omega \): first the bits \(x_e\), then the bits \(y_e\). (Paper: “\(X_\omega \) consists of the real endpoint bits in the orbit”; at most \(2q_\omega \) bits.) </p>
+  <p>   The list \(X_\omega \) of the endpoint bits of the wires placed in the cells of the orbit \(\omega \): first the bits \(x_e\), then the bits \(y_e\). There are at most \(2q_\omega \) bits. </p>
 
   </div>
 </div>
@@ -2491,7 +2491,7 @@
 <div class="displaymath" id="a0000002113">
   \[ \mathrm{Flat}:=\sum \bigl([\! [R_{s(\boldsymbol \lambda )}(\boldsymbol \lambda )]\! ] \bigr)_{\boldsymbol \lambda \in \Lambda ^{2^k}}, \]
 </div>
-<p> the sum of the expressions of the block-product representations of all tuple contractions, each in the layout of the physical blocks of its own direction. Operation depth \(4\); the tuples and the records are enumerated by the instances given for them. (Paper, Lemma <span class="ttfamily">lem:lift</span>: “the definition of each \(H_i\) in the proof is the flat sum on the right, not a recursive formula expansion”.) </p>
+<p> the sum of the expressions of the block-product representations of all tuple contractions, each in the layout of the physical blocks of its own direction. Operation depth \(4\); the tuples and the records are enumerated by the instances given for them. </p>
 
   </div>
 </div>
@@ -14782,7 +14782,7 @@
 <div class="displaymath" id="a0000002263">
   \[ \mathsf{Cert}\bigl[c,\  K\, (|e|\, (p+1))^K\bigr]\vdash \  \Gamma \Rightarrow e=e^\rho . \]
 </div>
-<p> (Paper: “formula congruence under its defining literals gives the unrestricted bit formula in that case”; Lemma <span class="ttfamily">lem:tablerestrict</span> for an arbitrary expression. The leaf case is one truth table per table term.) </p>
+<p> This is line 1 of the table of certificates of the paper, the statement of <span class="ttfamily">lem:tablerestrict</span> for an arbitrary expression. The leaf case is one truth table per table term. </p>
 
   </div>
 </div>
@@ -14894,11 +14894,11 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   <b class="bfseries">Certified restrictions of explicit tables</b> (Lemma <span class="ttfamily">lem:tablerestrict</span>). There is an absolute constant \(K\) such that for every block-product representation \(F\), every partial assignment \(\rho \) and every list \(\Gamma \) of \(p\) literals that contains the literal \(v=\rho (v)\) for every variable fixed by \(\rho \): </p>
+  <p>   <b class="bfseries">Certified restrictions of explicit tables</b> (line 2 of the table of certificates of the paper). There is an absolute constant \(K\) such that for every block-product representation \(F\), every partial assignment \(\rho \) and every list \(\Gamma \) of \(p\) literals that contains the literal \(v=\rho (v)\) for every variable fixed by \(\rho \): </p>
 <div class="displaymath" id="a0000002265">
   \[ \mathsf{Cert}\bigl[c_\ast ,\  K\, ((\mathrm{size}(F)+2)(p+1))^K\bigr]\vdash  \Gamma \Rightarrow [\! [F]\! ]=[\! [F^\rho ]\! ], \]
 </div>
-<p> where \(F^\rho \) is the restricted representation (every local factor re-tabulated on its own block, the layout kept). (Paper: “the resulting expression \(f^\rho \) agrees with the syntactic substitution \(f[\rho ]\) … with a fixed-depth threshold proof of size polynomial in the original representation size”.) </p>
+<p> where \(F^\rho \) is the restricted representation (every local factor re-tabulated on its own block, the layout kept). </p>
 
   </div>
 </div>
@@ -16802,7 +16802,7 @@
 <div class="displaymath" id="a0000002293">
   \[ \mathsf{Cert}[c,\  C\, W^K]\vdash _{\mathcal H}\Gamma \Rightarrow \sum \Bigl(\underline{u_i}\cdot \sum \bigl(\underline{M_{ik}}\cdot x_k\bigr)_{k\in l_2} \Bigr)_{i\in l_1}=\sum \bigl(\underline{q_k}\cdot x_k\bigr)_{k\in l_2} \]
 </div>
-<p> (the rule for a linear combination of linear combinations, and one closed evaluation \(\sum (\underline{u_i}\cdot \underline{M_{ik}})_i=\underline{q_k}\) for every \(k\)). (Paper: the products of the constant matrices, e.g. \(u^TB\), are “checked by explicit integer computation”.) </p>
+<p> (the rule for a linear combination of linear combinations, and one closed evaluation \(\sum (\underline{u_i}\cdot \underline{M_{ik}})_i=\underline{q_k}\) for every \(k\)). </p>
 
   </div>
 </div>
@@ -17445,7 +17445,7 @@
 <div class="displaymath" id="a0000002303">
   \[ \mathsf{Cert}[c,\  C\, W^K]\vdash _{\mathcal H}\  \Rightarrow \underline{\Delta '}\cdot V'_i =\sum \bigl(\underline{P'_{ii''}}\cdot V'_{i''}\bigr)_{i''\in l}. \]
 </div>
-<p> Derivation: \(\underline\Delta \cdot (\underline{\Delta '}\cdot V'_i) =(\underline{\Delta '}\cdot T_i)\cdot (\underline\Delta \cdot V_i) =\sum _{i'}((\underline{\Delta '}\cdot T_i)\cdot \underline{P_{ii'}})\cdot V_{i'} =\sum _{i'}\bigl(\sum _{i''}(\underline{P'_{ii''}}\cdot T_{i''})\cdot \underline{P_{i''i'}}\bigr)\cdot V_{i'} =\sum _{i''}(\underline{P'_{ii''}}\cdot T_{i''})\cdot (\underline\Delta \cdot V_{i''}) =\underline\Delta \cdot \sum _{i''}\underline{P'_{ii''}}\cdot V'_{i''}\), and one cancellation of \(\Delta \ne 0\). All lines have operation depth \(\le 6\). (Paper, proof of <span class="ttfamily">lem:basis</span>: the induction step \(\Delta _{j+1}D_jB_j=B_{j+1}M_{j+1}D_jB_j\) applied to \(\Delta _jv_j=B_jM_jv_j\); here with \(P=B_jM_j\).) </p>
+<p> Derivation: \(\underline\Delta \cdot (\underline{\Delta '}\cdot V'_i) =(\underline{\Delta '}\cdot T_i)\cdot (\underline\Delta \cdot V_i) =\sum _{i'}((\underline{\Delta '}\cdot T_i)\cdot \underline{P_{ii'}})\cdot V_{i'} =\sum _{i'}\bigl(\sum _{i''}(\underline{P'_{ii''}}\cdot T_{i''})\cdot \underline{P_{i''i'}}\bigr)\cdot V_{i'} =\sum _{i''}(\underline{P'_{ii''}}\cdot T_{i''})\cdot (\underline\Delta \cdot V_{i''}) =\underline\Delta \cdot \sum _{i''}\underline{P'_{ii''}}\cdot V'_{i''}\), and one cancellation of \(\Delta \ne 0\). All lines have operation depth \(\le 6\). </p>
 
   </div>
 </div>
@@ -17591,7 +17591,7 @@
 <div class="displaymath" id="a0000002305">
   \[ \mathsf{Cert}[c,\  C\, W^K]\vdash _{\mathcal H}\  \Rightarrow \sum \bigl(\underline{u_i}\cdot V_i\bigr)_{i\in l}=\underline0 . \]
 </div>
-<p> Derivation: \(\underline\Delta \cdot \sum _i\underline{u_i}\cdot V_i =\sum _i\underline{u_i}\cdot (\underline\Delta \cdot V_i) =\sum _i\underline{u_i}\cdot \sum _{i'}\underline{P_{ii'}}\cdot V_{i'} =\sum _{i'}\underline0\cdot V_{i'}=\underline0\), and one cancellation of \(\Delta \ne 0\). (Paper, proof of <span class="ttfamily">thm:common</span>: \(\Delta _Lf=(u^TB_L)(M_Lv_L)\), \(u^TB_L=0\), “cancel the nonzero \(\Delta _L\)”.) </p>
+<p> Derivation: \(\underline\Delta \cdot \sum _i\underline{u_i}\cdot V_i =\sum _i\underline{u_i}\cdot (\underline\Delta \cdot V_i) =\sum _i\underline{u_i}\cdot \sum _{i'}\underline{P_{ii'}}\cdot V_{i'} =\sum _{i'}\underline0\cdot V_{i'}=\underline0\), and one cancellation of \(\Delta \ne 0\). </p>
 
   </div>
 </div>
@@ -21238,7 +21238,7 @@
 <div class="displaymath" id="a0000002346">
   \[ \mathsf{Cert}[6,\  C\, \mathrm{bud}(F)^K]\vdash _{\mathcal H}\  \Rightarrow (\underline{\Delta _{j+1}}\cdot T_{ij})\cdot \underline{(P_j)_{ii'}} =\sum \bigl((\underline{(P_{j+1})_{ii''}}\cdot T_{i''j})\cdot \underline{(P_j)_{i''i'}} \bigr)_{i''\in I},\qquad T_{ij}=\mathrm{Tab}_{f_{ij}}(X_j): \]
 </div>
-<p> one truth-table axiom on the \(|X_j|\) variables of the block \(j\) (cost \(2^{|X_j|}\) times the weight). (Paper: “the identities have polynomial-size, fixed-depth integer-arithmetic derivations from local truth-table equalities”.) </p>
+<p> one truth-table axiom on the \(|X_j|\) variables of the block \(j\) (cost \(2^{|X_j|}\) times the weight). </p>
 
   </div>
 </div>
@@ -21920,11 +21920,11 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   <b class="bfseries">Fraction-free prefix bases, certified</b> (Lemma <span class="ttfamily">lem:basis</span>). There is an absolute constant \(K\) such that for every block-product representation \(F\) with \(L\) blocks, every family \((B_j)_j\) of prefix bases, every \(j\le L\) and every term \(i\): </p>
+  <p>   <b class="bfseries">Fraction-free prefix bases, certified</b> (certified form of Lemma <span class="ttfamily">lem:basis</span>, line 4 of the table of certificates). There is an absolute constant \(K\) such that for every block-product representation \(F\) with \(L\) blocks, every family \((B_j)_j\) of prefix bases, every \(j\le L\) and every term \(i\): </p>
 <div class="displaymath" id="a0000002355">
   \[ \mathsf{Cert}\bigl[c_\ast ,\  K\, (\mathrm{size}(F)+2)^K\bigr]\vdash \  \Rightarrow \underline{\Delta _j}\cdot V_{j,i} =\sum \bigl(\underline{(B_j)_{i,h}}\cdot C_{j,h}\bigr)_{h{\lt}r_j}, \qquad C_{j,h}=\sum \bigl(\underline{(M_j)_{h,i'}}\cdot V_{j,i'}\bigr)_{i'\in I}, \]
 </div>
-<p> where \(V_{j,i}\) is the flat product of the tables of the term \(i\) over the blocks \({\lt}j\). This is the entry \(i\) of \(\Delta _jv_j=B_jM_jv_j\). (Paper: “the identities \(\Delta _jv_j=B_jM_jv_j\) have polynomial-size, fixed-depth integer-arithmetic derivations from local truth-table equalities”. The bit lengths of \(\Delta _j\), \(M_j\) are polynomial in the size for <em>every</em> prefix basis, by the Leibniz bound.) </p>
+<p> where \(V_{j,i}\) is the flat product of the tables of the term \(i\) over the blocks \({\lt}j\). This is the entry \(i\) of \(\Delta _jv_j=B_jM_jv_j\). The bit lengths of \(\Delta _j\), \(M_j\) are polynomial in the size for <em>every</em> prefix basis, by the Leibniz bound. </p>
 
   </div>
 </div>
@@ -22097,11 +22097,11 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   <b class="bfseries">Common-layout identity certificate</b> (Theorem <span class="ttfamily">thm:common</span>). There is an absolute constant \(K\) such that for every block-product representation \(F\) with \(f\equiv 0\): </p>
+  <p>   <b class="bfseries">Common-layout identity certificate</b> (certified form of Theorem <span class="ttfamily">thm:common</span>, line 5 of the table of certificates). There is an absolute constant \(K\) such that for every block-product representation \(F\) with \(f\equiv 0\): </p>
 <div class="displaymath" id="a0000002357">
   \[ \mathsf{Cert}\bigl[c_\ast ,\  K\, (\mathrm{size}(F)+2)^K\bigr]\vdash  \Rightarrow [\! [F]\! ]=\underline0 . \]
 </div>
-<p> (Paper: “if \(f=0\) everywhere, a fixed-depth threshold-Frege proof of this identity is constructible with polynomial overhead”. Equality of two representations in the same layout is the case of equal layouts of <span class="ttfamily">thm:two</span>.) </p>
+<p> Equality of two representations in the same layout is the case of equal layouts of <span class="ttfamily">thm:two</span>. </p>
 
   </div>
 </div>
@@ -22674,7 +22674,7 @@
 <div class="displaymath" id="a0000002365">
   \[ \mathsf{Cert}[c,\  C\, W^K]\vdash _{\mathcal H}\  \Rightarrow \underline{\Delta '}\cdot g_k=\sum \bigl(E_h\cdot g'_h\bigr)_{h\in l}. \]
 </div>
-<p> The case split over the \(2^{|X|}\) assignments of \(X\); the cost is \(2^{|X|}\) times the cost of a case. (Paper, proof of <span class="ttfamily">thm:two</span>: the transition tests for all assignments \(a\) of the block give the symbolic transition \(\Delta _{j+1}g(p_{j,k},X_j,z)=\sum _h(M_{j+1}D_j(X_j)B_j)_{hk}\, g(p_{j+1,h},z)\).) </p>
+<p> The case split over the \(2^{|X|}\) assignments of \(X\); the cost is \(2^{|X|}\) times the cost of a case. </p>
 
   </div>
 </div>
@@ -23256,7 +23256,7 @@
 <div class="displaymath" id="a0000002373">
   \[ \mathsf{Cert}[c,\  C\, W^K]\vdash _{\mathcal H}\  \Rightarrow \underline{\Delta '}\cdot g=\sum \bigl(C'_h\cdot g'_h\bigr)_{h\in l_2}. \]
 </div>
-<p> Derivation: \(\underline\Delta \cdot (\underline{\Delta '}\cdot g) =\underline{\Delta '}\cdot \sum _kC_k\cdot g_k=\sum _kC_k\cdot (\underline{\Delta '}\cdot g_k) =\sum _kC_k\cdot \sum _hE_{kh}\cdot g'_h=\sum _h(\sum _kC_k\cdot E_{kh})\cdot g'_h =\sum _h(\underline\Delta \cdot C'_h)\cdot g'_h =\underline\Delta \cdot \sum _hC'_h\cdot g'_h\), and one cancellation of \(\Delta \ne 0\). The deepest line, \(\sum _kC_k\cdot \sum _hE_{kh}\cdot g'_h\), has operation depth \(d+4\). (Paper, proof of <span class="ttfamily">thm:two</span>: “multiply by \(\Delta _{j+1}\), substitute the symbolic transition, and cancel \(\Delta _j\)”; semantic template: <span class="ttfamily">TransitionTest.step</span>.) </p>
+<p> Derivation: \(\underline\Delta \cdot (\underline{\Delta '}\cdot g) =\underline{\Delta '}\cdot \sum _kC_k\cdot g_k=\sum _kC_k\cdot (\underline{\Delta '}\cdot g_k) =\sum _kC_k\cdot \sum _hE_{kh}\cdot g'_h=\sum _h(\sum _kC_k\cdot E_{kh})\cdot g'_h =\sum _h(\underline\Delta \cdot C'_h)\cdot g'_h =\underline\Delta \cdot \sum _hC'_h\cdot g'_h\), and one cancellation of \(\Delta \ne 0\). The deepest line, \(\sum _kC_k\cdot \sum _hE_{kh}\cdot g'_h\), has operation depth \(d+4\). The semantic template is <span class="ttfamily">TransitionTest.step</span>. </p>
 
   </div>
 </div>
@@ -23823,7 +23823,7 @@
 <div class="displaymath" id="a0000002381">
   \[ \mathsf{Cert}[c,\  C\, W^K]\vdash _{\mathcal H}\  \Rightarrow \sum \bigl(\underline{u_i}\cdot V_i\bigr)_{i\in l}=g . \]
 </div>
-<p> Derivation: \(\underline\Delta \cdot \sum _i\underline{u_i}\cdot V_i =\sum _i\underline{u_i}\cdot \sum _{i'}\underline{P_{ii'}}\cdot V_{i'} =\sum _{i'}\underline{w_{i'}}\cdot V_{i'} =\sum _h\underline{q_h}\cdot \sum _i\underline{M_{hi}}\cdot V_i =\sum _hC_h\cdot g_h=\underline\Delta \cdot g\), and one cancellation of \(\Delta \ne 0\). (Paper, proof of <span class="ttfamily">thm:two</span>: “at \(j=L\) the right side contains only the constants \(g(p_{L,h})=f(p_{L,h})\); compare with \(\Delta _Lf=(u^TB_L)(M_Lv_L)\) and cancel \(\Delta _L\)”.) </p>
+<p> Derivation: \(\underline\Delta \cdot \sum _i\underline{u_i}\cdot V_i =\sum _i\underline{u_i}\cdot \sum _{i'}\underline{P_{ii'}}\cdot V_{i'} =\sum _{i'}\underline{w_{i'}}\cdot V_{i'} =\sum _h\underline{q_h}\cdot \sum _i\underline{M_{hi}}\cdot V_i =\sum _hC_h\cdot g_h=\underline\Delta \cdot g\), and one cancellation of \(\Delta \ne 0\). </p>
 
   </div>
 </div>
@@ -26000,7 +26000,7 @@
 <div class="displaymath" id="a0000002404">
   \[ \mathsf{Cert}[c,\  C\, W^K]\vdash _{\mathcal H}\  \Rightarrow [\! [G]\! ]^{\rho }=\underline{g(p)} . \]
 </div>
-<p> The restricted expression still contains all variables; \([\! [G]\! ]^\rho =[\! [G^\rho ]\! ]\), every table of \(G^\rho \) is a constant function (one truth table per table), and the resulting closed expression is evaluated. (Paper, proof of <span class="ttfamily">thm:two</span>: “at \(j=L\) the right side contains only the constants \(g(p_{L,h})\)”.) </p>
+<p> The restricted expression still contains all variables; \([\! [G]\! ]^\rho =[\! [G^\rho ]\! ]\), every table of \(G^\rho \) is a constant function (one truth table per table), and the resulting closed expression is evaluated. </p>
 
   </div>
 </div>
@@ -26194,7 +26194,7 @@
 <div class="displaymath" id="a0000002406">
   \[ \mathsf{Cert}[c_\ast ,\  C\, W^K]\vdash _{\mathcal H}\  \Rightarrow \underline{\Delta _{j+1}}\cdot [\! [G]\! ]^{(p_{j,k},y_j)} =\sum \bigl(\underline{(M_{j+1}D_j(y)B_j)_{hk}}\cdot [\! [G]\! ]^{p_{j+1,h}} \bigr)_{h{\lt}r_{j+1}}. \]
 </div>
-<p> The difference representation of the test, in the layout of \(G\), is identically zero (completeness of the tests), so \(\Rightarrow [\! [\cdot ]\! ]=\underline0\) by <span class="ttfamily">thm:common</span>; the representation algebra rewrites its expression as the difference of the two sides. (Paper: “each test is a zero test in the layout of \(g\), decided by Theorem <span class="ttfamily">thm:common</span>”.) </p>
+<p> The difference representation of the test, in the layout of \(G\), is identically zero (completeness of the tests), so \(\Rightarrow [\! [\cdot ]\! ]=\underline0\) by <span class="ttfamily">thm:common</span>; the representation algebra rewrites its expression as the difference of the two sides. </p>
 
   </div>
 </div>
@@ -26791,7 +26791,7 @@
 <div class="displaymath" id="a0000002413">
   \[ \Rightarrow \underline{\Delta _j}\cdot [\! [G]\! ] =\sum \bigl(C_{j,h}\cdot [\! [G]\! ]^{p_{j,h}}\bigr)_{h{\lt}r_j}, \]
 </div>
-<p> where \([\! [G]\! ]^{p}\) is the syntactic restriction of the expression of \(G\) to the prefix assignment \(p\) of length \(j\) of the layout of \(F\) and \(C_{j,h}\) are the coordinate expressions of \(F\). Its expressions have operation depth \(\le 5\). (Paper, proof of <span class="ttfamily">thm:two</span>: \(\Delta _jg(X)=\sum _hc_{j,h}(X_{{\lt}j})\, g(p_{j,h},X_{\ge j})\).) </p>
+<p> where \([\! [G]\! ]^{p}\) is the syntactic restriction of the expression of \(G\) to the prefix assignment \(p\) of length \(j\) of the layout of \(F\) and \(C_{j,h}\) are the coordinate expressions of \(F\). Its expressions have operation depth \(\le 5\). </p>
 
   </div>
 </div>
@@ -27629,11 +27629,11 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   <b class="bfseries">Two-layout identity certificate</b> (Theorem <span class="ttfamily">thm:two</span>). There is an absolute constant \(K\) such that for all block-product representations \(F\), \(G\) of the same function on the same variables, in two possibly different layouts: </p>
+  <p>   <b class="bfseries">Two-layout identity certificate</b> (certified form of Theorem <span class="ttfamily">thm:two</span>, line 6 of the table of certificates). There is an absolute constant \(K\) such that for all block-product representations \(F\), \(G\) of the same function on the same variables, in two possibly different layouts: </p>
 <div class="displaymath" id="a0000002421">
   \[ \mathsf{Cert}\bigl[c_\ast ,\  K\, (\mathrm{size}(F)+\mathrm{size}(G)+2)^K\bigr]\vdash  \Rightarrow [\! [F]\! ]=[\! [G]\! ]. \]
 </div>
-<p> No common refinement of the two partitions is used, and the operation depth does not depend on the numbers of blocks. (Paper: “when true, produce a fixed-depth threshold-Frege proof with polynomial overhead in their explicit sizes”. The case of a representation without terms, excluded by the semantic theorem, is covered: then both sides are certifiably \(0\).) </p>
+<p> No common refinement of the two partitions is used, and the operation depth does not depend on the numbers of blocks. The case of a representation without terms, excluded by the semantic theorem, is covered: then both sides are certifiably \(0\). </p>
 
   </div>
 </div>
@@ -32540,7 +32540,7 @@
 <div class="displaymath" id="a0000002475">
   \[ \mathsf{Cert}\bigl[c,\  2\cdot 10^8\, (n+1)\, (N+2)^4\bigr]\vdash \  \Rightarrow \prod \Bigl(\sum (a_{i,\beta })_{\beta \in \Lambda _i}\Bigr)_{i\in l}= \sum \Bigl(\prod (a_{i,f_i})_{i\in l}\Bigr)_{f\in \Pi _l\Lambda }. \]
 </div>
-<p> The cost is polynomial in the size of the <em>result</em>; the two sides have operation depth \(d+2\), the derivation \(d+5\). (Paper, proof of Lemma <span class="ttfamily">lem:orb</span>: “Multiplying these identities and expanding the product …”.) </p>
+<p> The cost is polynomial in the size of the <em>result</em>; the two sides have operation depth \(d+2\), the derivation \(d+5\). </p>
 
   </div>
 </div>
@@ -38210,7 +38210,7 @@
 <div class="displaymath" id="a0000002529">
   \[ \mathsf{Cert}[c,\  p(W)]\vdash \  \Rightarrow [\! [\Phi ]\! ]\cdot (\underline\varepsilon \cdot [\! [A_\lambda ]\! ])=\sum (). \]
 </div>
-<p> The table of \(A_{\omega _0,\lambda _{\omega _0}}\) is the zero table (a truth table on \(X_{\omega _0}\), whose cost is at most the square of the size of the table), a product with a zero factor is zero, and \(x\cdot \underline0=\underline0\) twice. (Paper, Proposition <span class="ttfamily">prop:jointrefine</span>: empty lists of records are discarded.) </p>
+<p> The table of \(A_{\omega _0,\lambda _{\omega _0}}\) is the zero table (a truth table on \(X_{\omega _0}\), whose cost is at most the square of the size of the table), a product with a zero factor is zero, and \(x\cdot \underline0=\underline0\) twice. </p>
 
   </div>
 </div>
@@ -39279,7 +39279,7 @@
 <div class="displaymath" id="a0000002538">
   \[ \mathsf{Cert}[c,\  p(B)]\vdash \  \Rightarrow [\! [\Phi ]\! ]\cdot \prod \bigl(\prod (h_{\omega ,\rho _\omega ,g})_\omega \bigr)_{g\in [L]}= \prod \bigl(\mathrm{Tab}_{f_{\lambda ,\rho ,g}}(X_g)\bigr)_{g\in [L]}. \]
 </div>
-<p> Steps: the predicates regrouped by block; the product of termwise products backwards; for every block the truth table \([\! [\Phi _{s,g}]\! ]\cdot \prod (h_{\omega ,\rho _\omega ,g})_\omega = \mathrm{Tab}_{f_{\lambda ,\rho ,g}}(X_g)\) on the variables of the block: \(2^{|X_g|}\) rows, and \(2^{|X_g|}\) is at most the size of the table on the right. (Paper: “Replace each product in a block by its local truth table, justified by enumeration of that block.”) </p>
+<p> Steps: the predicates regrouped by block; the product of termwise products backwards; for every block the truth table \([\! [\Phi _{s,g}]\! ]\cdot \prod (h_{\omega ,\rho _\omega ,g})_\omega = \mathrm{Tab}_{f_{\lambda ,\rho ,g}}(X_g)\) on the variables of the block: \(2^{|X_g|}\) rows, and \(2^{|X_g|}\) is at most the size of the table on the right. </p>
 
   </div>
 </div>
@@ -40125,11 +40125,11 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   <b class="bfseries">Certified orbit-labelled decomposition</b> (Lemma <span class="ttfamily">lem:orb</span>, the certificate). There is an absolute constant \(K\) such that for every atlas with words in \([L]^d\) and all cutoffs \(w_\omega \ge \mathrm{bud}(d_\omega )\), with \(\Lambda \) the index set: </p>
+  <p>   <b class="bfseries">Certified orbit-labelled decomposition</b> (certified form of Lemma <span class="ttfamily">lem:orb</span>, line 7 of the table of certificates). There is an absolute constant \(K\) such that for every atlas with words in \([L]^d\) and all cutoffs \(w_\omega \ge \mathrm{bud}(d_\omega )\), with \(\Lambda \) the index set: </p>
 <div class="displaymath" id="a0000002548">
   \[ \mathsf{Cert}\bigl[c_\ast ,\  K\, \bigl(2^{2^{d+1}}(|a|+|b|)\bigr)^K\bigr]\vdash \  \Rightarrow \underbrace{\prod \bigl(\mathrm{Tab}_{[x_e=y_e]}\bigr)_{e\in E}}_{a} =\underbrace{\underline\varepsilon \cdot \sum \Bigl(\prod \bigl( \mathrm{Tab}_{A_{\omega ,\lambda _\omega }}(X_\omega )\bigr)_\omega \Bigr)_{\lambda \in \Lambda }}_{b}. \]
 </div>
-<p> The cost is polynomial in the explicit product expansion and the local tables, times the number \(2^{|X_\omega |}\le 2^{2^{d+1}}\) of rows of the truth table of one orbit. (Paper: “the identity \(W=\sum _{\lambda \in \Lambda }A_\lambda \) has a uniform fixed-depth integer-arithmetic proof of size polynomial in the explicit product expansion, the local tables, and \(N\)”; the sign \(\varepsilon \) is kept explicit.) </p>
+<p> The cost is polynomial in the explicit product expansion and the local tables, times the number \(2^{|X_\omega |}\le 2^{2^{d+1}}\) of rows of the truth table of one orbit. The sign \(\varepsilon \) is kept explicit. </p>
 
   </div>
 </div>
@@ -40272,11 +40272,11 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   <b class="bfseries">Certified terminal expansion</b> (Lemma <span class="ttfamily">lem:terminal</span>). There is an absolute constant \(K\) such that for every Boolean incidence network with an atlas (words in \([L]^d\)), every family of adapted permutations, cutoffs \(w_\omega \ge \mathrm{bud}(d_\omega )\) with index set \(\Lambda \), every choice \(\lambda \mapsto s(\lambda )\) of directions, and every bound \(S_{\max }\) for the sizes of the representations \(G_{r,\lambda }\) of the leaves \(\varepsilon \Phi A_\lambda \) in their directions: </p>
+  <p>   <b class="bfseries">Certified terminal expansion</b> (certified form of Lemma <span class="ttfamily">lem:terminal</span>, line 8 of the table of certificates). There is an absolute constant \(K\) such that for every Boolean incidence network with an atlas (words in \([L]^d\)), every family of adapted permutations, cutoffs \(w_\omega \ge \mathrm{bud}(d_\omega )\) with index set \(\Lambda \), every choice \(\lambda \mapsto s(\lambda )\) of directions, and every bound \(S_{\max }\) for the sizes of the representations \(G_{r,\lambda }\) of the leaves \(\varepsilon \Phi A_\lambda \) in their directions: </p>
 <div class="displaymath" id="a0000002550">
   \[ \mathsf{Cert}\bigl[c_\ast ,\  K\, \bigl(2^{2^{d+1}}\, (|\Lambda |+1)\, (S_{\max }+2)\,  (N_{\mathrm{cells}}+1)\, (|[\! [P]\! ]|+2)\bigr)^K\bigr]\vdash \  \Rightarrow [\! [P]\! ]=\sum \bigl([\! [G_{r,\lambda }]\! ]\bigr)_{\lambda \in \Lambda }. \]
 </div>
-<p> The right side is the flat expression of the last level (no descent block). (Paper: “the identity \(P=\sum _\lambda G_{r,\lambda }\) has a fixed-depth threshold-Frege proof of polynomial overhead in the total sizes from Lemmas <span class="ttfamily">lem:orb</span> and <span class="ttfamily">lem:tuple</span>”. The identity holds for every choice of the directions; the good direction only matters for \(S_{\max }\).) </p>
+<p> The right side is the flat expression of the last level (no descent block). The identity holds for every choice of the directions; the good direction only matters for \(S_{\max }\). </p>
 
   </div>
 </div>
@@ -40620,7 +40620,7 @@
 <div class="displaymath" id="a0000002556">
   \[ \mathsf{Cert}[c_\ast ,\  C\, W^K]\vdash \  \Rightarrow [\! [F]\! ]^{\rho }=[\! [G]\! ]^{\rho }. \]
 </div>
-<p> The two-layout certificate (<span class="ttfamily">thm:two</span>) is applied to the restricted representations \(F^\rho \), \(G^\rho \), which are representations of the same function in the same two layouts and are not larger; \([\! [F]\! ]^\rho =[\! [F^\rho ]\! ]\) and \([\! [G^\rho ]\! ]=[\! [G]\! ]^\rho \) are the syntactic form of <span class="ttfamily">lem:tablerestrict</span>. (Paper, Lemma <span class="ttfamily">lem:lift</span>: the comparison proof is “specialized by substituting constants”; here no derivation is specialized.) </p>
+<p> The two-layout certificate (<span class="ttfamily">thm:two</span>) is applied to the restricted representations \(F^\rho \), \(G^\rho \), which are representations of the same function in the same two layouts and are not larger; \([\! [F]\! ]^\rho =[\! [F^\rho ]\! ]\) and \([\! [G^\rho ]\! ]=[\! [G]\! ]^\rho \) are the syntactic form of <span class="ttfamily">lem:tablerestrict</span>. </p>
 
   </div>
 </div>
@@ -40790,7 +40790,7 @@
 <div class="displaymath" id="a0000002558">
   \[ \mathsf{Cert}[c_\ast ,\  C\, W^K]\vdash \  \Rightarrow [\! [F]\! ] =\sum \bigl([\! [G_1]\! ]^{S\mapsto a}\cdot [\! [G_2]\! ]^{S\mapsto a}\bigr)_{a\in \{ 0,1\} ^S}. \]
 </div>
-<p> (i) The two-layout certificate with equal layouts for \(F\) and \(\sum _a(F_1\cdot F_2)^{S\mapsto a}\), a representation of size \(\le 2^{|S|}\mathrm{size}(F_1)\mathrm{size}(F_2)\); (ii) the representation algebra: \([\! [\sum _a(F_1\cdot F_2)^{S\mapsto a}]\! ]=\sum _a[\! [F_1]\! ]^{S\mapsto a}\cdot [\! [F_2]\! ]^{S\mapsto a}\); (iii) the transport \([\! [F_i]\! ]^{S\mapsto a} =[\! [G_i]\! ]^{S\mapsto a}\) of the \(2\cdot 2^{|S|}\) restricted children. (Paper: <span class="ttfamily">eq:parent</span>, “verified by common-layout certificates”, and the comparison of the two representations of a child in the layouts of two directions.) </p>
+<p> (i) The two-layout certificate with equal layouts for \(F\) and \(\sum _a(F_1\cdot F_2)^{S\mapsto a}\), a representation of size \(\le 2^{|S|}\mathrm{size}(F_1)\mathrm{size}(F_2)\); (ii) the representation algebra: \([\! [\sum _a(F_1\cdot F_2)^{S\mapsto a}]\! ]=\sum _a[\! [F_1]\! ]^{S\mapsto a}\cdot [\! [F_2]\! ]^{S\mapsto a}\); (iii) the transport \([\! [F_i]\! ]^{S\mapsto a} =[\! [G_i]\! ]^{S\mapsto a}\) of the \(2\cdot 2^{|S|}\) restricted children. </p>
 
   </div>
 </div>
@@ -40946,7 +40946,7 @@
 <div class="displaymath" id="a0000002560">
   \[ \mathsf{Cert}[c,\  C\, W^K]\vdash _{\mathcal H}\  \Rightarrow \sum (p_\lambda )_{\lambda \in P} =\mathrm{SqSum}_S\bigl(\textstyle \sum (g_\mu )_{\mu \in Q}\bigr). \]
 </div>
-<p> Congruence of the sum over \(\lambda \); interchange of the sums over \(\lambda \) and \(a\); for every \(a\) the reindexing along the bijection, the double sum over \(Q\) as a sum over \(Q\times Q\), and the rectangular distributivity \((\sum _\mu g_\mu ^{a})\cdot (\sum _\nu g_\nu ^{a})=\sum _\mu \sum _\nu g_\mu ^{a}\cdot g_\nu ^{a}\) backwards (lines of operation depth \(8\)). The number of pairs of child indices is \(|P|\), so the cost is polynomial in \(|P|\). (Paper, Lemma <span class="ttfamily">lem:lift</span>: “expand the square of the flat sum and regroup the pairs of tuples”.) </p>
+<p> Congruence of the sum over \(\lambda \); interchange of the sums over \(\lambda \) and \(a\); for every \(a\) the reindexing along the bijection, the double sum over \(Q\) as a sum over \(Q\times Q\), and the rectangular distributivity \((\sum _\mu g_\mu ^{a})\cdot (\sum _\nu g_\nu ^{a})=\sum _\mu \sum _\nu g_\mu ^{a}\cdot g_\nu ^{a}\) backwards (lines of operation depth \(8\)). The number of pairs of child indices is \(|P|\), so the cost is polynomial in \(|P|\). </p>
 
   </div>
 </div>
@@ -41122,11 +41122,11 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   <b class="bfseries">Coefficient tuple lifting, certified</b> (Lemma <span class="ttfamily">lem:lift</span>). There is an absolute constant \(K\) such that for every Boolean incidence network with an atlas, every family of adapted permutations, any cutoffs with index set \(\Lambda \), descent blocks \(D_1,D_2,\dots ,D_{k+1}\), directions \(s(\boldsymbol \lambda )\) for the tuples of length \(2^{k+1}\) and \(s'(\boldsymbol \mu )\) for the tuples of length \(2^k\), and every bound \(S_{\max }\) for the sizes of the representations of (a) every parent tuple in its direction, (b) both halves of every parent tuple in the direction of the parent, (c) every child tuple in its own direction: </p>
+  <p>   <b class="bfseries">Coefficient tuple lifting, certified</b> (certified form of Lemma <span class="ttfamily">lem:lift</span>, line 9 of the table of certificates). There is an absolute constant \(K\) such that for every Boolean incidence network with an atlas, every family of adapted permutations, any cutoffs with index set \(\Lambda \), descent blocks \(D_1,D_2,\dots ,D_{k+1}\), directions \(s(\boldsymbol \lambda )\) for the tuples of length \(2^{k+1}\) and \(s'(\boldsymbol \mu )\) for the tuples of length \(2^k\), and every bound \(S_{\max }\) for the sizes of the representations of (a) every parent tuple in its direction, (b) both halves of every parent tuple in the direction of the parent, (c) every child tuple in its own direction: </p>
 <div class="displaymath" id="a0000002562">
   \[ \mathsf{Cert}\bigl[c_\ast ,\  K\, \bigl(2^{|D_1|}\, (|\Lambda |^{2^{k+1}}+1)\, (S_{\max }+2) \bigr)^K\bigr]\vdash \  \Rightarrow \mathrm{Flat}_{[D_1,\dots ,D_{k+1}]}=\mathrm{SqSum}_{D_1}\bigl( \mathrm{Flat}_{[D_2,\dots ,D_{k+1}]}\bigr). \]
 </div>
-<p> This is the identity \(H_i(\xi )=\sum _{a}H_{i+1}(\xi ,a)^2\) between the flat definitions of two adjacent levels. (Paper: “the identities defining \(H_i\) have fixed-depth threshold-Frege certificates with polynomial overhead in that charge and \(2^b\)”, <span class="ttfamily">eq:specializationcost</span>.) </p>
+<p> This is the identity \(H_i(\xi )=\sum _{a}H_{i+1}(\xi ,a)^2\) between the flat definitions of two adjacent levels. </p>
 
   </div>
 </div>
@@ -41139,7 +41139,7 @@
   </div>
   <div class="proof_content">
   <p> Step 0 (the constant): with the budget \(W=2^{|D_1|}(|\Lambda |^{2^{k+1}}+1)(S_{\max }+2)\), every parent identity costs at most \(C_1W^{K_1}\) and the expressions of the representations have size \(\le 4W+1\); the assembly with the budget \(4W+1+C_1W^{K_1}\) costs \(C_2(4W+1+C_1W^{K_1})^{K_2}\le C\, W^K\). Take \(\max (C,K)\). </p>
-<p>Step 1 (the parent identities): for every parent tuple \(\boldsymbol \lambda \) with direction \(s=s(\boldsymbol \lambda )\), \([\! [R_s(\boldsymbol \lambda )]\! ]=\sum _a[\! [R_{s'(\boldsymbol \lambda _L)} (\boldsymbol \lambda _L)]\! ]^{a}\cdot [\! [R_{s'(\boldsymbol \lambda _R)} (\boldsymbol \lambda _R)]\! ]^{a}\): the parent identity <span class="ttfamily">eq:parent</span> between \(R_s(\boldsymbol \lambda )\) and \(\sum _a(R_s(\boldsymbol \lambda _L)\cdot R_s(\boldsymbol \lambda _R))^{a}\) is an equality of two representations in the layout of the direction \(s\) (two-layout certificate with equal layouts), the right side is rewritten by the representation algebra, and each child in the direction \(s\) is replaced by the child in its own direction, by the two-layout certificate for the \(2\cdot 2^{|D_1|}\) restricted pairs of representations (all representations of a tuple contraction have the same value, in every direction). </p>
+<p>Step 1 (the parent identities): for every parent tuple \(\boldsymbol \lambda \) with direction \(s=s(\boldsymbol \lambda )\), \([\! [R_s(\boldsymbol \lambda )]\! ]=\sum _a[\! [R_{s'(\boldsymbol \lambda _L)} (\boldsymbol \lambda _L)]\! ]^{a}\cdot [\! [R_{s'(\boldsymbol \lambda _R)} (\boldsymbol \lambda _R)]\! ]^{a}\): the parent identity <span class="ttfamily">sec10:eq-parent</span> between \(R_s(\boldsymbol \lambda )\) and \(\sum _a(R_s(\boldsymbol \lambda _L)\cdot R_s(\boldsymbol \lambda _R))^{a}\) is an equality of two representations in the layout of the direction \(s\) (two-layout certificate with equal layouts), the right side is rewritten by the representation algebra, and each child in the direction \(s\) is replaced by the child in its own direction, by the two-layout certificate for the \(2\cdot 2^{|D_1|}\) restricted pairs of representations (all representations of a tuple contraction have the same value, in every direction). </p>
 <p>Step 2 (the sum over the parents): sum the parent identities over all parent tuples, interchange the sums over \(\boldsymbol \lambda \) and \(a\), reindex \(\boldsymbol \lambda \mapsto (\boldsymbol \lambda _L,\boldsymbol \lambda _R)\) (\(\Lambda ^{2T}\simeq \Lambda ^T\times \Lambda ^T\)), and apply the rectangular distributivity backwards: \(\sum _a\bigl(\sum _{\boldsymbol \mu }[\! [R(\boldsymbol \mu )]\! ]^{a}\bigr)\cdot \bigl(\sum _{\boldsymbol \nu }[\! [R(\boldsymbol \nu )]\! ]^{a}\bigr)\), which is \(\mathrm{SqSum}_{D_1}\) of the flat expression of the children (restriction commutes with the iterated sum, syntactically). </p>
 <p>Step 3 (cost): \(C_2(4W+1+C_1W^{K_1})^{K_2}\le C\, W^K\le \max (C,K)\, W^{\max (C,K)}\). </p>
 
@@ -43713,7 +43713,7 @@
 <div class="displaymath" id="a0000002594">
   \[ \mathsf{Cert}\bigl[c_\ast ,\  K\, \bigl((|\Lambda |^{2^k}+1)(S_{\max }+2)\bigr)^K\bigr]\vdash  \Rightarrow \mathrm{Flat}_{[D_1,\dots ,D_k]}=\underline0 . \]
 </div>
-<p> (Paper: “the root expression is constant, so explicit evaluation proves its value zero on the promise”. All bits are summed, so every table of the root level is a constant function.) </p>
+<p> All bits are summed, so every table of the root level is a constant function. </p>
 
   </div>
 </div>
@@ -44546,7 +44546,7 @@
 <div class="displaymath" id="a0000002609">
   \[ \Rightarrow h_0=\underline0,\qquad \Rightarrow h_i=\mathrm{SqSum}_{B_{i+1}}(h_{i+1})\  (0\le i{\lt}r),\qquad \Rightarrow P=h_r \]
 </div>
-<p> the judgement \(\Rightarrow P=\underline0\) has a certified derivation of operation depth \(c\) and cost \(K\, (2^b(\sum _i|h_i|+|P|+2))^K\). The depth is the depth of the level expressions plus \(3\), whatever \(r\). (Paper, proof of Proposition <span class="ttfamily">prop:abstractlift</span>: “at each level combine the already proved \(H_i=0\) with the certified square identity and the nonnegative-square template to derive all next-block restricted zeros … The exhaustive case deduction and cuts produce the next zero without specializing the proof of the previous zero.”) </p>
+<p> the judgement \(\Rightarrow P=\underline0\) has a certified derivation of operation depth \(c\) and cost \(K\, (2^b(\sum _i|h_i|+|P|+2))^K\). The depth is the depth of the level expressions plus \(3\), whatever \(r\). </p>
 
   </div>
 </div>
@@ -46414,11 +46414,11 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   <b class="bfseries">Certified hereditary square-lifting principle, for a network</b> (Proposition <span class="ttfamily">prop:abstractlift</span> with the constructor of Lemmas <span class="ttfamily">lem:tuple</span>, <span class="ttfamily">lem:terminal</span>, <span class="ttfamily">lem:lift</span>). There is an absolute constant \(K\) such that for every Boolean incidence network with \(P\equiv 0\), every atlas with words in \([L]^d\), \(d\ge 1\), bounded with a constant \(c\), and every ordered partition of the endpoint bits into \(r\) descent blocks of at most \(b\) bits: </p>
+  <p>   <b class="bfseries">Certified hereditary square-lifting principle, for a network</b> (certified form of Proposition <span class="ttfamily">prop:abstractlift</span>, with the constructor of Lemmas <span class="ttfamily">lem:tuple</span>, <span class="ttfamily">lem:terminal</span>, <span class="ttfamily">lem:lift</span>). There is an absolute constant \(K\) such that for every Boolean incidence network with \(P\equiv 0\), every atlas with words in \([L]^d\), \(d\ge 1\), bounded with a constant \(c\), and every ordered partition of the endpoint bits into \(r\) descent blocks of at most \(b\) bits: </p>
 <div class="displaymath" id="a0000002629">
   \[ \mathsf{Cert}\bigl[c_\ast ,\  K\, \bigl(2^b\, 2^{2^{d+1}}\, (S+1)\, (|[\! [P]\! ]|+2)\bigr)^K \bigr]\vdash \  \Rightarrow [\! [P]\! ]=\underline0, \]
 </div>
-<p> where \(S\) is the charge of the square lifting (all tuples of all levels with the size bounds of their representations in a good direction). The operation depth \(c_\ast \) does not depend on \(r\), on the partition or on the layouts; \(K=8(K_7+K_5+K_r+K_6)+1\) for the constants of <span class="ttfamily">lem:terminal</span>, <span class="ttfamily">lem:lift</span>, the root and the descent. (Paper: “on the promise \(P=0\) identically, a fixed-depth threshold proof of \(P=0\) is constructible in \(2^{O(b)}\mathrm{poly}(S,m,r)\) time and symbol size. The depth depends only on the fixed arithmetic templates … and not on the partitions, \(r\) or the number of different layouts.”) </p>
+<p> where \(S\) is the charge of the square lifting (all tuples of all levels with the size bounds of their representations in a good direction). The operation depth \(c_\ast \) does not depend on \(r\), on the partition or on the layouts; \(K=8(K_7+K_5+K_r+K_6)+1\) for the constants of <span class="ttfamily">lem:terminal</span>, <span class="ttfamily">lem:lift</span>, the root and the descent. </p>
 
   </div>
 </div>
@@ -47615,7 +47615,7 @@
 <div class="displaymath" id="a0000002647">
   \[ \mathsf{Cert}\bigl[c_\ast ,\  s+K\, (|[\! [P]\! ]|+2)^K\bigr]\vdash  \bigl(\mathrm{Tab}_{f_u}=\underline1\bigr)_{u}, \bigl(\mathrm{Tab}_{f_v}=\underline1\bigr)_{v}, \bigl(\mathrm{Tab}_{[x_e=y_e]}=\underline1\bigr)_{e}\  \Rightarrow \  , \]
 </div>
-<p> the judgement with the constraint atoms as antecedent and an empty succedent. (Paper, Theorem <span class="ttfamily">thm:network</span>: “the local predicates and wire-equality constraints as hypotheses yield \(\Phi =W=1\), by table verification and the product template. This contradicts \(P=0\).”) </p>
+<p> the judgement with the constraint atoms as antecedent and an empty succedent. </p>
 
   </div>
 </div>
@@ -47696,7 +47696,7 @@
         </div>
   </div>
   <div class="definition_thmcontent">
-  <p>   For a CNF \(F\), the map \(\theta _F\) from the endpoint bits of its incidence network to its variables: both endpoint bits \(x_e\), \(y_e\) of a literal occurrence \(e\) are mapped to the variable of the literal at \(e\). It is not injective. (Paper: “substitute the corresponding original variable for every endpoint”.) </p>
+  <p>   For a CNF \(F\), the map \(\theta _F\) from the endpoint bits of its incidence network to its variables: both endpoint bits \(x_e\), \(y_e\) of a literal occurrence \(e\) are mapped to the variable of the literal at \(e\). It is not injective. </p>
 
   </div>
 </div>
@@ -48450,7 +48450,7 @@
 <div class="displaymath" id="a0000002655">
   \[ \mathsf{Cert}\bigl[c_\ast ,\  K\, (s+|F|+2)^K\bigr]\vdash _{\{ \Rightarrow \ell _1,\dots ,\ell _k\  : (\ell _1,\dots ,\ell _k)\in F\} }\  \Rightarrow . \]
 </div>
-<p> (Paper, proof of the sparse case of Theorem <span class="ttfamily">thm:main</span>: “only after the endpoint proof is completed, substitute the corresponding original variable for every endpoint in every proof line … On this substitution every variable-side predicate and wire equality is true, and each clause-side predicate equals the original clause indicator.” Here the substitution is made in the certified derivation, before it is compiled.) </p>
+<p> The substitution is made in the certified derivation, before it is compiled. </p>
 
   </div>
 </div>
@@ -51213,7 +51213,7 @@
 <div class="displaymath" id="a0000002685">
   \[ \mathsf{Cert}[c_\ast ,s]\vdash \  \Rightarrow [\! [P]\! ]=\underline0,\qquad s\le 2^{K_e\, M/\log _2\log _2(M+4)}\, (|[\! [P]\! ]|+2)^{K_q}, \]
 </div>
-<p> on the independent endpoint bits, where \(|[\! [P]\! ]|\) is the description size of the network (all local truth tables). The operation depth \(c_\ast \) and the degree \(K_q\) are absolute; \(K_e=\max (30,(204+408(4\Delta +1))K_1)\) is linear in \(\Delta \) (\(K_1\) the constant of <span class="ttfamily">prop:abstractlift</span>). For \(M{\lt}2^{2^{14}}\) the derivation is one truth table on the \(2M\) endpoint bits; otherwise it is the certificate of <span class="ttfamily">prop:abstractlift</span> for the atlas and the descent blocks of <span class="ttfamily">thm:network-sem</span>. (Paper: “a deterministic uniform constructor produces a bounded-depth threshold-Frege proof of \(P(X)=0\) on the independent endpoint bits … its time and symbol size are \(2^{O(M/\log \log (M+4))}\mathrm{poly}(\text{network description size})\)”; the threshold-Frege proof is obtained by the compile theorem <span class="ttfamily">lem:arith</span>.) </p>
+<p> on the independent endpoint bits, where \(|[\! [P]\! ]|\) is the description size of the network (all local truth tables). The operation depth \(c_\ast \) and the degree \(K_q\) are absolute; \(K_e=\max (30,(204+408(4\Delta +1))K_1)\) is linear in \(\Delta \) (\(K_1\) the constant of <span class="ttfamily">prop:abstractlift</span>). For \(M{\lt}2^{2^{14}}\) the derivation is one truth table on the \(2M\) endpoint bits; otherwise it is the certificate of <span class="ttfamily">prop:abstractlift</span> for the atlas and the descent blocks of <span class="ttfamily">thm:network-sem</span>. </p>
 
   </div>
 </div>
@@ -51896,7 +51896,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   <b class="bfseries">Main theorem</b> (Theorem 1.1 of the sequel, relative to an arithmetic package). For every arithmetic package and every \(k\ge 2\) there are \(D\), \(C\) and \(C_\Delta \) (\(\Delta \in \mathbb N\)) such that every unsatisfiable CNF \(F\) of width at most \(k\) on \(n\) variables has a PTK refutation \(\pi \) of depth at most \(D\) with \(|\pi |\le 2^{C\, g_k(n)}(|F|+2)^{C}\), and with \(|\pi |\le 2^{C_\Delta \, n/\log \log (n+4)}(|F|+2)^{C_\Delta }\) for every \(\Delta \) such that every variable of \(F\) occurs in at most \(\Delta \) clauses. </p>
+  <p>   <b class="bfseries">Main theorem, earlier form</b> (relative to an arithmetic package). For every arithmetic package and every \(k\ge 2\) there are \(D\), \(C\) and \(C_\Delta \) (\(\Delta \in \mathbb N\)) such that every unsatisfiable CNF \(F\) of width at most \(k\) on \(n\) variables has a PTK refutation \(\pi \) of depth at most \(D\) with \(|\pi |\le 2^{C\, g_k(n)}(|F|+2)^{C}\), and with \(|\pi |\le 2^{C_\Delta \, n/\log \log (n+4)}(|F|+2)^{C_\Delta }\) for every \(\Delta \) such that every variable of \(F\) occurs in at most \(\Delta \) clauses. </p>
 
   </div>
 </div>

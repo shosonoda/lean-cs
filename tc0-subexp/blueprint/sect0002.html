@@ -1300,7 +1300,7 @@
         </div>
   </div>
   <div class="definition_thmcontent">
-  <p>   The <em>encoding length</em> of a CNF \(F\) on \(n\) declared variables with clauses \(C_1,\dots ,C_m\) is \(|F| := n + m + \sum _{i=1}^m |C_i|\), where \(|C_i|\) is the width of \(C_i\). (The paper does not fix an encoding; its bounds contain \(|F|\) only through a factor \(\mathrm{poly}(|F|)\).) </p>
+  <p>   The <em>encoding length</em> of a CNF \(F\) on \(n\) declared variables with clauses \(C_1,\dots ,C_m\) is \(|F| := n + m + \sum _{i=1}^m |C_i|\), where \(|C_i|\) is the width of \(C_i\). (The bounds contain \(|F|\) only through a factor \(\mathrm{poly}(|F|)\).) </p>
 
   </div>
 </div>
@@ -3478,7 +3478,7 @@
         </div>
   </div>
   <div class="definition_thmcontent">
-  <p>   <em>Exact count</em> is the abbreviation \(C_{m,j}(A_1,\dots ,A_m):=T_{m,j}(A_1,\dots ,A_m)\wedge \neg T_{m,j+1}(A_1,\dots ,A_m)\) (a binary conjunction, i.e. \(T_{2,2}\)). It is true iff exactly \(j\) of the \(A_i\) are true; in particular it is false for \(j{\gt}m\), as the paper requires. It is not a new connective. </p>
+  <p>   <em>Exact count</em> is the abbreviation \(C_{m,j}(A_1,\dots ,A_m):=T_{m,j}(A_1,\dots ,A_m)\wedge \neg T_{m,j+1}(A_1,\dots ,A_m)\) (a binary conjunction, i.e. \(T_{2,2}\)). It is true iff exactly \(j\) of the \(A_i\) are true; in particular it is false for \(j{\gt}m\). It is not a new connective. </p>
 
   </div>
 </div>
@@ -7048,7 +7048,7 @@
 </div>
 </li>
 </ul>
-<p> The paper states the threshold rules for \(1{\lt}j{\lt}m\) only; the other instances, and the single structural rule, are derivable from the standard rules with polynomial overhead in size and none in depth. </p>
+<p> These are the rules of the paper. The standard presentation states the threshold rules for \(1{\lt}j{\lt}m\) only; the other instances, and the single structural rule, are derivable from the standard rules with polynomial overhead in size and none in depth (Remark <span class="ttfamily">sec02:standard</span>). </p>
 
   </div>
 </div>
@@ -38695,7 +38695,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   <em>Local branching (corrected form of the paper’s Lemma, additive overhead).</em> Let \(\Gamma ,\Delta \) be lists of formulas, \(H\) a list of formulas (the heart), \(P_1,\dots ,P_t\) lists of formulas (the petals) such that for every \(i\) the list \(\Gamma \) contains a disjunction \(\bigvee C_i\) with \(C_i\subseteq H\cup P_i\), and \(U\) a list of formulas each of which is \(\neg h\), or satisfies \(h=\neg u\), for some \(h\in H\) (units falsifying the heart; \(U\) may be empty). Let \(N\) bound the size and \(d\) the depth of the frame \(\bigvee P_1,\dots ,\bigvee P_t,U,\Gamma \Rightarrow \bigvee H,\Delta \). If </p>
+  <p>   <em>Local branching (additive overhead).</em> Let \(\Gamma ,\Delta \) be lists of formulas, \(H\) a list of formulas (the heart), \(P_1,\dots ,P_t\) lists of formulas (the petals) such that for every \(i\) the list \(\Gamma \) contains a disjunction \(\bigvee C_i\) with \(C_i\subseteq H\cup P_i\), and \(U\) a list of formulas each of which is \(\neg h\), or satisfies \(h=\neg u\), for some \(h\in H\) (units falsifying the heart; \(U\) may be empty). Let \(N\) bound the size and \(d\) the depth of the frame \(\bigvee P_1,\dots ,\bigvee P_t,U,\Gamma \Rightarrow \bigvee H,\Delta \). If </p>
 <div class="displaymath" id="a0000000500">
   \[  \mathsf{PTK}[d,s_1]\vdash _{\mathcal H}\Gamma _1\Rightarrow \Delta _1,\qquad \mathsf{PTK}[d,s_2]\vdash _{\mathcal H}\Gamma _2\Rightarrow \Delta _2  \]
 </div>
@@ -39161,7 +39161,7 @@
 <div class="displaymath" id="a0000000509">
   \[  \mathsf{PTK}\bigl[d,\  s_1+s_2+8\, \bigl(|\Gamma |+(2k+1)(t+1)+2\bigr)^3\bigr] \vdash _{\mathcal H}\Gamma \Rightarrow \  .  \]
 </div>
-<p> This is the paper’s local branching lemma in the form used by the induction over the sparsification tree: the overhead of a node is additive and polynomial in the size of the node, and the depth does not grow. </p>
+<p> This is the local branching lemma in the form used by the induction over the sparsification tree: the overhead of a node is additive and polynomial in the size of the node, and the depth does not grow. </p>
 
   </div>
 </div>

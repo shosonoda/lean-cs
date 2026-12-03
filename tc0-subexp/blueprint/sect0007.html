@@ -476,7 +476,7 @@
 
 <div class="main-text">
 <h1 id="a0000000008">7 Square lifting</h1>
-<p>The semantic part of Section 5 of the sequel, for an arbitrary integer-valued function \(P\) with an arbitrary finite decomposition \(P=\sum _{\lambda \in \Lambda }B_\lambda \): the square-lifted functions \(H_i\) and their values (Lemma <span class="ttfamily">lem:liftvaluebounds</span>), the tuple functions \(G_{i,\boldsymbol \lambda }\) and the expansion \(H_i=\sum _{\boldsymbol \lambda }G_{i,\boldsymbol \lambda }\) (Lemma <span class="ttfamily">lem:lift</span>), the descent \(H_0=0\Rightarrow P\equiv 0\) (Proposition <span class="ttfamily">prop:abstractlift</span>), the tuple functions as contractions with the sharing pattern of the squaring tree, their factorization over blocks, and the heredity of the read budget (Lemma <span class="ttfamily">lem:tuple</span>, (i)–(ii)). The certificates are not part of this chapter. </p>
+<p>The statements of the paper on nested square lifting, for an integer-valued function \(P\) with an arbitrary finite decomposition \(P=\sum _{\lambda \in \Lambda }B_\lambda \): the square-lifted functions \(H_i\) and their values (Lemma <span class="ttfamily">lem:liftvaluebounds</span>), the tuple functions \(G_{i,\boldsymbol \lambda }\) and the expansion \(H_i=\sum _{\boldsymbol \lambda }G_{i,\boldsymbol \lambda }\) (Lemma <span class="ttfamily">lem:lift</span>), the descent \(H_0=0\Rightarrow P\equiv 0\) (Proposition <span class="ttfamily">prop:abstractlift</span>), the tuple functions as contractions with the sharing pattern of the squaring tree, their factorization over blocks, and the heredity of the read budget (Lemma <span class="ttfamily">lem:tuple</span>). The certificates are in the chapter on the certified layer. </p>
 <h1 id="a0000000053">7.1 Definitions</h1>
 <div class="definition_thmwrapper theorem-style-definition" id="def:lift-extend-by">
   <div class="definition_thmheading">
@@ -517,7 +517,7 @@
         </div>
   </div>
   <div class="definition_thmcontent">
-  <p>  For a finite set \(S\) of variables, a total assignment \(x:X\to \{ 0,1\} \) and \(a\in \{ 0,1\} ^S\), the assignment \((x,a)\): equal to \(a\) on \(S\) and to \(x\) elsewhere. A <em>prefix</em> \(\xi \) of the paper is represented by any total assignment extending it; \((\xi ,a)\) is then represented by \((x,a)\). </p>
+  <p>  For a finite set \(S\) of variables, a total assignment \(x:X\to \{ 0,1\} \) and \(a\in \{ 0,1\} ^S\), the assignment \((x,a)\): equal to \(a\) on \(S\) and to \(x\) elsewhere. A <em>prefix</em> \(\xi \) is represented by any total assignment extending it; \((\xi ,a)\) is then represented by \((x,a)\). </p>
 
   </div>
 </div>
@@ -693,7 +693,7 @@
 <div class="displaymath" id="a0000001870">
   \[ H_{[\, ]}:=P,\qquad H_{[D_1,\dots ,D_k]}(\xi ):=\sum _{a\in \{ 0,1\} ^{D_1}} H_{[D_2,\dots ,D_k]}(\xi ,a)^2 . \]
 </div>
-<p> For the descent blocks \(B_1,\dots ,B_r\) of the paper, \(H_i=H_{[B_{i+1},\dots ,B_r]}\): \(H_r=P\) and \(H_i(\xi )=\sum _{a\in \{ 0,1\} ^{B_{i+1}}}H_{i+1}(\xi ,a)^2\). The blocks are arbitrary finite sets (they need not be disjoint, nonempty or cover the variables). </p>
+<p> For the descent blocks \(B_1,\dots ,B_r\) (\(Z_1,\dots ,Z_r\) of Definition <span class="ttfamily">sec10:def-lift</span>), \(H_i=H_{[B_{i+1},\dots ,B_r]}\): \(H_r=P\) and \(H_i(\xi )=\sum _{a\in \{ 0,1\} ^{B_{i+1}}}H_{i+1}(\xi ,a)^2\). The blocks are arbitrary finite sets (they need not be disjoint, nonempty or cover the variables). </p>
 
   </div>
 </div>
@@ -756,7 +756,7 @@
         </div>
   </div>
   <div class="definition_thmcontent">
-  <p>   The square-lifted function in the indexing of the paper: for the descent blocks \(B_1,\dots ,B_r\) and a level \(0\le i\le r\), \(H_i:=H_{[B_{i+1},\dots ,B_r]}\) (for \(i\ge r\) this is \(P\)). </p>
+  <p>   The square-lifted function indexed by the level: for the descent blocks \(B_1,\dots ,B_r\) and a level \(0\le i\le r\), \(H_i:=H_{[B_{i+1},\dots ,B_r]}\) (for \(i\ge r\) this is \(P\)). </p>
 
   </div>
 </div>
@@ -799,7 +799,7 @@
         </div>
   </div>
   <div class="definition_thmcontent">
-  <p>  The exponent of the value bound: \(e([\, ]):=0\) and \(e([D_1,\dots ,D_k]):=|D_1|+2\, e([D_2,\dots ,D_k])\), that is \(e([D_1,\dots ,D_k])=\sum _{j=1}^{k}2^{j-1}|D_j|\); for the blocks \(B_{i+1},\dots ,B_r\) of level \(i\) this is the exponent \(\sum _{j=i+1}^{r}2^{j-i-1}|B_j|\) of the paper. </p>
+  <p>  The exponent of the value bound: \(e([\, ]):=0\) and \(e([D_1,\dots ,D_k]):=|D_1|+2\, e([D_2,\dots ,D_k])\), that is \(e([D_1,\dots ,D_k])=\sum _{j=1}^{k}2^{j-1}|D_j|\); for the blocks \(B_{i+1},\dots ,B_r\) of level \(i\) this is the exponent \(E_i=\sum _{j=i+1}^{r}2^{j-i-1}|B_j|\) of Lemma <span class="ttfamily">sec10:values</span>. </p>
 
   </div>
 </div>
@@ -1348,11 +1348,11 @@
         </div>
   </div>
   <div class="definition_thmcontent">
-  <p>   <b class="bfseries">The tuple functions.</b> For a family \(B_\lambda :\{ 0,1\} ^X\to \mathbb Z\) (\(\lambda \in \Lambda \)), descent blocks \(D_1,\dots ,D_k\) and a tuple \(\boldsymbol \lambda \in \Lambda ^{2^k}\), by the recursion <span class="ttfamily">eq:parent</span> of the paper: </p>
+  <p>   <b class="bfseries">The tuple functions.</b> For a family \(B_\lambda :\{ 0,1\} ^X\to \mathbb Z\) (\(\lambda \in \Lambda \)), descent blocks \(D_1,\dots ,D_k\) and a tuple \(\boldsymbol \lambda \in \Lambda ^{2^k}\), by the recursion <span class="ttfamily">sec10:eq-parent</span>: </p>
 <div class="displaymath" id="a0000001871">
   \[ G_{[\, ],(\lambda )}:=B_\lambda ,\qquad G_{[D_1,\dots ,D_k],\boldsymbol \lambda }(\xi ):=\sum _{a\in \{ 0,1\} ^{D_1}} G_{[D_2,\dots ,D_k],\boldsymbol \lambda _L}(\xi ,a)\,  G_{[D_2,\dots ,D_k],\boldsymbol \lambda _R}(\xi ,a). \]
 </div>
-<p> For the descent blocks \(B_1,\dots ,B_r\) of the paper, \(G_{i,\boldsymbol \lambda }=G_{[B_{i+1},\dots ,B_r],\boldsymbol \lambda }\) with \(\boldsymbol \lambda \in \Lambda ^{T_i}\), \(T_i=2^{r-i}\). </p>
+<p> For the descent blocks \(B_1,\dots ,B_r\), \(G_{i,\boldsymbol \lambda }=G_{[B_{i+1},\dots ,B_r],\boldsymbol \lambda }\) with \(\boldsymbol \lambda \in \Lambda ^{T_i}\), \(T_i=2^{r-i}\). </p>
 
   </div>
 </div>
@@ -1576,7 +1576,7 @@
         </div>
   </div>
   <div class="definition_thmcontent">
-  <p>  A sharing pattern has <em>common origins</em> if there is a map \(o:V\to X\) such that a copy reads a summed variable \(v\) only as the original variable \(o(v)\): \(\rho _j(x)=v\) implies \(o(v)=x\). This is the condition of the paper “copies may share endpoint variables only with copies of the same original endpoint”. </p>
+  <p>  A sharing pattern has <em>common origins</em> if there is a map \(o:V\to X\) such that a copy reads a summed variable \(v\) only as the original variable \(o(v)\): \(\rho _j(x)=v\) implies \(o(v)=x\). This is the condition of common origins of Definition <span class="ttfamily">sec10:def-contraction</span>. </p>
 
   </div>
 </div>
@@ -2761,7 +2761,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   \(H_{[\, ]}=P\) (the paper’s \(H_r:=P\)). </p>
+  <p>   \(H_{[\, ]}=P\) (\(H_r:=P\)). </p>
 
   </div>
 </div>
@@ -2841,7 +2841,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   \(H_{[S,D_2,\dots ,D_k]}(\xi )=\sum _{a\in \{ 0,1\} ^S}H_{[D_2,\dots ,D_k]}(\xi ,a)^2\) (the paper’s \(H_i(\xi )=\sum _aH_{i+1}(\xi ,a)^2\)). </p>
+  <p>   \(H_{[S,D_2,\dots ,D_k]}(\xi )=\sum _{a\in \{ 0,1\} ^S}H_{[D_2,\dots ,D_k]}(\xi ,a)^2\) (\(H_i(\xi )=\sum _aH_{i+1}(\xi ,a)^2\)). </p>
 
   </div>
 </div>
@@ -2929,7 +2929,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   <b class="bfseries">Locality.</b> \(H_{[D_1,\dots ,D_k]}(x)\) depends only on the values of \(x\) outside \(D_1\cup \dots \cup D_k\) (it is a function of the retained prefix). (Tested: T1.6.) </p>
+  <p>   <b class="bfseries">Locality.</b> \(H_{[D_1,\dots ,D_k]}(x)\) depends only on the values of \(x\) outside \(D_1\cup \dots \cup D_k\) (it is a function of the retained prefix). </p>
 
   </div>
 </div>
@@ -3011,7 +3011,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   If the blocks cover all variables (in particular for an ordered partition \(B_1,\dots ,B_r\) and \(i=0\)), \(H_{[D_1,\dots ,D_k]}\) is a constant: the paper’s \(H_0\). (Tested: T1.5.) </p>
+  <p>   If the blocks cover all variables (in particular for an ordered partition \(B_1,\dots ,B_r\) and \(i=0\)), \(H_{[D_1,\dots ,D_k]}\) is a constant. </p>
 
   </div>
 </div>
@@ -3091,7 +3091,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   For <em>every</em> integer-valued \(P\) and \(k\ge 1\) blocks, \(H_{[D_1,\dots ,D_k]}\ge 0\). (Tested: T1.1.) </p>
+  <p>   For <em>every</em> integer-valued \(P\) and \(k\ge 1\) blocks, \(H_{[D_1,\dots ,D_k]}\ge 0\). </p>
 
   </div>
 </div>
@@ -3171,7 +3171,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   If \(P\ge 0\) (in particular for a Boolean predicate), every lifted function is nonnegative. (Tested: T1.1.) </p>
+  <p>   If \(P\ge 0\) (in particular for a Boolean predicate), every lifted function is nonnegative. </p>
 
   </div>
 </div>
@@ -3261,7 +3261,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   For every integer-valued \(P\): \(H_{[D_1,\dots ,D_k]}(x)=0\) iff \(P(y)=0\) for every assignment \(y\) that agrees with \(x\) outside \(D_1\cup \dots \cup D_k\). (Tested: T1.2.) </p>
+  <p>   For every integer-valued \(P\): \(H_{[D_1,\dots ,D_k]}(x)=0\) iff \(P(y)=0\) for every assignment \(y\) that agrees with \(x\) outside \(D_1\cup \dots \cup D_k\). </p>
 
   </div>
 </div>
@@ -3344,7 +3344,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   For every integer-valued \(P\): \(H_{[D_1,\dots ,D_k]}(x)\ne 0\) iff the prefix of \(x\) has an extension \(y\) with \(P(y)\ne 0\). (Tested: T1.2.) </p>
+  <p>   For every integer-valued \(P\): \(H_{[D_1,\dots ,D_k]}(x)\ne 0\) iff the prefix of \(x\) has an extension \(y\) with \(P(y)\ne 0\). </p>
 
   </div>
 </div>
@@ -3428,7 +3428,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   If \(P\ge 0\): \(H_{[D_1,\dots ,D_k]}(x){\gt}0\) iff the prefix of \(x\) has an extension \(y\) with \(P(y){\gt}0\). (Tested: T1.2.) </p>
+  <p>   If \(P\ge 0\): \(H_{[D_1,\dots ,D_k]}(x){\gt}0\) iff the prefix of \(x\) has an extension \(y\) with \(P(y){\gt}0\). </p>
 
   </div>
 </div>
@@ -3512,7 +3512,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   For every integer-valued \(P\) and all blocks: the lifted function vanishes identically iff \(P\) does. For the blocks \(B_1,\dots ,B_r\): \(H_0\equiv 0\iff P\equiv 0\). (Tested: T1.5.) </p>
+  <p>   For every integer-valued \(P\) and all blocks: the lifted function vanishes identically iff \(P\) does. For the blocks \(B_1,\dots ,B_r\): \(H_0\equiv 0\iff P\equiv 0\). </p>
 
   </div>
 </div>
@@ -3596,7 +3596,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   If the blocks cover all variables, the constant \(H_0\) vanishes iff \(P\equiv 0\): one evaluation of \(H_0\) decides. (Tested: T1.5.) </p>
+  <p>   If the blocks cover all variables, the constant \(H_0\) vanishes iff \(P\equiv 0\): one evaluation of \(H_0\) decides. </p>
 
   </div>
 </div>
@@ -3686,7 +3686,6 @@
 <div class="displaymath" id="a0000001898">
   \[ |H_{[D_1,\dots ,D_k]}(x)|\le 2^{e}\, M^{2^k},\qquad e=e([D_1,\dots ,D_k])=\sum _{j=1}^k2^{j-1}|D_j| . \]
 </div>
-<p> (Tested: T1.3.) </p>
 
   </div>
 </div>
@@ -3769,7 +3768,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   <b class="bfseries">Value bound.</b> If \(P\) takes the values \(0,1\) (more generally \(|P|\le 1\)), then \(H_{[D_1,\dots ,D_k]}(x)\le 2^{e}\) with \(e=\sum _{j=1}^k2^{j-1}|D_j|\). (Tested: T1.3.) </p>
+  <p>   <b class="bfseries">Value bound.</b> If \(P\) takes the values \(0,1\) (more generally \(|P|\le 1\)), then \(H_{[D_1,\dots ,D_k]}(x)\le 2^{e}\) with \(e=\sum _{j=1}^k2^{j-1}|D_j|\). </p>
 
   </div>
 </div>
@@ -3855,7 +3854,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   The value bound is attained: for a constant \(P\equiv c\), \(H_{[D_1,\dots ,D_k]}\equiv 2^{e}c^{2^k}\); for \(P\equiv 1\) the lifted function is \(2^{e}\). (Tested: T1.3.) </p>
+  <p>   The value bound is attained: for a constant \(P\equiv c\), \(H_{[D_1,\dots ,D_k]}\equiv 2^{e}c^{2^k}\); for \(P\equiv 1\) the lifted function is \(2^{e}\). </p>
 
   </div>
 </div>
@@ -3933,7 +3932,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   \(e([D_0,\dots ,D_{k-1}])=\sum _{j{\lt}k}2^{j}|D_j|\) (the block of the root has weight \(1\), a block at depth \(j\) has weight \(2^j\): it is summed once at each of the \(2^j\) nodes of that depth). (Tested: T1.4.) </p>
+  <p>   \(e([D_0,\dots ,D_{k-1}])=\sum _{j{\lt}k}2^{j}|D_j|\) (the block of the root has weight \(1\), a block at depth \(j\) has weight \(2^j\): it is summed once at each of the \(2^j\) nodes of that depth). </p>
 
   </div>
 </div>
@@ -4013,11 +4012,10 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   The exponent in the indexing of the paper: for the blocks \(B_1,\dots ,B_r\) and a level \(i\), </p>
+  <p>   The exponent indexed by the level: for the blocks \(B_1,\dots ,B_r\) and a level \(i\), </p>
 <div class="displaymath" id="a0000001903">
   \[ e([B_{i+1},\dots ,B_r])=\sum _{j=i+1}^{r}2^{\, j-i-1}|B_j| . \]
 </div>
-<p> (Tested: T1.4.) </p>
 
   </div>
 </div>
@@ -4095,7 +4093,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   If every block has at most \(b\) variables, \(e([D_1,\dots ,D_k])\le b\, (2^k-1)\). (Tested: T1.4.) </p>
+  <p>   If every block has at most \(b\) variables, \(e([D_1,\dots ,D_k])\le b\, (2^k-1)\). </p>
 
   </div>
 </div>
@@ -4360,7 +4358,7 @@
   <li><p>\(H_i(x)\le 2^{E_i}\) with \(E_i:=\sum _{j=i+1}^{r}2^{\, j-i-1}|B_j|\), and \(E_i\le b\, (2^{r-i}-1)\). </p>
 </li>
 </ol>
-<p> The exponent of the paper is correct and attained by \(P\equiv 1\) (<span class="ttfamily">sqLift_const</span>); the blocks need not be disjoint or cover the variables. For an arbitrary integer-valued \(P\): \(H_i\ge 0\) for \(i{\lt}r\), \(H_i(x)\ne 0\) iff \(P(y)\ne 0\) for some extension \(y\), and \(|H_i|\le 2^{E_i}M^{2^{r-i}}\) if \(|P|\le M\). (Tested: T1.1–T1.5.) </p>
+<p> The exponent is attained by \(P\equiv 1\) (<span class="ttfamily">sqLift_const</span>); the blocks need not be disjoint or cover the variables. For an arbitrary integer-valued \(P\): \(H_i\ge 0\) for \(i{\lt}r\), \(H_i(x)\ne 0\) iff \(P(y)\ne 0\) for some extension \(y\), and \(|H_i|\le 2^{E_i}M^{2^{r-i}}\) if \(|P|\le M\). </p>
 
   </div>
 </div>
@@ -4374,7 +4372,7 @@
   <div class="proof_content">
   <p> Step 1: a Boolean \(P\) is nonnegative and \(|P|\le 1\). </p>
 <p>Step 2: positivity is the existence of an extension with \(P\ne 0\), that is \(P=1\). </p>
-<p>Step 3: the value bound \(2^{e}\), with the exponent rewritten in the indexing of the paper. </p>
+<p>Step 3: the value bound \(2^{e}\), with the exponent rewritten in the indexing by the level. </p>
 <p>Step 4: the geometric sum, \(e\le b(2^{r-i}-1)\). </p>
 
   </div>
@@ -5012,7 +5010,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   <b class="bfseries">The number of tuples.</b> \(|\Lambda ^{T}|=|\Lambda |^{2^k}\) for \(T=2^k\); at level \(i\) of \(r\) blocks, \(|\Lambda ^{T_i}|=|\Lambda |^{2^{r-i}}\). (Tested: T2.3.) </p>
+  <p>   <b class="bfseries">The number of tuples.</b> \(|\Lambda ^{T}|=|\Lambda |^{2^k}\) for \(T=2^k\); at level \(i\) of \(r\) blocks, \(|\Lambda ^{T_i}|=|\Lambda |^{2^{r-i}}\). </p>
 
   </div>
 </div>
@@ -5352,7 +5350,6 @@
 <div class="displaymath" id="a0000001920">
   \[ \Big(\sum _{\boldsymbol \mu \in \Lambda ^T}f(\boldsymbol \mu )\Big) \Big(\sum _{\boldsymbol \nu \in \Lambda ^T}g(\boldsymbol \nu )\Big) =\sum _{\boldsymbol \lambda \in \Lambda ^{2T}}f(\boldsymbol \lambda _L)\, g(\boldsymbol \lambda _R). \]
 </div>
-<p> (Tested: T2.3.) </p>
 
   </div>
 </div>
@@ -5514,7 +5511,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   \(G_{[\, ],(\lambda )}=B_\lambda \) (the paper’s \(G_{r,\lambda }\), semantically; on the proof side \(G_{r,\lambda }\) is a block-product representation of \(B_\lambda \)). </p>
+  <p>   \(G_{[\, ],(\lambda )}=B_\lambda \) (\(G_{r,(\lambda )}\), semantically; on the proof side \(G_{r,\lambda }\) is a block-product representation of \(B_\lambda \)). </p>
 
   </div>
 </div>
@@ -5680,7 +5677,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   <b class="bfseries">The parent identity</b> (<span class="ttfamily">eq:parent</span>). For a tuple \(\boldsymbol \lambda \in \Lambda ^{2T}\) over the blocks \(S,D_2,\dots ,D_k\): </p>
+  <p>   <b class="bfseries">The parent identity</b> (<span class="ttfamily">sec10:eq-parent</span>). For a tuple \(\boldsymbol \lambda \in \Lambda ^{2T}\) over the blocks \(S,D_2,\dots ,D_k\): </p>
 <div class="displaymath" id="a0000001925">
   \[ G_{[S,D_2,\dots ],\boldsymbol \lambda }(\xi )=\sum _{a\in \{ 0,1\} ^{S}} G_{[D_2,\dots ],\boldsymbol \lambda _L}(\xi ,a)\, G_{[D_2,\dots ],\boldsymbol \lambda _R}(\xi ,a). \]
 </div>
@@ -5862,7 +5859,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   <b class="bfseries">Locality.</b> \(G_{[D_1,\dots ,D_k],\boldsymbol \lambda }(x)\) depends only on the values of \(x\) outside \(D_1\cup \dots \cup D_k\) (it is a function of the retained prefix). (Tested: T3.3.) </p>
+  <p>   <b class="bfseries">Locality.</b> \(G_{[D_1,\dots ,D_k],\boldsymbol \lambda }(x)\) depends only on the values of \(x\) outside \(D_1\cup \dots \cup D_k\) (it is a function of the retained prefix). </p>
 
   </div>
 </div>
@@ -6040,7 +6037,7 @@
 <div class="displaymath" id="a0000001930">
   \[ \sum _{\boldsymbol \lambda \in \Lambda ^{2T}}G_{[S,D_2,\dots ],\boldsymbol \lambda }(\xi ) =\sum _{a\in \{ 0,1\} ^{S}}\Big(\sum _{\boldsymbol \mu \in \Lambda ^{T}} G_{[D_2,\dots ],\boldsymbol \mu }(\xi ,a)\Big)^2 . \]
 </div>
-<p> It is the sum of the parent identities over the parent tuples, followed by the rectangular distributive identity; no decomposition of a function \(P\) is involved. (Tested: T2.2.) </p>
+<p> It is the sum of the parent identities over the parent tuples, followed by the rectangular distributive identity; no decomposition of a function \(P\) is involved. </p>
 
   </div>
 </div>
@@ -6133,7 +6130,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   The square lift of a sum is the flat sum of the tuple functions: for \(P:=\sum _{\lambda \in \Lambda }B_\lambda \) and blocks \(D_1,\dots ,D_k\), \(H_{[D_1,\dots ,D_k]}=\sum _{\boldsymbol \lambda \in \Lambda ^{2^k}} G_{[D_1,\dots ,D_k],\boldsymbol \lambda }\). (Tested: T2.1.) </p>
+  <p>   The square lift of a sum is the flat sum of the tuple functions: for \(P:=\sum _{\lambda \in \Lambda }B_\lambda \) and blocks \(D_1,\dots ,D_k\), \(H_{[D_1,\dots ,D_k]}=\sum _{\boldsymbol \lambda \in \Lambda ^{2^k}} G_{[D_1,\dots ,D_k],\boldsymbol \lambda }\). </p>
 
   </div>
 </div>
@@ -6465,7 +6462,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   The adjacent-level identity for the flat sums in the indexing of the paper: for blocks \(B_1,\dots ,B_r\) and \(i{\lt}r\), with \(F_i:=F_{[B_{i+1},\dots ,B_r]}\), \(F_i(\xi )=\sum _{a\in \{ 0,1\} ^{B_{i+1}}}F_{i+1}(\xi ,a)^2\). </p>
+  <p>   The adjacent-level identity for the flat sums for blocks \(B_1,\dots ,B_r\) and \(i{\lt}r\), with \(F_i:=F_{[B_{i+1},\dots ,B_r]}\), \(F_i(\xi )=\sum _{a\in \{ 0,1\} ^{B_{i+1}}}F_{i+1}(\xi ,a)^2\). </p>
 
   </div>
 </div>
@@ -6647,7 +6644,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   The adjacent-level identity in the indexing of the paper: for blocks \(B_1,\dots ,B_r\), a level \(i{\lt}r\) and every \(\xi \), \(\sum _{\boldsymbol \lambda \in \Lambda ^{T_i}}G_{i,\boldsymbol \lambda }(\xi ) =\sum _{a\in \{ 0,1\} ^{B_{i+1}}}\big(\sum _{\boldsymbol \mu \in \Lambda ^{T_{i+1}}} G_{i+1,\boldsymbol \mu }(\xi ,a)\big)^2\). </p>
+  <p>   The adjacent-level identity for blocks \(B_1,\dots ,B_r\), a level \(i{\lt}r\) and every \(\xi \), \(\sum _{\boldsymbol \lambda \in \Lambda ^{T_i}}G_{i,\boldsymbol \lambda }(\xi ) =\sum _{a\in \{ 0,1\} ^{B_{i+1}}}\big(\sum _{\boldsymbol \mu \in \Lambda ^{T_{i+1}}} G_{i+1,\boldsymbol \mu }(\xi ,a)\big)^2\). </p>
 
   </div>
 </div>
@@ -6739,7 +6736,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   <b class="bfseries">Coefficient tuple lifting, semantic identity.</b> Let \(P=\sum _{\lambda \in \Lambda }B_\lambda \) with integer-valued \(B_\lambda \) on \(\{ 0,1\} ^X\), let \(B_1,\dots ,B_r\) be finite sets of variables, \(T_i:=2^{r-i}\), and let \(G_{i,\boldsymbol \lambda }\) (\(\boldsymbol \lambda \in \Lambda ^{T_i}\)) be defined by \(G_{r,(\lambda )}:=B_\lambda \) and the parent identity <span class="ttfamily">eq:parent</span>. Then for every level \(i\): </p>
+  <p>   <b class="bfseries">Coefficient tuple lifting, semantic identity.</b> Let \(P=\sum _{\lambda \in \Lambda }B_\lambda \) with integer-valued \(B_\lambda \) on \(\{ 0,1\} ^X\), let \(B_1,\dots ,B_r\) be finite sets of variables, \(T_i:=2^{r-i}\), and let \(G_{i,\boldsymbol \lambda }\) (\(\boldsymbol \lambda \in \Lambda ^{T_i}\)) be defined by \(G_{r,(\lambda )}:=B_\lambda \) and the parent identity <span class="ttfamily">sec10:eq-parent</span>. Then for every level \(i\): </p>
 <ol class="enumerate">
   <li><p>\(H_i=\sum _{\boldsymbol \lambda \in \Lambda ^{T_i}}G_{i,\boldsymbol \lambda }\); </p>
 </li>
@@ -6748,7 +6745,7 @@
   <li><p>if \(i{\lt}r\), the flat sums satisfy the identity defining \(H_i\): \(\sum _{\boldsymbol \lambda \in \Lambda ^{T_i}}G_{i,\boldsymbol \lambda }(\xi ) =\sum _{a\in \{ 0,1\} ^{B_{i+1}}}\big(\sum _{\boldsymbol \mu \in \Lambda ^{T_{i+1}}} G_{i+1,\boldsymbol \mu }(\xi ,a)\big)^2\). </p>
 </li>
 </ol>
-<p> Part 3 holds for every family \((B_\lambda )\), with no reference to \(P\). In Lean, \(G_{i,\boldsymbol \lambda }\) is <span class="ttfamily">tupleFn B (Bs.drop i)</span>. (Tested: T2.1–T2.3.) </p>
+<p> Part 3 holds for every family \((B_\lambda )\), with no reference to \(P\). In Lean, \(G_{i,\boldsymbol \lambda }\) is <span class="ttfamily">tupleFn B (Bs.drop i)</span>. </p>
 
   </div>
 </div>
@@ -6809,7 +6806,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>  <b class="bfseries">Nonnegative-square template</b> (semantic form). If an integer \(h\) satisfies \(h=\sum _{a\in s}g(a)^2\) with integers \(g(a)\) and \(h=0\), then \(g(a)=0\) for every \(a\in s\). (Tested: T4.1.) </p>
+  <p>  <b class="bfseries">Nonnegative-square template</b> (semantic form). If an integer \(h\) satisfies \(h=\sum _{a\in s}g(a)^2\) with integers \(g(a)\) and \(h=0\), then \(g(a)=0\) for every \(a\in s\). </p>
 
   </div>
 </div>
@@ -6889,7 +6886,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   <b class="bfseries">One descent step at a prefix.</b> If \(F(\xi )=\sum _{a\in \{ 0,1\} ^S}G(\xi ,a)^2\) and \(F(\xi )=0\), then \(G(\xi ,a)=0\) for every \(a\in \{ 0,1\} ^S\). (Tested: T4.1.) </p>
+  <p>   <b class="bfseries">One descent step at a prefix.</b> If \(F(\xi )=\sum _{a\in \{ 0,1\} ^S}G(\xi ,a)^2\) and \(F(\xi )=0\), then \(G(\xi ,a)=0\) for every \(a\in \{ 0,1\} ^S\). </p>
 
   </div>
 </div>
@@ -6971,7 +6968,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   <b class="bfseries">One descent step.</b> If \(F(\xi )=\sum _{a\in \{ 0,1\} ^S}G(\xi ,a)^2\) for every \(\xi \) and \(F\equiv 0\), then \(G\equiv 0\): the zeros at all constant restrictions of the block \(S\) give the zero at every assignment \(y=(y,y|_S)\). (Tested: T4.1.) </p>
+  <p>   <b class="bfseries">One descent step.</b> If \(F(\xi )=\sum _{a\in \{ 0,1\} ^S}G(\xi ,a)^2\) for every \(\xi \) and \(F\equiv 0\), then \(G\equiv 0\): the zeros at all constant restrictions of the block \(S\) give the zero at every assignment \(y=(y,y|_S)\). </p>
 
   </div>
 </div>
@@ -7133,7 +7130,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   <b class="bfseries">The descent.</b> Let \(B_1,\dots ,B_r\) be finite sets of variables and \(F_0,\dots ,F_r\) integer-valued functions with \(F_i(\xi )=\sum _{a\in \{ 0,1\} ^{B_{i+1}}}F_{i+1}(\xi ,a)^2\) for all \(i{\lt}r\) and all \(\xi \). If \(F_0\equiv 0\) then \(F_i\equiv 0\) for every \(i\le r\). (Tested: T4.2.) </p>
+  <p>   <b class="bfseries">The descent.</b> Let \(B_1,\dots ,B_r\) be finite sets of variables and \(F_0,\dots ,F_r\) integer-valued functions with \(F_i(\xi )=\sum _{a\in \{ 0,1\} ^{B_{i+1}}}F_{i+1}(\xi ,a)^2\) for all \(i{\lt}r\) and all \(\xi \). If \(F_0\equiv 0\) then \(F_i\equiv 0\) for every \(i\le r\). </p>
 
   </div>
 </div>
@@ -7213,7 +7210,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   <b class="bfseries">The descent, conclusion.</b> If moreover \(F_r=P\) (the terminal identity), then \(F_0\equiv 0\) implies \(P\equiv 0\). (Tested: T4.2.) </p>
+  <p>   <b class="bfseries">The descent, conclusion.</b> If moreover \(F_r=P\) (the terminal identity), then \(F_0\equiv 0\) implies \(P\equiv 0\). </p>
 
   </div>
 </div>
@@ -7297,7 +7294,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   <b class="bfseries">The identities determine the lifted functions.</b> If \(F_i(\xi )=\sum _{a\in \{ 0,1\} ^{B_{i+1}}}F_{i+1}(\xi ,a)^2\) for all \(i{\lt}r\) and \(F_r=P\), then \(F_i=H_i\) for every \(i\le r\). In particular the flat sums of the proof side are the square-lifted functions. (Tested: T4.2.) </p>
+  <p>   <b class="bfseries">The identities determine the lifted functions.</b> If \(F_i(\xi )=\sum _{a\in \{ 0,1\} ^{B_{i+1}}}F_{i+1}(\xi ,a)^2\) for all \(i{\lt}r\) and \(F_r=P\), then \(F_i=H_i\) for every \(i\le r\). In particular the flat sums of the proof side are the square-lifted functions. </p>
 
   </div>
 </div>
@@ -7406,7 +7403,7 @@
   <li><p>(the descent) if \(F_0\equiv 0\) then \(P\equiv 0\). </p>
 </li>
 </ol>
-<p> The proof of 3 uses only the adjacent-level identities, the nonnegative-square template and the terminal identity \(F_r=P\), as the certificate does. The blocks need not be disjoint or cover the variables; if they cover the variables, \(F_0\) is a constant and one evaluation decides (<span class="ttfamily">flatSum_eq_zero_iff_of_cover</span>). (Tested: T4.1, T4.2.) </p>
+<p> The proof of 3 uses only the adjacent-level identities, the nonnegative-square template and the terminal identity \(F_r=P\), as the certificate does. The blocks need not be disjoint or cover the variables; if they cover the variables, \(F_0\) is a constant and one evaluation decides (<span class="ttfamily">flatSum_eq_zero_iff_of_cover</span>). </p>
 
   </div>
 </div>
@@ -7580,7 +7577,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   If the blocks cover all variables, the root flat sum is a constant and \(F_0=0\iff P\equiv 0\): the explicit evaluation of the root expression decides the promise. (Tested: T1.5.) </p>
+  <p>   If the blocks cover all variables, the root flat sum is a constant and \(F_0=0\iff P\equiv 0\): the explicit evaluation of the root expression decides the promise. </p>
 
   </div>
 </div>
@@ -8549,7 +8546,7 @@
 <div class="displaymath" id="a0000001962">
   \[ \mathrm{Con}_{\rho ^L\vee _S\rho ^R}(F)(\xi )=\sum _{a\in \{ 0,1\} ^S} \mathrm{Con}_{\rho ^L}(F|_{J_L})(\xi ,a)\cdot \mathrm{Con}_{\rho ^R}(F|_{J_R})(\xi ,a). \]
 </div>
-<p> The root assignment is summed once and the two branches are independent conditional on it (the semantic content of <span class="ttfamily">eq:parent</span>). </p>
+<p> The root assignment is summed once and the two branches are independent conditional on it (the semantic content of <span class="ttfamily">sec10:eq-parent</span>). </p>
 
   </div>
 </div>
@@ -8990,7 +8987,7 @@
 <div class="displaymath" id="a0000001968">
   \[ G_{[D_1,\dots ,D_k],\boldsymbol \lambda }(\xi )=\sum _{y\in \{ 0,1\} ^{V}} \prod _{p\  \mathrm{leaf}}B_{\lambda _p}\big(x^{(p)}(\xi ,y)\big), \]
 </div>
-<p> where \(V\) is the set of the summed variables \((\nu ,x)\) of the squaring tree and the copy of the leaf \(p\) reads \(x\) from \((\nu ,x)\), \(\nu \) the ancestor of \(p\) at the depth of the last block containing \(x\), or from \(\xi \) if \(x\) lies in no block: a product of \(T=2^k\) copies of the leaf functions in which an assignment chosen at a node is shared by all leaves below it and summed once. (Tested: T3.1.) </p>
+<p> where \(V\) is the set of the summed variables \((\nu ,x)\) of the squaring tree and the copy of the leaf \(p\) reads \(x\) from \((\nu ,x)\), \(\nu \) the ancestor of \(p\) at the depth of the last block containing \(x\), or from \(\xi \) if \(x\) lies in no block: a product of \(T=2^k\) copies of the leaf functions in which an assignment chosen at a node is shared by all leaves below it and summed once. </p>
 
   </div>
 </div>
@@ -9085,7 +9082,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   <b class="bfseries">The squaring tree shares only copies of the same original variable</b>: if the leaf \(p\) reads \(x\) from the summed variable \(v\), then \(o(v)=x\). Hence all copies of a variable stay in the physical block of that variable. (Tested: T3.2.) </p>
+  <p>   <b class="bfseries">The squaring tree shares only copies of the same original variable</b>: if the leaf \(p\) reads \(x\) from the summed variable \(v\), then \(o(v)=x\). Hence all copies of a variable stay in the physical block of that variable. </p>
 
   </div>
 </div>
@@ -9165,7 +9162,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   <b class="bfseries">The number of summed variables</b> of the squaring tree over \(D_1,\dots ,D_k\) is \(e([D_1,\dots ,D_k])=\sum _{j=1}^k2^{j-1}|D_j|\): the exponent of the value bound is the number of summed bits of a tuple network. (Tested: T3.2.) </p>
+  <p>   <b class="bfseries">The number of summed variables</b> of the squaring tree over \(D_1,\dots ,D_k\) is \(e([D_1,\dots ,D_k])=\sum _{j=1}^k2^{j-1}|D_j|\): the exponent of the value bound is the number of summed bits of a tuple network. </p>
 
   </div>
 </div>
@@ -9247,7 +9244,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   The number of summed copies of one original variable \(x\) in the squaring tree over \(S,D_2,\dots ,D_k\): \(n_{[S,D_2,\dots ]}(x)=[x\in S]+2\, n_{[D_2,\dots ]}(x)\), that is \(n(x)=\sum _{j:\, x\in D_j}2^{j-1}\). (Tested: T3.2.) </p>
+  <p>   The number of summed copies of one original variable \(x\) in the squaring tree over \(S,D_2,\dots ,D_k\): \(n_{[S,D_2,\dots ]}(x)=[x\in S]+2\, n_{[D_2,\dots ]}(x)\), that is \(n(x)=\sum _{j:\, x\in D_j}2^{j-1}\). </p>
 
   </div>
 </div>
@@ -9329,7 +9326,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   Every original variable has at most \(2^k-1=T-1\) summed copies in the squaring tree of depth \(k\); hence a physical block \(\beta \) of the original variables carries at most \((T-1)|\beta |\) summed bits of a tuple network. (Tested: T3.2.) </p>
+  <p>   Every original variable has at most \(2^k-1=T-1\) summed copies in the squaring tree of depth \(k\); hence a physical block \(\beta \) of the original variables carries at most \((T-1)|\beta |\) summed bits of a tuple network. </p>
 
   </div>
 </div>
@@ -10054,7 +10051,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   <b class="bfseries">Heredity.</b> The read budget of a subtuple is at most the read budget of the tuple: for an injective map \(e:J'\to J\) and every direction \(s\), \(R_s(\boldsymbol \lambda \circ e)\le R_s(\boldsymbol \lambda )\) (the reads are nonnegative). (Tested: T5.1.) </p>
+  <p>   <b class="bfseries">Heredity.</b> The read budget of a subtuple is at most the read budget of the tuple: for an injective map \(e:J'\to J\) and every direction \(s\), \(R_s(\boldsymbol \lambda \circ e)\le R_s(\boldsymbol \lambda )\) (the reads are nonnegative). </p>
 
   </div>
 </div>
@@ -10140,7 +10137,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   The read budgets of the halves of a tuple of the squaring tree add up: \(R_s(\boldsymbol \lambda )=R_s(\boldsymbol \lambda _L)+R_s(\boldsymbol \lambda _R)\). (Tested: T5.1.) </p>
+  <p>   The read budgets of the halves of a tuple of the squaring tree add up: \(R_s(\boldsymbol \lambda )=R_s(\boldsymbol \lambda _L)+R_s(\boldsymbol \lambda _R)\). </p>
 
   </div>
 </div>
@@ -10474,7 +10471,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   <b class="bfseries">A good direction, with a bound in an ordered semiring.</b> Let \(d\ge 1\) be the number of directions, \(T=|J|\), and \(W\) an element of an ordered semiring (for instance \(W=2N\sqrt d\in \mathbb R\)) with \(\sum _sr_s(\lambda _j)\le W\) for every entry of the tuple. Then some direction \(s\) has \(d\, R_s(\boldsymbol \lambda )\le T\, W\). (Tested: T5.2.) </p>
+  <p>   <b class="bfseries">A good direction, with a bound in an ordered semiring.</b> Let \(d\ge 1\) be the number of directions, \(T=|J|\), and \(W\) an element of an ordered semiring (for instance \(W=2N\sqrt d\in \mathbb R\)) with \(\sum _sr_s(\lambda _j)\le W\) for every entry of the tuple. Then some direction \(s\) has \(d\, R_s(\boldsymbol \lambda )\le T\, W\). </p>
 
   </div>
 </div>
@@ -10555,7 +10552,7 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   <b class="bfseries">A good direction.</b> If \(\sum _sr_s(\lambda _j)\le W\) for every entry of a tuple of length \(T\) and there are \(d\ge 1\) directions, some direction \(s\) has \(d\, R_s(\boldsymbol \lambda )\le T\, W\). (Tested: T5.2.) </p>
+  <p>   <b class="bfseries">A good direction.</b> If \(\sum _sr_s(\lambda _j)\le W\) for every entry of a tuple of length \(T\) and there are \(d\ge 1\) directions, some direction \(s\) has \(d\, R_s(\boldsymbol \lambda )\le T\, W\). </p>
 
   </div>
 </div>
@@ -10641,7 +10638,7 @@
 <div class="displaymath" id="a0000001993">
   \[ d\, R_s(\boldsymbol \lambda )\le T\, W, \]
 </div>
-<p> and for every subtuple \(\boldsymbol \mu =\boldsymbol \lambda \circ e\) (\(e\) injective): \(R_s(\boldsymbol \mu )\le R_s(\boldsymbol \lambda )\) and \(d\, R_s(\boldsymbol \mu )\le T\, W\), with the length \(T\) of the parent (the bound \(T'W/d\) with the length \(T'\) of the subtuple fails in general). With \(W=2N\sqrt d\) this is \(R_s\le 2TN/\sqrt d\). (Tested: T5.1–T5.3.) </p>
+<p> and for every subtuple \(\boldsymbol \mu =\boldsymbol \lambda \circ e\) (\(e\) injective): \(R_s(\boldsymbol \mu )\le R_s(\boldsymbol \lambda )\) and \(d\, R_s(\boldsymbol \mu )\le T\, W\), with the length \(T\) of the parent (the bound \(T'W/d\) with the length \(T'\) of the subtuple fails in general). With \(W=2N\sqrt d\) this is \(R_s\le 2TN/\sqrt d\). </p>
 
   </div>
 </div>
@@ -10918,7 +10915,7 @@
 <div class="displaymath" id="a0000001997">
   \[ R_s(\boldsymbol \lambda )=\sum _{j}r_s(\lambda _j)\le \frac{2\, T\, N}{\sqrt d}, \]
 </div>
-<p> and \(R_s(\boldsymbol \mu )\le R_s(\boldsymbol \lambda )\le 2TN/\sqrt d\) for every subtuple \(\boldsymbol \mu \) of \(\boldsymbol \lambda \). (The paper: \(R_s\le C\, TN/\sqrt d\) for an absolute constant \(C\); here \(C=2\).) </p>
+<p> and \(R_s(\boldsymbol \mu )\le R_s(\boldsymbol \lambda )\le 2TN/\sqrt d\) for every subtuple \(\boldsymbol \mu \) of \(\boldsymbol \lambda \). </p>
 
   </div>
 </div>
