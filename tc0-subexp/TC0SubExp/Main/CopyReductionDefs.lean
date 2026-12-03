@@ -4,9 +4,9 @@ import TC0SubExp.Defs.PTK
 # The occurrence-copy reduction: definitions
 
 Definition module for `TC0SubExp.Main.CopyReduction` (the copy reduction in the proof of
-`lem:uniformtransfer`, `main.tex` l.1484; digest D28).
+`lem:uniformtransfer`).
 
-For a CNF `G` with `m` literal occurrences the paper forms a CNF `G^cp`: one copy variable for
+For a CNF `G` with `m` literal occurrences one forms a CNF `G^cp`: one copy variable for
 each occurrence, the copies of one original variable connected by a path of equalities, each
 equality encoded by two binary clauses, and every original clause rewritten with its own
 copies. Here this is split into two independent constructions.
@@ -22,7 +22,7 @@ any CNF on `m` variables.
   `f p = f q`, and no `r` strictly between `p` and `q` has `f r = f p`. The copies of one
   variable, in increasing order, form a path whose edges are these pairs.
 * `CNF.eqClauses (p, q)`: the two clauses `(¬x_p ∨ x_q)`, `(¬x_q ∨ x_p)` of the equality
-  `x_p = x_q`. The second clause is the paper's `(x_p ∨ ¬x_q)` with its two literals in the
+  `x_p = x_q`. The second clause is `(x_p ∨ ¬x_q)` with its two literals in the
   other order, so that both clauses are implications written as `¬premise ∨ conclusion` and
   both become the same sequent `⟹ ¬x, x` when the copies are identified.
 * `CNF.pathClauses f`: the equality clauses of all links.
@@ -37,14 +37,14 @@ any CNF on `m` variables.
 * `G.relabel : CNF G.numLits`: the CNF `G` in which the literal at the occurrence `p` is
   replaced by the literal of the same sign on the new variable `p`. It has the clauses of `G`
   with pairwise distinct variables; `CNF.rename G.occVar G.relabel = G`.
-* `G.copy := G.relabel.equate G.occVar : CNF G.numLits`, the paper's `G^cp`.
+* `G.copy := G.relabel.equate G.occVar : CNF G.numLits`, the CNF `G^cp`.
 
 ## The hypothesis of the transfer
 
 * `BoundedOccRefutable w Δ D S`: every unsatisfiable CNF `H` of width at most `w` in which every
   variable occurs in at most `Δ` clauses has a PTK refutation of depth at most `D` and size at
   most `S m |H|`, where `m` is the number of declared variables of `H`. This is the hypothesis
-  of `lem:uniformtransfer` ("a constructor at one fixed occurrence bound"), in existence form.
+  of `lem:uniformtransfer` (refutations at one fixed occurrence bound), in existence form.
 -/
 
 namespace TC0SubExp
@@ -78,7 +78,7 @@ def CNF.pathLinks (f : Fin m → Fin n) : List (Fin m × Fin m) :=
 @[blueprint "aux:copy-def-eqclauses"
   (statement := /-- The \emph{equality clauses} of a pair $(p,q)$ of variables are the two
     binary clauses $(\neg x_p\vee x_q)$ and $(\neg x_q\vee x_p)$; their conjunction is
-    $x_p=x_q$. (The second clause is the paper's $(x_p\vee\neg x_q)$ with its literals in the
+    $x_p=x_q$. (The second clause is $(x_p\vee\neg x_q)$ with its literals in the
     other order.) -/)]
 def CNF.eqClauses (pq : Fin m × Fin m) : CNF m :=
   [[(pq.1, false), (pq.2, true)], [(pq.2, false), (pq.1, true)]]

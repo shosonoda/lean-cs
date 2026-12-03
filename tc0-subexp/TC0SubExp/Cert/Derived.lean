@@ -357,9 +357,7 @@ theorem sizeList_zipWith_map {ι : Type*} (l : List ι) (a b : ι → Expr V) :
     $\mathsf{Cert}[c,t_j]\vdash\Gamma\Rightarrow a_j=b_j$ for every $j\in l$, with all $a_j,b_j$
     of operation depth $<c$. Then, with $A=\sum_j|a_j|$ and $B=\sum_j|b_j|$,
     $\mathsf{Cert}[c,\ \sum_jt_j+(2m+2)(2(A+B)+|\Gamma|+m+4)]\vdash
-    \Gamma\Rightarrow\sum(a_j)_{j\in l}=\sum(b_j)_{j\in l}$. (Paper, Lemma
-    \texttt{lem:arith}, step kind (2): ``equality of indexed sums by entrywise
-    equality''.) -/)]
+    \Gamma\Rightarrow\sum(a_j)_{j\in l}=\sum(b_j)_{j\in l}$. -/)]
 theorem congr_sum_map {ι : Type*} (l : List ι) (a b : ι → Expr V) (t : ι → ℕ)
     (h : ∀ j ∈ l, Derives H c (t j) (Γ ⟹ᶜ [.eq (a j) (b j)]))
     (hΓ : Atom.depthList Γ ≤ c)
@@ -406,8 +404,7 @@ every assignment are provably equal, at the cost `2 ^ |X|`. -/
   (statement := /-- \emph{Truth-table equality.} If the variables of $a$ and $b$ lie in a list
     $X$ of $q$ variables, $\mathrm{eval}_\sigma(a)=\mathrm{eval}_\sigma(b)$ for all $\sigma$,
     and $\mathrm{od}(a),\mathrm{od}(b)\le c$, then
-    $\mathsf{Cert}[c,\ 2^q(|a|+|b|+2)]\vdash\ \Rightarrow a=b$. (Paper: ``a true integer-valued
-    equality on at most $2q_\omega$ Boolean inputs; construct its truth-table proof''.) -/)]
+    $\mathsf{Cert}[c,\ 2^q(|a|+|b|+2)]\vdash\ \Rightarrow a=b$. -/)]
 theorem tt_eq (X : List V) (a b : Expr V) (ha : a.vars ⊆ X) (hb : b.vars ⊆ X)
     (hval : ∀ σ : V → Bool, a.eval σ = b.eval σ) (hc : max a.opDepth b.opDepth ≤ c) :
     Derives H c (2 ^ X.length * (a.size + b.size + 2)) ([] ⟹ᶜ [.eq a b]) := by
@@ -518,7 +515,7 @@ theorem eq_zero_of_mul_self {s : ℕ} {a : Expr V}
     $\mathsf{Cert}[c,s]\vdash\Gamma\Rightarrow\underline k\cdot a=\underline0$:
     $\mathsf{Cert}[c,\ s+12(|a|+|\underline k|)+8|\Gamma|+72]\vdash
     \Gamma\Rightarrow a=\underline0$. The fact $\underline k\ne\underline0$ is a truth-table
-    axiom on no variables. (Paper: ``cancel the nonzero $\Delta_L$''.) -/)]
+    axiom on no variables. -/)]
 theorem eq_zero_of_const_mul {s : ℕ} {k : ℤ} (hk : k ≠ 0) {a : Expr V}
     (h : Derives H c s (Γ ⟹ᶜ [.eq (mul (const k) a) (const 0)])) :
     Derives H c (s + 12 * (a.size + (const k : Expr V).size) + 8 * Atom.sizeList Γ + 72)
@@ -552,8 +549,8 @@ truth-table axiom on one variable, followed by two cuts. -/
     $\mathsf{Cert}[c,s_1]\vdash(v=1),\Gamma\Rightarrow\Delta$ and
     $\mathsf{Cert}[c,s_0]\vdash(v=0),\Gamma\Rightarrow\Delta$:
     $\mathsf{Cert}[c,\ s_1+s_0+4\,\mathrm{wt}(\Gamma\Rightarrow\Delta)+12]\vdash
-    \Gamma\Rightarrow\Delta$. Iterated over $q$ variables this is the case tree of the paper
-    (``for each prefix, the next bit is either zero or one''), with $2^q$ leaves. -/)]
+    \Gamma\Rightarrow\Delta$. Iterated over $q$ variables this is the case tree
+    with $2^q$ leaves. -/)]
 theorem cases_lit {Γ Δ : List (Atom V)} (v : V) {s₁ s₀ : ℕ}
     (h₁ : Derives H c s₁ (Atom.lit v true :: Γ ⟹ᶜ Δ))
     (h₀ : Derives H c s₀ (Atom.lit v false :: Γ ⟹ᶜ Δ)) :

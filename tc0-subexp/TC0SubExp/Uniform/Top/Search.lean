@@ -28,10 +28,8 @@ accepted pad exists below each bound.
 
 **Satisfiable inputs and words that are not words of CNFs.** On them the machine halts only if
 some pad is accepted; for a satisfiable CNF the verifier accepts no pad (it accepts only
-refutations), so the machine does not halt. The frozen statement is the promise form and says
-nothing about these inputs. A total form would run a clock of the size bound alongside the
-search; that needs the integer value of `2 ^ (C₀ m / log₂ log₂ (m + 4)) (|F| + 2) ^ C₀`, which
-the machine never computes here (Section 2.3 of the note); it is not built.
+refutations), so the machine does not halt. The frozen statement is stated for unsatisfiable
+CNFs and says nothing about these inputs.
 -/
 
 namespace TC0SubExp

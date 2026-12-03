@@ -10,8 +10,7 @@ the two terms of `eq:densebalance`). All logarithms are binary and all constants
 
 * `sum_choose_mul_pow_le_exp`, `sum_choose_le_rpow_mul_exp` (`lem:binomial-tail`): for
   `0 ≤ t ≤ 1`, `(∑_{j ≤ P} C(D, j)) t^P ≤ e^{tD}`; hence `∑_{j ≤ P} C(D, j) ≤ θ^x e^{D/θ}` for
-  real `θ ≥ 1` and `x ≥ P`. No relation between `P` and `D` is needed (this replaces the three
-  cases `P₀ = 0`, `1 ≤ P₀ ≤ D₀/2`, `P₀ > D₀/2` of the manuscript). The classical form
+  real `θ ≥ 1` and `x ≥ P`. No relation between `P` and `D` is needed. The classical form
   `(eD/P)^P` is `sum_choose_le_exp_mul_div_pow`.
 * `sum_choose_pathBound_le`: with `D₀ = u(4α)^{p-1}`, `P₀ = ⌊(k-1)u/α⌋`, `p = 2^{k-2}`,
   `∑_{j ≤ P₀} C(D₀, j) ≤ 2^{3(k-1)p · u · log₂(α+1)/α}` for `k ≥ 2`, `α ≥ 2` and every `u`.
@@ -327,7 +326,7 @@ variable {L : Type*} [Fintype L] [LinearOrder L]
     $\mathcal T(F,\alpha)$ is finite and
     \[ \#\{\text{leaves of }\mathcal T(F,\alpha)\}\le2^{\,3(k-1)p\,u\,\log_2(\alpha+1)/\alpha}. \]
     For $u=2n$ literals this is $2^{6(k-1)p\,n\log_2(\alpha+1)/\alpha}$, the bound
-    $2^{O_k(n\log(\alpha+1)/\alpha)}$ of the manuscript with the explicit constant
+    $2^{O_k(n\log(\alpha+1)/\alpha)}$ with the explicit constant
     $C_k=6(k-1)2^{k-2}$. -/)]
 theorem card_leafWords_le_two_rpow {k α : ℕ} (hk : 2 ≤ k) (hα : 2 ≤ α) (F : Finset (Finset L)) :
     (leafWords k α F).Finite ∧

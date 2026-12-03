@@ -502,9 +502,7 @@ theorem tt_size_le {w N K₀ : ℕ} (q : ℕ) (hw : 1 ≤ w) (hN : N ≤ K₀ * 
 @[blueprint "lem:cert-compile-tt"
   (statement := /-- \emph{(TT) compiles.} For every arithmetic package and every $c$ there is
     $K$ such that every truth-table axiom compiles with constant $K$: a valid judgement on $q$
-    variables has a PTK derivation of size $K(2^q\,\mathrm{wt})^K$. (Paper: ``under each
-    complete assignment prove the truth-table equality of the local expressions by gate
-    evaluation on constant inputs \dots\ cost $2^q\mathrm{poly}(s)$''.) -/)]
+    variables has a PTK derivation of size $K(2^q\,\mathrm{wt})^K$. -/)]
 theorem compile_tt (c : ℕ) : ∃ K : ℕ, ∀ (V : Type u) (X : List V) (Γ Δ : List (Atom V))
     (hΓ : ∀ P ∈ Γ, P.vars ⊆ X) (hΔ : ∀ P ∈ Δ, P.vars ⊆ X) (hvalid : (Γ ⟹ᶜ Δ).Valid),
     AxiomCompiles A c K (.tt X Γ Δ hΓ hΔ hvalid) := by

@@ -53,7 +53,8 @@ universe u v
 /-- **`lem:basis`, certified**: the scaled prefix identities `Δ_j v_j = B_j M_j v_j`,
 entrywise. -/
 @[blueprint "lem:basis"
-  (statement := /-- \textbf{Fraction-free prefix bases, certified} (Lemma \texttt{lem:basis}).
+  (statement := /-- \textbf{Fraction-free prefix bases, certified} (certified form of Lemma
+    \texttt{lem:basis}, line 4 of the table of certificates).
     There is an absolute constant $K$ such that for every block-product representation $F$
     with $L$ blocks, every family $(B_j)_j$ of prefix bases, every $j\le L$ and every term
     $i$:
@@ -62,10 +63,8 @@ entrywise. -/
       =\sum\bigl(\underline{(B_j)_{i,h}}\cdot C_{j,h}\bigr)_{h<r_j},
       \qquad C_{j,h}=\sum\bigl(\underline{(M_j)_{h,i'}}\cdot V_{j,i'}\bigr)_{i'\in I},$$
     where $V_{j,i}$ is the flat product of the tables of the term $i$ over the blocks $<j$.
-    This is the entry $i$ of $\Delta_jv_j=B_jM_jv_j$. (Paper: ``the identities
-    $\Delta_jv_j=B_jM_jv_j$ have polynomial-size, fixed-depth integer-arithmetic derivations
-    from local truth-table equalities''. The bit lengths of $\Delta_j$, $M_j$ are polynomial
-    in the size for \emph{every} prefix basis, by the Leibniz bound.) -/)]
+    This is the entry $i$ of $\Delta_jv_j=B_jM_jv_j$. The bit lengths of $\Delta_j$, $M_j$ are
+    polynomial in the size for \emph{every} prefix basis, by the Leibniz bound. -/)]
 theorem basis_cert : ∃ K : ℕ, ∀ (X : Type u) [Fintype X] [FinEnum X] [DecidableEq X] (L : ℕ)
     (blk : X → Fin L) (ι : Type v) [Fintype ι] [FinEnum ι] [DecidableEq ι] (F : BlockProduct blk ι)
     (B : (j : ℕ) → F.PrefixBasis j) (j : ℕ) (i : ι), j ≤ L →
@@ -110,14 +109,15 @@ theorem basis_cert : ∃ K : ℕ, ∀ (X : Type u) [Fintype X] [FinEnum X] [Deci
 /-- **`thm:common`, certified**: an identically vanishing block-product representation is
 certifiably zero. -/
 @[blueprint "thm:common"
-  (statement := /-- \textbf{Common-layout identity certificate} (Theorem \texttt{thm:common}).
-    There is an absolute constant $K$ such that for every block-product representation $F$
+  (statement := /-- \textbf{Common-layout identity certificate} (certified form of Theorem
+    \texttt{thm:common},
+    line 5 of the table of certificates). There is an absolute constant $K$ such that for every
+    block-product representation $F$
     with $f\equiv0$:
     $$\mathsf{Cert}\bigl[c_\ast,\ K\,(\mathrm{size}(F)+2)^K\bigr]\vdash\
       \Rightarrow[\![F]\!]=\underline0 .$$
-    (Paper: ``if $f=0$ everywhere, a fixed-depth threshold-Frege proof of this identity is
-    constructible with polynomial overhead''. Equality of two representations in the same
-    layout is the case of equal layouts of \texttt{thm:two}.) -/)]
+    Equality of two representations in the same layout is the case of equal layouts of
+    \texttt{thm:two}. -/)]
 theorem common_cert : ∃ K : ℕ, ∀ (X : Type u) [Fintype X] [FinEnum X] [DecidableEq X] (L : ℕ)
     (blk : X → Fin L) (ι : Type v) [Fintype ι] [FinEnum ι] (F : BlockProduct blk ι),
     (∀ x, F.eval x = 0) →

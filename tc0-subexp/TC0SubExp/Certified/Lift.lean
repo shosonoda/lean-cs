@@ -31,7 +31,7 @@ Write `R_s(μ)` for the representation of the tuple `μ` in the direction `s`, `
   two-layout certificate is applied to the *restricted representations* `F^ρ`, `G^ρ`
   (representations in the same two layouts), and `[[F]]^ρ = [[F^ρ]]` is the syntactic form of
   `lem:tablerestrict` (`BlockProduct.toExpr_restrict`). No derivation is specialized.
-* `LiftCert.parent_cert` (**parent identity**, `eq:parent`): for a parent `F` and two children
+* `LiftCert.parent_cert` (**parent identity**, `sec10:eq-parent`): for a parent `F` and two children
   `F₁`, `F₂` in one layout with `f = ∑_a f₁^a f₂^a`, and representations `G₁`, `G₂` of the
   children in two other layouts: `⟹ [[F]] = ∑_a [[G₁]]^a · [[G₂]]^a`. The two-layout
   certificate with equal layouts for `F` and `∑_a (F₁ · F₂)^a`
@@ -143,8 +143,7 @@ same function in two layouts are certifiably equal. -/
     representations $F^\rho$, $G^\rho$, which are representations of the same function in the
     same two layouts and are not larger; $[\![F]\!]^\rho=[\![F^\rho]\!]$ and
     $[\![G^\rho]\!]=[\![G]\!]^\rho$ are the syntactic form of \texttt{lem:tablerestrict}.
-    (Paper, Lemma \texttt{lem:lift}: the comparison proof is ``specialized by substituting
-    constants''; here no derivation is specialized.) -/)]
+-/)]
 theorem restrict_transport : ∃ C K : ℕ, ∀ (X : Type u) [Fintype X] [FinEnum X] [DecidableEq X]
     (L L' : ℕ) (blk : X → Fin L) (blk' : X → Fin L') (ι : Type v) (κ : Type v') [Fintype ι]
       [FinEnum ι]
@@ -174,7 +173,7 @@ theorem restrict_transport : ∃ C K : ℕ, ∀ (X : Type u) [Fintype X] [FinEnu
 
 /-! ## The parent identity -/
 
-/-- **The parent identity** `eq:parent`, with the children in layouts of their own. -/
+/-- **The parent identity** `sec10:eq-parent`, with the children in layouts of their own. -/
 @[blueprint "aux:certified-lift-parent"
   (statement := /-- \textbf{The parent identity, certified.} There are absolute constants
     $C,K$ such that the following holds. Let $F$, $F_1$, $F_2$ be block-product
@@ -190,9 +189,7 @@ theorem restrict_transport : ∃ C K : ℕ, ∀ (X : Type u) [Fintype X] [FinEnu
     $\le2^{|S|}\mathrm{size}(F_1)\mathrm{size}(F_2)$; (ii) the representation algebra:
     $[\![\sum_a(F_1\cdot F_2)^{S\mapsto a}]\!]=\sum_a[\![F_1]\!]^{S\mapsto a}\cdot
     [\![F_2]\!]^{S\mapsto a}$; (iii) the transport $[\![F_i]\!]^{S\mapsto a}
-    =[\![G_i]\!]^{S\mapsto a}$ of the $2\cdot2^{|S|}$ restricted children. (Paper:
-    \texttt{eq:parent}, ``verified by common-layout certificates'', and the comparison of the
-    two representations of a child in the layouts of two directions.) -/)]
+    =[\![G_i]\!]^{S\mapsto a}$ of the $2\cdot2^{|S|}$ restricted children. -/)]
 theorem parent_cert : ∃ C K : ℕ, ∀ (X : Type u) [Fintype X] [FinEnum X] [DecidableEq X]
     (L L₁ L₂ : ℕ)
     (blk : X → Fin L) (blk₁ : X → Fin L₁) (blk₂ : X → Fin L₂) (ι κ₁ κ₂ η₁ η₂ : Type v)
@@ -277,8 +274,7 @@ family, the flat sum of the parents is the square sum of the flat sum of the chi
     $Q\times Q$, and the rectangular distributivity
     $(\sum_\mu g_\mu^{a})\cdot(\sum_\nu g_\nu^{a})=\sum_\mu\sum_\nu g_\mu^{a}\cdot g_\nu^{a}$
     backwards (lines of operation depth $8$). The number of pairs of child indices is $|P|$,
-    so the cost is polynomial in $|P|$. (Paper, Lemma \texttt{lem:lift}: ``expand the square
-    of the flat sum and regroup the pairs of tuples''.) -/)]
+    so the cost is polynomial in $|P|$. -/)]
 theorem assembly : ∃ C K : ℕ, ∀ {X : Type u} [DecidableEq X] [FinEnum X] {P Q : Type v} [Fintype P]
     [FinEnum P]
     [Fintype Q] [FinEnum Q] (H : Set (Judgement X)) (c : ℕ) (e : P ≃ Q × Q) (S : Finset X)
@@ -365,8 +361,10 @@ end LiftCert
 /-- **`lem:lift`, certified**: the flat expression of a level is the square sum of the flat
 expression of the next level. -/
 @[blueprint "lem:lift"
-  (statement := /-- \textbf{Coefficient tuple lifting, certified} (Lemma \texttt{lem:lift}).
-    There is an absolute constant $K$ such that for every Boolean incidence network with an
+  (statement := /-- \textbf{Coefficient tuple lifting, certified} (certified form of Lemma
+    \texttt{lem:lift},
+    line 9 of the table of certificates). There is an absolute constant $K$ such that for every
+    Boolean incidence network with an
     atlas, every family of adapted permutations, any cutoffs with index set $\Lambda$, descent
     blocks $D_1,D_2,\dots,D_{k+1}$, directions $s(\boldsymbol\lambda)$ for the tuples of
     length $2^{k+1}$ and $s'(\boldsymbol\mu)$ for the tuples of length $2^k$, and every bound
@@ -378,9 +376,7 @@ expression of the next level. -/
       \mathrm{Flat}_{[D_1,\dots,D_{k+1}]}=\mathrm{SqSum}_{D_1}\bigl(
       \mathrm{Flat}_{[D_2,\dots,D_{k+1}]}\bigr).$$
     This is the identity $H_i(\xi)=\sum_{a}H_{i+1}(\xi,a)^2$ between the flat definitions of
-    two adjacent levels. (Paper: ``the identities defining $H_i$ have fixed-depth
-    threshold-Frege certificates with polynomial overhead in that charge and $2^b$'',
-    \texttt{eq:specializationcost}.) -/)]
+    two adjacent levels. -/)]
 theorem lift_cert : ∃ K : ℕ, ∀ (U : Type u₁) (V : Type u₂) (E : Type u₃) [Fintype U] [FinEnum U]
     [Fintype V] [FinEnum V] [Fintype E] [FinEnum E] [DecidableEq E] (N : Network U V E) (d L : ℕ)
     (A : Atlas.Atlas N.toBigraph d L)
@@ -436,7 +432,7 @@ theorem lift_cert : ∃ K : ℕ, ∀ (U : Type u₁) (V : Type u₂) (E : Type u
   direction $s=s(\boldsymbol\lambda)$,
   $[\![R_s(\boldsymbol\lambda)]\!]=\sum_a[\![R_{s'(\boldsymbol\lambda_L)}
   (\boldsymbol\lambda_L)]\!]^{a}\cdot[\![R_{s'(\boldsymbol\lambda_R)}
-  (\boldsymbol\lambda_R)]\!]^{a}$: the parent identity \texttt{eq:parent} between
+  (\boldsymbol\lambda_R)]\!]^{a}$: the parent identity \texttt{sec10:eq-parent} between
   $R_s(\boldsymbol\lambda)$ and $\sum_a(R_s(\boldsymbol\lambda_L)\cdot
   R_s(\boldsymbol\lambda_R))^{a}$ is an equality of two representations in the layout of the
   direction $s$ (two-layout certificate with equal layouts), the right side is rewritten by

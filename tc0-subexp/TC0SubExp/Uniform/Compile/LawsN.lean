@@ -878,8 +878,8 @@ theorem arithLawsN_realized : ∃ c : ℕ, arithPackage.c₀ ≤ c ∧
 /-! ## 3. The instance -/
 
 /-- The constructed arithmetic package with its 22 erased law generators: the templates and the
-depth constant of `arithPackage`, the size constant of `arithLawsN_realized`. **Rests on the 19
-reported holes of Section 1.** -/
+depth constant of `arithPackage`, the size constant of `arithLawsN_realized`. The 19 erased laws
+are proved in Section 1. -/
 @[blueprint "uni:arith-package-gen-instance"
   (statement := /-- The constructed arithmetic package, with its size constant raised to the
     constant of the previous statement, is an arithmetic package with law generators: the

@@ -378,7 +378,7 @@ end Tree
 section Examples
 
 /-- The tree of the complete graph on four literals (`k = 2`, `α = 2`) has exactly the three
-leaves `00`, `01`, `1` (the same tree as the reference script computes). -/
+leaves `00`, `01`, `1`. -/
 example : IsLeafPath 2 2 (univ.powersetCard 2 : Finset (Finset (Fin 4))) [false, false]
       {{0}, {1}, {2, 3}} ∧
     IsLeafPath 2 2 (univ.powersetCard 2 : Finset (Finset (Fin 4))) [false, true]

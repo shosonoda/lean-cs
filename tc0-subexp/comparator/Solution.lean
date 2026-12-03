@@ -186,10 +186,10 @@ theorem thm_uniform_sized :
   Uniform.uniformMainTheorem_sized
 
 /-- **Theorem 13.1 (`thm:uniform`), the bounds on the time**. There are a deterministic
-multi-tape Turing machine with
+multi-stack Turing machine with
 finite alphabets, a constant $C_0$ and constants $C(k)$ such that for every unsatisfiable CNF
 $F$ the machine, started on the word of $F$, halts within $t$ steps with the word of a PTK
-refutation of $F$ of depth at most $4546$ on its output tape, where
+refutation of $F$ of depth at most $4546$ on its output stack, where
 $t\le2^{C_0\,m/\log_2\log_2(m+4)}(|F|+2)^{C_0}$ in the number $m$ of literal occurrences and
 $t\le2^{C(k)\,g_k(n)}(|F|+2)^{C(k)}$ for every $k$ at least the width of $F$
 (`Uniform.UniformMainTheorem`, `Uniform/Defs.lean`). The statement is about unsatisfiable

@@ -31,7 +31,7 @@ The generator returns `[]` when `2 ^ k₀` exceeds the length of the pad (a guar
 running time: the candidate hearts of a node are the sublists of its clauses); no statement
 depends on that value.
 
-`Uniform.widthGen_spec` is the specification of the draft; `Uniform.widthComplete` is the
+`Uniform.widthGen_spec` is the specification of the design; `Uniform.widthComplete` is the
 second completeness hypothesis of `uniformMainTheorem_of_verified` for the first accepted
 candidate; `Uniform.topGen_complete` gives both hypotheses for the three candidates.
 **Every statement about `widthGen boGen` assumes `BOGenSpec 4544 boGen` and is conditional**

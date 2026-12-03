@@ -1,7 +1,7 @@
 import TC0SubExp.Atlas.Defs
 
 /-!
-# Atlas: orbit completion (companion Theorem 5.1) and block balance (Corollary 6.3)
+# Atlas: orbit completion (`sec07:lem-completion`) and block balance (`sec07:lem-balance`)
 
 Everything here is about an arbitrary labelling or an arbitrary atlas (`Atlas G d L`); the
 existence of a balanced labelling is in `TC0SubExp.Atlas.Design`.
@@ -12,11 +12,11 @@ existence of a balanced labelling is in `TC0SubExp.Atlas.Design`.
   `Atlas.cellsInto_eq`.
 * Orbits are complete cubes: `Atlas.orbit_complete`, `Atlas.card_orbit_cells`
   (`2 ^ |D_σ|` cells, one for each ordered pair of words of the signature).
-* Theorem 5.1 (`atlas:thm-5-1`): `exact_completion` (every completion has at least
+* Orbit completion (`atlas:thm-5-1`): `exact_completion` (every completion has at least
   `∑ σ, r_σ * max m` cells, and the minimal completion `exists_minimal_atlas` has exactly that
   many), `sum_orbitSize` (`∑ σ, r_σ = K ^ 2`), `sum_orbitSize_sq`
   (`∑ σ, r_σ ^ 2 = (L (2 L - 1)) ^ d`).
-* Corollary 6.3 in the bundled form (`atlas:cor-6-3`): `Atlas.block_balance`; the form for
+* Block balance in the bundled form (`atlas:cor-6-3`): `Atlas.block_balance`; the form for
   fibers fixing a set `J` of coordinates, `Atlas.fiber_balance` (for `L = 2` this is the
   companion's statement about binary fibers). The hypothesis is a bound on the numbers of
   copies, `c_σ ≤ ⌊M / K ^ 2⌋ + c`; the companion's hypothesis `K ^ 2 = o(M)` is not needed.
@@ -272,8 +272,8 @@ lemma sum_comp_sig (c : Sig d L → ℕ) :
   simp
 
 @[blueprint "atlas:thm-5-1-sum"
-  (statement := /-- \textbf{Exact completion, first identity} (companion Theorem 5.1).
-    $\sum_\sigma r_\sigma=K^2$, where $K=L^d$. -/)]
+  (statement := /-- \textbf{Exact completion, first identity} (Lemma
+    \texttt{sec07:lem-completion}(i)). $\sum_\sigma r_\sigma=K^2$, where $K=L^d$. -/)]
 theorem sum_orbitSize : ∑ σ : Sig d L, σ.orbitSize = (L ^ d) ^ 2 := by
   simp only [← card_sig_fiber]
   exact sum_card_sig_fiber
@@ -346,8 +346,8 @@ theorem sum_sym2_weight (L : ℕ) :
   simp [mul_comm]
 
 @[blueprint "atlas:thm-5-1-sq"
-  (statement := /-- \textbf{Exact completion, second identity} (companion Theorem 5.1, for
-    equal alphabets). $\sum_\sigma r_\sigma^2=\big(L(2L-1)\big)^d$: coordinatewise there are
+  (statement := /-- \textbf{Exact completion, second identity} (for equal
+    alphabets). $\sum_\sigma r_\sigma^2=\big(L(2L-1)\big)^d$: coordinatewise there are
     $L$ singleton signatures of weight one and $\binom L2$ doubleton signatures of weight
     four. -/)]
 theorem sum_orbitSize_sq : ∑ σ : Sig d L, σ.orbitSize ^ 2 = (L * (2 * L - 1)) ^ d := by
@@ -560,7 +560,7 @@ theorem Atlas.card_orbit_cells (A : Atlas G d L) (ω : A.Orbit) :
 
 end Orbits
 
-/-! ## Exact completion (companion Theorem 5.1) -/
+/-! ## Exact completion -/
 
 section Completion
 
@@ -679,8 +679,9 @@ theorem exists_minimal_atlas (G : Bigraph U V E) (ℓU : U → Word d L) (ℓV :
   exact le_sigMax sig _ _ _
 
 @[blueprint "atlas:thm-5-1"
-  (statement := /-- \textbf{Exact completion} (companion Theorem 5.1). For a fixed labelling
-    with loads $m_{ab}$, every completion by disjoint regular swap orbits (every atlas with
+  (statement := /-- \textbf{Exact completion} (Lemma \texttt{sec07:lem-completion}(iii)). For a
+    fixed labelling with loads $m_{ab}$, every completion by disjoint regular swap orbits (every
+    atlas with
     this labelling) has at least
     $$N_{\min}=\sum_\sigma r_\sigma\max_{(a,b):\,\sigma(a,b)=\sigma}m_{ab}$$
     cells, and some completion has exactly $N_{\min}$ cells. -/)]
@@ -704,7 +705,7 @@ theorem exact_completion (G : Bigraph U V E) (ℓU : U → Word d L) (ℓV : V �
 
 end Completion
 
-/-! ## Block balance (companion Corollary 6.3, bundled form) -/
+/-! ## Block balance (bundled form) -/
 
 section Balance
 
@@ -748,8 +749,8 @@ theorem Atlas.numCells_le (A : Atlas G d L) (B : ℕ) (hB : ∀ σ, A.copies σ 
 variable [Fintype E]
 
 @[blueprint "atlas:cor-6-3-fiber"
-  (statement := /-- \textbf{Padded fiber balance} (companion Corollary 6.3, for fibers fixing a
-    set of coordinates). Let an atlas with words in $[L]^d$ have at most
+  (statement := /-- \textbf{Padded fiber balance} (Lemma \texttt{sec07:lem-balance}, for fibers
+    fixing a set of coordinates). Let an atlas with words in $[L]^d$ have at most
     $\lfloor M/K^2\rfloor+c$ copies of every signature ($K=L^d$). For every set $J$ of
     coordinates and all prescribed letters $w_s$ ($s\in J$), the fiber
     $F=\{a:\ a_s=w_s\ (s\in J)\}$ has at most $(M+cK^2)/L^{|J|}$ cells on the source side and
@@ -781,9 +782,9 @@ theorem Atlas.fiber_balance (A : Atlas G d L) (c : ℕ)
   exact ⟨key _ (A.cellsFrom_le _ hc _), key _ (A.cellsInto_le _ hc _)⟩
 
 @[blueprint "atlas:cor-6-3"
-  (statement := /-- \textbf{Padded block balance, bundled form} (companion Corollary 6.3 in
-    the form used by the sequel). Let an atlas with words in $[L]^d$ have at most
-    $\lfloor M/K^2\rfloor+c$ copies of every signature ($K=L^d$). Then every physical block
+  (statement := /-- \textbf{Padded block balance, bundled form} (Lemma \texttt{sec07:lem-balance}).
+    Let an atlas with words in $[L]^d$ have at most $\lfloor M/K^2\rfloor+c$ copies of every
+    signature ($K=L^d$). Then every physical block
     (a direction $s$ and a letter $g$) has at most $(M+cK^2)/L$ row positions and at most
     $(M+cK^2)/L$ column positions:
     $$L\cdot\#\{\text{cells with source letter }g\text{ in direction }s\}\le M+cK^2,\qquad

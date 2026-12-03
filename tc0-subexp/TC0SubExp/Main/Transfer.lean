@@ -8,8 +8,8 @@ import TC0SubExp.Defs.Statement
 # The main theorem from its bounded-occurrence case (`lem:uniformtransfer`)
 
 Theorem module on the definitions of `TC0SubExp.Main.TransferDefs`: Lemma `lem:uniformtransfer`
-(`main.tex` l.1480–1500) and the common constructor in the proof of the main theorem
-(`main.tex` l.362–392), in existence form.
+(`exists_refutation_dense`) and the common constructor of the earlier form of the main theorem
+(width `k ≥ 2`, with an occurrence bound), in existence form.
 
 **Hypothesis.** `SparseCase`: for every `k ≥ 2` there are `D₀`, `c` such that every
 unsatisfiable CNF of width `≤ k` and occurrence number `≤ 5` on `m` declared variables has a PTK
@@ -36,7 +36,7 @@ unsatisfiable CNF `F` of width `≤ k` on `n` declared variables, with encoding 
   gives `SparseCase` (its third clause at `Δ = 5`), so `SparseCase` is not stronger than what
   is to be proved.
 * `sparseCase_of_incidence`: `SparseCase` follows from the same statement with the exponent in
-  the number of literal occurrences (the paper's "`m` incidences"), with `5kc` for `c`.
+  the number of literal occurrences (`m` incidences), with `5kc` for `c`.
 
 ## Proof
 
@@ -59,8 +59,7 @@ unsatisfiable CNF `F` of width `≤ k` on `n` declared variables, with encoding 
 
 * `n` is the number of **declared** variables throughout: no renumbering of the occurring
   variables is needed, because the copy reduction of a leaf has as many variables as the leaf
-  has literal occurrences, whatever `n` is. The passage "declared versus occurring variables"
-  of the manuscript (l.381) disappears.
+  has literal occurrences, whatever `n` is.
 * No case distinction on `n`: all inequalities hold from `n = 0` on (`g_k(0) = 0`, and an
   unsatisfiable CNF on no variables contains the empty clause).
 * The sparse refutation does not depend on `Δ`, so no monotonicity in `Δ` is needed to get the
@@ -259,8 +258,7 @@ theorem exists_refutation_sparse {k w Δ₀ D c : ℕ}
       $C'(\Delta)=\max(c\,k\,\Delta,\ 4c+4)$.
     \end{enumerate}
     ($\pi$ is the smaller of the refutation of the general case and the refutation of the
-    bounded-occurrence case; this replaces the alternation of two computations in the
-    paper.) -/)]
+    bounded-occurrence case.) -/)]
 theorem exists_refutation_common {k w Δ₀ D c : ℕ} (hk : 2 ≤ k)
     (hS : BoundedOccRefutable w Δ₀ D
       fun m N => (2 : ℝ) ^ ((c : ℝ) * sparseExponent m) * ((N : ℝ) + 2) ^ c)
@@ -348,8 +346,8 @@ theorem mainTheoremFor_iff_sparseCase (A : ArithPackage) : MainTheoremFor A ↔ 
     Assume that for every $k\ge2$ there are $D,c$ such that every unsatisfiable CNF $H$ of
     width at most $k$ and occurrence number at most five, with $M$ literal occurrences, has a
     PTK refutation of depth at most $D$ and size at most
-    $2^{c\,M/\log_2\log_2(M+4)}(|H|+2)^{c}$ (the form of the paper: \emph{size on $m$
-    incidences}). Then $\mathrm{SparseCase}$ holds, with the constant $5kc$: on $m$ declared
+    $2^{c\,M/\log_2\log_2(M+4)}(|H|+2)^{c}$ (size on $m$
+    incidences). Then $\mathrm{SparseCase}$ holds, with the constant $5kc$: on $m$ declared
     variables $M\le5km$. -/)]
 theorem sparseCase_of_incidence
     (h : ∀ k : ℕ, 2 ≤ k → ∃ D c : ℕ, ∀ (m : ℕ) (H : CNF m), H.width ≤ k → H.maxOcc ≤ 5 →

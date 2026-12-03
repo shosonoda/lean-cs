@@ -4,7 +4,8 @@ import TC0SubExp.Main.MainTheorem
 /-!
 # The main theorem for the constructed arithmetic package
 
-The main theorem of the project, `TC0SubExp.mainTheorem : ∀ A : ArithPackage, MainTheoremFor A`
+The earlier form of the main theorem (width `k ≥ 2`, with an occurrence bound),
+`TC0SubExp.mainTheorem : ∀ A : ArithPackage, MainTheoremFor A`
 (`TC0SubExp/Main/MainTheorem.lean`), applied to the arithmetic package `arithPackage`
 constructed in `TC0SubExp/ArithImpl/` (`TC0SubExp.ArithImpl.ProdPackage`): the statement
 `MainTheoremFor` does not mention its argument, so this is the main statement **without the
@@ -39,17 +40,18 @@ theorem mainTheorem_unconditional : MainTheoremFor arithPackage :=
 
 end ArithImpl
 
-/-- **The main theorem, without any hypothesis and written out.** For every `k ≥ 2` there are
-`D`, `C` and a function `Cs` such that every unsatisfiable CNF `F` of width at most `k` on `n`
-declared variables has a PTK refutation `π` of depth at most `D` with
+/-- **The earlier form of the main theorem, without any hypothesis and written out.** For every
+`k ≥ 2` there are `D`, `C` and a function `Cs` such that every unsatisfiable CNF `F` of width
+at most `k` on `n` declared variables has a PTK refutation `π` of depth at most `D` with
 `|π| ≤ 2^(C · g_k(n)) (|F|+2)^C`, and with
 `|π| ≤ 2^(Cs Δ · n / log₂ log₂ (n+4)) (|F|+2)^(Cs Δ)` for every bound `Δ` on the number of
 occurrences of a variable in `F`. -/
 @[blueprint "thm:main-explicit"
-  (statement := /-- \textbf{Main theorem} (Theorem 1.1 of the paper, existence form; no
-    hypothesis). For every width bound $k\ge2$ there are $D,C\in\mathbb N$ and a function
-    $C'\colon\mathbb N\to\mathbb N$ such that for every $n\ge0$ and every unsatisfiable CNF $F$
-    of width at most $k$ on $n$ declared variables there is a PTK refutation $\pi$ of $F$ with
+  (statement := /-- \textbf{Main theorem, earlier form} (width $k\ge2$, with an
+    occurrence bound; no hypothesis). For every width bound $k\ge2$ there are
+    $D,C\in\mathbb N$ and a function $C'\colon\mathbb N\to\mathbb N$ such that for every
+    $n\ge0$ and every unsatisfiable CNF $F$ of width at most $k$ on $n$ declared variables
+    there is a PTK refutation $\pi$ of $F$ with
     $\mathrm{depth}(\pi)\le D$, $|\pi|\le2^{C\,g_k(n)}(|F|+2)^C$, and
     $|\pi|\le2^{C'(\Delta)\,n/\log_2\log_2(n+4)}(|F|+2)^{C'(\Delta)}$ for every $\Delta$ such
     that every variable occurs in at most $\Delta$ clauses of $F$. -/)]

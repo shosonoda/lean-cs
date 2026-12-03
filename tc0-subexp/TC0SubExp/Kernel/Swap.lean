@@ -3,7 +3,7 @@ import TC0SubExp.Kernel.Windows
 /-!
 # Kernel K2: swap operators and characters
 
-The swap operators on `ℤ^{{0,1}^D}` (claim SC2 of the digest), all over `ℤ`:
+The swap operators on `ℤ^{{0,1}^D}`, all over `ℤ`:
 
 * `tau_mulVec_chi`: `τ_S χ_c = (-1)^{|S ∩ c|} χ_c`;
 * `swapN_mulVec_chi`: `N_s χ_c = -2 χ_c` if `s ∈ c`, and `0` otherwise;

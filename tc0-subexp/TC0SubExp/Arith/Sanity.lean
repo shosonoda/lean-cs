@@ -14,7 +14,7 @@ Theorem module that tests the definitions of `TC0SubExp.Defs.Arith` and
 * `Interface.val_pad`, `Interface.isCan_pad_iff`: padding preserves the value and canonicality.
 * `Interface.val_const`, `Interface.isCan_const`: the constant interface of `c` has value `c` and
   is canonical when `|c| < 2^B`. `Interface.val_neg`, `Interface.isCan_neg`.
-* `Interface.eval_canSeq`, `Interface.eval_canFormula`: the canonicality sequent and the paper's
+* `Interface.eval_canSeq`, `Interface.eval_canFormula`: the canonicality sequent and the
   canonicality formula are true exactly under the assignments under which the interface is
   canonical.
 * `Interface.forall_eqSeqs_eval_iff`: all sequents of `x ≐ y` are true under `σ` iff the padded
@@ -48,8 +48,8 @@ in the module docstring of `TC0SubExp.Defs.Statement`, and the reading of `GLitt
 
 ## Remark: is the package inhabited?
 
-See the docstring at the end of the file (`ArithPackage` is expected to be inhabited by the
-bounded-arithmetic literature; this project does not prove it).
+Yes: `ArithImpl.arithPackage` (constructed in `TC0SubExp/ArithImpl/`). See the docstring at the
+end of the file.
 -/
 
 namespace TC0SubExp
@@ -213,7 +213,7 @@ theorem eval_canSeq (σ : V → Bool) (x : Interface V B) :
     simp [h hall] at hs
 
 @[blueprint "lem:arith-sanity-eval-canformula"
-  (statement := /-- The paper's canonicality formula
+  (statement := /-- The canonicality formula
     $(\bigwedge_{i<B}\neg x_i)\to\neg x^\pm$ is true under $\sigma$ iff $x$ is canonical under
     $\sigma$. -/)]
 theorem eval_canFormula (σ : V → Bool) (x : Interface V B) :
@@ -1368,11 +1368,14 @@ end Sanity
 ## Remark: is the arithmetic package inhabited?
 
 `MainTheorem` is `∀ A : ArithPackage, MainTheoremFor A`, and `MainTheoremFor A` does not mention
-`A` (`Sanity.mainTheoremFor_congr`). So the main theorem says: *if an arithmetic package exists*,
-then unsatisfiable CNFs of bounded width have the refutations of Theorem 1.1. If no package
-existed the theorem would be vacuous.
+`A` (`Sanity.mainTheoremFor_congr`). So `MainTheorem` says: *if an arithmetic package exists*,
+then unsatisfiable CNFs of bounded width have the refutations of the earlier form of the main
+theorem (width `k ≥ 2`, with an occurrence bound). A package exists: `ArithImpl.arithPackage`,
+constructed in `TC0SubExp/ArithImpl/`. So `MainTheorem` is not vacuous, and
+`mainTheorem_explicit` is the statement without hypothesis.
 
-What this module proves about the hypothesis:
+What this module proves about the hypothesis, as checks of the definition that do not depend on
+the construction:
 
 * its semantic part I1 is satisfiable, with the prescribed output widths
   (`ArithTemplates.exists_correct`);
@@ -1380,30 +1383,6 @@ What this module proves about the hypothesis:
   (the 22 theorems `ArithTemplates.Correct.…Law_valid`), so that no field asserts the
   derivability of a sequent that is false under some assignment satisfying the hypotheses of
   its law. (Derivable laws are valid: `Law.Derivable.valid`.)
-
-What it does **not** prove: that there are templates of bounded depth and polynomial size (I0)
-satisfying I1 for which the valid laws have PTK derivations of bounded depth and polynomial size
-(I2–I4). This is the content of the hypothesis, and the project does not prove it. It is
-expected to hold for the following reasons, all taken from the paper (Section 2 and Appendix A)
-and its references, as cited by the paper and not checked against the sources:
-
-* iterated addition, multiplication and iterated multiplication of binary integers have
-  bounded-depth polynomial-size threshold formulas (they are in `TC⁰`; for the iterated product:
-  Hesse–Allender–Barrington 2002), which gives I0 and I1;
-* the theory `VTC⁰` proves the ring and order laws of binary addition and multiplication and the
-  recurrence of iterated addition (Nguyen–Cook 2006; Cook–Nguyen 2010), and the recurrence of
-  the iterated product (Jeřábek 2022, Theorem 8.6);
-* proofs in `VTC⁰` of bounded-number statements translate into polynomial-size bounded-depth
-  PTK proofs of their propositional translations (Cook–Nguyen 2010, Section X.4.3), which gives
-  I2–I4 for the formulas that translate the defining formulas of the function symbols. The paper
-  uses this translation in a form that includes these function symbols and padded strings, and
-  proves that form itself (its Lemmas `lem:onehot`, `lem:fixedtranslation`, `lem:canonical`,
-  `lem:arraytemplates`). The paper also points to the direct
-  threshold-Frege proofs of arithmetic facts of Bonet–Pitassi–Raz (2000).
-
-Constructing an `ArithPackage` in Lean (even partially, e.g. `add` and `sum` by carry-lookahead
-and counting) is a separate task; because the main theorem is stated for an arbitrary package,
-it does not have to be changed when a package is constructed.
 -/
 
 end TC0SubExp

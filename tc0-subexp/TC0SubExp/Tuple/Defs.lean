@@ -13,13 +13,13 @@ Definitions (and only definitions) that connect three parts of the library:
   tuple functions, the squaring tree),
 * block-product representations over a layout (`TC0SubExp.BlockProduct.Defs`).
 
-They state the semantic content of Lemma `lem:terminal` and of Lemma `lem:tuple` (iii) of the
+They state the semantic content of Lemma `lem:terminal` and of Proposition `sec10:tuplerep` of the
 paper: the contracted function of a tuple network has an explicit integer block-product
 representation in the physical blocks of *any* direction. The theorems are in
 `TC0SubExp.Tuple.Terminal` (`T = 1`), `TC0SubExp.Tuple.Rep` (tuples), `TC0SubExp.Tuple.Count`
 (number of terms, bits of a block, values), `TC0SubExp.Tuple.Weight` (the size of the
-determinantal weights) and `TC0SubExp.Tuple.Cost` (the closed form of `eq:tuplecost`, the good
-direction). Every definition is mirrored by a Python test script.
+determinantal weights) and `TC0SubExp.Tuple.Cost` (the closed form of `sec10:eq-SBclosed`, the good
+direction).
 
 ## Conventions
 
@@ -34,7 +34,7 @@ direction). Every definition is mirrored by a Python test script.
   `Atlas.blockAssign`.
 * **Leaves.** `N.leaf A lam = ε · Φ · A_λ` with the global sign `ε` *inside* the leaf, so that
   `P = ∑_{λ ∈ Λ} B_λ` holds literally and the abstract lifting statements apply with the
-  family `B`. (The paper absorbs `ε` in the determinants.) The leaves are defined for every
+  family `B`. The leaves are defined for every
   `lam : A.Index`; the index set `Λ = A.globalIndex w` only enters in the decomposition of `P`
   and in the counts.
 * **Tuples.** A tuple is `lam : Lift.Tuple A.Index k`, a labelling of the `T = 2 ^ k` leaves of
@@ -175,8 +175,8 @@ def summedAssign [DecidableEq E] (A : Atlas G d L) (s : Fin d) (Bs : List (Finse
 def wiresPad [Fintype E] (_A : Atlas G d L) (c : ℕ) : ℕ := Fintype.card E + c * (L ^ d) ^ 2
 
 @[blueprint "def:tuple-size-bound"
-  (statement := /-- \textbf{The size bound of a tuple representation} (the explicit form of
-    \texttt{eq:tuplecost}). For an atlas with words in $[L]^d$, $N$ cells and $\#\mathrm{orb}$
+  (statement := /-- \textbf{The size bound of a tuple representation} (the bound
+    \texttt{sec10:eq-SB}). For an atlas with words in $[L]^d$, $N$ cells and $\#\mathrm{orb}$
     orbits, a constant $c$, a depth $k$ ($T=2^k$) and a crossing budget $J$, with
     $\beta:=\lfloor2M^+/L\rfloor$:
     $$\mathrm{SB}(c,k,J):=2^{\,T\,\#\mathrm{orb}\,(d^2+3d)}\cdot
@@ -223,7 +223,7 @@ def target (N : Network U V E) (ξ : E ⊕ E → Bool) : ℤ := N.P (endU ξ) (e
   (statement := /-- \textbf{The leaf functions.} For an atlas of the network and an index
     $\lambda$,
     $$B_\lambda(\xi):=\varepsilon\,\Phi(\xi)\,A_\lambda(\xi),$$
-    with the global sign $\varepsilon$ inside (the paper absorbs it in the determinants), so
+    with the global sign $\varepsilon$ inside, so
     that $P=\sum_{\lambda\in\Lambda}B_\lambda$. -/)]
 noncomputable def leaf (N : Network U V E) (A : Atlas.Atlas N.toBigraph d L) (lam : A.Index)
     (ξ : E ⊕ E → Bool) : ℤ :=
@@ -246,8 +246,7 @@ noncomputable def blockLeaf (N : Network U V E) (A : Atlas.Atlas N.toBigraph d L
     $s$ with one term for every record $\rho\in\mathrm{Rec}(s,\lambda)$, coefficient
     $\varepsilon\operatorname{sgn}(\rho)\in\{\pm1\}$ and tables
     $f_{\lambda,\rho,g}=\Phi_{s,g}\,\mathrm{wt}_{s,g}(\lambda,\rho)$, tabulated on the
-    assignments of the block $g$. It represents $B_\lambda$; this is the paper's
-    $G_{r,\lambda}$. -/)]
+    assignments of the block $g$. It represents $B_\lambda$. -/)]
 noncomputable def terminalRep (N : Network U V E) (A : Atlas.Atlas N.toBigraph d L)
     (π : (D : ℕ) → Fin D → Finset (Pos D) → Equiv.Perm (Pos D)) (s : Fin d) (lam : A.Index) :
     BlockProduct (A.physLayout s) (A.records s lam) :=
@@ -271,7 +270,7 @@ variable [Fintype U] [Fintype V] [Fintype E] [DecidableEq E]
     A_{\lambda_p}$, in which the copy $p$ reads a bit of $D_j$ from the assignment chosen at
     its ancestor of depth $j-1$ (shared by all copies below that ancestor and summed once) and
     the other bits from the retained assignment $\xi$. In Lean it is defined by the recursion
-    \texttt{eq:parent}, \texttt{tupleFn}, with the leaves $B_\lambda$; the contraction form is
+    \texttt{sec10:eq-parent}, \texttt{tupleFn}, with the leaves $B_\lambda$; the contraction form is
     a theorem of the lifting part. -/)]
 noncomputable def tupleContraction (N : Network U V E) (A : Atlas.Atlas N.toBigraph d L)
     (Bs : List (Finset (E ⊕ E))) (lam : Tuple A.Index Bs.length) : (E ⊕ E → Bool) → ℤ :=

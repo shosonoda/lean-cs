@@ -165,6 +165,10 @@ for the twenty-one theorems of `config.json`: the thirteen of the run below and
 lean4export `v4.35.0`, `fake-landrun` (macOS, **no sandbox**); 339 s with the library already
 built (518 modules). A sandboxed run has not been made.
 
+The same day, after a revision of the comments and docstrings of the library and of the docstring
+of `thm_uniform` in the challenge and the solution (commit `9ffeae5`; no statement and no code
+changed, the whole library rebuilt), the run was repeated with the same result (338 s).
+
 Earlier: 2026-12-02, commit `a47fd01` (branch `tc0-paper`; the sources of the first public release, after
 the whole library was rebuilt): `./script/comparator.sh` ends with
 

@@ -2,7 +2,7 @@ import TC0SubExp.Atlas.Rounding
 import TC0SubExp.Atlas.Fibers
 
 /-!
-# Atlas: the deterministic atlas design (companion Theorem 6.2)
+# Atlas: the deterministic atlas design (`sec07:thm-discrepancy`)
 
 For a bipartite multigraph of maximum degree at most `Δ` with `M` edges, a partition of the
 edges into strata `ty : E → Ty` (`T = |Ty|` strata; `Ty = Unit` is the unstratified case) and
@@ -17,10 +17,9 @@ edges into strata `ty : E → Ty` (`T = |Ty|` strata; `Ty = Unit` is the unstrat
 
 These are the explicit constants of the proof: two applications of the weighted rounding lemma
 (`exists_coloring`) with column sums at most `2 Δ` give errors at most `2 Δ (2 - 2 / K)` each;
-`exists_count_coloring` is one application, for one side of the graph. The constants are
-slightly better than those of the digest (`4 Δ (1 + 1 / K)` and `8 Δ (1 + 1 / K) T K²`): the
-exact error `d (2 - 2 / K)` of the rounding lemma is used instead of `2 d`, and the padding is
-bounded by `K²` times the maximal load instead of twice the maximal deviation.
+`exists_count_coloring` is one application, for one side of the graph. The exact error
+`d (2 - 2 / K)` of the rounding lemma is used, and the padding is bounded by `K²` times the
+maximal load.
 
 Main statements: `constant_discrepancy_atlas` (`atlas:thm-6-2`, binary words),
 `exists_labelling_typedLoad_le` and `exists_labelling_load_le` (an arbitrary word set with
@@ -342,8 +341,8 @@ theorem exists_balanced_labelling_typed {Ty : Type*} [Finite Ty] [DecidableEq Ty
     exact h
 
 @[blueprint "atlas:thm-6-2"
-  (statement := /-- \textbf{Constant-discrepancy atlas} (companion Theorem 6.2, with the
-    constants of the proof). For every bipartite multigraph of maximum degree at most
+  (statement := /-- \textbf{Constant-discrepancy atlas} (Theorem
+    \texttt{sec07:thm-discrepancy}). For every bipartite multigraph of maximum degree at most
     $\Delta$ with $M$ edges, every partition $E=\dot\bigcup_{t\in T}E_t$ and every $Q$
     ($K=2^Q$), there is a labelling of $U\sqcup V$ by the $K$ binary words of length $Q$ such
     that for all $t,a,b$

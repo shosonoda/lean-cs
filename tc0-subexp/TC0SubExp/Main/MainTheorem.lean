@@ -7,8 +7,8 @@ import TC0SubExp.Main.Transfer
 `TC0SubExp.mainTheorem : MainTheorem`: for every arithmetic package, every unsatisfiable
 `k`-CNF (`k ≥ 2`) has a threshold-Frege (PTK) refutation of constant depth and size
 `2 ^ (C * g k n) * (|F| + 2) ^ C`, and of size `2 ^ (C_Δ * n / log log (n + 4)) * (|F| + 2) ^ C_Δ`
-when every variable occurs in at most `Δ` clauses (Theorem 1.1 of the sequel, relative to the
-arithmetic package).
+when every variable occurs in at most `Δ` clauses (the earlier form of the main theorem,
+relative to an arithmetic package).
 
 It is the composition of
 
@@ -28,7 +28,7 @@ arithmetic package exists, the bounds hold. An arithmetic package is constructed
 namespace TC0SubExp
 
 @[blueprint "thm:main-proof"
-  (statement := /-- \textbf{Main theorem} (Theorem 1.1 of the sequel, relative to an arithmetic
+  (statement := /-- \textbf{Main theorem, earlier form} (relative to an arithmetic
     package). For every arithmetic package and every $k\ge2$ there are $D$, $C$ and
     $C_\Delta$ ($\Delta\in\mathbb N$) such that every unsatisfiable CNF $F$ of width at most $k$
     on $n$ variables has a PTK refutation $\pi$ of depth at most $D$ with

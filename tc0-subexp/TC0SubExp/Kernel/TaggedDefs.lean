@@ -4,8 +4,8 @@ import TC0SubExp.Kernel.Defs
 # Kernel K4: definitions of the tagged decomposition
 
 Definitions (and only definitions) for the tagged pencil of one orbit, its truncation and the
-orbit-labelled index of the paper (Theorem `thm:integerinput`, Lemma 21.2 of the companion and
-the definition of `Λ_ω`). The theorems are in `TC0SubExp.Kernel.Tagged`.
+orbit-labelled index (Theorem `thm:integerinput`, Lemma `lem:orbit` and the definition of
+`Λ(D, W)`). The theorems are in `TC0SubExp.Kernel.Tagged`.
 
 ## Representation
 
@@ -15,7 +15,7 @@ The tagged pencil has entries in `ℤ[z_1, …, z_D][t]`, represented as
 (rather than `MvPolynomial (Option (Fin D)) ℤ` or `MvPolynomial (Fin D) ℤ[X]`):
 
 * the coefficient of `t^k` is `Polynomial.coeff _ k`, a polynomial in `z` alone, so that the
-  truncation of Lemma 21.2 is literally `∑ k ∈ range (W + 1), det.coeff k`, and its read
+  truncation of `sec06:rem-trunc` is literally `∑ k ∈ range (W + 1), det.coeff k`, and its read
   degree is `MvPolynomial.totalDegree`;
 * the specialization `z = 1` is the ring homomorphism
   `Polynomial.map (MvPolynomial.eval fun _ => 1)` to `ℤ[X]`, the ring of `pencil D x y`, and
@@ -106,9 +106,7 @@ def tagBox (D k : ℕ) : Finset (Fin D → ℕ) :=
   (statement := /-- The orbit-labelled index of one orbit with $D$ active directions
     ($q=2^D$) and cutoff $W$:
     $$\Lambda(D,W):=\{\beta=(k,\alpha) : 0\le k\le W,\ 0\le\alpha_s\le q\ (s\in[D]),\
-      |\alpha|_1\le k\}.$$
-    The paper's $\Lambda_\omega$ is $\Lambda(d',w_\omega)$ with
-    $w_\omega=\lceil 2q(\sqrt{d'}+1)\rceil$. -/)]
+      |\alpha|_1\le k\}.$$ -/)]
 def tagIndex (D W : ℕ) : Finset (ℕ × (Fin D → ℕ)) :=
   (Finset.range (W + 1) ×ˢ Fintype.piFinset fun _ : Fin D => Finset.range (2 ^ D + 1)).filter
     fun β => ∑ s, β.2 s ≤ β.1
@@ -116,9 +114,7 @@ def tagIndex (D W : ℕ) : Finset (ℕ × (Fin D → ℕ)) :=
 @[blueprint "def:orb-coeff"
   (statement := /-- The tagged coefficient of index $\beta=(k,\alpha)$, a function of the
     endpoint labels $x,y$ of the orbit:
-    $$A_\beta(x,y):=[t^kz^\alpha]\det M(t,z)\in\mathbb Z .$$
-    (The paper absorbs the orbit sign $\operatorname{sgn}(p\mapsto\bar p)$ in the determinant;
-    here it is kept as an explicit factor in the statements.) -/)]
+    $$A_\beta(x,y):=[t^kz^\alpha]\det M(t,z)\in\mathbb Z .$$ -/)]
 noncomputable def tagCoeff (D : ℕ) (x y : Pos D → Bool) (β : ℕ × (Fin D → ℕ)) : ℤ :=
   ((taggedPencil D x y).det.coeff β.1).coeff (Finsupp.equivFunOnFinite.symm β.2)
 

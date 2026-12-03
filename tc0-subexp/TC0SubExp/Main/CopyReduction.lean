@@ -8,8 +8,8 @@ import TC0SubExp.Proof.Soundness
 # The occurrence-copy reduction
 
 Theorem module on the definitions of `TC0SubExp.Main.CopyReductionDefs`: the copy reduction in
-the proof of `lem:uniformtransfer` (`main.tex` l.1484), which is also the second procedure of
-the common constructor of the main theorem (`main.tex` l.381).
+the proof of `lem:uniformtransfer`, which is also the second procedure of the common
+constructor of the earlier form of the main theorem (width `k ≥ 2`, with an occurrence bound).
 
 ## Identification of variables (general form)
 

@@ -61,8 +61,7 @@ lemma cube_antipode_antipode {D : ℕ} (p : Pos D) : antipode (antipode p) = p :
 
 @[blueprint "aux:global-dir-index-some"
   (statement := /-- The local index is the inverse of the enumeration of the active
-    directions: $s$ has local index $i$ in $\sigma$ iff $\mathrm{dir}_\sigma(i)=s$.
-    (Tested: T1.2.) -/)]
+    directions: $s$ has local index $i$ in $\sigma$ iff $\mathrm{dir}_\sigma(i)=s$. -/)]
 theorem Sig.dirIndex_eq_some_iff (σ : Sig d L) (s : Fin d) (i : Fin σ.active.card) :
     σ.dirIndex s = some i ↔ σ.dir i = s := by
   classical
@@ -79,8 +78,7 @@ theorem Sig.dirIndex_eq_some_iff (σ : Sig d L) (s : Fin d) (i : Fin σ.active.c
       exact absurd (h' ▸ Finset.orderEmbOfFin_mem _ _ i) h
 
 @[blueprint "aux:global-dir-index-none"
-  (statement := /-- A direction has no local index iff it is not active.
-    (Tested: T1.2.) -/)]
+  (statement := /-- A direction has no local index iff it is not active. -/)]
 theorem Sig.dirIndex_eq_none_iff (σ : Sig d L) (s : Fin d) :
     σ.dirIndex s = none ↔ s ∉ σ.active := by
   classical
@@ -91,7 +89,7 @@ theorem Sig.dirIndex_eq_none_iff (σ : Sig d L) (s : Fin d) :
 
 @[blueprint "aux:global-dir-mem"
   (statement := /-- The enumerated directions are active, and the enumeration is strictly
-    increasing. (Tested: T1.2.) -/)]
+    increasing. -/)]
 theorem Sig.dir_mem_and_strictMono (σ : Sig d L) :
     (∀ i, σ.dir i ∈ σ.active) ∧ StrictMono σ.dir := by
   constructor
@@ -120,7 +118,7 @@ lemma Sig.cube_inf_ne_sup (σ : Sig d L) (i : Fin σ.active.card) :
     direction it is the larger letter of the pair if $p_i=1$ and the smaller one if $p_i=0$.
     Hence the row and the column at position $p$ lie in the physical block of this letter,
     and $p_i$ (the side of $p$ in the row splitting) tells which of the two blocks of the
-    orbit it is. (Tested: T1.2.) -/)]
+    orbit it is. -/)]
 theorem Sig.srcWord_dir (σ : Sig d L) (p : Pos σ.active.card) (i : Fin σ.active.card) :
     σ.srcWord p (σ.dir i)
       = if side i p then (σ (σ.dir i)).sup else (σ (σ.dir i)).inf := by
@@ -156,7 +154,7 @@ lemma Sig.cube_tgtWord_dir (σ : Sig d L) (p : Pos σ.active.card) (i : Fin σ.a
 
 @[blueprint "aux:global-src-word-inactive"
   (statement := /-- In a direction $s$ that is not active all the words of the orbit have the
-    same letter, the unique letter of $\sigma_s$. (Tested: T1.2.) -/)]
+    same letter, the unique letter of $\sigma_s$. -/)]
 theorem Sig.srcWord_of_notMem (σ : Sig d L) (p : Pos σ.active.card) {s : Fin d}
     (hs : s ∉ σ.active) : σ.srcWord p s = (σ s).inf ∧ (σ s).inf = (σ s).sup := by
   constructor
@@ -166,7 +164,7 @@ theorem Sig.srcWord_of_notMem (σ : Sig d L) (p : Pos σ.active.card) {s : Fin d
 
 @[blueprint "aux:global-sig-src-tgt"
   (statement := /-- The source and target words of a position of the cube of $\sigma$ form an
-    ordered pair of signature $\sigma$. (Tested: T1.2.) -/)]
+    ordered pair of signature $\sigma$. -/)]
 theorem Sig.sig_srcWord_tgtWord (σ : Sig d L) (p : Pos σ.active.card) :
     sig (σ.srcWord p) (σ.tgtWord p) = σ := by
   funext s
@@ -194,7 +192,7 @@ lemma Sig.cube_mem_cubePos (σ : Sig d L) (a : Word d L) (i : Fin σ.active.card
   simp [Sig.cubePos]
 
 @[blueprint "aux:global-cube-pos-src"
-  (statement := /-- The position of the source word of $p$ is $p$. (Tested: T1.2.) -/)]
+  (statement := /-- The position of the source word of $p$ is $p$. -/)]
 theorem Sig.cubePos_srcWord (σ : Sig d L) (p : Pos σ.active.card) :
     σ.cubePos (σ.srcWord p) = p := by
   ext i
@@ -242,8 +240,7 @@ lemma Sig.cube_srcWord_cubePos_apply (a b : Word d L) (s : Fin d) :
   (statement := /-- An ordered pair of words $(a,b)$ is recovered from the position of $a$
     in the cube of its signature: the source word of that position is $a$ and its target
     word is $b$. Together with the two previous statements: the ordered pairs of signature
-    $\sigma$ are in bijection with the positions of the cube $\{0,1\}^{|D_\sigma|}$.
-    (Tested: T1.2.) -/)]
+    $\sigma$ are in bijection with the positions of the cube $\{0,1\}^{|D_\sigma|}$. -/)]
 theorem Sig.srcWord_cubePos (a b : Word d L) :
     (sig a b).srcWord ((sig a b).cubePos a) = a ∧
       (sig a b).tgtWord ((sig a b).cubePos a) = b :=
@@ -260,8 +257,7 @@ lemma Sig.cube_srcWord_cubePos_of_eq {σ : Sig d L} {a b : Word d L} (h : sig a 
 
 @[blueprint "aux:global-cube-pos-tgt"
   (statement := /-- The target word of a cell is at the antipodal position:
-    $\mathrm{pos}_{\sigma(a,b)}(b)=\overline{\mathrm{pos}_{\sigma(a,b)}(a)}$.
-    (Tested: T1.2.) -/)]
+    $\mathrm{pos}_{\sigma(a,b)}(b)=\overline{\mathrm{pos}_{\sigma(a,b)}(a)}$. -/)]
 theorem Sig.cubePos_tgt (a b : Word d L) :
     (sig a b).cubePos b = antipode ((sig a b).cubePos a) := by
   classical
@@ -278,7 +274,7 @@ namespace Atlas
 variable {U V E : Type*} {G : Bigraph U V E} {d L : ℕ}
 
 @[blueprint "aux:global-orbit-dim-le"
-  (statement := /-- An orbit has at most $d$ active directions. (Tested: T2.4.) -/)]
+  (statement := /-- An orbit has at most $d$ active directions. -/)]
 theorem orbitDim_le (A : Atlas G d L) (ω : A.Orbit) : A.orbitDim ω ≤ d := by
   simp only [Atlas.orbitDim]
   simpa using Finset.card_le_univ ω.signature.active
@@ -286,7 +282,7 @@ theorem orbitDim_le (A : Atlas G d L) (ω : A.Orbit) : A.orbitDim ω ≤ d := by
 @[blueprint "aux:global-cell-unique"
   (statement := /-- \textbf{The cells of an orbit are the positions of its cube.} For every
     orbit $\omega$ and every position $p\in\{0,1\}^{d_\omega}$ there is exactly one cell of
-    $\omega$ whose source word is at position $p$. (Tested: T1.3.) -/)]
+    $\omega$ whose source word is at position $p$. -/)]
 theorem existsUnique_cell (A : Atlas G d L) (ω : A.Orbit) (p : Pos (A.orbitDim ω)) :
     ∃! x : A.Cell, x.orbit = ω ∧ ω.signature.cubePos x.src = p := by
   obtain ⟨x, ⟨hx, hsrc, -⟩, huniq⟩ := A.orbit_complete ω (ω.signature.srcWord p)
@@ -301,14 +297,13 @@ theorem existsUnique_cell (A : Atlas G d L) (ω : A.Orbit) (p : Pos (A.orbitDim 
     exact huniq y ⟨hy, h.1.symm, h.2.symm⟩
 
 @[blueprint "aux:global-cell-words"
-  (statement := /-- The words of a cell are the source and target words of its position.
-    (Tested: T1.3.) -/)]
+  (statement := /-- The words of a cell are the source and target words of its position. -/)]
 theorem cell_src_tgt (A : Atlas G d L) (x : A.Cell) :
     x.src = x.orbit.signature.srcWord x.pos ∧ x.tgt = x.orbit.signature.tgtWord x.pos :=
   ⟨(Sig.srcWord_cubePos x.src x.tgt).1.symm, (Sig.srcWord_cubePos x.src x.tgt).2.symm⟩
 
 @[blueprint "aux:global-num-cells"
-  (statement := /-- $N=\sum_\omega q_\omega=\sum_\omega 2^{d_\omega}$. (Tested: T1.3.) -/)]
+  (statement := /-- $N=\sum_\omega q_\omega=\sum_\omega 2^{d_\omega}$. -/)]
 theorem sum_two_pow_orbitDim (A : Atlas G d L) :
     ∑ ω : A.Orbit, 2 ^ A.orbitDim ω = A.numCells := by
   rw [A.numCells_eq_sum_sig,
@@ -356,8 +351,7 @@ variable [Fintype E]
 
 @[blueprint "aux:global-row-label-place"
   (statement := /-- The row of the cell of a wire $e$ is labelled $x_e$:
-    $x^{\omega}_{p}=x_e$ for the orbit $\omega$ and the position $p$ of the cell of $e$.
-    (Tested: T1.4.) -/)]
+    $x^{\omega}_{p}=x_e$ for the orbit $\omega$ and the position $p$ of the cell of $e$. -/)]
 theorem rowLabel_place (A : Atlas G d L) (x : E → Bool) (e : E) :
     A.rowLabel (A.place e).orbit x (A.place e).pos = x e := by
   classical
@@ -374,7 +368,7 @@ theorem rowLabel_place (A : Atlas G d L) (x : E → Bool) (e : E) :
 @[blueprint "aux:global-col-label-place"
   (statement := /-- The column of the cell of a wire $e$, at the antipodal position, is
     labelled $y_e$: $y^{\omega}_{\bar p}=y_e$ for the orbit $\omega$ and the position $p$ of
-    the cell of $e$. (Tested: T1.4.) -/)]
+    the cell of $e$. -/)]
 theorem colLabel_place (A : Atlas G d L) (y : E → Bool) (e : E) :
     A.colLabel (A.place e).orbit y (antipode (A.place e).pos) = y e := by
   classical
@@ -393,7 +387,7 @@ theorem colLabel_place (A : Atlas G d L) (y : E → Bool) (e : E) :
 
 @[blueprint "aux:global-row-label-padded"
   (statement := /-- \textbf{Dummy labels.} If the cell of the orbit $\omega$ at position $p$
-    is padded (no wire is placed in it), its row is labelled $0$. (Tested: T1.4.) -/)]
+    is padded (no wire is placed in it), its row is labelled $0$. -/)]
 theorem rowLabel_eq_false (A : Atlas G d L) (ω : A.Orbit) (x : E → Bool) (p : Pos (A.orbitDim ω))
     (h : ∀ e, (A.place e).orbit = ω → ω.signature.cubePos (A.labU (G.src e)) ≠ p) :
     A.rowLabel ω x p = false := by
@@ -405,8 +399,7 @@ theorem rowLabel_eq_false (A : Atlas G d L) (ω : A.Orbit) (x : E → Bool) (p :
 
 @[blueprint "aux:global-col-label-padded"
   (statement := /-- \textbf{Dummy labels.} If the cell of the orbit $\omega$ at position $p$
-    is padded, its column (at the antipodal position $\bar p$) is labelled $0$.
-    (Tested: T1.4.) -/)]
+    is padded, its column (at the antipodal position $\bar p$) is labelled $0$. -/)]
 theorem colLabel_eq_false (A : Atlas G d L) (ω : A.Orbit) (y : E → Bool) (p : Pos (A.orbitDim ω))
     (h : ∀ e, (A.place e).orbit = ω → ω.signature.cubePos (A.labU (G.src e)) ≠ p) :
     A.colLabel ω y (antipode p) = false := by
@@ -429,7 +422,7 @@ theorem colLabel_eq_false (A : Atlas G d L) (ω : A.Orbit) (y : E → Bool) (p :
 @[blueprint "aux:global-row-label-local"
   (statement := /-- \textbf{Rows lie in physical blocks.} The label of the row at position
     $p$ of an orbit only depends on the $U$-endpoint bits of the physical block $(s,g)$,
-    where $g$ is the $s$-th letter of the source word of $p$. (Tested: T1.7.) -/)]
+    where $g$ is the $s$-th letter of the source word of $p$. -/)]
 theorem rowLabel_congr (A : Atlas G d L) (s : Fin d) (g : Fin L) {x x' : E → Bool}
     (hx : ∀ e, A.labU (G.src e) s = g → x e = x' e) (ω : A.Orbit) (p : Pos (A.orbitDim ω))
     (hp : ω.signature.srcWord p s = g) : A.rowLabel ω x p = A.rowLabel ω x' p := by
@@ -445,7 +438,7 @@ theorem rowLabel_congr (A : Atlas G d L) (s : Fin d) (g : Fin L) {x x' : E → B
   (statement := /-- \textbf{Columns lie in physical blocks.} The label of the column at
     position $p$ of an orbit only depends on the $V$-endpoint bits of the physical block
     $(s,g)$, where $g$ is the $s$-th letter of the source word of $p$ (the target word of the
-    cell of this column). (Tested: T1.7.) -/)]
+    cell of this column). -/)]
 theorem colLabel_congr (A : Atlas G d L) (s : Fin d) (g : Fin L) {y y' : E → Bool}
     (hy : ∀ e, A.labV (G.tgt e) s = g → y e = y' e) (ω : A.Orbit) (p : Pos (A.orbitDim ω))
     (hp : ω.signature.srcWord p s = g) : A.colLabel ω y p = A.colLabel ω y' p := by

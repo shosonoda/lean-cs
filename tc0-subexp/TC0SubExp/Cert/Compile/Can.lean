@@ -1278,9 +1278,7 @@ variable (A : ArithPackage)
   (statement := /-- For every arithmetic package and every $c$ there is $K$ such that for
     every expression $e$ of operation depth $\le c$ the canonicality sequent of $[\![e]\!]$
     has a PTK derivation without hypotheses of depth $\le D(d_0,c)$ and size
-    $\le K\,|e|^K$. (Paper, Lemma \texttt{lem:canonical}: ``composing these leaf certificates
-    and the output canonicality implications proves $\mathrm{Can}$ for every integer
-    expression used by the compiler''.) -/)]
+    $\le K\,|e|^K$. -/)]
 theorem derives_canSeq_enc (c : ℕ) : ∃ K : ℕ, ∀ (V : Type u) (e : Expr V), e.opDepth ≤ c →
     PTK.Derives (∅ : Set (Sequent V)) (compileDepth A.d₀ c) (K * e.size ^ K)
       (enc A.toArithTemplates e).2.canSeq := by

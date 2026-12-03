@@ -260,11 +260,7 @@ solutions has a certified derivation of `P = 0` of constant operation depth and 
     constant of \texttt{prop:abstractlift}). For $M<2^{2^{14}}$ the derivation is one truth
     table on the $2M$ endpoint bits; otherwise it is the certificate of
     \texttt{prop:abstractlift} for the atlas and the descent blocks of
-    \texttt{thm:network-sem}. (Paper: ``a deterministic uniform constructor
-    produces a bounded-depth threshold-Frege proof of $P(X)=0$ on the independent endpoint
-    bits \dots\ its time and symbol size are
-    $2^{O(M/\log\log(M+4))}\mathrm{poly}(\text{network description size})$''; the
-    threshold-Frege proof is obtained by the compile theorem \texttt{lem:arith}.) -/)]
+    \texttt{thm:network-sem}. -/)]
 theorem network_target_cert : ∃ Kq : ℕ, ∀ Δ : ℕ, ∃ Ke : ℕ, ∀ (U : Type u₁) (V : Type u₂)
     (E : Type u₃) [Fintype U] [FinEnum U] [Fintype V] [FinEnum V] [Fintype E] [FinEnum E]
       [DecidableEq U] [DecidableEq V]

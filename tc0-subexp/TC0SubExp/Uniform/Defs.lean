@@ -48,7 +48,7 @@ the list has symbols (`PTK.Derivation.size`). These facts are not needed to read
 * Bits are `Bool`; in the comments `0` is `false` and `1` is `true`.
 * Mathlib's stacks are lists whose head is the top. The machine therefore reads the word of the
   CNF from its first bit, and has to push the word of the refutation from its last bit.
-* The statement is the **promise form**: nothing is said about satisfiable formulas and about
+* The statement is for unsatisfiable CNFs: nothing is said about satisfiable formulas and about
   words that are not words of CNFs.
 -/
 
@@ -222,11 +222,11 @@ noncomputable def widthBound (C : ℕ → ℕ) (k : ℕ) {n : ℕ} (F : CNF n) :
 
 /-! ### The statement -/
 
-/-- **The uniformity theorem (promise form), as a proposition.** There are one machine `M` of
-Mathlib with finite alphabets and constants `C₀`, `C`, all chosen before the formula, such
-that for every unsatisfiable CNF `F`: started on the word of `F`, the machine halts with the
-word of a PTK refutation of `F` of depth at most `4546`, after a number `t` of steps that
-satisfies both bounds of `mainTheorem_strong_depth`: `t ≤ sizeBound C₀ F`, and
+/-- **The uniformity theorem, as a proposition** (stated for unsatisfiable CNFs). There are one
+machine `M` of Mathlib with finite alphabets and constants `C₀`, `C`, all chosen before the
+formula, such that for every unsatisfiable CNF `F`: started on the word of `F`, the machine
+halts with the word of a PTK refutation of `F` of depth at most `4546`, after a number `t` of
+steps that satisfies both bounds of `mainTheorem_strong_depth`: `t ≤ sizeBound C₀ F`, and
 `t ≤ widthBound C k F` for every `k` that bounds the width of `F`. -/
 @[blueprint "uni:main-theorem"
   (statement := /-- \emph{Uniform threshold-Frege construction (machine form).} There are a

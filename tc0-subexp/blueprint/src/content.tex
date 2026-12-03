@@ -13,12 +13,25 @@
 \chapter{Introduction}
 
 This blueprint is generated from the \texttt{@[blueprint]} annotations in the Lean sources of
-the formalization of \emph{Uniform Subexponential Threshold-Frege Refutations}. The labels are
-those of the paper; statements of the companion paper carry the prefix \texttt{atlas:} and
-auxiliary statements the prefix \texttt{aux:}.
+the formalization of \emph{Uniform Subexponential Threshold-Frege Refutations}. The labels
+were chosen during the formalization; statements of the companion paper carry the prefix
+\texttt{atlas:} and auxiliary statements the prefix \texttt{aux:}. Some labels are also labels
+of the paper, and the paper names after each of its statements the Lean declarations that the
+statement corresponds to. For eight labels the node of this blueprint is another declaration
+than the one that the paper names. The nodes \texttt{lem:basis}, \texttt{thm:common},
+\texttt{thm:two}, \texttt{lem:lift}, \texttt{prop:abstractlift} and \texttt{lem:terminal} are
+the certified forms (derivations in the calculus of certified arithmetic); the statements of
+the paper with these labels are the semantic ones, which are the nodes with the suffix
+\texttt{-sem}. The node \texttt{thm:main} is the earlier form of the main theorem (width
+$k\ge2$, with an occurrence bound) relative to an arithmetic package, and the node
+\texttt{lem:uniformtransfer} derives this form from the bounded-occurrence case; the main
+theorem of the paper is \texttt{mainTheorem\_strong\_depth}, in the section on the strengthened
+main theorem, and its lemma with the label \texttt{lem:uniformtransfer} is the node
+\texttt{lem:uniformtransfer-dense}.
 
-The main theorem (\texttt{thm:main}, proved as \texttt{thm:main-proof}) is proved with no
-\texttt{sorry} and from the standard axioms only. It was first proved relative to an explicit
+The earlier form of the main theorem (\texttt{thm:main}, proved as \texttt{thm:main-proof}) is
+proved with no \texttt{sorry} and from the standard axioms only. It was first proved relative
+to an explicit
 hypothesis, the arithmetic package \texttt{ArithPackage} (bounded-depth threshold formulas for
 the addition, multiplication, iterated addition and iterated multiplication of integers, with
 constant-depth polynomial-size derivations of their basic laws); an instance of the package is
@@ -27,7 +40,7 @@ hypothesis, its strengthened forms and its extensions are in the last sections o
 chapter. These theorems assert the existence of refutations with bounds on their depth and
 size.
 
-The main results are in the last chapter, the uniform form: one deterministic multi-tape
+The main results are in the last chapter, the uniform form: one deterministic multi-stack
 Turing machine writes a refutation of every unsatisfiable CNF, and the number of its steps and
 the size of the refutation obey the same bounds (Theorems A and B). The chapter shows the
 vocabulary of the statements and the final theorems; the modules of the proof are in the
@@ -122,7 +135,7 @@ The purely mathematical core of the integer read-trading input (Theorem
 
 \chapter{Certified arithmetic}
 
-The precise form of Lemma \texttt{lem:arith}: a calculus of certified arithmetic derivations
+The calculus behind Theorem \texttt{lem:arith}: a calculus of certified arithmetic derivations
 (integer expressions with table terms, sums and products; sequents of literals, equalities and
 nonnegativity statements; truth-table, equality, ring, recurrence and order axioms; cut and
 sharing), its soundness, derived rules (rectangular distributivity, cancellation of a nonzero
@@ -169,11 +182,12 @@ of constant depth and size polynomial in $s$. All statements of this chapter are
 
 \chapter{Block-product representations}
 
-The semantic part of Section 4 of the sequel: explicit integer block-product representations
+The statements of the paper on block-product representations: explicit integer representations
 over a layout, restriction, fraction-free prefix bases (Lemma \texttt{lem:basis}), the
 common-layout zero test (Theorem \texttt{thm:common}) and the two-layout test
-(Theorem \texttt{thm:two}), as identities over $\mathbb Z$ without division. The certificates
-(threshold-Frege proofs of these identities) are not part of this chapter.
+(Theorem \texttt{thm:two}), as identities over $\mathbb Z$ without division; the nodes are
+those with the suffix \texttt{-sem}. The certificates (derivations of these identities) are in
+the chapter on the certified layer.
 
 \section{Fraction-free bases}
 \inputleanmodule{TC0SubExp.ToMathlib.FractionFree}
@@ -193,14 +207,14 @@ common-layout zero test (Theorem \texttt{thm:common}) and the two-layout test
 
 \chapter{Square lifting}
 
-The semantic part of Section 5 of the sequel, for an arbitrary integer-valued function $P$
+The statements of the paper on nested square lifting, for an integer-valued function $P$
 with an arbitrary finite decomposition $P=\sum_{\lambda\in\Lambda}B_\lambda$: the square-lifted
 functions $H_i$ and their values (Lemma \texttt{lem:liftvaluebounds}), the tuple functions
 $G_{i,\boldsymbol\lambda}$ and the expansion $H_i=\sum_{\boldsymbol\lambda}G_{i,\boldsymbol\lambda}$
 (Lemma \texttt{lem:lift}), the descent $H_0=0\Rightarrow P\equiv0$ (Proposition
 \texttt{prop:abstractlift}), the tuple functions as contractions with the sharing pattern of
 the squaring tree, their factorization over blocks, and the heredity of the read budget
-(Lemma \texttt{lem:tuple}, (i)--(ii)). The certificates are not part of this chapter.
+(Lemma \texttt{lem:tuple}). The certificates are in the chapter on the certified layer.
 
 \section{Definitions}
 \inputleanmodule{TC0SubExp.Lift.Defs}
@@ -224,7 +238,7 @@ the squaring tree, their factorization over blocks, and the heredity of the read
 
 \chapter{Tuple contractions of the incidence network}
 
-The semantic part of Lemma \texttt{lem:terminal} and of Lemma \texttt{lem:tuple} (iii): the
+Lemma \texttt{lem:terminal} and the bound of Lemma \texttt{lem:tuple} for an atlas: the
 incidence network as an instance of the lifting setting (variables: the two endpoint bits of
 every wire; leaves $B_\lambda=\varepsilon\,\Phi A_\lambda$), the leaves and the tuple functions
 as explicit block-product representations in the physical blocks of any direction, the number
@@ -366,7 +380,7 @@ hypothesis is the sparse clause of the main theorem at $\Delta=5$.
 
 \section{The parameters of the bounded-degree theorem}
 The semantic parameter arithmetic of Theorem \texttt{thm:network}: with the parameters of the
-sequel ($L=2^{\lceil\log\log(M+4)\rceil}$, $d=\lfloor\log M/(3\log L)\rfloor$,
+paper ($L=2^{\lceil\log\log(M+4)\rceil}$, $d=\lfloor\log M/(3\log L)\rfloor$,
 $r=\max(1,\lfloor\tfrac18\log d\rfloor)$, $b=\lceil2M/r\rceil$) and $M\ge2^{2^{14}}$, the total
 size of the representations of all tuples of all levels, to any fixed power, times
 $2^{O(b)}$, is at most $2^{C\,M/\log\log(M+4)}$ with an explicit constant.
@@ -376,8 +390,8 @@ $2^{O(b)}$, is at most $2^{C\,M/\log\log(M+4)}$ with an explicit constant.
 
 \chapter{The atlas}
 
-The companion's deterministic atlas design (Lemma 6.1, Theorem 6.2, Corollary 6.3, Theorem 5.1)
-and the abstract interface used by the main proof (Theorem \texttt{thm:atlasinput}).
+The deterministic atlas design of the companion paper and the abstract interface used by the
+main proof (Theorem \texttt{thm:atlasinput}).
 
 \section{Definitions}
 \inputleanmodule{TC0SubExp.Atlas.Defs}
@@ -396,12 +410,12 @@ and the abstract interface used by the main proof (Theorem \texttt{thm:atlasinpu
 
 \chapter{The global decomposition and the counting identity}
 
-The semantic part of Lemma \texttt{lem:orb} (the wire function of a network as a signed sum
-over a global index set, the bound on the reads, the entropy of the index set) and of the
-counting identity of the companion (Theorem 21.3 without machines): the number of solutions of
-a Boolean incidence network is a signed sum, over indices and row-splitting records, of
-products of block-local sums. The objects the manuscripts leave undefined (dummy labels, the
-cube of an orbit, physical blocks, signs) are fixed in the definitions of this chapter.
+Lemma \texttt{lem:orb} (the wire function of a network as a signed sum over a global index
+set, the bound on the reads, the entropy of the index set) and the counting identity of the
+companion paper, without machines: the number of solutions of a Boolean incidence network is a
+signed sum, over indices and row-splitting records, of products of block-local sums. The dummy
+labels, the cube of an orbit, the physical blocks and the signs are fixed in the definitions
+of this chapter.
 
 \section{Incidence networks}
 \inputleanmodule{TC0SubExp.Defs.Network}
@@ -658,7 +672,7 @@ variables.
 The encodings of CNF formulas and of PTK proofs as words over the Booleans, the two time
 bounds (the size form in the number of literal occurrences and the width form), the predicate
 ``the machine, started on this word, halts within $t$ steps with that word on its output
-tape'' for the multi-tape machines of Mathlib (\texttt{Turing.FinTM2}, finite alphabets), and
+stack'' for the multi-stack machines of Mathlib (\texttt{Turing.FinTM2}, finite alphabets), and
 the statement \texttt{UniformMainTheorem}: there is one machine that, for every unsatisfiable
 CNF $F$, writes a PTK refutation of $F$ of depth at most $4546$ within the size bound and, for
 every $k$ at least the width of $F$, within the width bound. The statement is about
@@ -675,10 +689,10 @@ listed in this blueprint.
 \begin{theorem}[The uniform form]\label{thm:uniform-lean}
 \lean{TC0SubExp.Uniform.uniformMainTheorem}\leanok
 \uses{uni:main-theorem}
-The statement \texttt{UniformMainTheorem} holds: there are a deterministic multi-tape Turing
+The statement \texttt{UniformMainTheorem} holds: there are a deterministic multi-stack Turing
 machine with finite alphabets, a constant $C_0$ and constants $C(k)$ such that for every
 unsatisfiable CNF $F$ the machine, started on the word of $F$, halts within $t$ steps with the
-word of a PTK refutation of $F$ of depth at most $4546$ on its output tape, where $t$ is at
+word of a PTK refutation of $F$ of depth at most $4546$ on its output stack, where $t$ is at
 most the size bound with the constant $C_0$ and, for every $k$ at least the width of $F$, at
 most the width bound with the constant $C(k)$.
 \end{theorem}
@@ -706,11 +720,11 @@ declared variables plus the number of clauses plus the number of literal occurre
 \begin{theorem}[Theorem A: arbitrary CNFs]\label{thm:uniform-a}
 \lean{TC0SubExp.Uniform.uniformTheorem_arbitrary}\leanok
 \uses{thm:uniform-lean}
-There are a deterministic multi-tape Turing machine with finite alphabets and a constant $C$
+There are a deterministic multi-stack Turing machine with finite alphabets and a constant $C$
 such that for every unsatisfiable CNF $F=C_1\wedge\dots\wedge C_m$, with
 $L:=\sum_{i=1}^m|C_i|$ literal occurrences, the machine, started on the word of $F$, halts
 within $t$ steps with the word of a PTK refutation $\pi$ of $F$ of depth at most $4546$ on its
-output tape, and
+output stack, and
 \[ t\le2^{C\,L/\log_2\log_2(L+4)}\,(|F|+2)^{C},\qquad
    |\pi|\le2^{C\,L/\log_2\log_2(L+4)}\,(|F|+2)^{C}. \]
 No bound on the width of the clauses or on the number of occurrences of a variable is assumed.
@@ -726,12 +740,12 @@ $4(|F|+2)^2$ bits. The constant grows by $K+4$.
 \begin{theorem}[Theorem B: fixed width]\label{thm:uniform-b}
 \lean{TC0SubExp.Uniform.uniformTheorem_fixedWidth}\leanok
 \uses{thm:uniform-lean, thm:g-little-o}
-There is a deterministic multi-tape Turing machine with finite alphabets such that for every
+There is a deterministic multi-stack Turing machine with finite alphabets such that for every
 $k\ge0$ there are a constant $C$ and a function $f\colon\mathbb N\to\mathbb R$ with $f(n)=o(n)$
 as $n\to\infty$ with the following property: for every unsatisfiable CNF $F$ on $n$ declared
 variables in which every clause has at most $k$ literals, the machine, started on the word of
 $F$, halts within $t$ steps with the word of a PTK refutation $\pi$ of $F$ of depth at most
-$4546$ on its output tape, and
+$4546$ on its output stack, and
 \[ t\le2^{f(n)}\,(|F|+2)^{C},\qquad|\pi|\le2^{f(n)}\,(|F|+2)^{C}. \]
 The machine and the depth do not depend on $k$; $C$ and $f$ depend on $k$ only. No bound on the
 number of clauses or on the number of occurrences of a variable is assumed.

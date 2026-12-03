@@ -185,7 +185,7 @@ lemma forall_rowLabel_eq_colLabel_iff (A : Atlas G d L) (x y : E → Bool) :
     $$W(X)=\prod_\omega W_\omega(X),\qquad
       W_\omega(X)=\prod_{p}[x^\omega_p=y^\omega_{\bar p}] ,$$
     exactly: every wire is the cell of one position of one orbit, and a padded cell
-    contributes the factor $[0=0]=1$. (Tested: T1.5.) -/)]
+    contributes the factor $[0=0]=1$. -/)]
 theorem wireEq_eq_prod_orbitWire (A : Atlas G d L) (x y : E → Bool) :
     wireEq x y = ∏ ω, A.orbitWire ω x y := by
   /-- Both sides are indicators, of equivalent conditions. -/
@@ -195,7 +195,7 @@ theorem wireEq_eq_prod_orbitWire (A : Atlas G d L) (x y : E → Bool) :
 omit [Fintype E] in
 @[blueprint "aux:global-sign-sq"
   (statement := /-- $\varepsilon^2=1$ for the global sign $\varepsilon$ of an atlas (a
-    product of signs of permutations). (Tested: T1.6.) -/)]
+    product of signs of permutations). -/)]
 theorem globalSign_mul_self (A : Atlas G d L) : A.globalSign * A.globalSign = 1 := by
   classical
   unfold Atlas.globalSign Atlas.orbitSign
@@ -212,7 +212,7 @@ omit [Fintype E] in
   (statement := /-- The value of the global sign:
     $\varepsilon=(-1)^{\#\{\omega:\ d_\omega=1\}}$, because the antipodal map of the cube
     $\{0,1\}^D$ is a product of $2^{D-1}$ transpositions for $D\ge1$. (Not needed for the
-    other statements.) (Tested: T1.6.) -/)]
+    other statements.) -/)]
 theorem globalSign_eq (A : Atlas G d L) :
     A.globalSign = (-1) ^ (univ.filter fun ω : A.Orbit => A.orbitDim ω = 1).card := by
   /-- The sign of an orbit is $-1$ if $d_\omega=1$ and $+1$ otherwise. -/
@@ -225,7 +225,7 @@ theorem globalSign_eq (A : Atlas G d L) :
     $$W(X)=\varepsilon\prod_\omega\det\tilde M_\omega(1),$$
     where $\tilde M_\omega(t)$ is the masked layer pencil of the orbit $\omega$ for the
     labels $x^\omega,y^\omega$ and $\varepsilon=\prod_\omega\operatorname{sgn}(p\mapsto\bar p)$
-    is the global sign. (Tested: T1.6.) -/)]
+    is the global sign. -/)]
 theorem wireEq_eq_sign_mul_prod_det (A : Atlas G d L) (x y : E → Bool) :
     wireEq x y = A.globalSign *
       ∏ ω, (pencil (A.orbitDim ω) (A.rowLabel ω x) (A.colLabel ω y)).det.eval 1 := by
@@ -244,7 +244,7 @@ theorem wireEq_eq_sign_mul_prod_det (A : Atlas G d L) (x y : E → Bool) :
   (statement := /-- The global decomposition with the sign on the left: for cutoffs
     $w_\omega\ge\mathrm{bud}(d_\omega)$,
     $\varepsilon\,W(X)=\sum_{\lambda\in\Lambda}\prod_\omega[t^{k_\omega}z^{\alpha_\omega}]
-    \det M_\omega(t,z)$. (Tested: T2.1.) -/)]
+    \det M_\omega(t,z)$. -/)]
 theorem orb_decomposition_unsigned (A : Atlas G d L) (w : A.Orbit → ℕ)
     (hw : ∀ ω, degBudget (A.orbitDim ω) ≤ w ω) (x y : E → Bool) :
     A.globalSign * wireEq x y = ∑ lam ∈ A.globalIndex w, A.globalCoeff lam x y := by
@@ -260,16 +260,15 @@ theorem orb_decomposition_unsigned (A : Atlas G d L) (w : A.Orbit → ℕ)
 @[blueprint "lem:orb"
   (statement := /-- \textbf{Global decomposition} (Lemma \texttt{lem:orb}, the identity). Let
     an atlas of the network be given, with orbits $\omega$ of dimensions $d_\omega$, and let
-    $w_\omega\ge\mathrm{bud}(d_\omega)$ be cutoffs (for instance the sharp budget, or the
-    paper's $\lceil 2q_\omega(\sqrt{d_\omega}+1)\rceil$). With
+    $w_\omega\ge\mathrm{bud}(d_\omega)$ be cutoffs (for instance the sharp budget, or
+    $\lceil 2q_\omega(\sqrt{d_\omega}+1)\rceil$). With
     $\Lambda=\prod_\omega\Lambda(d_\omega,w_\omega)$, for every assignment $X$ of the endpoint
     bits,
     $$W(X)=\sum_{\lambda\in\Lambda}\varepsilon\,A_\lambda(X),\qquad
       A_\lambda(X)=\prod_\omega[t^{k_\omega}z^{\alpha_\omega}]\det M_\omega(t,z),$$
     where $M_\omega$ is the tagged pencil of $\omega$ for the labels $x^\omega,y^\omega$
     (padded rows and columns labelled $0$) and
-    $\varepsilon=\prod_\omega\operatorname{sgn}(p\mapsto\bar p)$. The paper absorbs
-    $\varepsilon$ in the determinants. (Tested: T2.1.) -/)]
+    $\varepsilon=\prod_\omega\operatorname{sgn}(p\mapsto\bar p)$. -/)]
 theorem orb_decomposition (A : Atlas G d L) (w : A.Orbit → ℕ)
     (hw : ∀ ω, degBudget (A.orbitDim ω) ≤ w ω) (x y : E → Bool) :
     wireEq x y = ∑ lam ∈ A.globalIndex w, A.globalSign * A.globalCoeff lam x y := by
@@ -280,9 +279,9 @@ theorem orb_decomposition (A : Atlas G d L) (w : A.Orbit → ℕ)
   rw [key, h, Finset.mul_sum]
 
 @[blueprint "aux:global-orb-paper"
-  (statement := /-- The global decomposition with the paper's index set:
-    $W=\sum_{\lambda\in\Lambda}\varepsilon A_\lambda$ for
-    $w_\omega=\lceil 2q_\omega(\sqrt{d_\omega}+1)\rceil$. (Tested: T2.1.) -/)]
+  (statement := /-- The global decomposition for the cutoffs
+    $w_\omega=\lceil 2q_\omega(\sqrt{d_\omega}+1)\rceil$:
+    $W=\sum_{\lambda\in\Lambda}\varepsilon A_\lambda$. -/)]
 theorem orb_decomposition_paper (A : Atlas G d L) (x y : E → Bool) :
     wireEq x y = ∑ lam ∈ A.globalIndex A.paperCut, A.globalSign * A.globalCoeff lam x y :=
   orb_decomposition A A.paperCut (fun ω => degBudget_le_ceil (A.orbitDim ω)) x y

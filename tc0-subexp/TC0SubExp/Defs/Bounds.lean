@@ -4,17 +4,17 @@ import Architect
 /-!
 # The bound functions of the main theorem
 
-Definition module: the functions of Theorem 1.1 (`thm:main`) of the paper,
+Definition module: the functions of the bounds of the paper (display `eq:gk`),
 `p_k = 2^(k-2)`, `ℓ_n = ⌈log log (n+16)⌉`,
 `g_k(n) = n (log (ℓ_n + 1))^(p_k/(p_k+1)) / ℓ_n^(1/(p_k+1))`,
 and the exponent `n / log log (n+4)` of the bounded-occurrence case.
 
 ## Conventions
 
-* All logarithms are binary (`Real.logb 2`), as the paper's "Conventions and status" paragraph
-  states; they are real-valued and not rounded, except for the ceiling in `ℓ_n`.
-* `pk k = 2 ^ (k - 2)` uses truncated subtraction, so `pk 0 = pk 1 = pk 2 = 1`; the theorem is
-  stated for `k ≥ 2` only.
+* All logarithms are binary (`Real.logb 2`), as in the paper; they are real-valued and not
+  rounded, except for the ceiling in `ℓ_n`.
+* `pk k = 2 ^ (k - 2)` uses truncated subtraction, so `pk 0 = pk 1 = pk 2 = 1`, as for the
+  paper's `p_k = 2^(max(k,2)-2)`.
 * `ell n : ℕ` is `Nat.ceil` of a real number that is at least `2`; equivalently (`ell_le_iff`)
   it is the least `m` with `n + 16 ≤ 2 ^ 2 ^ m`. So `2 ≤ ell n` for every `n`, `ell 0 = 2`, and
   nothing in `g` is a junk value: the base `log₂ (ℓ_n + 1) > 1` of the real power is positive

@@ -20,7 +20,7 @@ open Finset
 namespace Kernel
 
 @[blueprint "aux:global-card-tag-index"
-  (statement := /-- $|\Lambda(D,W)|\le(W+1)(2^D+1)^D$. (Tested: T2.4.) -/)]
+  (statement := /-- $|\Lambda(D,W)|\le(W+1)(2^D+1)^D$. -/)]
 theorem card_tagIndex_le (D W : ℕ) : (tagIndex D W).card ≤ (W + 1) * (2 ^ D + 1) ^ D := by
   classical
   unfold tagIndex
@@ -30,7 +30,7 @@ theorem card_tagIndex_le (D W : ℕ) : (tagIndex D W).card ≤ (W + 1) * (2 ^ D 
 
 @[blueprint "aux:global-deg-budget-trivial"
   (statement := /-- The sharp budget is at most the trivial degree bound:
-    $\mathrm{bud}(D)\le D\,2^D$. (Tested: T2.4.) -/)]
+    $\mathrm{bud}(D)\le D\,2^D$. -/)]
 theorem degBudget_le_mul_two_pow (D : ℕ) : degBudget D ≤ D * 2 ^ D := by
   unfold degBudget
   /- Step 1: every one of the $D$ terms is a minimum with $2^D$. -/
@@ -38,8 +38,7 @@ theorem degBudget_le_mul_two_pow (D : ℕ) : degBudget D ≤ D * 2 ^ D := by
     _ = D * 2 ^ D := by simp
 
 @[blueprint "aux:global-card-tag-index-budget"
-  (statement := /-- For $D\le d$: $|\Lambda(D,\mathrm{bud}(D))|\le 2^{d^2+3d}$.
-    (Tested: T2.4.) -/)]
+  (statement := /-- For $D\le d$: $|\Lambda(D,\mathrm{bud}(D))|\le 2^{d^2+3d}$. -/)]
 theorem card_tagIndex_degBudget_le {D d : ℕ} (h : D ≤ d) :
     (tagIndex D (degBudget D)).card ≤ 2 ^ (d ^ 2 + 3 * d) := by
   /- Step 1: $|\Lambda(D,W)|\le(W+1)(2^D+1)^D$ with $W=\mathrm{bud}(D)$. -/
@@ -83,7 +82,7 @@ variable {U V E : Type*} {G : Bigraph U V E} {d L : ℕ}
 
 @[blueprint "aux:global-sum-read-vec"
   (statement := /-- The total read of an index is the total tag degree:
-    $\sum_sr_s(\lambda)=\sum_\omega|\alpha_\omega|_1$. (Tested: T2.2.) -/)]
+    $\sum_sr_s(\lambda)=\sum_\omega|\alpha_\omega|_1$. -/)]
 theorem sum_readVec (A : Atlas G d L) (lam : A.Index) :
     ∑ s, A.readVec lam s = ∑ ω : A.Orbit, ∑ i : Fin (A.orbitDim ω), (lam ω).2 i := by
   classical
@@ -101,7 +100,7 @@ theorem sum_readVec (A : Atlas G d L) (lam : A.Index) :
     $\lambda\in\Lambda$ (cutoffs $w_\omega$),
     $$\sum_{s\in[d]}r_s(\lambda)\le\sum_\omega w_\omega ,$$
     because $|\alpha_\omega|_1\le k_\omega\le w_\omega$. Closed forms of the right-hand side:
-    the next two statements. (Tested: T2.2.) -/)]
+    the next two statements. -/)]
 theorem sum_readVec_le (A : Atlas G d L) (w : A.Orbit → ℕ) (lam : A.Index)
     (hlam : lam ∈ A.globalIndex w) : ∑ s, A.readVec lam s ≤ ∑ ω, w ω := by
   classical
@@ -119,7 +118,7 @@ theorem sum_readVec_le (A : Atlas G d L) (w : A.Orbit → ℕ) (lam : A.Index)
 @[blueprint "aux:global-sum-sharp-cut"
   (statement := /-- The total sharp budget: $\sum_\omega\mathrm{bud}(d_\omega)\le 2N\sqrt d$,
     where $N$ is the number of cells (from $\mathrm{bud}(D)\le 2\cdot 2^D\sqrt D$,
-    $d_\omega\le d$ and $\sum_\omega 2^{d_\omega}=N$). (Tested: T2.2.) -/)]
+    $d_\omega\le d$ and $\sum_\omega 2^{d_\omega}=N$). -/)]
 theorem sum_sharpCut_le (A : Atlas G d L) :
     ((∑ ω, A.sharpCut ω : ℕ) : ℝ) ≤ 2 * A.numCells * Real.sqrt d := by
   classical
@@ -147,9 +146,8 @@ theorem sum_sharpCut_le (A : Atlas G d L) :
     _ = 2 * (A.numCells : ℝ) * Real.sqrt d := by rw [h]
 
 @[blueprint "aux:global-sum-paper-cut"
-  (statement := /-- The total budget of the paper:
-    $\sum_\omega\lceil 2q_\omega(\sqrt{d_\omega}+1)\rceil\le 2N(\sqrt d+1)+\#\text{orbits}$.
-    (Tested: T2.2.) -/)]
+  (statement := /-- The total budget of the cutoffs:
+    $\sum_\omega\lceil 2q_\omega(\sqrt{d_\omega}+1)\rceil\le 2N(\sqrt d+1)+\#\text{orbits}$. -/)]
 theorem sum_paperCut_le (A : Atlas G d L) :
     ((∑ ω, A.paperCut ω : ℕ) : ℝ) ≤ 2 * A.numCells * (Real.sqrt d + 1) + A.numOrbits := by
   classical
@@ -186,8 +184,7 @@ theorem sum_paperCut_le (A : Atlas G d L) :
 
 @[blueprint "aux:global-reads-sqrt"
   (statement := /-- Read bound, closed form: for the sharp cutoffs and every
-    $\lambda\in\Lambda$, $\sum_sr_s(\lambda)\le 2N\sqrt d$ (the paper: $O(N\sqrt{d+1})$).
-    (Tested: T2.2.) -/)]
+    $\lambda\in\Lambda$, $\sum_sr_s(\lambda)\le 2N\sqrt d$. -/)]
 theorem sum_readVec_le_sqrt (A : Atlas G d L) (lam : A.Index)
     (hlam : lam ∈ A.globalIndex A.sharpCut) :
     ((∑ s, A.readVec lam s : ℕ) : ℝ) ≤ 2 * A.numCells * Real.sqrt d := by
@@ -202,7 +199,7 @@ theorem sum_readVec_le_sqrt (A : Atlas G d L) (lam : A.Index)
 @[blueprint "lem:orb-direction"
   (statement := /-- \textbf{A good direction} (averaging). If $d\ge1$, every
     $\lambda\in\Lambda$ has a direction $s$ with
-    $$r_s(\lambda)\le\frac1d\sum_\omega w_\omega .$$ (Tested: T2.3.) -/)]
+    $$r_s(\lambda)\le\frac1d\sum_\omega w_\omega .$$ -/)]
 theorem exists_dir_readVec_le (A : Atlas G d L) (hd : 0 < d) (w : A.Orbit → ℕ) (lam : A.Index)
     (hlam : lam ∈ A.globalIndex w) : ∃ s : Fin d, d * A.readVec lam s ≤ ∑ ω, w ω := by
   by_contra h
@@ -223,8 +220,8 @@ theorem exists_dir_readVec_le (A : Atlas G d L) (hd : 0 < d) (w : A.Orbit → �
 
 @[blueprint "aux:global-direction-sqrt"
   (statement := /-- A good direction, closed form: if $d\ge1$, for the sharp cutoffs every
-    $\lambda\in\Lambda$ has a direction $s$ with $r_s(\lambda)\le 2N/\sqrt d$ (the paper's
-    ``good direction'', $R_s\le C\,TN/\sqrt d$ with $T=1$ and $C=2$). (Tested: T2.3.) -/)]
+    $\lambda\in\Lambda$ has a direction $s$ with $r_s(\lambda)\le 2N/\sqrt d$ (Lemma
+    \texttt{lem:orb}(iii)). -/)]
 theorem exists_dir_readVec_le_sqrt (A : Atlas G d L) (hd : 0 < d) (lam : A.Index)
     (hlam : lam ∈ A.globalIndex A.sharpCut) :
     ∃ s : Fin d, (A.readVec lam s : ℝ) ≤ 2 * A.numCells / Real.sqrt d := by
@@ -257,7 +254,7 @@ theorem exists_dir_readVec_le_sqrt (A : Atlas G d L) (hd : 0 < d) (lam : A.Index
 @[blueprint "aux:global-exists-dir"
   (statement := /-- A choice of a good direction for every index: if $d\ge1$ there is a map
     $\lambda\mapsto s(\lambda)$ with $d\,r_{s(\lambda)}(\lambda)\le\sum_\omega w_\omega$ for
-    all $\lambda\in\Lambda$. (Tested: T4.2.) -/)]
+    all $\lambda\in\Lambda$. -/)]
 theorem exists_dir (A : Atlas G d L) (hd : 0 < d) (w : A.Orbit → ℕ) :
     ∃ dir : A.Index → Fin d, ∀ lam ∈ A.globalIndex w,
       d * A.readVec lam (dir lam) ≤ ∑ ω, w ω := by
@@ -273,7 +270,7 @@ theorem exists_dir (A : Atlas G d L) (hd : 0 < d) (w : A.Orbit → ℕ) :
   exact ⟨dir, fun lam hlam => hdir lam hlam⟩
 
 @[blueprint "aux:global-card-index"
-  (statement := /-- $|\Lambda|=\prod_\omega|\Lambda_\omega|$. (Tested: T2.4.) -/)]
+  (statement := /-- $|\Lambda|=\prod_\omega|\Lambda_\omega|$. -/)]
 theorem card_globalIndex (A : Atlas G d L) (w : A.Orbit → ℕ) :
     (A.globalIndex w).card = ∏ ω, (tagIndex (A.orbitDim ω) (w ω)).card := by
   classical
@@ -285,8 +282,8 @@ theorem card_globalIndex (A : Atlas G d L) (w : A.Orbit → ℕ) :
     cutoffs,
     $$\log_2|\Lambda|\le\#\text{orbits}\cdot(d^2+3d),$$
     because $|\Lambda(D,\mathrm{bud}(D))|\le(D2^D+1)(2^D+1)^D\le 2^{d^2+3d}$ for $D\le d$.
-    With the atlas bound $\#\text{orbits}\le\binom{L+1}{2}^d(\lfloor M/K^2\rfloor+c)$ this is
-    the paper's $O((M+K^2)\,d^2\,((1+1/L)/2)^d)$ (next statement). (Tested: T2.4.) -/)]
+    With the atlas bound $\#\text{orbits}\le\binom{L+1}{2}^d(\lfloor M/K^2\rfloor+c)$ this gives
+    the bound of Lemma \texttt{lem:orb}(iv) (next statement). -/)]
 theorem card_globalIndex_sharp_le (A : Atlas G d L) :
     (A.globalIndex A.sharpCut).card ≤ 2 ^ (A.numOrbits * (d ^ 2 + 3 * d)) := by
   classical
@@ -367,7 +364,7 @@ theorem Bounded.numOrbits_le_real [Fintype E] {A : Atlas G d L} {c : ℕ} (h : A
   (statement := /-- Index entropy of a bounded atlas, closed form. If the atlas is bounded
     with the constant $c$ and $L\ge1$, then for the sharp cutoffs, with $K=L^d$ and
     $\eta=(1+1/L)/2$,
-    $$\log_2|\Lambda|\le(M+cK^2)\,\eta^d\,(d^2+3d).$$ (Tested: T5.2.) -/)]
+    $$\log_2|\Lambda|\le(M+cK^2)\,\eta^d\,(d^2+3d).$$ -/)]
 theorem logb_card_globalIndex_le [Fintype E] (A : Atlas G d L) {c : ℕ} (h : A.Bounded c)
     (hL : 0 < L) :
     Real.logb 2 (A.globalIndex A.sharpCut).card
@@ -444,7 +441,7 @@ lemma pow_floor_mul_exp_le_rpow (s x : ℝ) (hs : 1 ≤ s) (hx : 0 ≤ x) :
       =2^{(2N/\sqrt d)\log_2(e\sqrt d)} .$$
     (With $s=\sqrt d\ge1$ and $x=2N/s$: $\binom Nj2^j\le(2N)^j/j!=s^jx^j/j!\le s^Jx^j/j!$ for
     $j\le J$, so the sum is at most $s^Je^x\le s^xe^x$, since $J\le x$. It holds for every
-    $N$, with equality only for $N=0$.) (Tested: T5.3.) -/)]
+    $N$, with equality only for $N=0$.) -/)]
 theorem sum_choose_mul_two_pow_le (N d : ℕ) (hd : 0 < d) :
     ((∑ j ∈ Finset.range (⌊2 * (N : ℝ) / Real.sqrt d⌋₊ + 1), N.choose j * 2 ^ j : ℕ) : ℝ)
       ≤ (Real.exp 1 * Real.sqrt d) ^ (2 * (N : ℝ) / Real.sqrt d) := by

@@ -5,8 +5,8 @@ import Architect
 # CNF formulas
 
 Definition module: literals, clauses and CNFs on `n` declared variables, their semantics,
-and the size parameters that appear in the main theorem (`thm:main` of the paper): width,
-number of occurrences of a variable, encoding length.
+and the size parameters that appear in the main theorems (Definition `sec02:cnf` of the
+paper): width, number of occurrences of a variable, encoding length.
 
 ## Conventions
 
@@ -20,8 +20,8 @@ number of occurrences of a variable, encoding length.
 * `CNF.occ F i` is the number of clauses (with multiplicity as list entries) in which the variable
   `i` occurs, positively or negatively; a clause that mentions `i` several times is counted once.
   `CNF.maxOcc F` is the maximum over the declared variables.
-* `CNF.encLength F = n + (number of clauses) + (number of literal occurrences)`. The paper's
-  `|F|` is the length of an unspecified encoding and only matters up to a polynomial (the bounds
+* `CNF.encLength F = n + (number of clauses) + (number of literal occurrences)`, the paper's
+  encoding length `|F|`. It only matters up to a polynomial (the bounds
   contain it through a factor `poly(|F|)`); a binary encoding with variable indices written in
   binary is longer than `encLength F` by a factor `O(log n)` at most.
 
@@ -118,8 +118,7 @@ and per literal; only its value up to a polynomial matters. -/
 @[blueprint "def:cnf-enclength"
   (statement := /-- The \emph{encoding length} of a CNF $F$ on $n$ declared variables with clauses
     $C_1,\dots,C_m$ is $|F| := n + m + \sum_{i=1}^m |C_i|$, where $|C_i|$ is the width of $C_i$.
-    (The paper does not fix an encoding; its bounds contain $|F|$ only through a factor
-    $\mathrm{poly}(|F|)$.) -/)]
+    (The bounds contain $|F|$ only through a factor $\mathrm{poly}(|F|)$.) -/)]
 def CNF.encLength (F : CNF n) : ℕ := F.numVars + F.numClauses + F.numLits
 
 /-- `C.mentions i`: the variable `i` occurs in the clause `C`, positively or negatively. -/

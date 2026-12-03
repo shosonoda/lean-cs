@@ -4,8 +4,8 @@ import TC0SubExp.Kernel.TaggedDefs
 # Kernel K6: definitions for the row splitting of the tagged determinant
 
 Definitions (and only definitions) for the row splitting of the tagged determinant of one orbit
-along one direction `s` (claim SC6 of the digest, the single-orbit, single-copy core of Lemma
-`lem:tuple`). The theorems are in `TC0SubExp.Kernel.RowSplit`.
+along one direction `s` (the single-orbit, single-copy core of Lemma `lem:tuple`). The theorems
+are in `TC0SubExp.Kernel.RowSplit`.
 
 ## Setting
 

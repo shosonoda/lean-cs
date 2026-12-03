@@ -3,7 +3,7 @@ import TC0SubExp.Lift.Blocks
 import TC0SubExp.Lift.Expansion
 
 /-!
-# Tuple contractions as block-product representations (`lem:tuple` (iii), semantic content)
+# Tuple contractions as block-product representations (`sec10:tuplerep`, semantic content)
 
 For a Boolean incidence network `N` with an atlas `A`, descent blocks `Bs` (a list of finite
 sets of endpoint bits, `k = Bs.length`, `T = 2 ^ k`) and a tuple `lam` of `T` indices:
@@ -15,7 +15,7 @@ sets of endpoint bits, `k = Bs.length`, `T = 2 ^ k`) and a tuple `lam` of `T` in
   of the physical blocks of `s`: one term for every family of records of the leaves,
   coefficient the product of the signs, tables the block-local sums;
 * `Network.tuple_sem` (`lem:tuple-sem`): this, with the number of terms and the locality;
-* `Network.eval_parent_rep`: the two sides of the parent identity `eq:parent` as
+* `Network.eval_parent_rep`: the two sides of the parent identity `sec10:eq-parent` as
   representations in one layout (what `thm:common` is applied to);
 * `Network.tupleFn_comp`, `Network.lift_tuple_sem`: the same for tuples of elements
   of the index set `Λ` (a subtype), so that the square-lifted functions of `P` are flat sums
@@ -41,8 +41,7 @@ variable {U V E : Type*} {d L : ℕ} [Fintype U] [Fintype V] [Fintype E] [Decida
     adapted permutations and a family $\boldsymbol\rho\in\prod_p\mathrm{Rec}(s,\lambda_p)$ of
     records of the leaves, $S_g(\boldsymbol\lambda,\boldsymbol\rho;\xi)$ only depends on the
     values of $\xi$ on the block $g$ of the layout of the direction $s$ (the retained bits of
-    the physical block $(s,g)$). (Tested: T2.1, where the tables are tabulated on the block
-    and extended by $0$.) -/)]
+    the physical block $(s,g)$). -/)]
 theorem tupleBlock_congr (N : Network U V E) (A : Atlas.Atlas N.toBigraph d L)
     (π : (D : ℕ) → Fin D → Finset (Pos D) → Equiv.Perm (Pos D)) (hπ : IsAdaptedFamily π)
     (s : Fin d) (Bs : List (Finset (E ⊕ E))) (lam : Tuple A.Index Bs.length)
@@ -64,8 +63,7 @@ theorem tupleBlock_congr (N : Network U V E) (A : Atlas.Atlas N.toBigraph d L)
       =\sum_{\boldsymbol\rho\in\prod_p\mathrm{Rec}(s,\lambda_p)}
       \Big(\prod_p\varepsilon\operatorname{sgn}(\rho_p)\Big)
       \prod_{g\in[L]}S_g(\boldsymbol\lambda,\boldsymbol\rho;\xi),$$
-    the value of the representation with tables $S_g$ tabulated on the blocks.
-    (Tested: T2.1.) -/)]
+    the value of the representation with tables $S_g$ tabulated on the blocks. -/)]
 theorem eval_tupleRep (N : Network U V E) (A : Atlas.Atlas N.toBigraph d L)
     (π : (D : ℕ) → Fin D → Finset (Pos D) → Equiv.Perm (Pos D)) (hπ : IsAdaptedFamily π)
     (s : Fin d) (Bs : List (Finset (E ⊕ E))) (lam : Tuple A.Index Bs.length)
@@ -121,7 +119,7 @@ theorem coeffBound_tupleRep (N : Network U V E) (A : Atlas.Atlas N.toBigraph d L
 
 @[blueprint "lem:tuple-sem"
   (statement := /-- \textbf{Block-product representation of a tuple contraction}
-    (Lemma \texttt{lem:tuple} (iii), semantic content). Let $N$ be a Boolean incidence network
+    (Proposition \texttt{sec10:tuplerep}, semantic content). Let $N$ be a Boolean incidence network
     with an atlas with words in $[L]^d$, $\pi$ a family of adapted permutations,
     $D_1,\dots,D_k$ finite sets of endpoint bits (descent blocks), $T=2^k$ and
     $\boldsymbol\lambda=(\lambda_p)_p$ a tuple of $T$ indices. In \emph{any} direction $s$
@@ -141,8 +139,7 @@ theorem coeffBound_tupleRep (N : Network U V E) (A : Atlas.Atlas N.toBigraph d L
       (\xi)$ for every $\xi$.
     \end{enumerate}
     The descent blocks and the physical blocks are unrelated; no hypothesis on the read
-    budget is needed for the identity (it only enters the number of terms).
-    (Tested: T2.1.) -/)]
+    budget is needed for the identity (it only enters the number of terms). -/)]
 theorem tuple_sem (N : Network U V E) (A : Atlas.Atlas N.toBigraph d L)
     (π : (D : ℕ) → Fin D → Finset (Pos D) → Equiv.Perm (Pos D)) (hπ : IsAdaptedFamily π)
     (s : Fin d) (Bs : List (Finset (E ⊕ E))) (lam : Tuple A.Index Bs.length) :
@@ -174,7 +171,7 @@ theorem tupleContraction_nil (N : Network U V E) (A : Atlas.Atlas N.toBigraph d 
     N.tupleContraction A [] lam ξ = N.leaf A (lam ()) ξ := rfl
 
 @[blueprint "aux:tuple-contraction-cons"
-  (statement := /-- \textbf{The parent identity} \texttt{eq:parent} for the tuple
+  (statement := /-- \textbf{The parent identity} \texttt{sec10:eq-parent} for the tuple
     contractions of a network:
     $G_{[D_1,\dots,D_k],\boldsymbol\lambda}(\xi)=\sum_{a\in\{0,1\}^{D_1}}
     G_{[D_2,\dots,D_k],\boldsymbol\lambda_L}(\xi,a)\,
@@ -189,7 +186,7 @@ theorem tupleContraction_cons (N : Network U V E) (A : Atlas.Atlas N.toBigraph d
 @[blueprint "aux:tuple-coeff-cons"
   (statement := /-- For at least one descent block ($T=2^k$ even) the global signs cancel:
     the coefficient of $\boldsymbol\rho$ is $\prod_p\operatorname{sgn}(\rho_p)$, because
-    $\varepsilon^{T}=1$. (Tested: T2.5.) -/)]
+    $\varepsilon^{T}=1$. -/)]
 theorem coeff_tupleRep_cons (N : Network U V E) (A : Atlas.Atlas N.toBigraph d L)
     (π : (D : ℕ) → Fin D → Finset (Pos D) → Equiv.Perm (Pos D)) (s : Fin d)
     (S : Finset (E ⊕ E)) (Bs : List (Finset (E ⊕ E))) (lam : Tuple A.Index (S :: Bs).length)
@@ -250,7 +247,7 @@ theorem eval_parent_diff (N : Network U V E) (A : Atlas.Atlas N.toBigraph d L)
 @[blueprint "aux:tuple-sum-target"
   (statement := /-- The sum of the target function over the $2^{2M}$ assignments of the
     endpoint bits is the number of solutions of the network:
-    $\sum_{\xi}P(\xi)=Z$. (Tested: T1.1.) -/)]
+    $\sum_{\xi}P(\xi)=Z$. -/)]
 theorem sum_target (N : Network U V E) : ∑ ξ : E ⊕ E → Bool, N.target ξ = N.numSolutions := by
   rw [Lift.sum_sumArrow]
   rfl

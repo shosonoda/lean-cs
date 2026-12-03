@@ -1,7 +1,7 @@
 import TC0SubExp.Atlas.Defs
 
 /-!
-# Atlas: the weighted rounding lemma (companion Lemma 6.1)
+# Atlas: the weighted rounding lemma (`sec07:lem-two`, `sec07:cor-colours`)
 
 For a nonnegative rational matrix `A : R → C → ℚ` whose column sums are at most `d`:
 
@@ -12,7 +12,7 @@ For a nonnegative rational matrix `A : R → C → ℚ` whose column sums are at
   `χ : C → (Fin Q → Bool)` with `2 ^ Q` colours such that the load of each colour differs from
   `2⁻Q` times the row sum by at most `d * (2 - 2 / 2 ^ Q)`, which is `< 2 * d` if `0 < d`.
 
-The hypothesis `0 ≤ d` is needed (it is implicit in the companion): without columns the column
+The hypothesis `0 ≤ d` is needed: without columns the column
 sum condition is empty and the conclusion `|0 - 0| ≤ d` fails for `d < 0`.
 
 Proof of the two-colouring (the companion's iterative rounding, organised as an induction on
@@ -22,8 +22,7 @@ the non-fractional coordinates, with `|∑ j, A i j * (y j - x j)| ≤ d` for ev
 If there are fewer retained rows than fractional coordinates, move `x` along a kernel vector of
 the retained rows supported on the fractional coordinates until a coordinate reaches `0` or
 `1`; otherwise some retained row has weight at most `d` on the fractional coordinates, and it is
-dropped. (The companion compares the number of fractional coordinates with the rank of the
-retained rows; comparing with their number is enough.) The polynomial running time claimed in
+dropped. The polynomial running time claimed in
 the companion is not formalized.
 -/
 
@@ -488,7 +487,7 @@ lemma sum_filter_false_sub_half (a y : C → ℚ) (hy : ∀ j, y j = 0 ∨ y j =
   rcases hy j with h | h <;> simp [h] <;> ring
 
 @[blueprint "atlas:lem-6-1"
-  (statement := /-- \textbf{Weighted rounding, two colours} (companion Lemma 6.1). Let
+  (statement := /-- \textbf{Weighted rounding, two colours} (Lemma \texttt{sec07:lem-two}). Let
     $A\in\mathbb Q_{\ge0}^{R\times C}$ be a nonnegative rational matrix with every column sum
     at most $d$ ($d\ge0$). There is a two-colouring $\psi:C\to\{0,1\}$ of the columns such
     that for every row $i$ and each colour $c$
@@ -561,9 +560,9 @@ lemma sum_filter_fin_zero (a : C → ℚ) (χ : C → (Fin 0 → Bool)) (k : Fin
   exact Subsingleton.elim _ _
 
 @[blueprint "atlas:lem-6-1-pow"
-  (statement := /-- \textbf{Weighted rounding, $2^Q$ colours} (companion Lemma 6.1,
-    ``consequently''). Let $A\in\mathbb Q_{\ge0}^{R\times C}$ have every column sum at most
-    $d$ ($d\ge0$). For every $Q$ there is a colouring $\chi:C\to\{0,1\}^Q$ of the columns such
+  (statement := /-- \textbf{Weighted rounding, $2^Q$ colours} (Corollary
+    \texttt{sec07:cor-colours}). Let $A\in\mathbb Q_{\ge0}^{R\times C}$ have every column sum at
+    most $d$ ($d\ge0$). For every $Q$ there is a colouring $\chi:C\to\{0,1\}^Q$ of the columns such
     that for every row $i$ and every colour $k$
     $$\Big|\sum_{j:\,\chi(j)=k}A_{ij}-\frac1{2^Q}\sum_jA_{ij}\Big|
       \le d\Big(2-\frac{2}{2^Q}\Big)=d\big(1+\tfrac12+\dots+2^{-(Q-1)}\big),$$
@@ -607,7 +606,7 @@ theorem exists_coloring [Fintype R] (A : R → C → ℚ) (hA : ∀ i j, 0 ≤ A
 
 @[blueprint "aux:atlas-coloring-lt"
   (statement := /-- In the situation of the weighted rounding lemma with $d>0$, the $2^Q$
-    colours can be chosen with all errors $<2d$ (the form stated in the companion). -/)]
+    colours can be chosen with all errors $<2d$ (the form stated in the companion paper). -/)]
 theorem exists_coloring_lt [Fintype R] (A : R → C → ℚ) (hA : ∀ i j, 0 ≤ A i j) (d : ℚ)
     (hd0 : 0 < d) (hd : ∀ j, ∑ i, A i j ≤ d) (Q : ℕ) :
     ∃ χ : C → (Fin Q → Bool),

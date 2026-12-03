@@ -248,7 +248,7 @@ variable {B B' : α → ℕ} {x : (ξ : α) → Interface U (B ξ)} {y : (ξ : �
     (hm : PolyTime fun ξ => (x ξ).mags) : PolyTime fun ξ => (x ξ).bits := by
   unfold Interface.bits; fun_prop
 
-/-- The paper's canonicality formula. -/
+/-- The canonicality formula. -/
 @[fun_prop] theorem Interface.canFormula_polyTime (hs : PolyTime fun ξ => (x ξ).sign)
     (hm : PolyTime fun ξ => (x ξ).mags) : PolyTime fun ξ => (x ξ).canFormula := by
   unfold Interface.canFormula; fun_prop

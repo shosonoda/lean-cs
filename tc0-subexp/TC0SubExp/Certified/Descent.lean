@@ -546,9 +546,7 @@ has no solution, the flat expression of the level is certifiably `0`. -/
     for the sizes of the representations of the tuples:
     $$\mathsf{Cert}\bigl[c_\ast,\ K\,\bigl((|\Lambda|^{2^k}+1)(S_{\max}+2)\bigr)^K\bigr]\vdash\
       \Rightarrow\mathrm{Flat}_{[D_1,\dots,D_k]}=\underline0 .$$
-    (Paper: ``the root expression is constant, so explicit evaluation proves its value zero on
-    the promise''. All bits are summed, so every table of the root level is a constant
-    function.) -/)]
+    All bits are summed, so every table of the root level is a constant function. -/)]
 theorem root_cert : ∃ K : ℕ, ∀ (U : Type u₁) (V : Type u₂) (E : Type u₃) [Fintype U] [FinEnum U]
     [Fintype V] [FinEnum V] [Fintype E] [FinEnum E] [DecidableEq E] (N : Network U V E) (d L : ℕ)
     (A : Atlas.Atlas N.toBigraph d L)
@@ -904,11 +902,7 @@ adjacent-level identities and the terminal identity `P = h_r`, derive `P = 0`. -
       \Rightarrow P=h_r$$
     the judgement $\Rightarrow P=\underline0$ has a certified derivation of operation depth
     $c$ and cost $K\,(2^b(\sum_i|h_i|+|P|+2))^K$. The depth is the depth of the level
-    expressions plus $3$, whatever $r$. (Paper, proof of Proposition
-    \texttt{prop:abstractlift}: ``at each level combine the already proved $H_i=0$ with the
-    certified square identity and the nonnegative-square template to derive all next-block
-    restricted zeros \dots\ The exhaustive case deduction and cuts produce the next zero
-    without specializing the proof of the previous zero.'') -/)]
+    expressions plus $3$, whatever $r$. -/)]
 theorem descent_cert : ∃ K : ℕ, ∀ (X : Type u) [DecidableEq X] [FinEnum X] (Ss : List (Finset X))
     (hs : List (Expr X)) (P : Expr X) (b c : ℕ), hs.length = Ss.length + 1 →
     (∀ S ∈ Ss, S.card ≤ b) → (∀ h ∈ hs, h.opDepth + 3 ≤ c) → P.opDepth ≤ c →

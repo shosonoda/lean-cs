@@ -388,9 +388,7 @@ theorem sum_mul_sum_assoc : ∃ C K : ℕ, ∀ {V : Type u} {α : Type v} {β : 
       \sum\Bigl(\underline{u_i}\cdot\sum\bigl(\underline{M_{ik}}\cdot x_k\bigr)_{k\in l_2}
       \Bigr)_{i\in l_1}=\sum\bigl(\underline{q_k}\cdot x_k\bigr)_{k\in l_2}$$
     (the rule for a linear combination of linear combinations, and one closed evaluation
-    $\sum(\underline{u_i}\cdot\underline{M_{ik}})_i=\underline{q_k}$ for every $k$). (Paper:
-    the products of the constant matrices, e.g. $u^TB$, are ``checked by explicit integer
-    computation''.) -/)]
+    $\sum(\underline{u_i}\cdot\underline{M_{ik}})_i=\underline{q_k}$ for every $k$). -/)]
 theorem lincomb_comp : ∃ C K : ℕ, ∀ {V : Type u} {α : Type v} {β : Type w}
     (H : Set (Judgement V)) (c d : ℕ) (Γ : List (Atom V)) (l₁ : List α) (l₂ : List β)
     (u : α → ℤ) (M : α → β → ℤ) (x : β → Expr V) (q : β → ℤ) (W : ℕ),
@@ -670,9 +668,7 @@ theorem basis_step_right : ∃ C K : ℕ, ∀ {V : Type u} {ι : Type v} (H : Se
     \underline{P_{i''i'}}\bigr)\cdot V_{i'}
     =\sum_{i''}(\underline{P'_{ii''}}\cdot T_{i''})\cdot(\underline\Delta\cdot V_{i''})
     =\underline\Delta\cdot\sum_{i''}\underline{P'_{ii''}}\cdot V'_{i''}$, and one cancellation
-    of $\Delta\ne0$. All lines have operation depth $\le6$. (Paper, proof of
-    \texttt{lem:basis}: the induction step $\Delta_{j+1}D_jB_j=B_{j+1}M_{j+1}D_jB_j$ applied
-    to $\Delta_jv_j=B_jM_jv_j$; here with $P=B_jM_j$.) -/)]
+    of $\Delta\ne0$. All lines have operation depth $\le6$. -/)]
 theorem basis_step : ∃ C K : ℕ, ∀ {V : Type u} {ι : Type v} (H : Set (Judgement V)) (c : ℕ)
     (l : List ι) (Δ Δ' : ℤ) (P P' : ι → ι → ℤ) (Vx Vx' T : ι → Expr V) (W : ℕ),
     1 ≤ W → 6 ≤ c → l.length ≤ W → Δ.natAbs.size ≤ W → Δ'.natAbs.size ≤ W →
@@ -717,8 +713,7 @@ theorem basis_step : ∃ C K : ℕ, ∀ {V : Type u} {ι : Type v} (H : Set (Jud
     =\sum_i\underline{u_i}\cdot(\underline\Delta\cdot V_i)
     =\sum_i\underline{u_i}\cdot\sum_{i'}\underline{P_{ii'}}\cdot V_{i'}
     =\sum_{i'}\underline0\cdot V_{i'}=\underline0$, and one cancellation of $\Delta\ne0$.
-    (Paper, proof of \texttt{thm:common}: $\Delta_Lf=(u^TB_L)(M_Lv_L)$, $u^TB_L=0$, ``cancel
-    the nonzero $\Delta_L$''.) -/)]
+-/)]
 theorem common_zero : ∃ C K : ℕ, ∀ {V : Type u} {ι : Type v} (H : Set (Judgement V)) (c : ℕ)
     (l : List ι) (Δ : ℤ) (u : ι → ℤ) (P : ι → ι → ℤ) (Vx : ι → Expr V) (W : ℕ),
     1 ≤ W → 6 ≤ c → l.length ≤ W → Δ.natAbs.size ≤ W → (∀ i, (u i).natAbs.size ≤ W) →

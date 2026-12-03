@@ -31,9 +31,7 @@ namespace Kernel
 /-! ## 6. Row splitting with allocations (one orbit) -/
 
 @[blueprint "aux:global-adapted-exists"
-  (statement := /-- There is a family of adapted permutations. (Tested: T3.1, by the explicit
-    family that exchanges the $j$-th crossing row of one block with the $j$-th crossing row
-    of the other.) -/)]
+  (statement := /-- There is a family of adapted permutations. -/)]
 theorem exists_isAdaptedFamily :
     ∃ π : (D : ℕ) → Fin D → Finset (Pos D) → Equiv.Perm (Pos D), IsAdaptedFamily π := by
   /-- For every balanced set there is an adapted permutation (`lem:rowsplit-adapted-exists`);
@@ -347,7 +345,7 @@ lemma sum_orbitRecs_some {D : ℕ} (i : Fin D) (β : ℕ × (Fin D → ℕ)) (f 
     set to $0$. (If the direction is not active there is one record and the identity is
     trivial.) It follows from the row splitting of the determinant by extracting the
     coefficient of $t^kz^\alpha$ from $z_i^{|C|}F_0F_1$, in which $F_0,F_1$ do not involve
-    $z_i$. (Tested: T3.1.) -/)]
+    $z_i$. -/)]
 theorem tagCoeff_eq_sum_orbitRecs (D : ℕ) (o : Option (Fin D)) (x y : Pos D → Bool)
     (β : ℕ × (Fin D → ℕ)) (π : Fin D → Finset (Pos D) → Equiv.Perm (Pos D))
     (hπ : ∀ i, ∀ C ∈ balancedSets i, RowAdapted i C (π i C)) :
@@ -404,8 +402,7 @@ lemma orbitRecs_some_eq_empty_of_odd {D : ℕ} (i : Fin D) (β : ℕ × (Fin D �
 @[blueprint "aux:global-coeff-odd"
   (statement := /-- Parity of the reads. A balanced set of crossing rows has an even number
     of elements, so there is no record when $\alpha_i$ is odd: every monomial
-    $t^kz^\alpha$ of the tagged determinant has all its exponents $\alpha_i$ even.
-    (Tested: T3.1.) -/)]
+    $t^kz^\alpha$ of the tagged determinant has all its exponents $\alpha_i$ even. -/)]
 theorem tagCoeff_eq_zero_of_odd (D : ℕ) (x y : Pos D → Bool) (β : ℕ × (Fin D → ℕ)) (i : Fin D)
     (h : Odd (β.2 i)) : orbitRecs (some i) β = ∅ ∧ tagCoeff D x y β = 0 := by
   have h0 := orbitRecs_some_eq_empty_of_odd i β h
@@ -418,7 +415,7 @@ theorem tagCoeff_eq_zero_of_odd (D : ℕ) (x y : Pos D → Bool) (β : ℕ × (F
 @[blueprint "aux:global-side-local"
   (statement := /-- \textbf{Locality of the side coefficients.} If $\pi_i(C)$ is adapted to
     $C$, the scalar of the side $g$ of the direction $i$ only depends on the labels $x_p,y_p$
-    of the positions with $p_i=g$. (Tested: T3.2.) -/)]
+    of the positions with $p_i=g$. -/)]
 theorem sideCoeff_congr (D : ℕ) (i : Fin D) (g : Bool) {x x' y y' : Pos D → Bool}
     (β : ℕ × (Fin D → ℕ)) (r : OrbitRec D) (π : Fin D → Finset (Pos D) → Equiv.Perm (Pos D))
     (hπ : RowAdapted i r.1 (π i r.1)) (hx : ∀ p, side i p = g → x p = x' p)
@@ -432,7 +429,7 @@ theorem sideCoeff_congr (D : ℕ) (i : Fin D) (g : Bool) {x x' y y' : Pos D → 
 
 @[blueprint "aux:global-card-orbit-recs-none"
   (statement := /-- If the direction is not active in an orbit, the orbit has exactly one
-    (trivial) record. (Tested: T4.2.) -/)]
+    (trivial) record. -/)]
 theorem card_orbitRecs_none {D : ℕ} (β : ℕ × (Fin D → ℕ)) :
     (orbitRecs (none : Option (Fin D)) β).card = 1 := by
   simp [orbitRecs]
@@ -499,7 +496,7 @@ lemma card_allocSet_le {D : ℕ} (i : Fin D) (W : ℕ) (β : ℕ × (Fin D → �
   (statement := /-- The number of the records of one orbit in an active direction with local
     index $i$: for $\beta=(k,\alpha)\in\Lambda(D,W)$ there are at most
     $$\binom{2^D}{\alpha_i}\,2^{\alpha_i}\,(W+1)(2^D+1)^D$$
-    records (crossing sets, pins, allocations). (Tested: T4.2.) -/)]
+    records (crossing sets, pins, allocations). -/)]
 theorem card_orbitRecs_some_le {D : ℕ} (i : Fin D) (W : ℕ) (β : ℕ × (Fin D → ℕ))
     (hβ : β ∈ tagIndex D W) :
     (orbitRecs (some i) β).card

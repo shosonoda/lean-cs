@@ -51,7 +51,7 @@ variable {U V E : Type*} [Fintype U] [Fintype V] [Fintype E] [DecidableEq E]
 
 @[blueprint "aux:global-solutions-diag"
   (statement := /-- Only the assignments with $x=y$ contribute:
-    $\sum_X\Phi(X)W(X)=\sum_{z\in\{0,1\}^E}\Phi(z,z)$. (Tested: T1.1.) -/)]
+    $\sum_X\Phi(X)W(X)=\sum_{z\in\{0,1\}^E}\Phi(z,z)$. -/)]
 theorem numSolutions_eq_sum_diag (N : Network U V E) :
     N.numSolutions = ∑ z : E → Bool, N.Phi z z := by
   /-- Step 1: $W(x,y)=[x=y]$, so the inner sum over $y$ only keeps the term $y=x$. -/
@@ -66,7 +66,7 @@ theorem numSolutions_eq_sum_diag (N : Network U V E) :
 @[blueprint "aux:global-solutions-card"
   (statement := /-- The number of solutions $Z=\sum_X\Phi(X)W(X)$ of a network is the number
     of the assignments $z\in\{0,1\}^E$ of one bit per wire that satisfy all the local
-    predicates. (Tested: T1.1.) -/)]
+    predicates. -/)]
 theorem numSolutions_eq_card (N : Network U V E) :
     N.numSolutions = (N.solutions.card : ℤ) := by
   /-- Step 1: only the diagonal $x=y$ contributes. -/
@@ -93,7 +93,7 @@ variable {n : ℕ}
 
 @[blueprint "aux:global-cnf-wires"
   (statement := /-- The incidence network of a CNF has one wire for every literal
-    occurrence. (Tested: T5.1.) -/)]
+    occurrence. -/)]
 theorem CNF.card_occ (F : CNF n) : Fintype.card F.Occ = F.numLits := by
   unfold CNF.numLits
   rw [Fintype.card_sigma]
@@ -219,7 +219,7 @@ theorem CNF.degU_toNetwork_le (F : CNF n) (k : ℕ) (hk : F.width ≤ k) (i : Fi
     $F$ has width at most $k$ and every variable occurs in at most $\Delta$ clauses, its
     incidence network has maximum degree at most $k\Delta$: a clause vertex has at most $k$
     wires, and a variable vertex has at most $k$ wires for each of the at most $\Delta$
-    clauses that mention it (a clause may repeat a variable). (Tested: T5.1.) -/)]
+    clauses that mention it (a clause may repeat a variable). -/)]
 theorem CNF.toNetwork_maxDegLE (F : CNF n) (k Δ : ℕ) (hk : F.width ≤ k) (hΔ : F.maxOcc ≤ Δ) :
     F.toNetwork.MaxDegLE (k * Δ) := by
   change (∀ u, F.toNetwork.toBigraph.degU u ≤ k * Δ) ∧
@@ -432,7 +432,7 @@ theorem card_filter_mem_eq_mul {α β : Type*} [Fintype α] [DecidableEq β] (φ
   (statement := /-- \textbf{Counting through the incidence network.} The number of satisfying
     assignments of a CNF $F$ on $n$ declared variables is $2^{u}$ times the number of
     solutions of its incidence network, where $u$ is the number of the declared variables
-    that do not occur in $F$. (Tested: T5.1.) -/)]
+    that do not occur in $F$. -/)]
 theorem CNF.card_sat_eq (F : CNF n) :
     ((univ.filter fun σ : Fin n → Bool => F.eval σ = true).card : ℤ)
       = 2 ^ (univ.filter fun i : Fin n => ∀ e : F.Occ, (F.occLit e).1 ≠ i).card

@@ -13,8 +13,8 @@ import TC0SubExp.Cert.Compile.Order
 # The compile theorem of the certified arithmetic calculus (`lem:arith`)
 
 The per-rule lemmas are in the modules `TC0SubExp.Cert.Compile.*` (all proved). Proved here: the
-assembly of the compile theorem from them (`Cert.compile_axiom`, and `Cert.compile`, the precise
-form of the paper's Lemma `lem:arith`) and the corollary `Cert.compile_eqSeqs`.
+assembly of the compile theorem from them (`Cert.compile_axiom`, and `Cert.compile`, the compilation
+theorem `lem:arith`) and the corollary `Cert.compile_eqSeqs`.
 
 ## The theorem
 
@@ -124,7 +124,7 @@ theorem pow_add_pow_le (a b : ℕ) {K : ℕ} (hK : 1 ≤ K) : a ^ K + b ^ K ≤ 
       _ ≤ (a + b) ^ K * (a + b) := Nat.mul_le_mul_right _ ih
       _ = (a + b) ^ (K + 1) := by ring
 
-/-- **The compile theorem** (the precise form of the paper's Lemma `lem:arith`): a certified
+/-- **The compile theorem** (Theorem `lem:arith`): a certified
 derivation of operation depth `c` and cost `s` gives a PTK derivation of depth
 `compileDepth A.d₀ c` and size `K s^K`, with `K` depending on the package and on `c` only. -/
 @[blueprint "lem:arith"
@@ -141,13 +141,9 @@ derivation of operation depth `c` and cost `s` gives a PTK derivation of depth
     depth $c$ of the expressions of the derivation and on the templates, not on the number of
     steps, on the lengths of the sums and products, or on the bit lengths; the size is
     polynomial in the cost $s$, which counts the total size of the displayed expressions and
-    $2^q$ for each truth table on $q$ variables. (Paper, Lemma \texttt{lem:arith}: ``If the
-    total array/expression description and the derivation have size at most $s$, and all
-    intermediate magnitudes have at most $s$ bits, the derivation has a
-    $\mathrm{poly}(s)$-size threshold-Frege implementation of fixed depth depending only on
-    $c$ and the fixed templates.'' The hypothesis on the magnitudes is automatic here: the
+    $2^q$ for each truth table on $q$ variables. No hypothesis on the magnitudes is needed: the
     width of an expression of operation depth $c$ is at most $|e|^{c+1}$, see
-    \texttt{Expr.width\_le\_size\_pow}.) -/)]
+    \texttt{Expr.width\_le\_size\_pow}. -/)]
 theorem compile (c : ℕ) : ∃ K : ℕ, ∀ (V : Type u) (H : Set (Judgement V)) (s : ℕ)
     (J : Judgement V), Derives H c s J →
       PTK.Derives (encJ A.toArithTemplates '' H) (compileDepth A.d₀ c) (K * s ^ K)

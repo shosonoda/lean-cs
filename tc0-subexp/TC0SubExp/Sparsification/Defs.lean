@@ -5,7 +5,7 @@ import Architect
 # Quantitative sparsification: definitions
 
 Definitions (and only definitions) for the combinatorial content of Lemma `lem:quantipz`
-(Appendix B of the manuscript): the weak-sunflower branching tree with thresholds
+(quantitative sparsification): the weak-sunflower branching tree with thresholds
 $\theta_i=\alpha\beta_i$. The theorems are in `TC0SubExp.Sparsification.Flower` (one branching
 step), `TC0SubExp.Sparsification.Tree` (termination, coverage, leaf sparsity) and
 `TC0SubExp.Sparsification.Bounds` (path length, petal steps, number of leaves).
@@ -13,7 +13,8 @@ step), `TC0SubExp.Sparsification.Tree` (termination, coverage, leaf sparsity) an
 Conventions.
 
 * Literals are the elements of an arbitrary type `L` (finite, linearly ordered where the tree
-  is concerned); the number of literals is `u = Fintype.card L` (`u = 2n` in the manuscript).
+  is concerned); the number of literals is `u = Fintype.card L` 
+  (`u = 2n` for a CNF on `n` variables).
   No negation on literals is needed: everything here is about set systems.
 * A clause is a `Finset L`, a formula a `Finset (Finset L)`. An assignment is a predicate
   `σ : L → Prop` on literals, and `σ` satisfies a clause `C` when `∃ l ∈ C, σ l`.

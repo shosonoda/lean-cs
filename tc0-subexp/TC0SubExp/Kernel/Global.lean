@@ -14,9 +14,8 @@ This file collects the modules `TC0SubExp.Kernel.Global.*` (`Network`, `Cube`, `
 `Split`, `Records`, `Counting`, `Subexp`). The definitions are in `TC0SubExp.Defs.Network` and
 `TC0SubExp.Kernel.GlobalDefs`.
 
-Every statement was tested on small instances with exact integer arithmetic by scripts that
-mirror the Lean definitions literally; the docstring of each statement names its test
-(`T1.1`, …). All statements are proved.
+Every statement was tested on small instances with exact integer arithmetic before it was
+proved. All statements are proved.
 
 ## Contents
 

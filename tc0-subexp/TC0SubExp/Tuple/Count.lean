@@ -45,7 +45,7 @@ variable {U V E : Type*} {G : Bigraph U V E} {d L : ℕ}
     $\lambda\in\Lambda$ (cutoffs $w_\omega$) and every direction $s$, with $r=r_s(\lambda)$:
     $$|\mathrm{Rec}(s,\lambda)|\le\binom Nr\,2^r\cdot
       \prod_\omega(w_\omega+1)(2^{d_\omega}+1)^{d_\omega}.$$
-    The crossing rows form a set of exactly $r$ of the $N$ cells. (Tested: T2.2.) -/)]
+    The crossing rows form a set of exactly $r$ of the $N$ cells. -/)]
 theorem card_records_le_choose (A : Atlas G d L) (w : A.Orbit → ℕ) (s : Fin d) (lam : A.Index)
     (hlam : lam ∈ A.globalIndex w) :
     (A.records s lam).card
@@ -96,7 +96,7 @@ theorem card_tupleRecords_halves {k : ℕ} (A : Atlas G d L) (s : Fin d)
     $$\prod_p|\mathrm{Rec}(s,\lambda_p)|\le\binom{TN}{R}\,2^{R}\cdot Q^T,\qquad
       Q=\prod_\omega(w_\omega+1)(2^{d_\omega}+1)^{d_\omega}.$$
     (Vandermonde over the leaves: a choice of $r_s(\lambda_p)$ cells in each of $T$ copies of
-    the $N$ cells is a choice of $R$ of $TN$ cells.) (Tested: T2.2.) -/)]
+    the $N$ cells is a choice of $R$ of $TN$ cells.) -/)]
 theorem card_tupleRecords_le_choose {J : Type*} [Fintype J] [DecidableEq J] (A : Atlas G d L)
     (w : A.Orbit → ℕ) (s : Fin d) (lam : J → A.Index) (hlam : ∀ p, lam p ∈ A.globalIndex w) :
     (A.tupleRecords s lam).card
@@ -122,9 +122,7 @@ theorem card_tupleRecords_le_choose {J : Type*} [Fintype J] [DecidableEq J] (A :
     $J\ge R_s(\boldsymbol\lambda)$:
     $$\prod_p|\mathrm{Rec}(s,\lambda_p)|\le
       \Bigl(\sum_{j\le J}\binom{TN}j2^j\Bigr)\cdot Q^T,\qquad
-      Q=\prod_\omega(w_\omega+1)(2^{d_\omega}+1)^{d_\omega}.$$
-    This is the count of the proof of \texttt{lem:tuple}: ``the number of possibilities is at
-    most $\sum_{i\le J}\binom{TN}i2^i$'', times the allocations. (Tested: T2.2.) -/)]
+      Q=\prod_\omega(w_\omega+1)(2^{d_\omega}+1)^{d_\omega}.$$ -/)]
 theorem card_tupleRecords_le {J : Type*} [Fintype J] [DecidableEq J] (A : Atlas G d L)
     (w : A.Orbit → ℕ) (s : Fin d) (lam : J → A.Index) (hlam : ∀ p, lam p ∈ A.globalIndex w)
     (Jb : ℕ) (hJ : readBudget A.readVec lam s ≤ Jb) :
@@ -140,7 +138,7 @@ theorem card_tupleRecords_le {J : Type*} [Fintype J] [DecidableEq J] (A : Atlas 
   (statement := /-- For the sharp cutoffs the allocation factor of one copy is at most
     $2^{\#\text{orbits}\,(d^2+3d)}$:
     $\prod_\omega(\mathrm{bud}(d_\omega)+1)(2^{d_\omega}+1)^{d_\omega}
-    \le2^{\#\text{orbits}\,(d^2+3d)}$. (Tested: T2.2.) -/)]
+    \le2^{\#\text{orbits}\,(d^2+3d)}$. -/)]
 theorem prod_alloc_sharp_le (A : Atlas G d L) :
     ∏ ω : A.Orbit, ((A.sharpCut ω + 1) * (2 ^ A.orbitDim ω + 1) ^ A.orbitDim ω)
       ≤ 2 ^ (A.numOrbits * (d ^ 2 + 3 * d)) := by
@@ -156,7 +154,7 @@ theorem prod_alloc_sharp_le (A : Atlas G d L) :
     $\boldsymbol\lambda\in\Lambda^T$ of indices of the sharp index set, a direction $s$ and
     every $J\ge R_s(\boldsymbol\lambda)$:
     $$\prod_p|\mathrm{Rec}(s,\lambda_p)|\le 2^{\,T\,\#\text{orbits}\,(d^2+3d)}\cdot
-      \sum_{j\le J}\binom{TN}j2^j .$$ (Tested: T2.2.) -/)]
+      \sum_{j\le J}\binom{TN}j2^j .$$ -/)]
 theorem card_tupleRecords_sharp_le {J : Type*} [Fintype J] [DecidableEq J] (A : Atlas G d L)
     (s : Fin d) (lam : J → A.Index) (hlam : ∀ p, lam p ∈ A.globalIndex A.sharpCut)
     (Jb : ℕ) (hJ : readBudget A.readVec lam s ≤ Jb) :
@@ -184,7 +182,7 @@ variable [Fintype E] [DecidableEq E]
 omit [Fintype E] in
 @[blueprint "aux:tuple-card-summed-assign"
   (statement := /-- The sum of the block $g$ has $|Y_g|=2^{n_g}$ terms, $n_g$ the number of
-    summed bits of the block. (Tested: T2.3.) -/)]
+    summed bits of the block. -/)]
 theorem card_summedAssign (A : Atlas G d L) (s : Fin d) (Bs : List (Finset (E ⊕ E)))
     (g : Fin L) : (A.summedAssign s Bs g).card = 2 ^ A.summedBits s Bs g :=
   card_blockAssign_colour (fun v : TreeVar Bs => A.physLayout s (treeOrig Bs v)) g
@@ -193,7 +191,7 @@ theorem card_summedAssign (A : Atlas G d L) (s : Fin d) (Bs : List (Finset (E �
   (statement := /-- \textbf{Summed bits of a block.} For $k$ descent blocks ($T=2^k$), the
     physical block $(s,g)$ with $b_g$ endpoint bits carries at most $(T-1)\,b_g$ summed
     bits: every endpoint bit has at most $T-1$ summed copies in the squaring tree, and they
-    all lie in its block. (Tested: T2.3.) -/)]
+    all lie in its block. -/)]
 theorem summedBits_le (A : Atlas G d L) (s : Fin d) (Bs : List (Finset (E ⊕ E))) (g : Fin L) :
     A.summedBits s Bs g
       ≤ (2 ^ Bs.length - 1) * ((A.blockBitsU s g).card + (A.blockBitsV s g).card) := by
@@ -204,8 +202,7 @@ theorem summedBits_le (A : Atlas G d L) (s : Fin d) (Bs : List (Finset (E ⊕ E)
   (statement := /-- \textbf{Bits of a block of a tuple network.} In an atlas bounded with the
     constant $c$ ($K=L^d$), for $k$ descent blocks and $T=2^k$, every physical block $(s,g)$
     has, retained and summed bits together, at most $T\cdot2M^+/L$ bits, $M^+=M+cK^2$:
-    $L\,(b_g+n_g)\le T\cdot2M^+$. This is the ``$O(TN/L)$ free or summed bits'' of the
-    proof of \texttt{lem:tuple}. (Tested: T2.3.) -/)]
+    $L\,(b_g+n_g)\le T\cdot2M^+$. -/)]
 theorem block_bits_tuple_le (A : Atlas G d L) {c : ℕ} (h : A.Bounded c) (s : Fin d)
     (Bs : List (Finset (E ⊕ E))) (g : Fin L) :
     L * ((A.blockBitsU s g).card + (A.blockBitsV s g).card + A.summedBits s Bs g)
@@ -270,8 +267,7 @@ theorem summedBits_le_pad (A : Atlas G d L) {c : ℕ} (h : A.Bounded c) (s : Fin
     its $2^{b_g}$ entries, a sum of $2^{n_g}$ products. In an atlas bounded with the constant
     $c$, for $k$ descent blocks and $T=2^k$:
     $$\sum_{g\in[L]}2^{\,b_g+n_g}\le L\cdot2^{\lfloor 2TM^+/L\rfloor}.$$
-    This is the term $TN/L$ of \texttt{eq:tuplecost}; the factor $T$ is needed for the
-    construction time only, not for the size. (Tested: T2.3.) -/)]
+-/)]
 theorem sum_two_pow_block_bits_le (A : Atlas G d L) {c : ℕ} (h : A.Bounded c) (s : Fin d)
     (Bs : List (Finset (E ⊕ E))) :
     ∑ g : Fin L,
@@ -340,7 +336,7 @@ variable [DecidableEq E]
     $p$, then the block-local sum satisfies
     $$|S_g(\boldsymbol\lambda,\boldsymbol\rho;\xi)|\le 2^{n_g}\,W^{T}$$
     ($n_g$ the number of summed bits of the block, $T=2^k$): a sum of $2^{n_g}$ products of
-    $T$ block factors. (Tested: T2.4.) -/)]
+    $T$ block factors. -/)]
 theorem abs_tupleBlock_le (N : Network U V E) (A : Atlas.Atlas N.toBigraph d L)
     (π : (D : ℕ) → Fin D → Finset (Pos D) → Equiv.Perm (Pos D)) (s : Fin d)
     (Bs : List (Finset (E ⊕ E))) (lam : Tuple A.Index Bs.length)
@@ -376,7 +372,7 @@ theorem abs_tupleBlock_le (N : Network U V E) (A : Atlas.Atlas N.toBigraph d L)
     $|\mathrm{wt}_{s,g}(\lambda_p,\rho;\cdot)|\le 2^{w}$ for all leaves $p$, records
     $\rho\in\mathrm{Rec}(s,\lambda_p)$ and letters $g$, and every block has at most $n$
     summed bits, then all table entries of the representation of the tuple contraction are
-    bounded by $2^{\,n+Tw}$. (Tested: T2.4.) -/)]
+    bounded by $2^{\,n+Tw}$. -/)]
 theorem tabBound_tupleRep (N : Network U V E) (A : Atlas.Atlas N.toBigraph d L)
     (π : (D : ℕ) → Fin D → Finset (Pos D) → Equiv.Perm (Pos D)) (s : Fin d)
     (Bs : List (Finset (E ⊕ E))) (lam : Tuple A.Index Bs.length) (w n : ℕ)
@@ -397,8 +393,7 @@ theorem tabBound_tupleRep (N : Network U V E) (A : Atlas.Atlas N.toBigraph d L)
   (statement := /-- \textbf{Width of a tuple representation.} Under the hypotheses of the
     bound on the tables (weights bounded by $2^w$, at most $n$ summed bits per block), the
     width of the representation of the tuple contraction is at most $n+Tw+1$: all
-    coefficients are $\pm1$ and all table entries satisfy $|c|<2^{\,n+Tw+1}$.
-    (Tested: T2.6.) -/)]
+    coefficients are $\pm1$ and all table entries satisfy $|c|<2^{\,n+Tw+1}$. -/)]
 theorem width_tupleRep_le (N : Network U V E) (A : Atlas.Atlas N.toBigraph d L)
     (π : (D : ℕ) → Fin D → Finset (Pos D) → Equiv.Perm (Pos D)) (s : Fin d)
     (Bs : List (Finset (E ⊕ E))) (lam : Tuple A.Index Bs.length) (w n : ℕ)
@@ -432,8 +427,7 @@ theorem width_tupleRep_le (N : Network U V E) (A : Atlas.Atlas N.toBigraph d L)
     be bounded by $2^w$. Then the explicit size (number of bits of all coefficients and
     table entries) of the representation of the tuple contraction satisfies
     $$\mathrm{size}\le 2^{\,T\,\#\text{orbits}\,(d^2+3d)}\cdot\sum_{j\le J}\binom{TN}j2^j
-      \cdot\bigl(1+L\,2^{\beta}\bigr)\cdot\bigl((T-1)\beta+Tw+2\bigr).$$
-    (Tested: T2.6.) -/)]
+      \cdot\bigl(1+L\,2^{\beta}\bigr)\cdot\bigl((T-1)\beta+Tw+2\bigr).$$ -/)]
 theorem size_tupleRep_le (N : Network U V E) (A : Atlas.Atlas N.toBigraph d L) {c : ℕ}
     (hA : A.Bounded c) (π : (D : ℕ) → Fin D → Finset (Pos D) → Equiv.Perm (Pos D))
     (s : Fin d) (Bs : List (Finset (E ⊕ E))) (lam : Tuple A.Index Bs.length)

@@ -4,8 +4,8 @@ import TC0SubExp.Cert.Examples
 # The certified arithmetic calculus: rules about Boolean side conditions
 
 Theorem module. Derived rules of `Cert.Derives` about the literal atoms `v = b` in the
-antecedent of a judgement (the Boolean side conditions of the paper: "under the literals of the
-case"), each with an explicit cost and for an arbitrary set of hypotheses `H`. In all statements
+antecedent of a judgement (the Boolean side conditions: under the literals of the
+case), each with an explicit cost and for an arbitrary set of hypotheses `H`. In all statements
 `Γ` is an arbitrary context and `|Γ|` (`Atom.sizeList Γ`) its total size.
 
 * Helpers (`Cert.Literals`): lists of literals (`Literals.IsLits`: every atom is a literal;
@@ -472,9 +472,7 @@ and a weakening. -/
     variable $v$ of $\mathbf x$ fixed by $\rho$. Then
     $\mathsf{Cert}[c,\ 2|T|^2+2|T|+|\Gamma|+2]\vdash_{\mathcal H}
     \Gamma\Rightarrow T=T^\rho$: one truth-table axiom on $\mathbf x$, whose antecedent is the
-    list of the literals $v=\rho(v)$ for the fixed $v\in\mathbf x$, and a weakening. (Paper,
-    Lemma \texttt{lem:tablerestrict}: ``the old table after substitution and the restricted
-    table select the same integer entry''.) -/)]
+    list of the literals $v=\rho(v)$ for the fixed $v\in\mathbf x$, and a weakening. -/)]
 theorem tab_restrict_ctx {Γ : List (Atom V)} (xs : List V) (f : List Bool → ℤ)
     (ρ : V → Option Bool) (hρ : ∀ v ∈ xs, ∀ b, ρ v = some b → Atom.lit v b ∈ Γ)
     (hΓ : Atom.depthList Γ ≤ c) :
@@ -681,9 +679,7 @@ assignment `ρ` on the variables of `e`, the expression `e` equals its restricti
     $$\mathsf{Cert}\bigl[c,\ 40\,|e|\,(|e|+|\Gamma|+1)\bigr]\vdash_{\mathcal H}
       \Gamma\Rightarrow e=e^\rho .$$
     The derivation has the operation depth of $e$: one truth-table axiom per table term of
-    $e$, and the congruence rules through $-$, $+$, $\cdot$, $\sum$, $\prod$. (Paper:
-    ``formula congruence under its defining literals''; Lemma \texttt{lem:tablerestrict} for
-    an arbitrary expression.) -/)]
+    $e$, and the congruence rules through $-$, $+$, $\cdot$, $\sum$, $\prod$. -/)]
 theorem restrict_eq {Γ : List (Atom V)} (e : Expr V) (ρ : V → Option Bool)
     (hρ : ∀ v ∈ e.vars, ∀ b, ρ v = some b → Atom.lit v b ∈ Γ) (hΓ : Atom.depthList Γ ≤ c)
     (hc : e.opDepth ≤ c) :
@@ -839,9 +835,7 @@ theorem cases_list_sharp (X : List V) : ∀ {Γ Δ : List (Atom V)} (t : List Bo
     $\mathsf{Cert}[c,t(b)]\vdash_{\mathcal H}(x_1=b_1),\dots,(x_q=b_q),\Gamma\Rightarrow\Delta$
     for every $b\in\{0,1\}^q$. Then
     $$\mathsf{Cert}\Bigl[c,\ \sum_{b\in\{0,1\}^q}t(b)+2^q\bigl(4(\mathrm{wt}(\Gamma
-      \Rightarrow\Delta)+q)+12\bigr)\Bigr]\vdash_{\mathcal H}\Gamma\Rightarrow\Delta .$$
-    (Paper: ``for each prefix, the next bit is either zero or one'': the case tree with
-    $2^q$ leaves; ``the exhaustive case deduction and cuts''.) -/)]
+      \Rightarrow\Delta)+q)+12\bigr)\Bigr]\vdash_{\mathcal H}\Gamma\Rightarrow\Delta .$$ -/)]
 theorem cases_list (X : List V) {Γ Δ : List (Atom V)} (t : List Bool → ℕ)
     (h : ∀ bs : List Bool, bs.length = X.length →
       Derives H c (t bs) (List.zipWith Atom.lit X bs ++ Γ ⟹ᶜ Δ)) :
@@ -936,10 +930,7 @@ of variables are provably equal to `d` is provably equal to `d`. -/
     $$\mathsf{Cert}\bigl[c,\ 2^q\bigl(s+100\,(|e|+|d|+|\Gamma|+q)^2\bigr)\bigr]
       \vdash_{\mathcal H}\Gamma\Rightarrow e=d .$$
     In every case $X=a$: weakening by the literals, congruence under literals
-    ($e=e^{\rho_a}$) and transitivity; then the case split over $X$. (Paper, proof of
-    Proposition \texttt{prop:abstractlift}: from the restricted zeros
-    $H_{i+1}(\xi,a)=0$ for all $a$ to $H_{i+1}=0$, ``the exhaustive case deduction and
-    cuts''; also step (2) of Theorem \texttt{thm:two}.) -/)]
+    ($e=e^{\rho_a}$) and transitivity; then the case split over $X$. -/)]
 theorem eq_of_forall_restrict (X : List V) {Γ : List (Atom V)} {s : ℕ}
     (e d : Expr V) (ρ : (V → Bool) → V → Option Bool)
     (hρ : ∀ a, ∀ v ∈ e.vars, ∀ b, ρ a v = some b → v ∈ X ∧ b = a v)

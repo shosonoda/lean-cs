@@ -621,8 +621,7 @@ theorem flat_base : ∃ C K : ℕ, ∀ {X : Type u} [Fintype X] [FinEnum X] [Dec
       =\sum\bigl((\underline{(P_{j+1})_{ii''}}\cdot T_{i''j})\cdot\underline{(P_j)_{i''i'}}
       \bigr)_{i''\in I},\qquad T_{ij}=\mathrm{Tab}_{f_{ij}}(X_j):$$
     one truth-table axiom on the $|X_j|$ variables of the block $j$ (cost $2^{|X_j|}$ times
-    the weight). (Paper: ``the identities have polynomial-size, fixed-depth
-    integer-arithmetic derivations from local truth-table equalities''.) -/)]
+    the weight). -/)]
 theorem flat_tt : ∃ C K : ℕ, ∀ {X : Type u} [Fintype X] [FinEnum X] [DecidableEq X] {L : ℕ}
     {blk : X → Fin L} {ι : Type v} [Fintype ι] [FinEnum ι] [DecidableEq ι] (F : BlockProduct blk ι)
     (B : (j : ℕ) → F.PrefixBasis j) (j : ℕ) (hj : j < L) (H : Set (Judgement X)) (i i' : ι),

@@ -5,7 +5,7 @@ import Architect
 # Determinants: row-sum expansion and block splitting after a row permutation
 
 General-purpose material (no project imports) for the row splitting of the tagged determinant
-(`TC0SubExp.Kernel.RowSplit`, claim SC6 of the digest, the core of Lemma `lem:tuple`).
+(`TC0SubExp.Kernel.RowSplit`).
 
 * `det_add_smul_eq_sum` (row-sum expansion): for square matrices `A`, `B` over a commutative
   ring and a scalar `z`,

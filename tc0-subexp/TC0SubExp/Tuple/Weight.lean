@@ -260,7 +260,7 @@ theorem one_le_orbitBound (D : ℕ) : 1 ≤ orbitBound D :=
 @[blueprint "aux:tuple-tag-coeff-le"
   (statement := /-- \textbf{Coefficients of the tagged determinant.} For all labels $x,y$
     and exponents $\beta$: $|A_\beta(x,y)|=|[t^kz^\alpha]\det M(t,z)|\le q!\,E_D^{\,q}$,
-    $q=2^D$. (Tested: T3.1.) -/)]
+    $q=2^D$. -/)]
 theorem natAbs_tagCoeff_le (x y : Pos D → Bool) (β : ℕ × (Fin D → ℕ)) :
     (tagCoeff D x y β).natAbs ≤ orbitBound D := by
   have h := NormLE.det (taggedPencil D x y) (entryNorm D)
@@ -275,8 +275,7 @@ theorem natAbs_tagCoeff_le (x y : Pos D → Bool) (β : ℕ × (Fin D → ℕ)) 
   (statement := /-- \textbf{Coefficients of the block factors.} For every direction $s$,
     side $g$, labels $x,y$, set $C$ of rows, pins $c$ and permutation $\pi$ (adapted or
     not), every coefficient of the block factor $F_g^{C,c}$ is bounded by $q!\,E_D^{\,q}$:
-    it is a pin test ($0$ or $1$) times a determinant of size $q/2$ of stripped entries.
-    (Tested: T3.1.) -/)]
+    it is a pin test ($0$ or $1$) times a determinant of size $q/2$ of stripped entries. -/)]
 theorem natAbs_tagCoeffOf_blockFactor_le (s : Fin D) (g : Bool) (x y : Pos D → Bool)
     (C : Finset (Pos D)) (c : Pos D → Bool) (π : Equiv.Perm (Pos D)) (β : ℕ × (Fin D → ℕ)) :
     (tagCoeffOf (blockFactor D s g x y C c π) β).natAbs ≤ orbitBound D := by
@@ -306,8 +305,7 @@ theorem natAbs_tagCoeffOf_blockFactor_le (s : Fin D) (g : Bool) (x y : Pos D →
 @[blueprint "aux:tuple-side-coeff-le"
   (statement := /-- \textbf{The two scalars of an orbit are bounded}: for every direction
     (active or not), side, labels, exponent, record and family of permutations, the scalar
-    of an orbit with $D$ active directions is bounded by $\mathrm{ob}(D)=q!\,E_D^{\,q}$.
-    (Tested: T3.1.) -/)]
+    of an orbit with $D$ active directions is bounded by $\mathrm{ob}(D)=q!\,E_D^{\,q}$. -/)]
 theorem natAbs_sideCoeff_le (o : Option (Fin D)) (g : Bool) (x y : Pos D → Bool)
     (β : ℕ × (Fin D → ℕ)) (r : OrbitRec D)
     (π : Fin D → Finset (Pos D) → Equiv.Perm (Pos D)) :
@@ -417,8 +415,7 @@ theorem natAbs_layerCoeff_le (D j m : ℕ) (hj : j ≤ D) :
 @[blueprint "aux:tuple-entry-norm-le"
   (statement := /-- \textbf{The entry norm is singly exponential in $D$}:
     $E_D\le2^{7D+1}$. (A crude bound by the triangle inequality; by computation
-    $E_D=2^{\lceil D/2\rceil}$ for $D\le14$. The paper: ``the sum of the absolute values of
-    its tagged coefficients is at most $2^{O((d+1)^2)}$''.) (Tested: T3.2.) -/)]
+    $E_D=2^{\lceil D/2\rceil}$ for $D\le14$.) -/)]
 theorem entryNorm_le (D : ℕ) : entryNorm D ≤ 2 ^ (7 * D + 1) := by
   unfold entryNorm
   refine max_le Nat.one_le_two_pow (Finset.sup_le fun m _ => ?_)
@@ -441,7 +438,7 @@ theorem entryNorm_le (D : ℕ) : entryNorm D ≤ 2 ^ (7 * D + 1) := by
   (statement := /-- \textbf{The coefficient bound of an orbit, closed form}:
     $\mathrm{ob}(D)=q!\,E_D^{\,q}\le2^{(8D+1)q}$, $q=2^D$: every coefficient of the tagged
     determinant of an orbit and of its block factors has at most $(8D+1)\,q$ magnitude bits.
-    (The paper: $O(q_\omega(d+1)^2)$ bits.) (Tested: T3.2.) -/)]
+-/)]
 theorem orbitBound_le (D : ℕ) : orbitBound D ≤ 2 ^ ((8 * D + 1) * 2 ^ D) := by
   unfold orbitBound
   calc (2 ^ D).factorial * entryNorm D ^ 2 ^ D
@@ -515,7 +512,7 @@ theorem natAbs_blockTerm_le (A : Atlas G d L)
     permutations, direction $s$, letter $g$, index $\lambda$, record $\rho$ and assignment
     $X$:
     $$|\mathrm{wt}_{s,g}(\lambda,\rho;X)|\le\mathrm{wb}
-      =\prod_\omega q_\omega!\,E_{d_\omega}^{\,q_\omega}.$$ (Tested: T2.4.) -/)]
+      =\prod_\omega q_\omega!\,E_{d_\omega}^{\,q_\omega}.$$ -/)]
 theorem abs_blockWeight_le (A : Atlas G d L)
     (π : (D : ℕ) → Fin D → Finset (Pos D) → Equiv.Perm (Pos D)) (s : Fin d) (g : Fin L)
     (lam : A.Index) (ρ : A.Record) (x y : E → Bool) :
@@ -533,7 +530,7 @@ omit [Fintype E] in
 @[blueprint "aux:tuple-weight-bound-le"
   (statement := /-- \textbf{The weight bound, closed form}:
     $\mathrm{wb}=\prod_\omega\mathrm{ob}(d_\omega)\le2^{(8d+1)N}$, $N$ the number of cells
-    (because $\sum_\omega q_\omega=N$ and $d_\omega\le d$). (Tested: T3.2.) -/)]
+    (because $\sum_\omega q_\omega=N$ and $d_\omega\le d$). -/)]
 theorem weightBound_le (A : Atlas G d L) : A.weightBound ≤ 2 ^ ((8 * d + 1) * A.numCells) := by
   unfold weightBound
   calc ∏ ω : A.Orbit, orbitBound (A.orbitDim ω)
@@ -548,8 +545,7 @@ theorem weightBound_le (A : Atlas G d L) : A.weightBound ≤ 2 ^ ((8 * d + 1) * 
   (statement := /-- \textbf{Bit size of the block weights.} For every family of
     permutations, direction, letter, index, record and assignment,
     $|\mathrm{wt}_{s,g}(\lambda,\rho;X)|\le2^{(8d+1)N}$: a determinantal weight of a physical
-    block has at most $(8d+1)N$ magnitude bits. (The paper: ``$O(TN(d+1)^2)$ bits for such a
-    product'' of $T$ copies.) (Tested: T2.4, T3.2.) -/)]
+    block has at most $(8d+1)N$ magnitude bits. -/)]
 theorem abs_blockWeight_le_two_pow (A : Atlas G d L)
     (π : (D : ℕ) → Fin D → Finset (Pos D) → Equiv.Perm (Pos D)) (s : Fin d) (g : Fin L)
     (lam : A.Index) (ρ : A.Record) (x y : E → Bool) :

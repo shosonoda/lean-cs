@@ -311,10 +311,7 @@ are contradictory. -/
       \bigl(\mathrm{Tab}_{f_u}=\underline1\bigr)_{u},\
       \bigl(\mathrm{Tab}_{f_v}=\underline1\bigr)_{v},\
       \bigl(\mathrm{Tab}_{[x_e=y_e]}=\underline1\bigr)_{e}\ \Rightarrow\ ,$$
-    the judgement with the constraint atoms as antecedent and an empty succedent. (Paper,
-    Theorem \texttt{thm:network}: ``the local predicates and wire-equality constraints as
-    hypotheses yield $\Phi=W=1$, by table verification and the product template. This
-    contradicts $P=0$.'') -/)]
+    the judgement with the constraint atoms as antecedent and an empty succedent. -/)]
 theorem network_refute_cert : ∃ K : ℕ, ∀ (U : Type u₁) (V : Type u₂) (E : Type u₃)
     [Fintype U] [FinEnum U] [Fintype V] [FinEnum V] [Fintype E] [FinEnum E] [DecidableEq U]
       [DecidableEq V] [DecidableEq E]
@@ -357,8 +354,7 @@ variable {m : ℕ}
 @[blueprint "aux:certified-network-end-var"
   (statement := /-- For a CNF $F$, the map $\theta_F$ from the endpoint bits of its incidence
     network to its variables: both endpoint bits $x_e$, $y_e$ of a literal occurrence $e$ are
-    mapped to the variable of the literal at $e$. It is not injective. (Paper: ``substitute
-    the corresponding original variable for every endpoint''.) -/)]
+    mapped to the variable of the literal at $e$. It is not injective. -/)]
 def endVar (F : CNF m) : F.Occ ⊕ F.Occ → Fin m :=
   Sum.elim (fun e => (F.occLit e).1) (fun e => (F.occLit e).1)
 
@@ -534,12 +530,7 @@ incidence network of a CNF gives a certified refutation of the CNF from its clau
     derivation \emph{from the judgements of the clauses of $F$}, on the variables of $F$:
     $$\mathsf{Cert}\bigl[c_\ast,\ K\,(s+|F|+2)^K\bigr]\vdash_{\{\Rightarrow\ell_1,\dots,\ell_k\ :\
       (\ell_1,\dots,\ell_k)\in F\}}\ \Rightarrow .$$
-    (Paper, proof of the sparse case of Theorem \texttt{thm:main}: ``only after the endpoint
-    proof is completed, substitute the corresponding original variable for every endpoint in
-    every proof line \dots\ On this substitution every variable-side predicate and wire
-    equality is true, and each clause-side predicate equals the original clause
-    indicator.'' Here the substitution is made in the certified derivation, before it is
-    compiled.) -/)]
+    The substitution is made in the certified derivation, before it is compiled. -/)]
 theorem cnf_of_network_cert : ∃ K : ℕ, ∀ (m : ℕ) (F : CNF m) (s : ℕ),
     Derives (∅ : Set (Judgement (F.Occ ⊕ F.Occ))) certDepth s
       (F.toNetwork.constraintAtoms ⟹ᶜ []) →

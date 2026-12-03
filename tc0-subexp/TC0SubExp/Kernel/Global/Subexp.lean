@@ -351,7 +351,7 @@ open Kernel Atlas in
     $\sum_{j\le J}\binom Nj2^j\le(e\sqrt d)^{2N/\sqrt d}$ for $J=\lfloor 2N/\sqrt d\rfloor$.)
     The statement bounds the sizes of explicit index sets; no cost model and no bound on the
     size of the integers is part of it. (No instance with a saving can be computed; the
-    arithmetic of the bound was checked numerically in T5.3 before the proof.) -/)]
+    arithmetic of the bound was checked numerically before the proof.) -/)]
 theorem counting_subexponential (ε : ℝ) (hε : 0 < ε) (Δ : ℕ) :
     ∃ (d ℓ : ℕ) (C : ℝ), 0 < d ∧
       ∀ (U V E : Type) [Fintype U] [Fintype V] [Fintype E] [DecidableEq U] [DecidableEq V]

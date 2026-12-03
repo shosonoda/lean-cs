@@ -5,8 +5,9 @@ import Architect
 # Atlas: definitions
 
 Definitions (and only definitions) of milestone M2, the *atlas*: the combinatorial design of the
-companion paper (Sections 5 and 6: Theorem 5.1, Lemma 6.1, Theorem 6.2, Corollary 6.3) in the
-form in which Part I of the sequel uses it (Theorem `thm:atlasinput`). The theorems are in
+companion paper, as stated in Section `sec:atlas` (Lemmas `sec07:lem-two`,
+`sec07:lem-completion`, `sec07:lem-balance`, Theorems `sec07:thm-discrepancy` and
+`thm:atlas`). The theorems are in
 `TC0SubExp.Atlas.Rounding`, `TC0SubExp.Atlas.Fibers`, `TC0SubExp.Atlas.Design` and
 `TC0SubExp.Atlas.Interface`. Everything is finite combinatorics; no algorithm and no running
 time is formalized (the companion's "polynomial time" is not part of any statement).
@@ -16,20 +17,20 @@ time is formalized (the companion's "polynomial time" is not part of any stateme
 * A bipartite multigraph is a pair of maps `src : E → U`, `tgt : E → V` (`Bigraph U V E`); the
   number of wires is `M = Fintype.card E`; parallel edges are distinct elements of `E`.
   Local predicates and endpoint bits are not part of the atlas.
-* Words are `Word d L = Fin d → Fin L` (the sequel's `[L]^d`, `K = L ^ d` words); signatures
+* Words are `Word d L = Fin d → Fin L` (`[L]^d`, `K = L ^ d` words); signatures
   are `Sig d L = Fin d → Sym2 (Fin L)`.
 * The rounding lemma is over `ℚ`; colours are `Bool`, and `Fin Q → Bool` for `2 ^ Q` colours.
 * Counting statements are in `ℕ`; `M / K ^ 2` is then the *floor* of the quotient.
 
-## Choices made where the companion gives no definition
+## Choices made in the representation
 
-The companion never defines "completion", "regular swap orbit", "copy", "padded cell",
-"physical block" and "bundling". The following reconstructions are used.
+Definition `sec07:def-atlas` fixes "copy", "cell", "orbit", "padded cell" and "physical block";
+"completion" and "bundling" are represented as follows.
 
 1. *Completion.* A completion of a labelling is a number of copies `copies σ` of the orbit of
    every signature `σ`, with an injective placement of every edge `a → b` into one of the
    copies of the orbit of `σ(a,b)`, in the cell of orientation `(a, b)` (`Atlas`: the placement
-   is the copy index `slot e`). This is the "formal reading" of Theorem 5.1 in the digest.
+   is the copy index `slot e`). This is Definition `sec07:def-atlas`.
 2. *Cells.* A cell is a triple (source word, target word, copy index below the number of copies
    of its signature) (`Atlas.Cell`); it is *padded* if no edge is placed in it. The orbit
    `(σ, i)` consists of the cells of copy index `i` whose pair of words has signature `σ`.
@@ -38,9 +39,9 @@ The companion never defines "completion", "regular swap orbit", "copy", "padded 
    `Atlas.card_orbit_cells`).
 3. *Blocks.* The physical block of a direction `s` and a letter `g` has as row positions the
    cells whose source word has `s`-th letter `g` and as column positions the cells whose target
-   word has `s`-th letter `g` (the bundled form needed by the sequel; the companion states
-   fibers of binary coordinates only). A fiber fixing a set `J` of coordinates is handled by
-   `Atlas.cellsFrom` / `Atlas.cellsInto` applied to the set of words with prescribed letters.
+   word has `s`-th letter `g` (the physical blocks of `sec07:def-atlas`). A fiber fixing a set `J`
+   of coordinates is handled by `Atlas.cellsFrom` / `Atlas.cellsInto` applied to the set of words
+   with prescribed letters.
 4. *Bundling and word permutations.* The design theorem is stated for an arbitrary finite word
    set `W` with `2 ^ Q` elements and an arbitrary signature map `sg : W → W → S`; a bundling of
    the binary coordinates and a permutation of the words are the special case of a bijection of

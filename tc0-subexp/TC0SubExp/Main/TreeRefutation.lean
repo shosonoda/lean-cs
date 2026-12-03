@@ -5,8 +5,8 @@ import TC0SubExp.Proof.Branch
 /-!
 # From refutations of the leaves of the sparsification tree to a refutation of the CNF
 
-The proof-complexity content of Lemma `lem:quantipz` (Appendix B): "all branches and
-simplifications admit the fixed-depth local deductions of Lemma `lem:branch`", hence refutations
+The proof-complexity content of the proof of Lemma `lem:uniformtransfer`: all branches and
+simplifications admit the fixed-depth local deductions of Lemma `lem:branch`, hence refutations
 of the leaves of the branching tree give a refutation of the input, with one additive
 polynomial overhead per internal node and no new depth.
 
@@ -483,8 +483,7 @@ variable {n : ℕ} {L : Type*} [Fintype L] [LinearOrder L]
         +P_{\rm root}(k,M,w),
     \]
     where $\lambda$ runs over the leaves of the tree, $\mathcal G_\lambda$ is the formula at
-    the leaf $\lambda$ and $w$ is the width of $F_0$. This is the form
-    $\sum_\lambda s_\lambda+(\#\text{nodes})\cdot\mathrm{poly}$ of the manuscript. -/)]
+    the leaf $\lambda$ and $w$ is the width of $F_0$. -/)]
 theorem exists_refutation_of_leaf_derivations (e : L → Lit n) {k α M d : ℕ} (hα : 1 ≤ α)
     (hd : 2 ≤ d) {F₀ : CNF n} {F : Finset (Finset L)}
     (hF : ∀ C ∈ F, ∃ C₀ ∈ F₀, C₀ ⊆ clauseOf e C) (hw : ∀ C ∈ F, C.card ≤ k)

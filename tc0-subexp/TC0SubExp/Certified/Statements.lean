@@ -8,11 +8,11 @@ import TC0SubExp.Certified.Levels
 import TC0SubExp.Certified.Network
 
 /-!
-# The certified layer: the statements of the certificates (Sections 3–6 of the paper)
+# The certified layer: the statements of the certificates (the table of certificates of the paper)
 
 Aggregator module: it imports the eight statement modules of the certified layer. The
-certified statements of the paper ("has a fixed-depth threshold proof with polynomial
-overhead") are stated there as statements about the certified calculus `TC0SubExp.Cert`: each
+certified statements of the paper (the lines of its table of certificates) are stated there as
+statements about the certified calculus `TC0SubExp.Cert`: each
 of them says that an explicit judgement has a derivation `Cert.Derives H c s J` of operation
 depth `Certified.certDepth` (an absolute constant) and of a cost `s` bounded by a fixed
 polynomial in the semantic sizes. Seven of the modules import definition modules only

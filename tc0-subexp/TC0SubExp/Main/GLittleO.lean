@@ -325,8 +325,7 @@ theorem sparseExponent_le_sparseExponent {m n : ℕ} (h : m ≤ n) :
 
 @[blueprint "lem:sparse-exponent-mono"
   (statement := /-- \emph{(Monotonicity of the bounded-occurrence exponent.)} The function
-    $n\mapsto n/\log_2\log_2(n+4)$ is nondecreasing on $\mathbb N$, from $n=0$ on (the
-    manuscript uses the eventual monotonicity of $x/\log\log(x+4)$). -/)]
+    $n\mapsto n/\log_2\log_2(n+4)$ is nondecreasing on $\mathbb N$, from $n=0$ on. -/)]
 theorem sparseExponent_mono : Monotone sparseExponent :=
   fun _ _ h => sparseExponent_le_sparseExponent h
 

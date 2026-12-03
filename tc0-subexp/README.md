@@ -40,7 +40,7 @@ Web pages:
 
 ## Status
 
-State of the library on 2026-12-02.
+State of the library on 2026-12-03.
 
 **Proved, with no `sorry` and the standard axioms only** (`#print axioms` reports `propext`,
 `Classical.choice`, `Quot.sound`):
@@ -280,16 +280,18 @@ The directories `Kernel/`, `Atlas/`, `Sparsification/`, `BlockProduct/`, `Lift/`
 the proof system nor the arithmetic package.
 
 Size (verified with `git ls-files 'TC0SubExp/**.lean' TC0SubExp.lean | wc -l` and `wc -l`): 518
-Lean files, about 296,100 lines, about 11,800 theorems and lemmas and 3,900 definitions. The
+Lean files, about 295,600 lines, about 11,800 theorems and lemmas and 4,200 definitions. The
 uniformity part (`Uniform/`, `Uniform.lean`, `ToTuring/`, `ToCslib/`) is 332 files, about
-178,000 lines. The existence part is the other 186 files, about 118,000 lines; of these, 58
+177,800 lines. The existence part is the other 186 files, about 117,700 lines; of these, 58
 files (about 49,100 lines, `ArithImpl/` and `Defs/ArithParts.lean`) construct the arithmetic
 package.
 
 ## Differences from the paper
 
-The Lean statements differ from the statements of the paper in the following ways; the module
-docstrings of [`TC0SubExp/Uniform/Defs.lean`](TC0SubExp/Uniform/Defs.lean) and
+The paper states its results in the form in which the library proves them, and it names after
+each statement the Lean declarations that the statement corresponds to. The Lean statements are
+read with the following conventions, which are those of the paper; the module docstrings of
+[`TC0SubExp/Uniform/Defs.lean`](TC0SubExp/Uniform/Defs.lean) and
 [`TC0SubExp/Defs/Statement.lean`](TC0SubExp/Defs/Statement.lean) have the details.
 
 - **Machine model.** The machine is a multi-stack machine of Mathlib (`Turing.FinTM2`), with
@@ -304,14 +306,15 @@ docstrings of [`TC0SubExp/Uniform/Defs.lean`](TC0SubExp/Uniform/Defs.lean) and
 - **Conventions.** $|F|$ is the encoding length defined above. The depth counts every
   connective, including negation. The width is the maximal length of a clause, and the
   occurrence number of a variable counts the clauses that mention it.
-- **The arithmetic is constructed, not cited.** The paper takes the bounded-depth arithmetic from
-  the literature. Here it is the explicit hypothesis `A : ArithPackage` of `mainTheorem`, and an
-  instance is constructed propositionally in `ArithImpl/` (iterated multiplication by Chinese
-  remaindering with hardwired data); the uniform part uses generators for the same derivations.
 
-Several intermediate statements are proved in a sharper or corrected form (explicit constants,
-additional hypotheses). Each blueprint node states its hypotheses in full; consult it when reusing
-a result.
+A few statements of the paper are not literally declarations of the library. Theorem B speaks
+of the machine of Theorem A; in the library the two theorems are separate statements, each with
+a machine, and `uniformMainTheorem_sized` gives one machine for both. The width form
+(Theorem 1.2 of the paper) is stated with the depth $4546$; the library proves $4544$. Some
+intermediate statements are proved in the library in a more general form. The paper lists these
+places in its section on the formalization, and [`comparator/README.md`](comparator/README.md)
+lists them for the statements of the challenge. Each blueprint node states its hypotheses in
+full; consult it when reusing a result.
 
 ## Building the Lean project
 
@@ -349,9 +352,12 @@ Each line should print `depends on axioms: [propext, Classical.choice, Quot.soun
 The blueprint is generated from the Lean sources: every declaration carrying a
 [LeanArchitect](https://github.com/hanwenzhu/LeanArchitect) `@[blueprint]` annotation becomes a
 node, with its LaTeX statement and proof sketch taken from the annotation and the `\uses`
-dependencies inferred from the constants occurring in the statement and proof. The labels are
-those of the paper; statements of the companion paper on atlases carry the prefix `atlas:`,
-statements of the uniform part the prefix `uni:`, and auxiliary statements the prefix `aux:`.
+dependencies inferred from the constants occurring in the statement and proof. The labels were
+chosen during the formalization; some of them are also labels of the paper, and the
+introduction of the blueprint says where such a label names another declaration than the
+statement of the paper does. Statements of the companion paper on atlases carry the prefix
+`atlas:`, statements of the uniform part the prefix `uni:`, and auxiliary statements the prefix
+`aux:`.
 
 ```bash
 lake build :blueprint            # extract the LaTeX into .lake/build/blueprint/

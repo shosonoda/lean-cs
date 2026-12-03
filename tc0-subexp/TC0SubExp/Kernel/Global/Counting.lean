@@ -23,7 +23,7 @@ variable {U V E : Type*} {d L : ℕ} [Fintype U] [Fintype V]
 @[blueprint "aux:global-phi-blocks"
   (statement := /-- \textbf{Vertex predicates are confined to one block.} For every
     direction $s$, $\Phi(X)=\prod_{g\in[L]}\Phi_{s,g}(X)$, and $\Phi_{s,g}$ only depends on
-    the endpoint bits of the physical block $(s,g)$. (Tested: T3.5.) -/)]
+    the endpoint bits of the physical block $(s,g)$. -/)]
 theorem Phi_eq_prod_blockPhi (N : Network U V E) (A : Atlas.Atlas N.toBigraph d L) (s : Fin d)
     (x y : E → Bool) :
     N.Phi x y = ∏ g : Fin L, N.blockPhi A s g x y := by
@@ -40,7 +40,7 @@ theorem Phi_eq_prod_blockPhi (N : Network U V E) (A : Atlas.Atlas N.toBigraph d 
 
 @[blueprint "aux:global-block-phi-local"
   (statement := /-- $\Phi_{s,g}(X)$ only depends on the endpoint bits of the physical block
-    $(s,g)$. (Tested: T3.5.) -/)]
+    $(s,g)$. -/)]
 theorem blockPhi_congr (N : Network U V E) (A : Atlas.Atlas N.toBigraph d L) (s : Fin d)
     (g : Fin L) {x x' y y' : E → Bool} (hx : ∀ e, A.labU (N.src e) s = g → x e = x' e)
     (hy : ∀ e, A.labV (N.tgt e) s = g → y e = y' e) :
@@ -71,7 +71,7 @@ theorem blockPhi_congr (N : Network U V E) (A : Atlas.Atlas N.toBigraph d L) (s 
       \Phi_{s,g}(X)\,\mathrm{wt}_{s,g}(\lambda,\rho;X),$$
     where the factor of the block $g$ only depends on the endpoint bits of the physical block
     $(s,g)$: an explicit integer block-product representation in the layout of the physical
-    blocks of the direction $s$, with one term for every record. (Tested: T3.3.) -/)]
+    blocks of the direction $s$, with one term for every record. -/)]
 theorem Phi_mul_globalCoeff [Fintype E] (N : Network U V E) (A : Atlas.Atlas N.toBigraph d L)
     (π : (D : ℕ) → Fin D → Finset (Pos D) → Equiv.Perm (Pos D)) (hπ : IsAdaptedFamily π)
     (s : Fin d) (lam : A.Index) (x y : E → Bool) :
@@ -97,7 +97,7 @@ variable [Fintype E] [DecidableEq E]
       S_{s,g}(\lambda,\rho)=\sum_{X_g}\Phi_{s,g}(X_g)\,\mathrm{wt}_{s,g}(\lambda,\rho;X_g),$$
     the sum over the records $\rho$ of $\lambda$ in direction $s$ (crossing rows, pins,
     allocations). Every factor $S_{s,g}$ is a sum over the assignments of the bits of one
-    physical block. (Tested: T3.7.) -/)]
+    physical block. -/)]
 theorem sum_Phi_mul_globalCoeff (N : Network U V E) (A : Atlas.Atlas N.toBigraph d L)
     (π : (D : ℕ) → Fin D → Finset (Pos D) → Equiv.Perm (Pos D)) (hπ : IsAdaptedFamily π)
     (s : Fin d) (lam : A.Index) :
@@ -137,9 +137,9 @@ theorem sum_Phi_mul_globalCoeff (N : Network U V E) (A : Atlas.Atlas N.toBigraph
         rw [Finset.mul_sum]
 
 @[blueprint "atlas:thm-21-3"
-  (statement := /-- \textbf{Counting identity} (K7; companion Theorem 21.3 without machines,
-    in the organization of Lemma \texttt{lem:tuple} with $T=1$). Let $N$ be a Boolean incidence
-    network, $A$ an atlas of its bipartite multigraph with words in $[L]^d$, $\pi$ a family
+  (statement := /-- \textbf{Counting identity} (K7; in the organization of Lemma \texttt{lem:tuple}
+    with $T=1$). Let $N$ be a Boolean incidence network, $A$ an atlas of its bipartite multigraph
+    with words in $[L]^d$, $\pi$ a family
     of adapted permutations, $w_\omega\ge\mathrm{bud}(d_\omega)$ cutoffs, and
     $\lambda\mapsto s(\lambda)\in[d]$ \emph{any} choice of a direction for every index. Then
     the number of solutions of the network is
@@ -150,8 +150,7 @@ theorem sum_Phi_mul_globalCoeff (N : Network U V E) (A : Atlas.Atlas N.toBigraph
     rows, pins, allocations) of $\lambda$ in its direction, of products over the $L$ physical
     blocks of that direction of block-local sums. Both sides are finite sums over explicit
     finite sets. The number of terms is bounded in the statements on the number of terms,
-    the number of bits of a block in the statement on the size of the blocks.
-    (Tested: T4.1, T4.3.) -/)]
+    the number of bits of a block in the statement on the size of the blocks. -/)]
 theorem numSolutions_eq_sum_blockSum (N : Network U V E) (A : Atlas.Atlas N.toBigraph d L)
     (π : (D : ℕ) → Fin D → Finset (Pos D) → Equiv.Perm (Pos D)) (hπ : IsAdaptedFamily π)
     (w : A.Orbit → ℕ) (hw : ∀ ω, degBudget (A.orbitDim ω) ≤ w ω) (dir : A.Index → Fin d) :
@@ -199,9 +198,7 @@ theorem numSolutions_eq_sum_blockSum (N : Network U V E) (A : Atlas.Atlas N.toBi
     $\lambda\in\Lambda$ (sharp cutoffs), such that the counting identity holds and its number
     of terms $(\lambda,\rho)$ is at most
     $$2^{\,2\,\#\text{orbits}\,(d^2+3d)}\cdot\sum_{j\le J}\binom{N_{\mathrm{cells}}}j2^j,
-      \qquad J=\lfloor 2N_{\mathrm{cells}}/\sqrt d\rfloor .$$
-    (Tested componentwise: T4.1 and T4.2 on random atlases; the atlas of
-    \texttt{thm:atlasinput} itself is not constructed by the scripts.) -/)]
+      \qquad J=\lfloor 2N_{\mathrm{cells}}/\sqrt d\rfloor .$$ -/)]
 theorem counting_fixed_parameter [DecidableEq U] [DecidableEq V] (N : Network U V E)
     (Δ d ℓ : ℕ) (hd : 0 < d) (hΔ : N.MaxDegLE Δ)
     (π : (D : ℕ) → Fin D → Finset (Pos D) → Equiv.Perm (Pos D)) (hπ : IsAdaptedFamily π) :

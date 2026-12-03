@@ -5,9 +5,9 @@ import TC0SubExp.BlockProduct.Common
 
 Let `F` be a block-product representation of `f` in a layout with `L` blocks, with prefix
 bases `B j` of every length (any family: nestedness is not needed), and let
-`g : (X → Bool) → ℤ` be **any** function (in the paper `g` has a representation in another
-layout; this is needed for the certificates only). The *transition test* of level `j`
-(`BlockProduct.TransitionTest`, the paper's `eq:transition`) is
+`g : (X → Bool) → ℤ` be **any** function (in the application `g` has a representation in
+another layout; this is needed for the certificates only). The *transition test* of level `j`
+(`BlockProduct.TransitionTest`, the paper's `sec09:eq-transition`) is
 
 `Δ_{j+1} g(p_{j,k}, x_{≥j}) = ∑ h, (M_{j+1} D_j(x) B_j)_{hk} g(p_{j+1,h}, x_{>j})`
 
@@ -19,7 +19,7 @@ for all basis prefixes `p_{j,k}` and all assignments `x`.
 * `prod_den_mul_eq_of_tests`: the product-scaled identity
   `(∏_{i≤j} Δ_i) g(x) = (∏_{i<j} Δ_i) ∑ h, c_{j,h}(x) g(p_{j,h}, x_{≥j})`, proved by an
   induction that never divides or cancels;
-* `den_mul_eq_of_tests`: the paper's identity `Δ_j g(x) = ∑ h, c_{j,h}(x) g(p_{j,h}, x_{≥j})`
+* `den_mul_eq_of_tests`: the identity `Δ_j g(x) = ∑ h, c_{j,h}(x) g(p_{j,h}, x_{≥j})`
   (one cancellation of `∏_{i<j} Δ_i ≠ 0`);
 * `two_layout` (`thm:two-sem`): if `F` has at least one term, `f = g` iff `g` passes the
   transition tests of the levels `j < L` and agrees with `f` at the basis prefixes of
@@ -173,8 +173,7 @@ theorem prod_den_mul_eq_of_tests (j : ℕ)
     representation have at least one term, let $(B_j)_j$ be any family of prefix bases and
     let $g$ pass the transition tests of the levels $i<j$. Then for every assignment $x$
     $$\Delta_j\,g(x)=\sum_hc_{j,h}(x)\,g(p_{j,h},x_{\ge j}),\qquad c_j=M_jv_j .$$
-    (The paper's induction cancels $\Delta_{j-1}$ at every step; here the product
-    $\prod_{i<j}\Delta_i\ne0$ is cancelled once.) -/)]
+    The product $\prod_{i<j}\Delta_i\ne0$ is cancelled once. -/)]
 theorem den_mul_eq_of_tests (j : ℕ)
     (hg : ∀ i < j, F.TransitionTest (B i) (B (i + 1)) g) (x : X → Bool) :
     (B j).den * g x = ∑ h, (B j).coord x h * g (mix blk j ((B j).pre h) x) := by
@@ -190,7 +189,7 @@ theorem den_mul_eq_of_tests (j : ℕ)
     function. Then $f=g$ if and only if
     \begin{enumerate}
     \item for every $j<L$, every basis prefix $p_{j,k}$ and every assignment $x$
-      (block $j$: the paper's $a$; blocks $>j$: the suffix $z$)
+      (only the blocks $\ge j$ of $x$ matter)
       $$\Delta_{j+1}\,g(p_{j,k},x_{\ge j})
         =\sum_h\bigl(M_{j+1}D_j(x)B_j\bigr)_{hk}\,g(p_{j+1,h},x_{>j}),$$
     \item $f(p_{L,h})=g(p_{L,h})$ for every basis prefix of length $L$.
@@ -227,8 +226,7 @@ end Induction
 @[blueprint "aux:bp-two-layout-empty"
   (statement := /-- \textbf{The hypothesis ``at least one term'' is necessary.} For a
     representation without terms, $f=0$, all prefix bases are empty and every function $g$
-    passes all transition tests and the final test. (Paper: the empty list is handled by a
-    direct constant proof.) -/)]
+    passes all transition tests and the final test. -/)]
 theorem tests_of_isEmpty [IsEmpty ι] (F : BlockProduct blk ι) (B : (j : ℕ) → F.PrefixBasis j)
     (g : (X → Bool) → ℤ) :
     (∀ x, F.eval x = 0) ∧ (∀ j, F.TransitionTest (B j) (B (j + 1)) g) ∧

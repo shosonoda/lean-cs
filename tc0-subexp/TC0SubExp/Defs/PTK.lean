@@ -6,9 +6,9 @@ import TC0SubExp.Defs.Formula
 
 Definition module: sequents, the inference rules of PTK, derivations in the sequence
 presentation, their size and depth, the judgement `PTK[d, s] ⊢ Γ ⇒ Δ` and refutations of CNFs.
-The system is the one of the paper's definition "Proof size and arithmetic notation"
-(Section 2, "Proof conventions and bounded-depth arithmetic"), which refers to Cook–Nguyen,
-*Logical Foundations of Proof Complexity*, Section X.4.1.
+The system is the one of Section `sec:ptk` of the paper (Definition `sec02:ptk`), a sequent
+presentation of the system PTK of Cook–Nguyen, *Logical Foundations of Proof Complexity*,
+Section X.4.1.
 
 ## Sequents
 
@@ -42,20 +42,23 @@ lists, on both sides. With `j : ℕ`, formulas `A`, `q` and lists of formulas `A
 
 Here `Γ ⊆ Γ'` is list inclusion: every formula of `Γ` occurs in `Γ'`.
 
-### Relation to the paper's description and to Cook–Nguyen's PTK
+### Relation to the standard presentation (Cook–Nguyen's PTK)
 
-* `thrL`, `thrR` are the paper's two displayed threshold rules, with the paper's `j` equal to
+The rules are those of the paper. The comparison with the standard presentation is Remark
+`sec02:standard` of the paper.
+
+* `thrL`, `thrR` are the two usual threshold rules, with the usual `j` equal to
   `j + 1` here, `m = p.length + 1`, `U = thr (j+1) p = T_{m-1,j}(p)` and
-  `V = thr j p = T_{m-1,j-1}(p)`. The paper states them for `1 < j < m`; here they are available
-  for **every** `j ≥ 1` and every argument list `q :: p` (also `p = []`). The additional instances
-  are sound (`PTK.Rule.sound`) and are derivable with `O(m)` lines, without new depth, from the
-  Boolean rules, the constant axioms and cut (remark; not formalized).
+  `V = thr j p = T_{m-1,j-1}(p)`. The usual rules are stated for `1 < j < m`; here they are
+  available for **every** `j ≥ 1` and every argument list `q :: p` (also `p = []`). The additional
+  instances are sound (`PTK.Rule.sound`) and are derivable with `O(m)` lines, without new depth,
+  from the Boolean rules, the constant axioms and cut (remark; not formalized).
 * `andL`, `andR`, `orL`, `orR` are the Boolean rules for the boundary cases `j = m` and `j = 1`
   (the "all-left", "all-right", "one-left", "one-right" rules of unbounded fan-in sequent
   calculi), also for `m = 0` and `m = 1`.
 * `ax` is the initial sequent `A ⟹ A` for an arbitrary formula `A` (not only for a variable).
-  `top` and `bot` are the initial sequents for the constants: by the paper's convention
-  `T_{m,j} = ⊤` for `j ≤ 0` and `T_{m,j} = ⊥` for `j > m`, so `⟹ T_{m,0}(As)` and
+  `top` and `bot` are the initial sequents for the constants: `T_{m,0}` is true and
+  `T_{m,j}` is false for `j > m`, so `⟹ T_{m,0}(As)` and
   `T_{m,j}(As) ⟹` (`j > m`) play the role of `⟹ ⊤` and `⊥ ⟹`.
 * `struct` is **one** structural rule that contains weakening, exchange (any permutation) and
   contraction, on both sides. Conversely a `struct` step is simulated by
@@ -63,7 +66,7 @@ Here `Γ ⊆ Γ'` is list inclusion: every formula of `Γ` occurs in `Γ'`.
   exchange of two adjacent formulas, contraction of two adjacent equal formulas) on sequents
   that are not larger than `Γ', Γ ⟹ Δ, Δ'`, so this choice changes proof size polynomially and
   the depth not at all. (Remark; the simulation is not formalized.)
-* Points that could not be checked against the book (the paper does not spell them out):
+* Points that could not be checked against the book:
   the exact form of the initial sequents and of the Boolean rules; whether the book restricts
   the indices of the threshold rules exactly to `1 < j < m`; whether `m = 0` is a legal fan-in;
   whether the argument order of a threshold connective is significant (here it is: arguments
@@ -182,7 +185,7 @@ variable {V : Type u}
 /-! ### Rules -/
 
 /-- The instances of the inference rules of PTK. See the module docstring for the table of
-premises and conclusions and for the comparison with the paper. -/
+premises and conclusions and for the comparison with the standard presentation. -/
 @[blueprint "def:ptk-rules"
   (statement := /-- The \emph{rules of PTK}. $A,q$ are formulas, $\Gamma,\Delta,\Gamma',\Delta'$
     and $\mathbf A=(A_1,\dots,A_m)$, $\mathbf p=(p_1,\dots,p_{m-1})$ are lists of formulas,
@@ -212,9 +215,10 @@ premises and conclusions and for the comparison with the paper. -/
         {\Gamma\Rightarrow T_{m,j}(q,\mathbf p),\Delta}.
       \]
     \end{itemize}
-    The paper states the threshold rules for $1<j<m$ only; the other instances, and the single
-    structural rule, are derivable from the standard rules with polynomial overhead in size and
-    none in depth. -/)]
+    These are the rules of the paper. The standard presentation states the threshold rules for
+    $1<j<m$ only; the other instances, and the single structural rule, are derivable from the
+    standard rules with polynomial overhead in size and none in depth (Remark
+    \texttt{sec02:standard}). -/)]
 inductive Rule (V : Type u) : Type u
   /-- Initial sequent `A ⟹ A`. -/
   | ax (A : Formula V)

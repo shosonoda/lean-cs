@@ -37,7 +37,7 @@ distinctions of `ArithImpl/LawCalc.lean` with their derivations named, and
 
 The generators need `[DecidableEq (Sequent V)]`. A pack for every type of variables either takes
 this instance as an argument, or opens the scope `PTK.ClassicalSeq` (a noncomputable instance
-by choice) in a `noncomputable section`; both were tested (notes, Section 3).
+by choice) in a `noncomputable section`; both were tested.
 -/
 
 namespace TC0SubExp

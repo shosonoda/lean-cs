@@ -4,7 +4,7 @@ import TC0SubExp.ToMathlib.DetDegree
 /-!
 # Kernel K3: the degree bound of the masked layer pencil
 
-The central lemma of Theorem `thm:integerinput` (claim SC3 of the digest). For row labels
+The central lemma of Theorem `thm:integerinput`. For row labels
 `x` and column labels `y` on the positions of one orbit with `D` active directions, the masked
 layer pencil is `pencil D x y`, with entries `[x_p = y_{p'}] ∑_{j ≤ D} t^j (L_j)_{p,p'}` in
 `ℤ[t]`.
@@ -14,8 +14,8 @@ layer pencil is `pencil D x y`, with entries `[x_p = y_{p'}] ∑_{j ≤ D} t^j (
 * `natDegree_det_pencil_le` (b): `deg_t det ≤ degBudget D`, for all labels (arbitrary masks),
   where `degBudget D = ∑_{j=1}^{D} min {2^D, 2 #{c : |c| ∉ I_{j-1}}}`.
 * `degBudget_le_sum_choose`, `degBudget_le_sqrt`, `natDegree_det_pencil_le_ceil` (c):
-  `degBudget D ≤ 2 ∑_k binom(D, k) leastWindow(k) ≤ 2 · 2^D · √D`, hence the paper's bound
-  `⌈2 q (√d' + 1)⌉`.
+  `degBudget D ≤ 2 ∑_k binom(D, k) leastWindow(k) ≤ 2 · 2^D · √D`, hence the bound
+  `⌈2 q (√D + 1)⌉`.
 
 Proof of (b). The layers `L_ℓ`, `ℓ ≥ j ≥ 1`, kill the characters of weight in `I_{j-1}`
 (`layer_mulVec_chi_eq_zero`), so by Fourier inversion their rows lie in the span `envelope D j`
@@ -537,8 +537,7 @@ theorem sum_choose_mul_leastWindow_le_sqrt (D : ℕ) :
 
 @[blueprint "thm:integerinput-closed"
   (statement := /-- Closed form of the degree budget:
-    $$\sum_{j=1}^{D}\min\bigl\{2^D,2\,\#\{c : |c|\notin I_{j-1}\}\bigr\}\le2\cdot2^D\sqrt D .$$
-    (The paper's bound is $2q(\sqrt{d'}+1)$; the summand $+1$ is not needed.) -/)]
+    $$\sum_{j=1}^{D}\min\bigl\{2^D,2\,\#\{c : |c|\notin I_{j-1}\}\bigr\}\le2\cdot2^D\sqrt D .$$ -/)]
 theorem degBudget_le_sqrt (D : ℕ) : (degBudget D : ℝ) ≤ 2 * 2 ^ D * Real.sqrt D := by
   /-- $\mathrm{bud}(D)\le2\sum_k\binom DkT(k)\le2\cdot2^D\sqrt D$. -/
   have h1 : (degBudget D : ℝ)
@@ -548,9 +547,9 @@ theorem degBudget_le_sqrt (D : ℕ) : (degBudget D : ℝ) ≤ 2 * 2 ^ D * Real.s
   linarith
 
 @[blueprint "thm:integerinput-degree-paper"
-  (statement := /-- Degree bound in the form of Theorem \texttt{thm:integerinput}: for all
-    labels $x,y$, with $q=2^{d'}$ and $D=d'$,
-    $$\deg_t\det\tilde M(t)\le w_\omega:=\bigl\lceil2q(\sqrt{d'}+1)\bigr\rceil .$$ -/)]
+  (statement := /-- Degree bound with the cutoff $\lceil2q(\sqrt D+1)\rceil$: for all
+    labels $x,y$, with $q=2^D$,
+    $$\deg_t\det\tilde M(t)\le\bigl\lceil2q(\sqrt D+1)\bigr\rceil .$$ -/)]
 theorem natDegree_det_pencil_le_ceil (D : ℕ) (x y : Pos D → Bool) :
     (pencil D x y).det.natDegree ≤ ⌈2 * (2 : ℝ) ^ D * (Real.sqrt D + 1)⌉₊ := by
   refine (natDegree_det_pencil_le D x y).trans (Nat.cast_le (α := ℝ).mp ?_)

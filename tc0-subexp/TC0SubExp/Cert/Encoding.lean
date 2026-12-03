@@ -12,14 +12,12 @@ templates `T : ArithTemplates`.
   without the proof argument).
 * `Cert.encTab xs f B`: the table term `Tab_f(xs)` as a `B`-interface: every bit is a
   disjunction of the assignment indicators (minterms) of the assignments for which the bit of
-  the table entry is true (the paper's "table represented by a disjunction of assignment
-  indicators", l.1439). Depth `3`.
+  the table entry is true. Depth `3`.
 * `Cert.enc T e : Σ B, Interface V B`: **the** bit formulas of the expression `e`. A constant is
   `Interface.const`, a table term `encTab`, and `neg`, `add`, `mul`, `sum`, `prod` are
   `Interface.neg`, `T.addPad`, `T.mulPad`, `T.sumOf`, `T.prodOf` applied to the encodings of
   the arguments, padded to their common width. The same formulas are used at every occurrence
-  of `e` (the paper: "use the very same formulas for an arithmetic expression at every
-  occurrence"). The width is `e.width` (`Cert.enc_width`).
+  of `e`. The width is `e.width` (`Cert.enc_width`).
 * `Cert.eqFormula x y`: equality of two interfaces as **one formula**: the conjunction of the
   equivalences of the sign bits and of the magnitude bits after padding to the larger width.
   (`Interface.eqSeqs` expresses the same as a list of sequents; a formula is needed because
@@ -79,7 +77,7 @@ def tabBit (xs : List V) (p : List Bool → Bool) : Formula V :=
     $B$: the sign bit is the formula of the table $a\mapsto[f(a)<0]$ and the $i$-th magnitude
     bit the formula of the table $a\mapsto$ ($i$-th binary digit of $|f(a)|$). For
     $B\ge w(f)$ it is canonical and has the value $f(\sigma\mathbf x)$ under every
-    $\sigma$. (Paper: ``a table represented by a disjunction of assignment indicators''.) -/)]
+    $\sigma$. -/)]
 def encTab (xs : List V) (f : List Bool → ℤ) (B : ℕ) : Interface V B where
   sign := tabBit xs fun a => decide (f a < 0)
   mag i := tabBit xs fun a => (f a).natAbs.testBit i
@@ -143,8 +141,7 @@ bits and of the magnitude bits after padding to the larger width. -/
        \bigwedge_{i<W}\bigl(\mathrm{pad}_W(x)_i\leftrightarrow\mathrm{pad}_W(y)_i\bigr). \]
     It is true under $\sigma$ iff all sequents of the equality judgement $x\doteq y$ are true
     under $\sigma$; for canonical interfaces, iff
-    $\mathrm{val}_\sigma(x)=\mathrm{val}_\sigma(y)$. (Paper: ``equality, inequality and zero
-    are formulas in these bits''.) -/)]
+    $\mathrm{val}_\sigma(x)=\mathrm{val}_\sigma(y)$. -/)]
 def eqFormula {B B' : ℕ} (x : Interface V B) (y : Interface V B') : Formula V :=
   Formula.and (iffFormula x.sign y.sign ::
     (List.finRange (max B B')).map fun i =>

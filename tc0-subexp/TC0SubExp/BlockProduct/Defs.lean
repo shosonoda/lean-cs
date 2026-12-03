@@ -4,8 +4,8 @@ import Architect
 /-!
 # Block-product representations: definitions
 
-Definitions (and only definitions) for Section 4 of the sequel ("Integer common-layout and
-two-layout identity certificates"): layouts, explicit integer block-product representations,
+Definitions (and only definitions) for the integer common-layout and two-layout identity
+tests: layouts, explicit integer block-product representations,
 reachable vectors, restrictions, the operations in a common layout, prefix bases and the
 transition test of the two-layout comparison. The theorems are in
 `TC0SubExp.BlockProduct.Basic` (evaluation, restriction, operations, bounds),
@@ -109,8 +109,7 @@ end Layout
     and integer truth tables $f_{ij}:\{0,1\}^{X_j}\to\mathbb Z$ ($i\in I$, $j<L$). It represents
     $$f(X)=\sum_{i\in I}u_i\prod_{j<L}f_{ij}(X_j)=u^Tv_L(X),\qquad
       v_{j+1}(X_{\le j}):=D_j(X_j)\,v_j,\quad v_0:=\mathbf 1,\quad
-      D_j(a):=\operatorname{diag}(f_{ij}(a))_{i\in I}.$$
-    (Paper: blocks $1,\dots,L$ and $I=\{1,\dots,s\}$.) -/)]
+      D_j(a):=\operatorname{diag}(f_{ij}(a))_{i\in I}.$$ -/)]
 structure BlockProduct {X : Type*} {L : ℕ} (blk : X → Fin L) (ι : Type*) where
   /-- The coefficients `u_i`. -/
   coeff : ι → ℤ
@@ -155,9 +154,8 @@ def eval [Fintype ι] (F : BlockProduct blk ι) (x : X → Bool) : ℤ :=
   (statement := /-- \textbf{Restriction} $f^\rho$ of a representation by a partial assignment
     $\rho$: the same coefficients and the re-tabulated local factors
     $f^\rho_{ij}(a):=f_{ij}(a[\rho])$, as tables on the same block $X_j$ which do not depend on
-    the variables fixed by $\rho$. The layout is unchanged. (Paper: the tables are tabulated on
-    the remaining variables of the block; here the fixed variables are kept as dummy
-    variables, so that all restrictions have the same layout.) -/)]
+    the variables fixed by $\rho$. The layout is unchanged: the fixed variables are kept as dummy
+    variables, so that all restrictions have the same layout. -/)]
 def restrict (F : BlockProduct blk ι) (ρ : X → Option Bool) : BlockProduct blk ι where
   coeff := F.coeff
   tab i j a := F.tab i j fun v => (ρ v.1).getD (a v)
@@ -255,9 +253,7 @@ def width [Fintype X] [DecidableEq X] [Fintype ι] (F : BlockProduct blk ι) : �
     in a layout with $\mathrm{cells}=\sum_j2^{|X_j|}$: the number of bits
     $$\mathrm{size}:=s\,(1+\mathrm{cells})\,(B+1)$$
     of its $s$ coefficients and $s\cdot\mathrm{cells}$ table entries, each written with a sign
-    bit and $B$ magnitude bits. (Paper: ``the size parameter includes all tables, constants and
-    variable indices''; padding all integers to the common width changes the size at most
-    quadratically.) -/)]
+    bit and $B$ magnitude bits. -/)]
 def size [Fintype X] [DecidableEq X] [Fintype ι] (F : BlockProduct blk ι) : ℕ :=
   Fintype.card ι * (1 + Layout.cells blk) * (F.width + 1)
 
@@ -329,10 +325,10 @@ end PrefixBasis
   (statement := /-- \textbf{Transition test} of level $j$ for a function
     $g:\{0,1\}^X\to\mathbb Z$, a representation with prefix bases $B_j$ (length $j$) and
     $B_{j+1}$ (length $j+1$): for every basis prefix $p_{j,k}$ and every assignment $x$
-    (of which the block $j$ is the paper's $a$ and the blocks $>j$ its suffix $z$),
+    (of which the block $j$ and the blocks $>j$ matter),
     $$\Delta_{j+1}\,g(p_{j,k},x_{\ge j})=\sum_h\bigl(M_{j+1}D_j(x)B_j\bigr)_{hk}\,
       g(p_{j+1,h},x_{>j}).$$
-    (Paper: equation \texttt{eq:transition}, with the blocks numbered from $1$.) -/)]
+    This is the transition test of the paper, whose blocks are numbered from $1$. -/)]
 def TransitionTest [Fintype ι] [DecidableEq ι] (F : BlockProduct blk ι) {j : ℕ}
     (B : F.PrefixBasis j) (B' : F.PrefixBasis (j + 1)) (g : (X → Bool) → ℤ) : Prop :=
   ∀ (k : Fin B.rank) (x : X → Bool),
@@ -343,7 +339,7 @@ def TransitionTest [Fintype ι] [DecidableEq ι] (F : BlockProduct blk ι) {j : 
 @[blueprint "def:bp-trans-diff"
   (statement := /-- \textbf{The transition test as a zero test in the layout of $g$.} Let $g$
     be given by a representation $G$ in any layout of the same variables. For a basis prefix
-    $p_{j,k}$ and an assignment $y$ (of which only the block $j$, the paper's $a$, matters),
+    $p_{j,k}$ and an assignment $y$ (of which only the block $j$ matters),
     the representation, in the layout of $G$,
     $$\Delta_{j+1}\,G^{(p_{j,k},\,y_j)}-\sum_h\bigl(M_{j+1}D_j(y)B_j\bigr)_{hk}\,
       G^{p_{j+1,h}}$$

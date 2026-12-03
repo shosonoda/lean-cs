@@ -4,18 +4,20 @@ import TC0SubExp.Defs.PTK
 # Integer interfaces and the arithmetic package
 
 Definition module: integers written as tuples of PTK formulas (sign and magnitude), and the
-**one hypothesis** relative to which the main theorem is proved, the structure `ArithPackage`.
+structure `ArithPackage`, the hypothesis of the earlier, relative form of the main theorem
+(`MainTheorem`). An instance is constructed (`ArithImpl.arithPackage`), and the theorems of
+the paper have no hypothesis.
 The file contains definitions only; the lemmas that test them are in `TC0SubExp.Arith.Sanity`.
 
 ## Interfaces
 
-The paper's definition "Exact bounded integer interface" (`main.tex`, l.1355–1361) is
+The paper's interfaces (Definition `sec04:interface`) are
 `Interface V B`: a sign formula `x.sign` and `B` magnitude formulas `x.mag 0, …, x.mag (B-1)`
 (least significant first) over the propositional variables `V`.
 
-* `Interface.val σ x = (-1)^σ(x.sign) · Σ_{i<B} 2^i σ(x.mag i)`, an integer (l.1360).
+* `Interface.val σ x = (-1)^σ(x.sign) · Σ_{i<B} 2^i σ(x.mag i)`, an integer.
 * `Interface.IsCan σ x`: the canonicality condition `(⋀_{i<B} ¬x.mag i) → ¬x.sign` holds under
-  `σ` (l.1356–1359: no negative zero). `Interface.canFormula x` is this formula, and
+  `σ` (no negative zero). `Interface.canFormula x` is this formula, and
   `Interface.canSeq x` is the equivalent sequent `x.sign ⟹ x.mag 0, …, x.mag (B-1)`.
 * `Interface.pad x h` (`h : B ≤ B'`): the same tuple with `B' - B` false high magnitude bits.
 * `Interface.const B c`: the constant `c`, with constant formulas as bits; it has value `c` when
@@ -92,33 +94,22 @@ cancellation `Mul(c,u) ≐ Mul(c,v), c ≠ 0 ⊢ u ≐ v`, `Mul(v,v) ≐ 0 ⊢ v
 `Sum_m(Mul(v_i,v_i)) ≐ 0 ⊢ v_j ≐ 0` and all array identities (subdivision, permutation,
 grouping, linearity, interchange, distribution): these are to be derived inside PTK from the
 package; division and general order comparisons (never used); any uniformity or
-constructibility of the derivations (the main theorem is an existence statement).
+constructibility of the derivations (the relative form `MainTheorem` is an existence
+statement).
 
-## Sources (as cited by the paper; not checked against the sources)
+## Existence
 
-The paper obtains these facts in its Appendix A (Lemma `lem:canonical` for I2, Lemma
-`lem:arraytemplates` items 1, 2 and 5 for I3 and I4, through the translation Lemma
-`lem:fixedtranslation`) from the following literature:
+An instance is constructed in `TC0SubExp/ArithImpl/` (`ArithImpl.arithPackage`; Theorem
+`thm:arithpackage` of the paper, with `d₀ = 250`): carry-lookahead addition, iterated addition
+by weighted counts, multiplication as the iterated sum of the partial products, and iterated
+multiplication by Chinese remaindering, each with the PTK derivations of its laws.
 
-* the propositional translation of `Σ^B_0` theorems of `VTC⁰` into polynomial-size
-  bounded-depth PTK proofs: Cook–Nguyen, *Logical Foundations of Proof Complexity* (2010),
-  Sections X.4.1 and X.4.3; Nguyen–Cook, *Theories for TC⁰ and other small complexity classes*,
-  LMCS 2 (2006), Section 4.2 (all groups of fields; I0 and I1 are the facts that the translated
-  bit formulas of the function symbols have bounded depth and polynomial size and compute the
-  functions);
-* binary addition, multiplication, order and iterated addition in `VTC⁰` and its universal
-  conservative extension: Nguyen–Cook (2006), Definitions 3.7, 3.10, 3.12 and Lemma 3.13;
-  Cook–Nguyen (2010) (the fields on `add`, `mul`, `sum`);
-* the iterated product and its recurrence: Jeřábek, *Iterated multiplication in VTC⁰*,
-  Arch. Math. Logic 61 (2022), Theorem 8.6 (the fields on `prod`, in particular
-  `prodSuccLaw_derivable`).
-
-The paper also points ("compare also") to the direct threshold-Frege proofs of arithmetic facts
-in Bonet–Pitassi–Raz, *On interpolation and automatization for Frege systems*, SIAM J. Comput.
-29 (2000).
-
-The project does **not** prove that an `ArithPackage` exists; see the remark at the end of
-`TC0SubExp.Arith.Sanity`.
+Bounded-depth threshold formulas for these operations and short threshold-Frege proofs of their
+properties are classical: through `VTC⁰` and its propositional translation (Cook–Nguyen,
+*Logical Foundations of Proof Complexity*, 2010; Nguyen–Cook, LMCS 2, 2006; Jeřábek, *Iterated
+multiplication in VTC⁰*, 2022), and directly (Bonet–Pitassi–Raz, *On interpolation and
+automatization for Frege systems*, SIAM J. Comput. 29, 2000). The construction of the library
+follows the direct route and uses none of these results as a hypothesis.
 -/
 
 namespace TC0SubExp
@@ -133,9 +124,8 @@ formula and `B` magnitude bit formulas (least significant first). -/
   (statement := /-- An \emph{interface with magnitude length $B$} (a \emph{$B$-interface}) over
     a set $V$ of propositional variables is a tuple $x=(x^\pm;x_0,\dots,x_{B-1})$ of PTK formulas
     over $V$: the \emph{sign bit} $x^\pm$ (true means negative) and the \emph{magnitude bits}
-    $x_0,\dots,x_{B-1}$, least significant first. (Paper: Definition \emph{Exact bounded integer
-    interface}; the paper requires $B\ge1$, here $B=0$ is allowed as a type and excluded in the
-    hypotheses of the arithmetic package.) -/)]
+    $x_0,\dots,x_{B-1}$, least significant first. (Definition
+    \texttt{sec04:interface} of the paper.) -/)]
 structure Interface (V : Type u) (B : ℕ) : Type u where
   /-- The sign bit `x^±`: true means "negative". -/
   sign : Formula V
@@ -184,22 +174,20 @@ def val (σ : V → Bool) (x : Interface V B) : ℤ :=
   (-1) ^ (x.sign.eval σ).toNat * (x.magVal σ : ℤ)
 
 /-- Canonicality under an assignment: if all magnitude bits are false then the sign bit is false
-(no negative zero). This is the truth of the paper's formula `Can_B(s, m) := (⋀_{i<B} ¬m_i) → ¬s`
-(`main.tex`, l.1356–1359). -/
+(no negative zero). This is the truth of the formula `Can_B(s, m) := (⋀_{i<B} ¬m_i) → ¬s`. -/
 @[blueprint "def:arith-canonical"
   (statement := /-- A $B$-interface $x$ is \emph{canonical under an assignment $\sigma$} if
     \[ \Bigl(\bigwedge_{i<B}\neg\sigma(x_i)\Bigr)\to\neg\sigma(x^\pm), \]
-    i.e. if the paper's formula
+    i.e. if the formula
     $\mathrm{Can}_B(x^\pm,\mathbf x):=(\bigwedge_{i<B}\neg x_i)\to\neg x^\pm$ is true under
     $\sigma$: negative zero is excluded. For $B=0$ this means that the sign bit is false. -/)]
 def IsCan (σ : V → Bool) (x : Interface V B) : Prop :=
   (∀ i : Fin B, (x.mag i).eval σ = false) → x.sign.eval σ = false
 
-/-- The paper's canonicality formula `(⋀_{i<B} ¬x_i) → ¬x^±`, with `P → Q` written `¬P ∨ Q`. It
-is not used in the arithmetic package (which uses the sequent `canSeq`); it records the
-paper's formula. -/
+/-- The canonicality formula `(⋀_{i<B} ¬x_i) → ¬x^±`, with `P → Q` written `¬P ∨ Q`. It
+is not used in the arithmetic package (which uses the sequent `canSeq`). -/
 @[blueprint "def:arith-canformula"
-  (statement := /-- The paper's canonicality formula
+  (statement := /-- The canonicality formula
     $\mathrm{Can}_B(x^\pm,\mathbf x):=(\bigwedge_{i<B}\neg x_i)\to\neg x^\pm$ as a PTK formula,
     the implication $P\to Q$ being written $\neg P\vee Q$:
     $T_{2,1}\bigl(\neg T_{B,B}(\neg x_0,\dots,\neg x_{B-1}),\ \neg x^\pm\bigr)$. -/)]
@@ -212,7 +200,7 @@ magnitude bit is true. It is true under `σ` iff `x` is canonical under `σ`. -/
   (statement := /-- The \emph{canonicality sequent} $\mathrm{Can}(x)$ of a $B$-interface $x$ is
     \[ x^\pm\Rightarrow x_0,\dots,x_{B-1}. \]
     It is true under $\sigma$ iff $x$ is canonical under $\sigma$ (it is the contrapositive of
-    the paper's formula $\mathrm{Can}_B$, without connectives). -/)]
+    the formula $\mathrm{Can}_B$, without connectives). -/)]
 def canSeq (x : Interface V B) : Sequent V := [x.sign] ⟹ x.mags
 
 /-- Padding to a larger width `B' ≥ B`: the same sign bit, the same low magnitude bits, and the
@@ -714,7 +702,8 @@ end ArithTemplates
 open ArithVar (input) in
 /-- The arithmetic package `Arith(d₀, c₀)`: arithmetic templates together with the syntactic
 bounds I0, the semantic correctness I1 and the PTK-derivability of the laws I2–I4, for all
-widths `B ≥ 1`. This is the only hypothesis of the main theorem; see the module docstring. -/
+widths `B ≥ 1`. It is the hypothesis of the relative form `MainTheorem`; an instance is
+`ArithImpl.arithPackage`. See the module docstring. -/
 @[blueprint "def:arith-package"
   (statement := /-- An \emph{arithmetic package} consists of arithmetic templates
     $\mathsf{Add}_B,\mathsf{Mul}_B,\mathsf{Sum}_{m,B},\mathsf{Prod}_{m,B}$, two constants
@@ -755,10 +744,8 @@ widths `B ≥ 1`. This is the only hypothesis of the main theorem; see the modul
       are derivable with depth $d_0$ and size $s_{m+1,B}$.
     \end{itemize}
     Every law has the canonicality sequents of all its formal inputs among its hypotheses.
-    The existence of an arithmetic package is not proved in this project; the paper derives it
-    from the bounded-arithmetic literature (propositional translation of $VTC^0$:
-    Cook--Nguyen, Nguyen--Cook; iterated multiplication: Je\v{r}\'abek 2022, Theorem 8.6; as
-    cited by the paper, not checked against the sources). -/)]
+    An arithmetic package exists (Theorem \texttt{thm:arithpackage}): it is constructed in the
+    library as \texttt{ArithImpl.arithPackage}, with $d_0=250$. -/)]
 structure ArithPackage extends ArithTemplates where
   /-- The depth constant: bounds the depth of the templates and of all derivations. -/
   d₀ : ℕ

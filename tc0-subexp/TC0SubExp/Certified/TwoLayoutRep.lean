@@ -414,8 +414,7 @@ the constant value. -/
       [\![G]\!]^{\rho}=\underline{g(p)} .$$
     The restricted expression still contains all variables; $[\![G]\!]^\rho=[\![G^\rho]\!]$,
     every table of $G^\rho$ is a constant function (one truth table per table), and the
-    resulting closed expression is evaluated. (Paper, proof of \texttt{thm:two}: ``at $j=L$
-    the right side contains only the constants $g(p_{L,h})$''.) -/)]
+    resulting closed expression is evaluated. -/)]
 theorem toExpr_restrict_total : ∃ C K : ℕ, ∀ {X : Type u} [Fintype X] [FinEnum X] [DecidableEq X]
     {L' : ℕ} {blk' : X → Fin L'} {κ : Type v'} [Fintype κ] [FinEnum κ] (G : BlockProduct blk' κ)
     (H : Set (Judgement X)) (c : ℕ) (ρ : X → Option Bool) (p : X → Bool) (W : ℕ),
@@ -470,8 +469,7 @@ restrictions of `[[G]]`. -/
     The difference representation of the test, in the layout of $G$, is identically zero
     (completeness of the tests), so $\Rightarrow[\![\cdot]\!]=\underline0$ by
     \texttt{thm:common}; the representation algebra rewrites its expression as the
-    difference of the two sides. (Paper: ``each test is a zero test in the layout of $g$,
-    decided by Theorem \texttt{thm:common}''.) -/)]
+    difference of the two sides. -/)]
 theorem two_test : ∃ C K : ℕ, ∀ {X : Type u} [Fintype X] [FinEnum X] [DecidableEq X] {L L' : ℕ}
     {blk : X → Fin L} {blk' : X → Fin L'} {ι : Type v} {κ : Type v'} [Fintype ι] [FinEnum ι]
     [DecidableEq ι] [Fintype κ] [FinEnum κ] (F : BlockProduct blk ι) (G : BlockProduct blk' κ)
@@ -709,8 +707,7 @@ theorem two_coord : ∃ C K : ℕ, ∀ {X : Type u} [Fintype X] [FinEnum X] [Dec
       =\sum\bigl(C_{j,h}\cdot[\![G]\!]^{p_{j,h}}\bigr)_{h<r_j},$$
     where $[\![G]\!]^{p}$ is the syntactic restriction of the expression of $G$ to the prefix
     assignment $p$ of length $j$ of the layout of $F$ and $C_{j,h}$ are the coordinate
-    expressions of $F$. Its expressions have operation depth $\le5$. (Paper, proof of
-    \texttt{thm:two}: $\Delta_jg(X)=\sum_hc_{j,h}(X_{<j})\,g(p_{j,h},X_{\ge j})$.) -/)]
+    expressions of $F$. Its expressions have operation depth $\le5$. -/)]
 noncomputable def twoJ [Fintype X] [FinEnum X] [DecidableEq X] [Fintype ι] [FinEnum ι]
     [DecidableEq ι] [Fintype κ] [FinEnum κ]
     (F : BlockProduct blk ι) (G : BlockProduct blk' κ) (B : (j : ℕ) → F.PrefixBasis j)

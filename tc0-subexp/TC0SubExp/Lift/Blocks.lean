@@ -18,9 +18,8 @@ retained variables of `b`.
 * `tupleFn_blockProduct`, `card_treeVar_block_le`: the same for the tuple functions of the
   square lifting; a block `β` carries at most `(T - 1) |β|` summed bits.
 
-These statements are not in the paper as such; they are what its proof of `lem:tuple` uses when
-it says that "factors, original local predicates, and shared variables all belong to their
-physical blocks".
+These statements are the form in which the factors, the original local predicates and the
+shared variables are seen to belong to their physical blocks.
 -/
 
 namespace TC0SubExp

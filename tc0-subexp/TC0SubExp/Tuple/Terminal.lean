@@ -17,9 +17,6 @@ For a Boolean incidence network `N` with an atlas `A`, as functions of one assig
   `Φ_{s,g} wt_{s,g}`) represents `B_λ`;
 * `Network.terminal_sem` (`lem:terminal-sem`): the statement of Lemma `lem:terminal` without
   its certificate: `P = ∑_λ G_{r,λ}` for any choice of a direction for every index.
-
-The paper's lemma asserts a fixed-depth threshold-Frege proof of this identity; here only the
-identity is proved.
 -/
 
 set_option linter.dupNamespace false
@@ -101,7 +98,7 @@ variable {U V E : Type*} {d L : ℕ} [Fintype U] [Fintype V] [Fintype E]
     $$P(\xi)=\sum_{\lambda\in\Lambda}B_\lambda(\xi),\qquad
       B_\lambda=\varepsilon\,\Phi\,A_\lambda :$$
     the global decomposition of the wire-equality function multiplied by the local
-    predicates. (Tested: T1.1.) -/)]
+    predicates. -/)]
 theorem target_eq_sum_leaf (N : Network U V E) (A : Atlas.Atlas N.toBigraph d L)
     (w : A.Orbit → ℕ) (hw : ∀ ω, degBudget (A.orbitDim ω) ≤ w ω) (ξ : E ⊕ E → Bool) :
     N.target ξ = ∑ lam ∈ A.globalIndex w, N.leaf A lam ξ := by
@@ -113,7 +110,7 @@ theorem target_eq_sum_leaf (N : Network U V E) (A : Atlas.Atlas N.toBigraph d L)
 @[blueprint "aux:tuple-target-ite"
   (statement := /-- \textbf{The target function is the indicator of the solutions}:
     $P(\xi)=1$ if the two endpoint bits of every wire agree and their common values satisfy
-    all the local predicates, and $P(\xi)=0$ otherwise. (Tested: T1.1.) -/)]
+    all the local predicates, and $P(\xi)=0$ otherwise. -/)]
 theorem target_eq_ite [DecidableEq E] (N : Network U V E) (ξ : E ⊕ E → Bool) :
     N.target ξ = if endU ξ = endV ξ ∧ endU ξ ∈ N.solutions then 1 else 0 := by
   unfold Network.target Network.P
@@ -145,7 +142,7 @@ theorem blockLeaf_congr (N : Network U V E) (A : Atlas.Atlas N.toBigraph d L)
   (statement := /-- \textbf{A leaf as a signed list of block products.} For a family of
     adapted permutations, every direction $s$ and every index $\lambda$,
     $$B_\lambda(\xi)=\sum_{\rho\in\mathrm{Rec}(s,\lambda)}\varepsilon\operatorname{sgn}(\rho)
-      \prod_{g\in[L]}f_{\lambda,\rho,g}(\xi).$$ (Tested: T1.2.) -/)]
+      \prod_{g\in[L]}f_{\lambda,\rho,g}(\xi).$$ -/)]
 theorem leaf_eq_sum_records (N : Network U V E) (A : Atlas.Atlas N.toBigraph d L)
     (π : (D : ℕ) → Fin D → Finset (Pos D) → Equiv.Perm (Pos D)) (hπ : IsAdaptedFamily π)
     (s : Fin d) (lam : A.Index) (ξ : E ⊕ E → Bool) :
@@ -162,8 +159,7 @@ theorem leaf_eq_sum_records (N : Network U V E) (A : Atlas.Atlas N.toBigraph d L
   (statement := /-- \textbf{The terminal representation represents the leaf.} For a family of
     adapted permutations, every direction $s$ and every index $\lambda$, the representation
     with one term for every record of $\lambda$ in direction $s$ evaluates to $B_\lambda$:
-    $G_{r,\lambda}(\xi)=\varepsilon\,\Phi(\xi)\,A_\lambda(\xi)$ for every $\xi$.
-    (Tested: T1.2.) -/)]
+    $G_{r,\lambda}(\xi)=\varepsilon\,\Phi(\xi)\,A_\lambda(\xi)$ for every $\xi$. -/)]
 theorem eval_terminalRep (N : Network U V E) (A : Atlas.Atlas N.toBigraph d L)
     (π : (D : ℕ) → Fin D → Finset (Pos D) → Equiv.Perm (Pos D)) (hπ : IsAdaptedFamily π)
     (s : Fin d) (lam : A.Index) (ξ : E ⊕ E → Bool) :
@@ -206,8 +202,7 @@ theorem coeffBound_terminalRep (N : Network U V E) (A : Atlas.Atlas N.toBigraph 
     \item hence $P=\sum_{\lambda\in\Lambda}G_{r,\lambda}$ for any choice
       $\lambda\mapsto s(\lambda)$ of the direction of every index.
     \end{enumerate}
-    The paper states (4) for ``its chosen good direction'' with a threshold-Frege certificate;
-    the identity holds for every choice. (Tested: T1.1--T1.3.) -/)]
+    The identity holds for every choice of the directions. -/)]
 theorem terminal_sem [DecidableEq E] (N : Network U V E) (A : Atlas.Atlas N.toBigraph d L)
     (π : (D : ℕ) → Fin D → Finset (Pos D) → Equiv.Perm (Pos D)) (hπ : IsAdaptedFamily π)
     (w : A.Orbit → ℕ) (hw : ∀ ω, degBudget (A.orbitDim ω) ≤ w ω) (dir : A.Index → Fin d) :

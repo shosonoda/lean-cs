@@ -194,9 +194,7 @@ theorem two_trans_case : ∃ C K : ℕ, ∀ {V : Type u} {β : Type v} (H : Set 
     $$\mathsf{Cert}[c,\ C\,W^K]\vdash_{\mathcal H}\ \Rightarrow
       \underline{\Delta'}\cdot g_k=\sum\bigl(E_h\cdot g'_h\bigr)_{h\in l}.$$
     The case split over the $2^{|X|}$ assignments of $X$; the cost is $2^{|X|}$ times the
-    cost of a case. (Paper, proof of \texttt{thm:two}: the transition tests for all
-    assignments $a$ of the block give the symbolic transition
-    $\Delta_{j+1}g(p_{j,k},X_j,z)=\sum_h(M_{j+1}D_j(X_j)B_j)_{hk}\,g(p_{j+1,h},z)$.) -/)]
+    cost of a case. -/)]
 theorem two_trans_cases : ∃ C K : ℕ, ∀ {V : Type u} {β : Type v} (H : Set (Judgement V))
     (c d : ℕ) (Xs : List V) (l : List β) (Δ' : ℤ) (gk : Expr V)
     (ρ : (V → Bool) → V → Option Bool) (gy E : β → Expr V) (e : (V → Bool) → β → ℤ) (W : ℕ),
@@ -459,10 +457,9 @@ theorem two_step_right : ∃ C K : ℕ, ∀ {V : Type u} {α : Type v} {β : Typ
     =\sum_kC_k\cdot\sum_hE_{kh}\cdot g'_h=\sum_h(\sum_kC_k\cdot E_{kh})\cdot g'_h
     =\sum_h(\underline\Delta\cdot C'_h)\cdot g'_h
     =\underline\Delta\cdot\sum_hC'_h\cdot g'_h$, and one cancellation of $\Delta\ne0$. The
-    deepest line, $\sum_kC_k\cdot\sum_hE_{kh}\cdot g'_h$, has operation depth $d+4$. (Paper,
-    proof of \texttt{thm:two}: ``multiply by $\Delta_{j+1}$, substitute the symbolic
-    transition, and cancel $\Delta_j$''; semantic template:
-    \texttt{TransitionTest.step}.) -/)]
+    deepest line, $\sum_kC_k\cdot\sum_hE_{kh}\cdot g'_h$, has operation depth $d+4$. The semantic
+    template is
+    \texttt{TransitionTest.step}. -/)]
 theorem two_step : ∃ C K : ℕ, ∀ {V : Type u} {α : Type v} {β : Type w} (H : Set (Judgement V))
     (c d : ℕ) (l₁ : List α) (l₂ : List β) (Δ Δ' : ℤ) (g : Expr V) (Cx gx : α → Expr V)
     (Cy gy : β → Expr V) (E : α → β → Expr V) (W : ℕ),
@@ -667,9 +664,7 @@ theorem two_final_right : ∃ C K : ℕ, ∀ {V : Type u} {ι : Type v} {β : Ty
     =\sum_{i'}\underline{w_{i'}}\cdot V_{i'}
     =\sum_h\underline{q_h}\cdot\sum_i\underline{M_{hi}}\cdot V_i
     =\sum_hC_h\cdot g_h=\underline\Delta\cdot g$, and one cancellation of $\Delta\ne0$.
-    (Paper, proof of \texttt{thm:two}: ``at $j=L$ the right side contains only the constants
-    $g(p_{L,h})=f(p_{L,h})$; compare with $\Delta_Lf=(u^TB_L)(M_Lv_L)$ and cancel
-    $\Delta_L$''.) -/)]
+-/)]
 theorem two_final : ∃ C K : ℕ, ∀ {V : Type u} {ι : Type v} {β : Type w} (H : Set (Judgement V))
     (c d : ℕ) (l : List ι) (l₁ : List β) (Δ : ℤ) (g : Expr V) (u : ι → ℤ) (P : ι → ι → ℤ)
     (M : β → ι → ℤ) (q : β → ℤ) (wv : ι → ℤ) (Vx : ι → Expr V) (gy : β → Expr V) (W : ℕ),

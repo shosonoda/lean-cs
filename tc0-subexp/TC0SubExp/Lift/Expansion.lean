@@ -8,11 +8,11 @@ For a finite family `B : Λ → (X → Bool) → ℤ` and descent blocks `Bs = [
 * `Leaf.card`, `Tuple.card`: there are `2 ^ k` leaves and `|Λ| ^ 2 ^ k` tuples;
 * `Tuple.sum_mul_sum`: the rectangular distributive identity over the tuple index sets,
   `(∑_μ f μ) (∑_ν g ν) = ∑_λ f λ_L * g λ_R`;
-* `tupleFn_cons` (`eq:parent`), `tupleFn_congr` (locality);
+* `tupleFn_cons` (`sec10:eq-parent`), `tupleFn_congr` (locality);
 * `sum_tupleFn_cons`: the adjacent-level identity
   `∑_λ G_{S :: Bs, λ}(ξ) = ∑_a (∑_μ G_{Bs, μ}(ξ, a))²`, for every family `B` (no `P`);
 * `sqLift_eq_sum_tupleFn`: if `P = ∑_λ B_λ` then `sqLift P Bs = ∑_λ G_{Bs, λ}`;
-* `lift_sem` (`lem:lift-sem`): the statement of the paper in its indexing.
+* `lift_sem` (`lem:lift-sem`): the level identities of `lem:lift`.
 -/
 
 namespace TC0SubExp
@@ -41,8 +41,7 @@ theorem Leaf.card (k : ℕ) : Fintype.card (Leaf k) = 2 ^ k := by
 
 @[blueprint "aux:lift-tuple-card"
   (statement := /-- \textbf{The number of tuples.} $|\Lambda^{T}|=|\Lambda|^{2^k}$ for
-    $T=2^k$; at level $i$ of $r$ blocks, $|\Lambda^{T_i}|=|\Lambda|^{2^{r-i}}$.
-    (Tested: T2.3.) -/)]
+    $T=2^k$; at level $i$ of $r$ blocks, $|\Lambda^{T_i}|=|\Lambda|^{2^{r-i}}$. -/)]
 theorem Tuple.card (Λ : Type*) [Fintype Λ] (k : ℕ) :
     Fintype.card (Tuple Λ k) = Fintype.card Λ ^ 2 ^ k := by
   rw [Fintype.card_fun, Leaf.card]
@@ -67,7 +66,7 @@ theorem Tuple.pair_left_right (lam : Tuple Λ (k + 1)) :
     $$\Big(\sum_{\boldsymbol\mu\in\Lambda^T}f(\boldsymbol\mu)\Big)
       \Big(\sum_{\boldsymbol\nu\in\Lambda^T}g(\boldsymbol\nu)\Big)
       =\sum_{\boldsymbol\lambda\in\Lambda^{2T}}f(\boldsymbol\lambda_L)\,g(\boldsymbol\lambda_R).$$
-    (Tested: T2.3.) -/)]
+    -/)]
 theorem Tuple.sum_mul_sum {R : Type*} [NonUnitalNonAssocSemiring R] [Fintype Λ]
     (f g : Tuple Λ k → R) :
     (∑ mu, f mu) * (∑ nu, g nu)
@@ -93,7 +92,7 @@ section TupleFn
 variable {X : Type u} [DecidableEq X] {Λ : Type*}
 
 @[blueprint "aux:lift-tuple-fn-nil"
-  (statement := /-- $G_{[\,],(\lambda)}=B_\lambda$ (the paper's $G_{r,\lambda}$, semantically;
+  (statement := /-- $G_{[\,],(\lambda)}=B_\lambda$ ($G_{r,(\lambda)}$, semantically;
     on the proof side $G_{r,\lambda}$ is a block-product representation of $B_\lambda$). -/)]
 theorem tupleFn_nil (B : Λ → (X → Bool) → ℤ) (lam : Tuple Λ 0) :
     tupleFn B ([] : List (Finset X)) lam = B (lam ()) := rfl
@@ -104,7 +103,7 @@ theorem tupleFn_single (B : Λ → (X → Bool) → ℤ) (l : Λ) :
     tupleFn B ([] : List (Finset X)) (Tuple.single l) = B l := rfl
 
 @[blueprint "aux:lift-parent"
-  (statement := /-- \textbf{The parent identity} (\texttt{eq:parent}). For a tuple
+  (statement := /-- \textbf{The parent identity} (\texttt{sec10:eq-parent}). For a tuple
     $\boldsymbol\lambda\in\Lambda^{2T}$ over the blocks $S,D_2,\dots,D_k$:
     $$G_{[S,D_2,\dots],\boldsymbol\lambda}(\xi)=\sum_{a\in\{0,1\}^{S}}
       G_{[D_2,\dots],\boldsymbol\lambda_L}(\xi,a)\,G_{[D_2,\dots],\boldsymbol\lambda_R}(\xi,a).$$
@@ -128,7 +127,7 @@ theorem tupleFn_pair (B : Λ → (X → Bool) → ℤ) (S : Finset X) (Bs : List
 @[blueprint "aux:lift-tuple-fn-congr"
   (statement := /-- \textbf{Locality.} $G_{[D_1,\dots,D_k],\boldsymbol\lambda}(x)$ depends
     only on the values of $x$ outside $D_1\cup\dots\cup D_k$ (it is a function of the retained
-    prefix). (Tested: T3.3.) -/)]
+    prefix). -/)]
 theorem tupleFn_congr (B : Λ → (X → Bool) → ℤ) (Bs : List (Finset X))
     (lam : Tuple Λ Bs.length) {x y : X → Bool} (h : AgreeOff Bs x y) :
     tupleFn B Bs lam x = tupleFn B Bs lam y := by
@@ -156,8 +155,7 @@ theorem sum_tupleFn_nil (B : Λ → (X → Bool) → ℤ) (x : X → Bool) :
       =\sum_{a\in\{0,1\}^{S}}\Big(\sum_{\boldsymbol\mu\in\Lambda^{T}}
       G_{[D_2,\dots],\boldsymbol\mu}(\xi,a)\Big)^2 .$$
     It is the sum of the parent identities over the parent tuples, followed by the rectangular
-    distributive identity; no decomposition of a function $P$ is involved.
-    (Tested: T2.2.) -/)]
+    distributive identity; no decomposition of a function $P$ is involved. -/)]
 theorem sum_tupleFn_cons (B : Λ → (X → Bool) → ℤ) (S : Finset X) (Bs : List (Finset X))
     (x : X → Bool) :
     ∑ lam : Tuple Λ (Bs.length + 1), tupleFn B (S :: Bs) lam x
@@ -173,7 +171,7 @@ theorem sum_tupleFn_cons (B : Λ → (X → Bool) → ℤ) (S : Finset X) (Bs : 
   (statement := /-- The square lift of a sum is the flat sum of the tuple functions:
     for $P:=\sum_{\lambda\in\Lambda}B_\lambda$ and blocks $D_1,\dots,D_k$,
     $H_{[D_1,\dots,D_k]}=\sum_{\boldsymbol\lambda\in\Lambda^{2^k}}
-      G_{[D_1,\dots,D_k],\boldsymbol\lambda}$. (Tested: T2.1.) -/)]
+      G_{[D_1,\dots,D_k],\boldsymbol\lambda}$. -/)]
 theorem sqLift_eq_sum_tupleFn {P : (X → Bool) → ℤ} {B : Λ → (X → Bool) → ℤ}
     (hP : ∀ x, P x = ∑ l, B l x) (Bs : List (Finset X)) (x : X → Bool) :
     sqLift P Bs x = ∑ lam : Tuple Λ Bs.length, tupleFn B Bs lam x := by
@@ -207,8 +205,8 @@ theorem flatSum_eq_sqLift (B : Λ → (X → Bool) → ℤ) (Bs : List (Finset X
   (sqLift_eq_sum_tupleFn (fun _ => rfl) Bs x).symm
 
 @[blueprint "aux:lift-flat-sum-drop"
-  (statement := /-- The adjacent-level identity for the flat sums in the indexing of the
-    paper: for blocks $B_1,\dots,B_r$ and $i<r$, with $F_i:=F_{[B_{i+1},\dots,B_r]}$,
+  (statement := /-- The adjacent-level identity for the flat sums for blocks $B_1,\dots,B_r$ and
+    $i<r$, with $F_i:=F_{[B_{i+1},\dots,B_r]}$,
     $F_i(\xi)=\sum_{a\in\{0,1\}^{B_{i+1}}}F_{i+1}(\xi,a)^2$. -/)]
 theorem flatSum_drop (B : Λ → (X → Bool) → ℤ) (Bs : List (Finset X)) {i : ℕ}
     (h : i < Bs.length) (x : X → Bool) :
@@ -256,7 +254,7 @@ theorem abs_tupleFn_le {B : Λ → (X → Bool) → ℤ} {M : ℤ} (hB : ∀ l y
           ring
 
 @[blueprint "aux:lift-adjacent-drop"
-  (statement := /-- The adjacent-level identity in the indexing of the paper: for blocks
+  (statement := /-- The adjacent-level identity for blocks
     $B_1,\dots,B_r$, a level $i<r$ and every $\xi$,
     $\sum_{\boldsymbol\lambda\in\Lambda^{T_i}}G_{i,\boldsymbol\lambda}(\xi)
       =\sum_{a\in\{0,1\}^{B_{i+1}}}\big(\sum_{\boldsymbol\mu\in\Lambda^{T_{i+1}}}
@@ -281,7 +279,7 @@ theorem sum_tupleFn_drop (B : Λ → (X → Bool) → ℤ) (Bs : List (Finset X)
     $P=\sum_{\lambda\in\Lambda}B_\lambda$ with integer-valued $B_\lambda$ on $\{0,1\}^X$, let
     $B_1,\dots,B_r$ be finite sets of variables, $T_i:=2^{r-i}$, and let
     $G_{i,\boldsymbol\lambda}$ ($\boldsymbol\lambda\in\Lambda^{T_i}$) be defined by
-    $G_{r,(\lambda)}:=B_\lambda$ and the parent identity \texttt{eq:parent}. Then for every
+    $G_{r,(\lambda)}:=B_\lambda$ and the parent identity \texttt{sec10:eq-parent}. Then for every
     level $i$:
     \begin{enumerate}
     \item $H_i=\sum_{\boldsymbol\lambda\in\Lambda^{T_i}}G_{i,\boldsymbol\lambda}$;
@@ -292,7 +290,7 @@ theorem sum_tupleFn_drop (B : Λ → (X → Bool) → ℤ) (Bs : List (Finset X)
       G_{i+1,\boldsymbol\mu}(\xi,a)\big)^2$.
     \end{enumerate}
     Part 3 holds for every family $(B_\lambda)$, with no reference to $P$. In Lean,
-    $G_{i,\boldsymbol\lambda}$ is \texttt{tupleFn B (Bs.drop i)}. (Tested: T2.1--T2.3.) -/)]
+    $G_{i,\boldsymbol\lambda}$ is \texttt{tupleFn B (Bs.drop i)}. -/)]
 theorem lift_sem {P : (X → Bool) → ℤ} {B : Λ → (X → Bool) → ℤ}
     (hP : ∀ x, P x = ∑ l, B l x) (Bs : List (Finset X)) (i : ℕ) :
     (∀ x, liftLevel P Bs i x

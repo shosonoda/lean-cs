@@ -32,9 +32,9 @@ its function, on the list of variables with repetitions.
   from the judgements of a list of clauses is renamed to a derivation from the judgements of
   the renamed clauses).
 
-This is the precise form of "substitute the corresponding original variable for every endpoint
-in every proof line" in the proof of the sparse case of the paper's main theorem: the
-substitution is made in the certified derivation, before it is compiled.
+This is the substitution of the corresponding original variable for every endpoint in every
+proof line, in the proof of the sparse case: the substitution is made in the certified
+derivation, before it is compiled.
 -/
 
 namespace TC0SubExp
@@ -503,10 +503,7 @@ depth and the same cost. -/
     $\mathsf{Cert}[c,s]\vdash_{\mathcal H}J$ over $V$, then over $W$
     $$\mathsf{Cert}[c,s]\vdash_{\mathcal H^\theta}J^\theta,\qquad
       \mathcal H^\theta:=\{I^\theta: I\in\mathcal H\},$$
-    with the \emph{same} operation depth and the \emph{same} cost. (Paper, proof of the
-    sparse case of Theorem \texttt{thm:main}: ``substitute the corresponding original variable
-    for every endpoint in every proof line''; here the substitution is made in the certified
-    derivation, before it is compiled.) -/)]
+    with the \emph{same} operation depth and the \emph{same} cost. -/)]
 theorem rename (θ : V → W) {H : Set (Judgement V)} {c s : ℕ} {J : Judgement V}
     (h : Derives H c s J) : Derives (Judgement.rename θ '' H) c s (J.rename θ) := by
   induction h with

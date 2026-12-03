@@ -1069,8 +1069,7 @@ the choice functions of the products. -/
       \prod\Bigl(\sum(a_{i,\beta})_{\beta\in\Lambda_i}\Bigr)_{i\in l}=
       \sum\Bigl(\prod(a_{i,f_i})_{i\in l}\Bigr)_{f\in\Pi_l\Lambda}.$$
     The cost is polynomial in the size of the \emph{result}; the two sides have operation
-    depth $d+2$, the derivation $d+5$. (Paper, proof of Lemma \texttt{lem:orb}:
-    ``Multiplying these identities and expanding the product \dots''.) -/)]
+    depth $d+2$, the derivation $d+5$. -/)]
 theorem prod_sum (l : List ι) (hl : l.Nodup) (Λ : ∀ i, List (κ i)) (dflt : ∀ i, κ i)
     (a : ∀ i, κ i → Expr V) {d : ℕ} (hne : ∀ i ∈ l, Λ i ≠ [])
     (hd : ∀ i ∈ l, ∀ β ∈ Λ i, (a i β).opDepth ≤ d) (hc : d + 5 ≤ c) :

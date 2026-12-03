@@ -5,7 +5,7 @@ import TC0SubExp.ToMathlib.DetSplit
 /-!
 # Kernel K6: row splitting of the tagged determinant along one direction
 
-The single-orbit, single-copy core of Lemma `lem:tuple` (claim SC6 of the digest). One orbit with
+The single-orbit, single-copy core of Lemma `lem:tuple`. One orbit with
 `D` active directions, a direction `s : Fin D`, row labels `x` and column labels `y`; the ring is
 `Polynomial (MvPolynomial (Fin D) ℤ)` and `z_s = Polynomial.C (MvPolynomial.X s)`. The
 definitions are in `TC0SubExp.Kernel.RowSplitDefs`.

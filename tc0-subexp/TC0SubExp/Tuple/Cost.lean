@@ -2,7 +2,7 @@ import TC0SubExp.Tuple.Weight
 import TC0SubExp.Lift.TupleReads
 
 /-!
-# The cost of a tuple representation (`eq:tuplecost`) and the good direction
+# The cost of a tuple representation (`sec10:eq-SB`) and the good direction
 
 * `Network.size_tupleRep_le_bound`: in every direction `s` and for every `J ≥ R_s`, the
   explicit size of the representation of a tuple contraction is at most
@@ -11,7 +11,8 @@ import TC0SubExp.Lift.TupleReads
 * `Atlas.tupleSizeBound_le_real`, `Kernel.sum_choose_mul_two_pow_le_pow`: the closed forms in
   real numbers, with `η = (1 + 1/L)/2`, `M⁺ = M + c K²`, `T = 2^k`:
   `SB ≤ 2^{T M⁺ η^d (d² + 3d)} · (2eTN/J)^J · (1 + L 2^{2M⁺/L}) · ((T-1) 2M⁺/L + T(8d+1)N + 2)`;
-* `Network.tuple_cost` (`lem:tuple-cost`): the explicit form of `eq:tuplecost`;
+* `Network.tuple_cost` (`lem:tuple-cost`): the explicit form of `sec10:eq-SB` and
+`sec10:eq-SBclosed`;
 * `Network.tuple_direction` (`lem:tuple-direction`): every tuple has a direction `s` with
   `R_s ≤ J := ⌊2TN/√d⌋` for the tuple and its two halves; in that direction the tuple and both
   its halves have representations of size at most `SB(c, k, J)`, and
@@ -31,9 +32,8 @@ namespace Kernel
 @[blueprint "aux:tuple-binom-entropy-general"
   (statement := /-- \textbf{Crossing rows and pins, closed form.} For $0\le J\le2n$:
     $$\sum_{j\le J}\binom nj2^j\le\Bigl(\frac{2e\,n}{J}\Bigr)^{J}$$
-    (the right-hand side is $1$ for $J=0$). With $n=TN$ this is the term
-    $J\log(eTN/\max(1,J))$ of \texttt{eq:tuplecost}, up to the constant $2$ inside the
-    logarithm. (Tested: T3.3.) -/)]
+    (the right-hand side is $1$ for $J=0$). With $n=TN$ this is the factor
+    $(2eTN/J)^J$ of \texttt{sec10:eq-SBclosed}. -/)]
 theorem sum_choose_mul_two_pow_le_pow (n J : ℕ) (hJ : J ≤ 2 * n) :
     ((∑ j ∈ Finset.range (J + 1), n.choose j * 2 ^ j : ℕ) : ℝ)
       ≤ (2 * Real.exp 1 * n / J) ^ J := by
@@ -67,7 +67,7 @@ variable {U V E : Type*} {G : Bigraph U V E} {d L : ℕ} [Fintype E]
 
 @[blueprint "aux:tuple-size-bound-mono-depth"
   (statement := /-- The size bound is monotone in the depth:
-    $\mathrm{SB}(c,k,J)\le\mathrm{SB}(c,k+1,J)$. (Tested: T3.4.) -/)]
+    $\mathrm{SB}(c,k,J)\le\mathrm{SB}(c,k+1,J)$. -/)]
 theorem tupleSizeBound_mono_depth (A : Atlas G d L) (c k J : ℕ) :
     A.tupleSizeBound c k J ≤ A.tupleSizeBound c (k + 1) J := by
   have h2 : 2 ^ k ≤ 2 ^ (k + 1) := Nat.pow_le_pow_right (by norm_num) (Nat.le_succ k)
@@ -83,7 +83,7 @@ theorem tupleSizeBound_mono_depth (A : Atlas G d L) (c k J : ℕ) :
 
 @[blueprint "aux:tuple-size-bound-mono-budget"
   (statement := /-- The size bound is monotone in the crossing budget:
-    $\mathrm{SB}(c,k,J)\le\mathrm{SB}(c,k,J')$ for $J\le J'$. (Tested: T3.4.) -/)]
+    $\mathrm{SB}(c,k,J)\le\mathrm{SB}(c,k,J')$ for $J\le J'$. -/)]
 theorem tupleSizeBound_mono_budget (A : Atlas G d L) (c k : ℕ) {J J' : ℕ} (h : J ≤ J') :
     A.tupleSizeBound c k J ≤ A.tupleSizeBound c k J' := by
   unfold tupleSizeBound
@@ -202,7 +202,7 @@ theorem goodBudget_le (A : Atlas G d L) (hd : 0 < d) (k : ℕ) :
     and $J_k=\lfloor2TN/\sqrt d\rfloor$:
     $$\mathrm{SB}(c,k,J_k)\le 2^{\,T M^+\eta^d(d^2+3d)}\cdot
       (e\sqrt d)^{2TN/\sqrt d}\cdot\bigl(1+L\,2^{2M^+/L}\bigr)\cdot
-      \Bigl((T-1)\frac{2M^+}{L}+T(8d+1)N+2\Bigr).$$ (Tested: T3.3.) -/)]
+      \Bigl((T-1)\frac{2M^+}{L}+T(8d+1)N+2\Bigr).$$ -/)]
 theorem goodSizeBound_le_real (A : Atlas G d L) {c : ℕ} (hA : A.Bounded c) (hd : 0 < d)
     (hL : 0 < L) (k : ℕ) :
     (A.tupleSizeBound c k (A.goodBudget k) : ℝ)
@@ -241,7 +241,7 @@ variable {U V E : Type*} {d L : ℕ} [Fintype U] [Fintype V] [Fintype E] [Decida
     constant $c$, for a tuple $\boldsymbol\lambda$ of $T=2^k$ indices of the sharp index
     set, \emph{every} direction $s$ and every $J\ge R_s(\boldsymbol\lambda)$, the explicit
     size of the representation of the tuple contraction in the direction $s$ is at most
-    $\mathrm{SB}(c,k,J)$. (Tested: T2.6.) -/)]
+    $\mathrm{SB}(c,k,J)$. -/)]
 theorem size_tupleRep_le_bound (N : Network U V E) (A : Atlas.Atlas N.toBigraph d L) {c : ℕ}
     (hA : A.Bounded c) (π : (D : ℕ) → Fin D → Finset (Pos D) → Equiv.Perm (Pos D))
     (s : Fin d) (Bs : List (Finset (E ⊕ E))) (lam : Tuple A.Index Bs.length)
@@ -310,8 +310,9 @@ theorem size_terminalRep_le_bound (N : Network U V E) (A : Atlas.Atlas N.toBigra
   omega
 
 @[blueprint "lem:tuple-cost"
-  (statement := /-- \textbf{The cost of a tuple representation} (the explicit form of
-    \texttt{eq:tuplecost}). Let the atlas (words in $[L]^d$, $L\ge1$, $N$ cells) be bounded
+  (statement := /-- \textbf{The cost of a tuple representation} (the bounds
+    \texttt{sec10:eq-SB} and \texttt{sec10:eq-SBclosed}). Let the atlas (words in $[L]^d$, $L\ge1$,
+    $N$ cells) be bounded
     with the constant $c$, $M^+=M+cK^2$, $\eta=(1+1/L)/2$, and let $\boldsymbol\lambda$ be a
     tuple of $T=2^k$ indices of the sharp index set. For \emph{every} direction $s$ and
     every $J$ with $R_s(\boldsymbol\lambda)\le J\le2TN$, the representation
@@ -320,11 +321,8 @@ theorem size_terminalRep_le_bound (N : Network U V E) (A : Atlas.Atlas N.toBigra
       \Bigl(\frac{2e\,TN}{J}\Bigr)^{J}\cdot\bigl(1+L\,2^{2M^+/L}\bigr)\cdot
       \Bigl((T-1)\frac{2M^+}{L}+T(8d+1)N+2\Bigr),$$
     that is $\log_2\mathrm{size}\le TM^+\eta^d(d^2+3d)+J\log_2(2eTN/J)+2M^+/L
-    +\log_2(L+1)+\log_2\mathrm{poly}(T,M^+,N,d)$: the first three terms of the exponent of
-    \texttt{eq:tuplecost}. The size is the number of bits of all coefficients and table
-    entries; the fourth term $2^d(d+1)^2$ of \texttt{eq:tuplecost} and the factor $T$ of its
-    third term only concern the construction time (the Leibniz expansions of the orbit
-    determinants and the sums over the summed bits), not the size. (Tested: T2.6, T3.3.) -/)]
+    +\log_2(L+1)+\log_2\mathrm{poly}(T,M^+,N,d)$. The size is the number of bits of all
+    coefficients and table entries. -/)]
 theorem tuple_cost (N : Network U V E) (A : Atlas.Atlas N.toBigraph d L) {c : ℕ}
     (hA : A.Bounded c) (hL : 0 < L)
     (π : (D : ℕ) → Fin D → Finset (Pos D) → Equiv.Perm (Pos D)) (s : Fin d)
@@ -363,7 +361,7 @@ theorem tuple_cost (N : Network U V E) (A : Atlas.Atlas N.toBigraph d L) {c : �
 
 omit [Fintype U] [Fintype V] [Fintype E] [DecidableEq E] in
 @[blueprint "aux:tuple-exists-good-dir"
-  (statement := /-- \textbf{A good direction for a tuple} (\texttt{lem:tuple} (i), with the
+  (statement := /-- \textbf{A good direction for a tuple} (\texttt{lem:tuple}, with the
     floor). For $d\ge1$ and a tuple $\boldsymbol\lambda$ of $T=2^k$ indices of the sharp index
     set there is a direction $s$ with
     $R_s(\boldsymbol\lambda)\le J_k=\lfloor2TN/\sqrt d\rfloor$. -/)]
@@ -380,7 +378,7 @@ theorem exists_dir_readBudget_le_goodBudget {G : Bigraph U V E} (A : Atlas.Atlas
 
 @[blueprint "lem:tuple-direction"
   (statement := /-- \textbf{A good direction for a tuple and its halves}
-    (\texttt{lem:tuple} (i)--(iii) as used in \texttt{lem:lift}). Let the atlas (words in
+    (\texttt{sec10:direction} as used in \texttt{lem:lift}). Let the atlas (words in
     $[L]^d$, $d\ge1$) be bounded with the constant $c$, $\pi$ a family of adapted
     permutations, $D_1,D_2,\dots,D_{k+1}$ descent blocks, $T=2^{k+1}$, and
     $\boldsymbol\lambda$ a tuple of $T$ indices of the sharp index set with halves
@@ -393,13 +391,12 @@ theorem exists_dir_readBudget_le_goodBudget {G : Bigraph U V E} (A : Atlas.Atlas
       $D_1,\dots,D_{k+1}$) and of both children (over $D_2,\dots,D_{k+1}$) represent the
       three tuple contractions;
     \item all three have size at most $\mathrm{SB}(c,k+1,J)$;
-    \item the parent identity \texttt{eq:parent}:
+    \item the parent identity \texttt{sec10:eq-parent}:
       $G_{\boldsymbol\lambda}(\xi)=\sum_{a\in\{0,1\}^{D_1}}
       G_{\boldsymbol\lambda_L}(\xi,a)\,G_{\boldsymbol\lambda_R}(\xi,a)$.
     \end{enumerate}
     So the three representations live in one layout (the physical blocks of $s$), which is
-    what the common-layout certificate of \texttt{eq:parent} needs. (Tested: T2.1, T2.2 and
-    T5.1 of the lifting part.) -/)]
+    what the common-layout certificate of \texttt{sec10:eq-parent} needs. -/)]
 theorem tuple_direction (N : Network U V E) (A : Atlas.Atlas N.toBigraph d L) {c : ℕ}
     (hA : A.Bounded c) (hd : 0 < d)
     (π : (D : ℕ) → Fin D → Finset (Pos D) → Equiv.Perm (Pos D)) (hπ : IsAdaptedFamily π)

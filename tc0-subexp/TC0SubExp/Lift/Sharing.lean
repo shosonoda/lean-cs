@@ -3,9 +3,10 @@ import TC0SubExp.Lift.Expansion
 /-!
 # The tuple functions as contractions with the sharing pattern of the squaring tree
 
-The recursion `eq:parent` defines `tupleFn B Bs lam`. Here it is identified with the
-non-recursive description of the paper: a product of `T = 2 ^ k` copies of the leaf functions,
-in which an assignment chosen at a node of the squaring tree is shared by all leaves below it
+The recursion `sec10:eq-parent` defines `tupleFn B Bs lam`. Here it is identified with the
+non-recursive description of `sec10:def-contraction`: a product of `T = 2 ^ k` copies of the leaf
+functions, in which an assignment chosen at a node of the squaring tree is shared by all leaves
+below it
 and is summed once.
 
 * `contraction_joinRead`: joining two tuple networks under a common root block `S`:
@@ -13,8 +14,8 @@ and is summed once.
 * `tupleFn_eq_contraction`: `G_{Bs, λ}(ξ) = ∑_{y : TreeVar Bs → Bool} ∏_{p : Leaf k}
   B_{λ p}(x^{(p)}(ξ, y))`, where the leaf `p` reads `x` from the summed variable
   `treeRead Bs p x`, or from `ξ` if `x` lies in no block;
-* `hasOrigin_treeRead`: a summed variable is read only as its original variable ("copies share
-  endpoint variables only with copies of the same original endpoint");
+* `hasOrigin_treeRead`: a summed variable is read only as its original variable (the common
+  origins of `sec10:def-contraction`);
 * `card_treeVar`: the number of summed variables is `liftExp Bs = ∑_j 2^j |D_j|`, the
   exponent of the value bound; `card_treeVar_orig`, `card_treeVar_orig_le`: the number of
   summed copies of one original variable.
@@ -156,7 +157,7 @@ theorem copyAssign_joinRead_inr (S : Finset X) (ρL : JL → X → Option VL)
     $$\mathrm{Con}_{\rho^L\vee_S\rho^R}(F)(\xi)=\sum_{a\in\{0,1\}^S}
       \mathrm{Con}_{\rho^L}(F|_{J_L})(\xi,a)\cdot\mathrm{Con}_{\rho^R}(F|_{J_R})(\xi,a).$$
     The root assignment is summed once and the two branches are independent conditional on
-    it (the semantic content of \texttt{eq:parent}). -/)]
+    it (the semantic content of \texttt{sec10:eq-parent}). -/)]
 theorem contraction_joinRead [Fintype JL] [Fintype JR] [Fintype VL] [Fintype VR]
     [DecidableEq VL] [DecidableEq VR] (S : Finset X) (ρL : JL → X → Option VL)
     (ρR : JR → X → Option VR) (F : JL ⊕ JR → (X → Bool) → ℤ) (ξ : X → Bool) :
@@ -246,7 +247,7 @@ theorem treeOrig_cons (S : Finset X) (Bs : List (Finset X)) :
     of the leaf $p$ reads $x$ from $(\nu,x)$, $\nu$ the ancestor of $p$ at the depth of the
     last block containing $x$, or from $\xi$ if $x$ lies in no block: a product of $T=2^k$
     copies of the leaf functions in which an assignment chosen at a node is shared by all
-    leaves below it and summed once. (Tested: T3.1.) -/)]
+    leaves below it and summed once. -/)]
 theorem tupleFn_eq_contraction (B : Λ → (X → Bool) → ℤ) (Bs : List (Finset X))
     (lam : Tuple Λ Bs.length) (ξ : X → Bool) :
     tupleFn B Bs lam ξ = contraction (treeRead Bs) (fun p => B (lam p)) ξ := by
@@ -269,8 +270,7 @@ theorem tupleFn_eq_contraction (B : Λ → (X → Bool) → ℤ) (Bs : List (Fin
 @[blueprint "aux:lift-has-origin-tree"
   (statement := /-- \textbf{The squaring tree shares only copies of the same original
     variable}: if the leaf $p$ reads $x$ from the summed variable $v$, then $o(v)=x$. Hence
-    all copies of a variable stay in the physical block of that variable.
-    (Tested: T3.2.) -/)]
+    all copies of a variable stay in the physical block of that variable. -/)]
 theorem hasOrigin_treeRead (Bs : List (Finset X)) : HasOrigin (treeRead Bs) (treeOrig Bs) := by
   induction Bs with
   | nil =>
@@ -284,7 +284,7 @@ omit [DecidableEq X] in
 @[blueprint "aux:lift-card-tree-var"
   (statement := /-- \textbf{The number of summed variables} of the squaring tree over
     $D_1,\dots,D_k$ is $e([D_1,\dots,D_k])=\sum_{j=1}^k2^{j-1}|D_j|$: the exponent of the value
-    bound is the number of summed bits of a tuple network. (Tested: T3.2.) -/)]
+    bound is the number of summed bits of a tuple network. -/)]
 theorem card_treeVar (Bs : List (Finset X)) :
     Fintype.card (TreeVar Bs) = liftExp Bs := by
   induction Bs with
@@ -299,7 +299,7 @@ theorem card_treeVar (Bs : List (Finset X)) :
 @[blueprint "aux:lift-card-tree-var-orig"
   (statement := /-- The number of summed copies of one original variable $x$ in the squaring
     tree over $S,D_2,\dots,D_k$: $n_{[S,D_2,\dots]}(x)=[x\in S]+2\,n_{[D_2,\dots]}(x)$, that
-    is $n(x)=\sum_{j:\,x\in D_j}2^{j-1}$. (Tested: T3.2.) -/)]
+    is $n(x)=\sum_{j:\,x\in D_j}2^{j-1}$. -/)]
 theorem card_treeVar_orig (S : Finset X) (Bs : List (Finset X)) (x : X) :
     (Finset.univ.filter fun v : TreeVar (S :: Bs) => treeOrig (S :: Bs) v = x).card
       = (if x ∈ S then 1 else 0)
@@ -320,7 +320,7 @@ theorem card_treeVar_orig (S : Finset X) (Bs : List (Finset X)) (x : X) :
 @[blueprint "aux:lift-card-tree-var-orig-le"
   (statement := /-- Every original variable has at most $2^k-1=T-1$ summed copies in the
     squaring tree of depth $k$; hence a physical block $\beta$ of the original variables
-    carries at most $(T-1)|\beta|$ summed bits of a tuple network. (Tested: T3.2.) -/)]
+    carries at most $(T-1)|\beta|$ summed bits of a tuple network. -/)]
 theorem card_treeVar_orig_le (Bs : List (Finset X)) (x : X) :
     (Finset.univ.filter fun v : TreeVar Bs => treeOrig Bs v = x).card ≤ 2 ^ Bs.length - 1 := by
   induction Bs with

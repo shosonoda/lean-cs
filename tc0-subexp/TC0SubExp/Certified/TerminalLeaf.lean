@@ -234,8 +234,7 @@ end PhiBlocks
       (\underline\varepsilon\cdot[\![A_\lambda]\!])=\sum().$$
     The table of $A_{\omega_0,\lambda_{\omega_0}}$ is the zero table (a truth table on
     $X_{\omega_0}$, whose cost is at most the square of the size of the table), a product
-    with a zero factor is zero, and $x\cdot\underline0=\underline0$ twice. (Paper,
-    Proposition \texttt{prop:jointrefine}: empty lists of records are discarded.) -/)]
+    with a zero factor is zero, and $x\cdot\underline0=\underline0$ twice. -/)]
 theorem leaf_zero : ∃ p : ℕ → ℕ, Order.PolyBdd p ∧ ∀ (U : Type u₁) (V : Type u₂)
     (E : Type u₃) [Fintype U] [FinEnum U] [Fintype V] [FinEnum V] [Fintype E] [FinEnum E]
     [DecidableEq U] [DecidableEq V]
@@ -667,9 +666,7 @@ open Atlas
     for every block the truth table
     $[\![\Phi_{s,g}]\!]\cdot\prod(h_{\omega,\rho_\omega,g})_\omega=
     \mathrm{Tab}_{f_{\lambda,\rho,g}}(X_g)$ on the variables of the block: $2^{|X_g|}$ rows,
-    and $2^{|X_g|}$ is at most the size of the table on the right. (Paper: ``Replace each
-    product in a block by its local truth table, justified by enumeration of that
-    block.'') -/)]
+    and $2^{|X_g|}$ is at most the size of the table on the right. -/)]
 theorem block_tables : ∃ p : ℕ → ℕ, Order.PolyBdd p ∧ ∀ (U : Type u₁) (V : Type u₂)
     (E : Type u₃) [Fintype U] [FinEnum U] [Fintype V] [FinEnum V] [Fintype E] [FinEnum E]
     [DecidableEq U] [DecidableEq V]

@@ -4,25 +4,25 @@ import TC0SubExp.Main.Split
 /-!
 # The main theorem, strengthened
 
-Theorem module (no definitions). The main theorem `mainTheorem_explicit`
-(`TC0SubExp.ArithImpl.MainUnconditional`) with weaker hypotheses and stronger conclusions:
+Theorem module (no definitions). The earlier form of the main theorem, `mainTheorem_explicit`
+(`TC0SubExp.ArithImpl.MainUnconditional`), with weaker hypotheses and stronger conclusions:
 
-* **`mainTheorem_size`** (size form): there are absolute constants `D`, `C` such that *every*
-  unsatisfiable CNF `F` (no bound on the width, no bound on the occurrences) has a PTK
-  refutation of depth at most `D` and size at most
+* **`mainTheorem_size`** (size form, `thm:size`): there are absolute constants `D`, `C` such
+  that *every* unsatisfiable CNF `F` (no bound on the width, no bound on the occurrences) has a
+  PTK refutation of depth at most `D` and size at most
   `2^(C · m / log₂ log₂ (m+4)) (|F|+2)^C`, where `m` is the number of literal occurrences of
   `F`.
-* **`mainTheorem_width`** (width form): there is an absolute depth `D` such that for *every*
-  `k` (also `k < 2`) there is `C` such that every unsatisfiable CNF of width at most `k` on `n`
-  declared variables has a PTK refutation of depth at most `D` and size at most
+* **`mainTheorem_width`** (width form, `thm:width`): there is an absolute depth `D` such that
+  for *every* `k` (also `k < 2`) there is `C` such that every unsatisfiable CNF of width at
+  most `k` on `n` declared variables has a PTK refutation of depth at most `D` and size at most
   `2^(C g_k(n)) (|F|+2)^C`. The depth does not depend on `k`.
-* **`mainTheorem_strong`** (the headline): one absolute depth `D`, one absolute constant `C₀`
-  and constants `C k`; every unsatisfiable CNF has *one* refutation of depth at most `D` that
-  satisfies the bound of the size form and, for every `k` that bounds its width, the bound of
-  the width form.
+* **`mainTheorem_strong`** (the headline, `thm:main`): one absolute depth `D`, one absolute
+  constant `C₀` and constants `C k`; every unsatisfiable CNF has *one* refutation of depth at
+  most `D` that satisfies the bound of the size form and, for every `k` that bounds its width,
+  the bound of the width form.
 * **`mainTheorem_strong_depth`**, `mainTheorem_size_depth`, `mainTheorem_width_depth`: the same
   with explicit depths: `4546` for the size form and the headline, `4544` for the width form.
-* `mainTheorem_explicit_of_strong`: the headline implies the statement of
+* `mainTheorem_explicit_of_strong` (`cor:occ`): the headline implies the statement of
   `mainTheorem_explicit` (with the depth `4546` for every `k`): for a CNF of width at most `k`
   in which every variable occurs in at most `Δ` clauses, `m ≤ k Δ n`.
 
@@ -301,7 +301,8 @@ theorem mainTheorem_strong_depth :
     \[ |\pi|\le2^{C_0\,m/\log_2\log_2(m+4)}\,(|F|+2)^{C_0} \]
     ($m$ the number of literal occurrences of $F$), and
     $|\pi|\le2^{C(k)\,g_k(n)}\,(|F|+2)^{C(k)}$ for every $k\ge0$ such that $F$ has width at
-    most $k$. Compared with Theorem 1.1 of the paper: no width bound is needed for the first
+    most $k$. Compared with the earlier form of the main theorem (width $k\ge2$, with an
+    occurrence bound): no width bound is needed for the first
     bound, the exponent of the first bound is in the number of literal occurrences (at most
     $k\Delta n$ under an occurrence bound $\Delta$), $k<2$ is allowed, and the depth $D$ does
     not depend on $k$. -/)]
@@ -315,15 +316,16 @@ theorem mainTheorem_strong :
   obtain ⟨C₀, C, h⟩ := mainTheorem_strong_depth
   exact ⟨4546, C₀, C, h⟩
 
-/-! ### The strengthened theorem implies the statement of the paper -/
+/-! ### The strengthened theorem implies the earlier form of the main theorem -/
 
 @[blueprint "thm:main-explicit-of-strong"
-  (statement := /-- \emph{The strengthened theorem implies Theorem 1.1.} For every $k\ge2$ there
+  (statement := /-- \emph{The strengthened theorem implies the earlier form of the main theorem
+    (Corollary \texttt{cor:occ}).} For every $k\ge2$ there
     are $C$ and a function $C'$ such that every unsatisfiable CNF $F$ of width at most $k$ on
     $n$ declared variables has a PTK refutation $\pi$ of depth at most $4546$ with
     $|\pi|\le2^{C\,g_k(n)}(|F|+2)^C$ and
     $|\pi|\le2^{C'(\Delta)\,n/\log_2\log_2(n+4)}(|F|+2)^{C'(\Delta)}$ whenever every variable
-    occurs in at most $\Delta$ clauses of $F$: the statement of the main theorem with the depth
+    occurs in at most $\Delta$ clauses of $F$: the earlier form of the main theorem with the depth
     $4546$ for every $k$, and $C'(\Delta)=C_0\,k\,\Delta+C_0$. (Under the occurrence bound,
     $m\le k\Delta n$.) -/)]
 theorem mainTheorem_explicit_of_strong :

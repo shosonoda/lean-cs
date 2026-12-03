@@ -390,8 +390,7 @@ variables. -/
     occurrence) with the same value, of operation depth $\le c$. Then
     $\mathsf{Cert}[c,\ 2(|a|+|b|)+|\Gamma|+4]\vdash_{\mathcal H}\Gamma\Rightarrow a=b$: a
     truth-table axiom on the empty list of variables (cost $2^0$ times its weight) and a
-    weakening. No operation depth is added. (Paper: ``the resulting constants are checked by
-    explicit integer computation''.) -/)]
+    weakening. No operation depth is added. -/)]
 theorem closed_eq (a b : Expr V) (ha : a.vars = []) (hb : b.vars = [])
     (hval : ∀ σ : V → Bool, a.eval σ = b.eval σ) (hΓ : Atom.depthList Γ ≤ c)
     (hc : max a.opDepth b.opDepth ≤ c) :
@@ -1274,9 +1273,7 @@ theorem prod_append (as bs : List (Expr V)) (hΓ : Atom.depthList Γ ≤ c)
     $$\mathsf{Cert}[c,\ 700(n+m+1)(S+m+|\Gamma|+4)]\vdash\Gamma\Rightarrow
       \sum\bigl(\sum(l_1),\dots,\sum(l_m)\bigr)=\sum(l_1,\dots,l_m).$$
     The identity has operation depth $d+2$ and the derivation $d+3$. Read from right to left
-    it groups a flat sum. (Paper: the regrouping of flat sums and products by orbit, by
-    physical block and by tuple, e.g. in Lemmas \texttt{lem:orb}, \texttt{lem:terminal} and
-    \texttt{lem:lift}.) -/)]
+    it groups a flat sum. -/)]
 theorem sum_flatten (ls : List (List (Expr V))) (hΓ : Atom.depthList Γ ≤ c)
     (hc : opDepthList ls.flatten + 3 ≤ c) :
     Derives H c (700 * (ls.flatten.length + ls.length + 1) *
@@ -1429,9 +1426,7 @@ theorem prod_one {ι : Type*} (l : List ι) (a : ι → Expr V) (t : ι → ℕ)
     $$\mathsf{Cert}[c,\ 2500((m+1)(n+1))^2(N+n+|\Gamma|+4)]\vdash\Gamma\Rightarrow
       \sum\Bigl(\sum(a_{ij})_{j\in l_2}\Bigr)_{i\in l_1}=
       \sum\Bigl(\sum(a_{ij})_{i\in l_1}\Bigr)_{j\in l_2}.$$
-    The identity has operation depth $d+2$, the derivation $d+3$. (Paper: the exchanges of
-    sums in $\Delta f=(u^TB)(Mv)$ and in the adjacent-level identity of Lemma
-    \texttt{lem:lift}.) -/)]
+    The identity has operation depth $d+2$, the derivation $d+3$. -/)]
 theorem sum_comm {ι κ : Type*} (l₁ : List ι) (l₂ : List κ) (a : ι → κ → Expr V) {d : ℕ}
     (hd : ∀ i ∈ l₁, ∀ j ∈ l₂, (a i j).opDepth ≤ d) (hΓ : Atom.depthList Γ ≤ c)
     (hc : d + 3 ≤ c) :
@@ -1660,8 +1655,7 @@ theorem neg_mul (a b : Expr V) (hΓ : Atom.depthList Γ ≤ c)
     \underline k\cdot b+\underline k\cdot(-b)=\underline k\cdot(b+(-b))=
     \underline k\cdot\underline0=\underline0$ (the last step is a closed evaluation), hence
     $a+(-b)=\underline0$ by the cancellation of a nonzero constant in a product equal to
-    zero, and $a=b$. The premise has operation depth $d+1$, the derivation $d+3$. (Paper:
-    ``cancel the nonzero $\Delta_L$'', Theorems \texttt{thm:common} and \texttt{thm:two}.) -/)]
+    zero, and $a=b$. The premise has operation depth $d+1$, the derivation $d+3$. -/)]
 theorem eq_of_const_mul_eq {s : ℕ} {k : ℤ} (hk : k ≠ 0) {a b : Expr V}
     (h : Derives H c s (Γ ⟹ᶜ [.eq (mul (const k) a) (mul (const k) b)]))
     (hc : max a.opDepth b.opDepth + 3 ≤ c) :

@@ -4,8 +4,8 @@ import TC0SubExp.Defs.Bounds
 /-!
 # The reduction of the main theorem to its bounded-occurrence case: definitions
 
-Definition module for `TC0SubExp.Main.Transfer` (Lemma `lem:uniformtransfer`, `main.tex`
-l.1480–1500, and the common constructor in the proof of the main theorem, `main.tex` l.362–392).
+Definition module for `TC0SubExp.Main.Transfer` (the reduction of Lemma `lem:uniformtransfer`
+and the common constructor in the proof of the main theorem).
 
 * `SparseCase`: the hypothesis of the reduction, "a constructor at one fixed occurrence bound"
   in existence form. For every width bound `k ≥ 2` there are a depth `D` and a constant `c` such
@@ -27,7 +27,7 @@ It is the weakest of the natural variants, hence the easiest to establish.
   the general case does not occur.
 * The exponent is in the number `m` of declared variables. For width `≤ k` and occurrence
   number `≤ 5` the number `M` of literal occurrences satisfies `M ≤ 5 k m`, so a bound
-  `2^(c M / log₂ log₂ (M+4))` in the number of incidences, as in the paper, implies this one
+  `2^(c M / log₂ log₂ (M+4))` in the number of incidences implies this one
   with the constant `5 k c` (`sparseCase_of_incidence`). The converse fails in the presence of
   declared variables that do not occur.
 * No uniformity and no running time: existence of the refutations only.

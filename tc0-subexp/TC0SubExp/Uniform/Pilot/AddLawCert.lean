@@ -25,8 +25,8 @@ tactic alone does not prove it: the family of the steps is a function of `(x, i)
 applied to functions of the input (the concatenations are assembled by hand).
 
 `carry_polyTime`, `carryTerm_polyTime`: the carry-lookahead formulas are polynomial-time
-functions of `(x, i)` (the first two of the "about 150 operations on bit sequences" of the
-design note, Section 3.2).
+functions of `(x, i)` (the first two of the about 150 operations on bit sequences of the
+design).
 -/
 
 namespace TC0SubExp

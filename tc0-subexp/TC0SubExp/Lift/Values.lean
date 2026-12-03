@@ -3,7 +3,7 @@ import TC0SubExp.Lift.Defs
 /-!
 # Values of the square-lifted functions (`lem:liftvaluebounds`)
 
-For descent blocks `Bs = [D_1, …, D_k]` (level `i` of the paper: `[B_{i+1}, …, B_r]`) and an
+For descent blocks `Bs = [D_1, …, D_k]` (level `i`: `[B_{i+1}, …, B_r]`) and an
 integer-valued `P`:
 
 * `sqLift_congr`: `sqLift P Bs x` depends only on the variables outside the blocks;
@@ -12,10 +12,10 @@ integer-valued `P`:
   at `x` iff `P` vanishes at every extension of the prefix of `x`;
 * `abs_sqLift_le`, `sqLift_le_two_pow`, `sqLift_const`: the value bound
   `|sqLift P Bs x| ≤ 2 ^ liftExp Bs * M ^ 2 ^ k` for `|P| ≤ M`, an equality for constants;
-* `liftExp_eq_sum`, `liftExp_drop`, `liftExp_le`: the exponent, in the paper's indexing
+* `liftExp_eq_sum`, `liftExp_drop`, `liftExp_le`: the exponent, indexed by the level
   `∑_{j=i+1}^r 2^{j-i-1} |B_j| ≤ b (2^{r-i} - 1)`;
 * `forall_sqLift_eq_zero_iff`: `H_0 ≡ 0 ↔ P ≡ 0`;
-* `liftLevel_values` (`lem:liftvaluebounds`): the lemma of the paper, in its indexing.
+* `liftLevel_values` (`lem:liftvaluebounds`): `sec10:values`, indexed by the level.
 
 No statement needs the blocks to be disjoint or to cover the variables.
 -/
@@ -141,20 +141,19 @@ theorem sqSum_eq_zero_iff (S : Finset X) (F : (X → Bool) → ℤ) (x : X → B
 /-! ## The lifted functions: recursion, locality -/
 
 @[blueprint "aux:lift-sq-lift-nil"
-  (statement := /-- $H_{[\,]}=P$ (the paper's $H_r:=P$). -/)]
+  (statement := /-- $H_{[\,]}=P$ ($H_r:=P$). -/)]
 theorem sqLift_nil (P : (X → Bool) → ℤ) : sqLift P [] = P := rfl
 
 @[blueprint "aux:lift-sq-lift-cons"
   (statement := /-- $H_{[S,D_2,\dots,D_k]}(\xi)=\sum_{a\in\{0,1\}^S}H_{[D_2,\dots,D_k]}(\xi,a)^2$
-    (the paper's $H_i(\xi)=\sum_aH_{i+1}(\xi,a)^2$). -/)]
+    ($H_i(\xi)=\sum_aH_{i+1}(\xi,a)^2$). -/)]
 theorem sqLift_cons (P : (X → Bool) → ℤ) (S : Finset X) (Bs : List (Finset X))
     (x : X → Bool) :
     sqLift P (S :: Bs) x = ∑ a : S → Bool, sqLift P Bs (extendBy S x a) ^ 2 := rfl
 
 @[blueprint "aux:lift-sq-lift-congr"
   (statement := /-- \textbf{Locality.} $H_{[D_1,\dots,D_k]}(x)$ depends only on the values of
-    $x$ outside $D_1\cup\dots\cup D_k$ (it is a function of the retained prefix).
-    (Tested: T1.6.) -/)]
+    $x$ outside $D_1\cup\dots\cup D_k$ (it is a function of the retained prefix). -/)]
 theorem sqLift_congr (P : (X → Bool) → ℤ) (Bs : List (Finset X)) {x y : X → Bool}
     (h : AgreeOff Bs x y) : sqLift P Bs x = sqLift P Bs y := by
   induction Bs generalizing x y with
@@ -165,8 +164,7 @@ theorem sqLift_congr (P : (X → Bool) → ℤ) (Bs : List (Finset X)) {x y : X 
 
 @[blueprint "aux:lift-sq-lift-const-of-cover"
   (statement := /-- If the blocks cover all variables (in particular for an ordered partition
-    $B_1,\dots,B_r$ and $i=0$), $H_{[D_1,\dots,D_k]}$ is a constant: the paper's $H_0$.
-    (Tested: T1.5.) -/)]
+    $B_1,\dots,B_r$ and $i=0$), $H_{[D_1,\dots,D_k]}$ is a constant. -/)]
 theorem sqLift_eq_of_cover (P : (X → Bool) → ℤ) {Bs : List (Finset X)}
     (hcov : ∀ v, ∃ S ∈ Bs, v ∈ S) (x y : X → Bool) : sqLift P Bs x = sqLift P Bs y :=
   sqLift_congr P Bs (agreeOff_of_cover hcov x y)
@@ -175,14 +173,14 @@ theorem sqLift_eq_of_cover (P : (X → Bool) → ℤ) {Bs : List (Finset X)}
 
 @[blueprint "aux:lift-sq-lift-cons-nonneg"
   (statement := /-- For \emph{every} integer-valued $P$ and $k\ge1$ blocks,
-    $H_{[D_1,\dots,D_k]}\ge0$. (Tested: T1.1.) -/)]
+    $H_{[D_1,\dots,D_k]}\ge0$. -/)]
 theorem sqLift_cons_nonneg (P : (X → Bool) → ℤ) (S : Finset X) (Bs : List (Finset X))
     (x : X → Bool) : 0 ≤ sqLift P (S :: Bs) x :=
   sqSum_nonneg S _ x
 
 @[blueprint "aux:lift-sq-lift-nonneg"
   (statement := /-- If $P\ge0$ (in particular for a Boolean predicate), every lifted function
-    is nonnegative. (Tested: T1.1.) -/)]
+    is nonnegative. -/)]
 theorem sqLift_nonneg {P : (X → Bool) → ℤ} (hP : ∀ y, 0 ≤ P y) (Bs : List (Finset X))
     (x : X → Bool) : 0 ≤ sqLift P Bs x := by
   cases Bs with
@@ -191,8 +189,7 @@ theorem sqLift_nonneg {P : (X → Bool) → ℤ} (hP : ∀ y, 0 ≤ P y) (Bs : L
 
 @[blueprint "aux:lift-sq-lift-eq-zero"
   (statement := /-- For every integer-valued $P$: $H_{[D_1,\dots,D_k]}(x)=0$ iff $P(y)=0$ for
-    every assignment $y$ that agrees with $x$ outside $D_1\cup\dots\cup D_k$.
-    (Tested: T1.2.) -/)]
+    every assignment $y$ that agrees with $x$ outside $D_1\cup\dots\cup D_k$. -/)]
 theorem sqLift_eq_zero_iff (P : (X → Bool) → ℤ) (Bs : List (Finset X)) (x : X → Bool) :
     sqLift P Bs x = 0 ↔ ∀ y, AgreeOff Bs x y → P y = 0 := by
   induction Bs generalizing x with
@@ -219,7 +216,7 @@ theorem sqLift_eq_zero_iff (P : (X → Bool) → ℤ) (Bs : List (Finset X)) (x 
 
 @[blueprint "aux:lift-sq-lift-ne-zero"
   (statement := /-- For every integer-valued $P$: $H_{[D_1,\dots,D_k]}(x)\ne0$ iff the prefix of
-    $x$ has an extension $y$ with $P(y)\ne0$. (Tested: T1.2.) -/)]
+    $x$ has an extension $y$ with $P(y)\ne0$. -/)]
 theorem sqLift_ne_zero_iff (P : (X → Bool) → ℤ) (Bs : List (Finset X)) (x : X → Bool) :
     sqLift P Bs x ≠ 0 ↔ ∃ y, AgreeOff Bs x y ∧ P y ≠ 0 := by
   rw [Ne, sqLift_eq_zero_iff]
@@ -228,7 +225,7 @@ theorem sqLift_ne_zero_iff (P : (X → Bool) → ℤ) (Bs : List (Finset X)) (x 
 
 @[blueprint "aux:lift-sq-lift-pos"
   (statement := /-- If $P\ge0$: $H_{[D_1,\dots,D_k]}(x)>0$ iff the prefix of $x$ has an
-    extension $y$ with $P(y)>0$. (Tested: T1.2.) -/)]
+    extension $y$ with $P(y)>0$. -/)]
 theorem sqLift_pos_iff {P : (X → Bool) → ℤ} (hP : ∀ y, 0 ≤ P y) (Bs : List (Finset X))
     (x : X → Bool) : 0 < sqLift P Bs x ↔ ∃ y, AgreeOff Bs x y ∧ 0 < P y := by
   rw [(sqLift_nonneg hP Bs x).lt_iff_ne', sqLift_ne_zero_iff]
@@ -236,8 +233,7 @@ theorem sqLift_pos_iff {P : (X → Bool) → ℤ} (hP : ∀ y, 0 ≤ P y) (Bs : 
 
 @[blueprint "aux:lift-forall-sq-lift-eq-zero"
   (statement := /-- For every integer-valued $P$ and all blocks: the lifted function vanishes
-    identically iff $P$ does. For the blocks $B_1,\dots,B_r$: $H_0\equiv0\iff P\equiv0$.
-    (Tested: T1.5.) -/)]
+    identically iff $P$ does. For the blocks $B_1,\dots,B_r$: $H_0\equiv0\iff P\equiv0$. -/)]
 theorem forall_sqLift_eq_zero_iff (P : (X → Bool) → ℤ) (Bs : List (Finset X)) :
     (∀ x, sqLift P Bs x = 0) ↔ ∀ y, P y = 0 := by
   constructor
@@ -248,7 +244,7 @@ theorem forall_sqLift_eq_zero_iff (P : (X → Bool) → ℤ) (Bs : List (Finset 
 
 @[blueprint "aux:lift-sq-lift-eq-zero-of-cover"
   (statement := /-- If the blocks cover all variables, the constant $H_0$ vanishes iff
-    $P\equiv0$: one evaluation of $H_0$ decides. (Tested: T1.5.) -/)]
+    $P\equiv0$: one evaluation of $H_0$ decides. -/)]
 theorem sqLift_eq_zero_iff_of_cover (P : (X → Bool) → ℤ) {Bs : List (Finset X)}
     (hcov : ∀ v, ∃ S ∈ Bs, v ∈ S) (x : X → Bool) :
     sqLift P Bs x = 0 ↔ ∀ y, P y = 0 := by
@@ -260,7 +256,7 @@ theorem sqLift_eq_zero_iff_of_cover (P : (X → Bool) → ℤ) {Bs : List (Finse
 @[blueprint "aux:lift-abs-sq-lift-le"
   (statement := /-- \textbf{Value bound, integer form.} If $|P|\le M$ everywhere, then for
     $k$ blocks $$|H_{[D_1,\dots,D_k]}(x)|\le 2^{e}\,M^{2^k},\qquad
-      e=e([D_1,\dots,D_k])=\sum_{j=1}^k2^{j-1}|D_j| .$$ (Tested: T1.3.) -/)]
+      e=e([D_1,\dots,D_k])=\sum_{j=1}^k2^{j-1}|D_j| .$$ -/)]
 theorem abs_sqLift_le {P : (X → Bool) → ℤ} {M : ℤ} (hP : ∀ y, |P y| ≤ M)
     (Bs : List (Finset X)) (x : X → Bool) :
     |sqLift P Bs x| ≤ 2 ^ liftExp Bs * M ^ 2 ^ Bs.length := by
@@ -290,7 +286,7 @@ theorem abs_sqLift_le {P : (X → Bool) → ℤ} {M : ℤ} (hP : ∀ y, |P y| �
 @[blueprint "aux:lift-sq-lift-le-two-pow"
   (statement := /-- \textbf{Value bound.} If $P$ takes the values $0,1$ (more generally
     $|P|\le1$), then $H_{[D_1,\dots,D_k]}(x)\le 2^{e}$ with
-    $e=\sum_{j=1}^k2^{j-1}|D_j|$. (Tested: T1.3.) -/)]
+    $e=\sum_{j=1}^k2^{j-1}|D_j|$. -/)]
 theorem sqLift_le_two_pow {P : (X → Bool) → ℤ} (hP : ∀ y, |P y| ≤ 1) (Bs : List (Finset X))
     (x : X → Bool) : sqLift P Bs x ≤ 2 ^ liftExp Bs := by
   have h := abs_sqLift_le hP Bs x
@@ -299,8 +295,7 @@ theorem sqLift_le_two_pow {P : (X → Bool) → ℤ} (hP : ∀ y, |P y| ≤ 1) (
 
 @[blueprint "aux:lift-sq-lift-const"
   (statement := /-- The value bound is attained: for a constant $P\equiv c$,
-    $H_{[D_1,\dots,D_k]}\equiv 2^{e}c^{2^k}$; for $P\equiv1$ the lifted function is $2^{e}$.
-    (Tested: T1.3.) -/)]
+    $H_{[D_1,\dots,D_k]}\equiv 2^{e}c^{2^k}$; for $P\equiv1$ the lifted function is $2^{e}$. -/)]
 theorem sqLift_const (c : ℤ) (Bs : List (Finset X)) (x : X → Bool) :
     sqLift (fun _ => c) Bs x = 2 ^ liftExp Bs * c ^ 2 ^ Bs.length := by
   induction Bs generalizing x with
@@ -318,7 +313,7 @@ omit [DecidableEq X] in
 @[blueprint "aux:lift-exp-eq-sum"
   (statement := /-- $e([D_0,\dots,D_{k-1}])=\sum_{j<k}2^{j}|D_j|$ (the block of the root has
     weight $1$, a block at depth $j$ has weight $2^j$: it is summed once at each of the $2^j$
-    nodes of that depth). (Tested: T1.4.) -/)]
+    nodes of that depth). -/)]
 theorem liftExp_eq_sum (Bs : List (Finset X)) :
     liftExp Bs = ∑ j ∈ Finset.range Bs.length, 2 ^ j * (Bs.getD j ∅).card := by
   induction Bs with
@@ -333,9 +328,9 @@ theorem liftExp_eq_sum (Bs : List (Finset X)) :
 
 omit [DecidableEq X] in
 @[blueprint "aux:lift-exp-drop"
-  (statement := /-- The exponent in the indexing of the paper: for the blocks $B_1,\dots,B_r$
+  (statement := /-- The exponent indexed by the level: for the blocks $B_1,\dots,B_r$
     and a level $i$,
-    $$e([B_{i+1},\dots,B_r])=\sum_{j=i+1}^{r}2^{\,j-i-1}|B_j| .$$ (Tested: T1.4.) -/)]
+    $$e([B_{i+1},\dots,B_r])=\sum_{j=i+1}^{r}2^{\,j-i-1}|B_j| .$$ -/)]
 theorem liftExp_drop (Bs : List (Finset X)) (i : ℕ) :
     liftExp (Bs.drop i)
       = ∑ j ∈ Finset.Ioc i Bs.length, 2 ^ (j - i - 1) * (Bs.getD (j - 1) ∅).card := by
@@ -349,7 +344,7 @@ theorem liftExp_drop (Bs : List (Finset X)) (i : ℕ) :
 omit [DecidableEq X] in
 @[blueprint "aux:lift-exp-le"
   (statement := /-- If every block has at most $b$ variables,
-    $e([D_1,\dots,D_k])\le b\,(2^k-1)$. (Tested: T1.4.) -/)]
+    $e([D_1,\dots,D_k])\le b\,(2^k-1)$. -/)]
 theorem liftExp_le {Bs : List (Finset X)} {b : ℕ} (hb : ∀ S ∈ Bs, S.card ≤ b) :
     liftExp Bs ≤ b * (2 ^ Bs.length - 1) := by
   induction Bs with
@@ -368,7 +363,7 @@ theorem liftExp_le {Bs : List (Finset X)} {b : ℕ} (hb : ∀ S ∈ Bs, S.card �
       _ ≤ b + 2 * (b * m) := Nat.add_le_add h1 (Nat.mul_le_mul_left 2 h2)
       _ = b * (2 * m + 1) := by ring
 
-/-! ## The indexing of the paper -/
+/-! ## Indexing by the level -/
 
 @[blueprint "aux:lift-level-top"
   (statement := /-- $H_r=P$. -/)]
@@ -399,11 +394,10 @@ theorem liftLevel_of_lt (P : (X → Bool) → ℤ) (Bs : List (Finset X)) {i : �
     \item $H_i(x)\le 2^{E_i}$ with $E_i:=\sum_{j=i+1}^{r}2^{\,j-i-1}|B_j|$, and
       $E_i\le b\,(2^{r-i}-1)$.
     \end{enumerate}
-    The exponent of the paper is correct and attained by $P\equiv1$
+    The exponent is attained by $P\equiv1$
     (\texttt{sqLift\_const}); the blocks need not be disjoint or cover the variables. For an
     arbitrary integer-valued $P$: $H_i\ge0$ for $i<r$, $H_i(x)\ne0$ iff $P(y)\ne0$ for some
-    extension $y$, and $|H_i|\le2^{E_i}M^{2^{r-i}}$ if $|P|\le M$.
-    (Tested: T1.1--T1.5.) -/)]
+    extension $y$, and $|H_i|\le2^{E_i}M^{2^{r-i}}$ if $|P|\le M$. -/)]
 theorem liftLevel_values {P : (X → Bool) → ℤ} (hP : ∀ y, P y = 0 ∨ P y = 1)
     (Bs : List (Finset X)) {b : ℕ} (hb : ∀ S ∈ Bs, S.card ≤ b) (i : ℕ) (x : X → Bool) :
     0 ≤ liftLevel P Bs i x ∧
@@ -421,8 +415,8 @@ theorem liftLevel_values {P : (X → Bool) → ℤ} (hP : ∀ y, P y = 0 ∨ P y
     rw [sqLift_pos_iff hnn]
     refine exists_congr fun y => and_congr_right fun _ => ?_
     rcases hP y with h | h <;> simp [h]
-  · /-- Step 3: the value bound $2^{e}$, with the exponent rewritten in the indexing of the
-    paper. -/
+  · /-- Step 3: the value bound $2^{e}$, with the exponent rewritten in the indexing by the
+    level. -/
     rw [← liftExp_drop]
     exact sqLift_le_two_pow habs _ x
   · /-- Step 4: the geometric sum, $e\le b(2^{r-i}-1)$. -/

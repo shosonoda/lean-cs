@@ -42,9 +42,9 @@ of a partial assignment an expression equals its restriction. -/
     $\rho$ and every list $\Gamma$ of $p$ literals that contains the literal $v=\rho(v)$ for
     every variable fixed by $\rho$:
     $$\mathsf{Cert}\bigl[c,\ K\,(|e|\,(p+1))^K\bigr]\vdash\ \Gamma\Rightarrow e=e^\rho .$$
-    (Paper: ``formula congruence under its defining literals gives the unrestricted bit
-    formula in that case''; Lemma \texttt{lem:tablerestrict} for an arbitrary expression. The
-    leaf case is one truth table per table term.) -/)]
+    This is line 1 of the table of certificates of the paper, the statement of
+    \texttt{lem:tablerestrict} for an arbitrary expression. The leaf case is one truth table
+    per table term. -/)]
 theorem restrict_eq_cert : ∃ K : ℕ, ∀ (X : Type u) (e : Expr X) (ρ : X → Option Bool)
     (ps : List (X × Bool)) (c : ℕ), (∀ v b, ρ v = some b → (v, b) ∈ ps) → e.opDepth ≤ c →
     Derives (∅ : Set (Judgement X)) c (K * (e.size * (ps.length + 1)) ^ K)
@@ -73,17 +73,15 @@ theorem restrict_eq_cert : ∃ K : ℕ, ∀ (X : Type u) (e : Expr X) (ρ : X �
 /-- **`lem:tablerestrict`, under the literals**: a block-product representation equals its
 restricted representation under the literals of the partial assignment. -/
 @[blueprint "lem:tablerestrict"
-  (statement := /-- \textbf{Certified restrictions of explicit tables} (Lemma
-    \texttt{lem:tablerestrict}). There is an absolute constant $K$ such that for every
+  (statement := /-- \textbf{Certified restrictions of explicit tables} (line 2 of the table of
+    certificates of the paper). There is an absolute constant $K$ such that for every
     block-product representation $F$, every partial assignment $\rho$ and every list
     $\Gamma$ of $p$ literals that contains the literal $v=\rho(v)$ for every variable fixed
     by $\rho$:
     $$\mathsf{Cert}\bigl[c_\ast,\ K\,((\mathrm{size}(F)+2)(p+1))^K\bigr]\vdash\
       \Gamma\Rightarrow[\![F]\!]=[\![F^\rho]\!],$$
     where $F^\rho$ is the restricted representation (every local factor re-tabulated on its
-    own block, the layout kept). (Paper: ``the resulting expression $f^\rho$ agrees with the
-    syntactic substitution $f[\rho]$ \dots\ with a fixed-depth threshold proof of size
-    polynomial in the original representation size''.) -/)]
+    own block, the layout kept). -/)]
 theorem tablerestrict_cert : ∃ K : ℕ, ∀ (X : Type u) [Fintype X] [FinEnum X] [DecidableEq X] (L : ℕ)
     (blk : X → Fin L) (ι : Type v) [Fintype ι] [FinEnum ι] (F : BlockProduct blk ι)
     (ρ : X → Option Bool)

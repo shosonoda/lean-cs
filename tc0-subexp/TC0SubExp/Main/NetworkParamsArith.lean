@@ -258,8 +258,7 @@ variable {M ℓ d r : ℕ}
     and $O\le\binom{L+1}2^d(\lfloor M/K^2\rfloor+c)$ (the number of orbits of an atlas
     bounded with $c$), the exponent $E_{\mathrm{orb}}:=T\,O\,(d^2+3d)$, $T=2^r$, of the
     number $|\Lambda|^T$ of tuples and of the number of allocations satisfies
-    $$r\cdot E_{\mathrm{orb}}\le M^+=M+cK^2 .$$
-    (The paper: $T\log|\Lambda|=O(TNd^2\eta^d)=o(N/\log d)$.) -/)]
+    $$r\cdot E_{\mathrm{orb}}\le M^+=M+cK^2 .$$ -/)]
 theorem orbit_exponent_le (h : NetAdmissible M ℓ d r) (c O : ℕ)
     (hO : O ≤ ((2 ^ ℓ + 1).choose 2) ^ d * (M / ((2 ^ ℓ) ^ d) ^ 2 + c)) :
     r * (2 ^ r * O * (d ^ 2 + 3 * d)) ≤ M + c * ((2 ^ ℓ) ^ d) ^ 2 := by
@@ -299,8 +298,7 @@ theorem sqrt_dim_bounds (h : NetAdmissible M ℓ d r) :
     Indeed $2^k/\sqrt d\le T/T^4=8^{-r}$, $e\sqrt d\le4\cdot2^{4r+4}=2^{4r+6}$, and
     $(4r+6)\,r\le2\cdot8^r$. The left-hand side is the closed form of the number
     $\sum_{j\le J}\binom{2^kN}j2^j$, $J=\lfloor2\cdot2^kN/\sqrt d\rfloor$, of choices of
-    crossing rows and pins in a good direction. (The paper: the enumeration exponent
-    $O(TN\log d/\sqrt d)=o(N/\log d)$.) -/)]
+    crossing rows and pins in a good direction. -/)]
 theorem crossing_le (h : NetAdmissible M ℓ d r) (k Nc : ℕ) (hk : k ≤ r) :
     (Real.exp 1 * Real.sqrt d) ^ (2 * ((2 ^ k * Nc : ℕ) : ℝ) / Real.sqrt d)
       ≤ (2 : ℝ) ^ (4 * (Nc : ℝ) / r) := by

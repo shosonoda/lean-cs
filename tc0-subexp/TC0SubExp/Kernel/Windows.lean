@@ -3,8 +3,7 @@ import TC0SubExp.Kernel.Defs
 /-!
 # Kernel K1: parity windows
 
-The elementary facts about the parity windows of Theorem `thm:integerinput` (claim SC1 of the
-digest):
+The elementary facts about the parity windows of Theorem `thm:integerinput`:
 
 * `window_subset_succ`, `window_top`: the windows are nested and `I_D = {0, …, D}`;
 * `winPoly_eq_of_mem`: `p_j(k) = (-1)^k` for `k ∈ I_j` (binomial theorem);

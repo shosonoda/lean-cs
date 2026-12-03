@@ -41,8 +41,8 @@ For an interface `x` (sign and magnitude, `TC0SubExp.Defs.Arith`):
   `W`: sign `P < N`, magnitude `|P - N|` (bit `i` is `(N - P)_i` if `P < N` and `(P - N)_i`
   otherwise). It is canonical for all `P`, `N`, and has value `P - N` when `P, N < 2^W`;
 * `addI x y := normI (posPart x + posPart y) (negPart x + negPart y) (B + 1)`: signed addition
-  ("add the positive and the negative parts separately, compare, subtract, normalize": the
-  paper's description of signed sums). No case distinction on the sign bits occurs in the
+  (the positive and the negative parts are added separately, compared, subtracted and
+  normalized). No case distinction on the sign bits occurs in the
   formulas, and I1 holds for all assignments;
 * `addTemplate B := addI x y` for the two formal inputs: the template `add B` of the package.
 

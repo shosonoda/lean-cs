@@ -72,7 +72,8 @@ def enum (α : Type*) [FinEnum α] : List α := FinEnum.toList α
 /-- The operation depth of every certified derivation of the layer. -/
 @[blueprint "def:certified-depth"
   (statement := /-- $c_\ast:=16$: the bound for the operation depth of all certified
-    derivations of the layer (Sections 3--6 of the paper). It does not depend on the network,
+    derivations of the layer (the table of certificates of Section \texttt{sec:network}). It does
+    not depend on the network,
     on the atlas or on the number $r$ of lifting levels. The expressions that occur in the
     statements have operation depth at most $6$; the analysis of the derivations gives $11$;
     the value $16$ leaves a margin for the derived rules. -/)]
@@ -109,8 +110,7 @@ of the variables of `S`. -/
     $\{0,1\}^S$ given by the instance (restriction of the certified
     calculus: the tables are re-tabulated on the same variables). Its value under $\sigma$ is
     $\sum_a\mathrm{eval}_{\sigma[S\mapsto a]}(e)^2$; its operation depth is
-    $\mathrm{od}(e)+2$. (Paper: the right-hand side of
-    $H_i(\xi)=\sum_{a\in\{0,1\}^{B_{i+1}}}H_{i+1}(\xi,a)^2$.) -/)]
+    $\mathrm{od}(e)+2$. -/)]
 noncomputable def sqSumExpr [FinEnum X] (S : Finset X) (e : Expr X) : Expr X :=
   .sum (((enum (S → Bool)).map fun a => e.restrict (Layout.fix S a)).map fun g => .mul g g)
 
@@ -191,9 +191,8 @@ noncomputable def termExpr (F : BlockProduct blk ι) (i : ι) : Expr X :=
       \Bigr)_{i\in I},$$
     a sum over the terms of a constant times a product over the blocks of table terms: an
     expression of the certified calculus of operation depth $3$, of value $f(\sigma)$ and of
-    size at most $4\,\mathrm{size}(F)+1$. (Paper: ``Equivalently
-    $f=\sum_{i}u_i\prod_jf_{ij}$''; the bit formulas of $f$ are those of this
-    expression.) -/)]
+    size at most $4\,\mathrm{size}(F)+1$. The bit formulas of $f$ are those of this
+    expression. -/)]
 noncomputable def toExpr [Fintype ι] [FinEnum ι] (F : BlockProduct blk ι) : Expr X :=
   .sum ((enum ι).map F.termExpr)
 
@@ -230,8 +229,8 @@ variable {U V E : Type*} {G : Bigraph U V E} {d L : ℕ} [Fintype E] [FinEnum E]
 /-- The endpoint bits of the wires placed in an orbit. -/
 @[blueprint "def:certified-orbit-vars"
   (statement := /-- The list $X_\omega$ of the endpoint bits of the wires placed in the cells
-    of the orbit $\omega$: first the bits $x_e$, then the bits $y_e$. (Paper: ``$X_\omega$
-    consists of the real endpoint bits in the orbit''; at most $2q_\omega$ bits.) -/)]
+    of the orbit $\omega$: first the bits $x_e$, then the bits $y_e$. There are at most $2q_\omega$
+    bits. -/)]
 noncomputable def orbitVars (A : Atlas G d L) (ω : A.Orbit) : List (E ⊕ E) :=
   ((enum E).filter fun e => (A.place e).orbit = ω).map Sum.inl ++
     ((enum E).filter fun e => (A.place e).orbit = ω).map Sum.inr
@@ -374,9 +373,7 @@ the proof side's definition of the lifted function of that level. -/
       \bigr)_{\boldsymbol\lambda\in\Lambda^{2^k}},$$
     the sum of the expressions of the block-product representations of all tuple
     contractions, each in the layout of the physical blocks of its own direction. Operation
-    depth $4$; the tuples and the records are enumerated by the instances given for them.
-    (Paper, Lemma \texttt{lem:lift}: ``the definition of each $H_i$ in the proof is
-    the flat sum on the right, not a recursive formula expansion''.) -/)]
+    depth $4$; the tuples and the records are enumerated by the instances given for them. -/)]
 noncomputable def flatExpr (N : Network U V E) (A : Atlas.Atlas N.toBigraph d L)
     (π : (D : ℕ) → Fin D → Finset (Pos D) → Equiv.Perm (Pos D)) (w : A.Orbit → ℕ)
     (Bs : List (Finset (E ⊕ E))) [FinEnum (Tuple (A.globalIndex w) Bs.length)]

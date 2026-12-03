@@ -7,7 +7,7 @@ import TC0SubExp.ToMathlib.FractionFree
 For a block-product representation `F` and a prefix length `j`, a prefix basis
 `B : F.PrefixBasis j` (`TC0SubExp.BlockProduct.Defs`) gives the paper's objects
 `B_j = B.mat`, `Δ_j = B.den`, `M_j = B.inv`, `c_j(x) = B.coord x`. This file proves, for
-**every** prefix basis (not only for the one constructed in the paper):
+**every** prefix basis:
 
 * `PrefixBasis.den_ne_zero`, `inv_mul_mat`: `Δ_j ≠ 0`, `M_j B_j = Δ_j I`;
 * `PrefixBasis.den_smul_vec`: `Δ_j • v_j(x) = B_j (M_j v_j(x))` for every assignment `x`;
@@ -201,7 +201,7 @@ theorem step (B : F.PrefixBasis j) (B' : F.PrefixBasis (j + 1)) (x : X → Bool)
   (statement := /-- \textbf{Transport of the coordinates}: for prefix bases of lengths $j$
     and $j+1$ and every assignment $x$,
     $$M_{j+1}\,D_j(x)\,B_j\,c_j(x)=\Delta_j\,c_{j+1}(x).$$
-    (Paper, proof of \texttt{thm:two}: $M_jD_j(X_j)B_{j-1}c_{j-1}=\Delta_{j-1}c_j$.) -/)]
+-/)]
 theorem trans_mulVec_coord (B : F.PrefixBasis j) (B' : F.PrefixBasis (j + 1)) (x : X → Bool) :
     (B'.inv * (Matrix.diagonal (F.diag j x) * B.mat)) *ᵥ B.coord x = B.den • B'.coord x := by
   have h1 : B.mat *ᵥ B.coord x = B.den • F.vec j x := (B.den_smul_vec x).symm

@@ -4,7 +4,7 @@ import Architect
 /-!
 # Fraction-free bases of sets of integer vectors
 
-General linear algebra behind Lemma `lem:basis` of the sequel, independent of block-product
+General linear algebra behind Lemma `lem:basis` of the paper, independent of block-product
 representations. For integer vectors `b_0, …, b_{r-1} ∈ ℤ^ι` and
 row indices `row_0, …, row_{r-1} ∈ ι` let `C = (b_h (row_k))_{k,h}` be the selected square
 matrix.

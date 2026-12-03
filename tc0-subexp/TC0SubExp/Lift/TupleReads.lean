@@ -8,7 +8,7 @@ The abstract heredity statement of `TC0SubExp.Lift.Heredity` applied to the read
 `Atlas.Atlas.readVec` of the global index set of an atlas (`TC0SubExp.Kernel.GlobalDefs`):
 every tuple of `T` indices of `Λ` has a direction `s` with `R_s ≤ 2 T N / √d`, and the same
 bound holds for each of its subtuples in that direction. This is parts (i) and (ii) of Lemma
-`lem:tuple` of the paper with the absolute constant `C = 2` (`N` the number of cells, `d` the
+`lem:tuple` with the constant `2` (`N` the number of cells, `d` the
 number of directions); nothing else in `TC0SubExp/Lift/` depends on atlases.
 -/
 
@@ -33,8 +33,7 @@ variable {U V E : Type*} {G : Bigraph U V E} {d L : ℕ}
     (sharp cutoffs), $T=|J|$. There is a direction $s$ with
     $$R_s(\boldsymbol\lambda)=\sum_{j}r_s(\lambda_j)\le\frac{2\,T\,N}{\sqrt d},$$
     and $R_s(\boldsymbol\mu)\le R_s(\boldsymbol\lambda)\le 2TN/\sqrt d$ for every subtuple
-    $\boldsymbol\mu$ of $\boldsymbol\lambda$. (The paper: $R_s\le C\,TN/\sqrt d$ for an
-    absolute constant $C$; here $C=2$.) -/)]
+    $\boldsymbol\mu$ of $\boldsymbol\lambda$. -/)]
 theorem exists_dir_tuple_readBudget_le_sqrt (A : Atlas G d L) (hd : 0 < d) {J : Type*}
     [Fintype J] (lam : J → A.Index) (hlam : ∀ j, lam j ∈ A.globalIndex A.sharpCut) :
     ∃ s : Fin d,

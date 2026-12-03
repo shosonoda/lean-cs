@@ -5,12 +5,12 @@ import TC0SubExp.Kernel.RowSplitDefs
 # Kernel K5 and K7: definitions connecting an atlas with the per-orbit kernel
 
 Definitions (and only definitions) for the global decomposition of the wire-equality function
-of an incidence network over an atlas (Lemma `lem:orb` of the sequel, semantic part), its read
+of an incidence network over an atlas (Lemma `lem:orb`, semantic part), its read
 vector, and the block-product form of the number of solutions (the case `T = 1` of Lemma
-`lem:tuple`; companion Theorem 21.3 without machines). The statements are in
-`TC0SubExp.Kernel.Global`. Every definition is mirrored literally by Python test scripts.
+`lem:tuple`). The statements are in
+`TC0SubExp.Kernel.Global`.
 
-## From an atlas to cubes (objects the manuscripts leave undefined)
+## From an atlas to cubes (objects that have to be fixed)
 
 An atlas `A : Atlas G d L` (`TC0SubExp.Atlas.Defs`) gives every vertex a word of `[L]^d` and
 places every wire in a cell `(a, b, i)`; the orbit `ω = (σ, i)` consists of the cells of copy
@@ -33,7 +33,7 @@ index `i` whose pair of words has signature `σ`.
   every direction `s`, and for an active direction `s = σ.dir i` this letter is determined by
   `side i p`.
 * **Dummy labels.** A cell in which no wire is placed is *padded*: its row and its column are
-  labelled `false` (the paper's "dummy labels fixed to zero"). `Atlas.rowLabel ω x p` is
+  labelled `false` (the "dummy labels" of Section `sec:global`). `Atlas.rowLabel ω x p` is
   `x e` for the wire `e` placed in the cell of `ω` at `p`, and `false` if the cell is padded;
   it is defined without choice as "some wire placed there has `x e = true`". With this choice
   the factor of a padded cell in the wire function of its orbit is `[false = false] = 1`, so
@@ -42,7 +42,8 @@ index `i` whose pair of words has signature `σ`.
   `Atlas.globalSign A = ∏_ω sgn_ω` (`= (-1) ^ #{ω | D_ω = 1}`) is an explicit factor.
 * **Cutoffs.** The index set `Atlas.globalIndex A w = ∏_ω tagIndex D_ω (w ω)` takes the cutoffs
   `w : A.Orbit → ℕ` as a parameter; the statements need `degBudget D_ω ≤ w ω`. `Atlas.sharpCut`
-  is `degBudget D_ω`, `Atlas.paperCut` is the paper's `w_ω = ⌈2 q_ω (√d' + 1)⌉`.
+  is `degBudget D_ω` (the sharp cutoffs of Section `sec:global`), `Atlas.paperCut` is
+  `w_ω = ⌈2 q_ω (√D_ω + 1)⌉`.
 
 ## Row splitting records (objects of the proof of `lem:tuple`)
 
@@ -259,8 +260,8 @@ def orbitWire (A : Atlas G d L) (ω : A.Orbit) (x y : E → Bool) : ℤ :=
     $$A_\lambda(X):=\prod_\omega[t^{k_\omega}z^{\alpha_\omega}]\det M_\omega(t,z)
       \in\mathbb Z,\qquad\beta_\omega=(k_\omega,\alpha_\omega),$$
     where $M_\omega$ is the tagged pencil of the orbit $\omega$ for the labels
-    $x^\omega,y^\omega$. The orbit signs are \emph{not} absorbed: the paper's $A_\lambda$ is
-    $\varepsilon\,A_\lambda$ with the global sign $\varepsilon$. -/)]
+    $x^\omega,y^\omega$. The orbit signs are \emph{not} absorbed: the global sign $\varepsilon$ is a
+    separate factor. -/)]
 noncomputable def globalCoeff (A : Atlas G d L) (lam : A.Index) (x y : E → Bool) : ℤ :=
   ∏ ω, tagCoeff (A.orbitDim ω) (A.rowLabel ω x) (A.colLabel ω y) (lam ω)
 
@@ -291,7 +292,7 @@ def globalIndex (A : Atlas G d L) (w : A.Orbit → ℕ) : Finset A.Index :=
 def sharpCut (A : Atlas G d L) : A.Orbit → ℕ := fun ω => degBudget (A.orbitDim ω)
 
 @[blueprint "def:global-paper-cut"
-  (statement := /-- The cutoffs of the paper:
+  (statement := /-- The cutoffs
     $w_\omega:=\lceil 2q_\omega(\sqrt{d_\omega}+1)\rceil$, $q_\omega=2^{d_\omega}$. -/)]
 noncomputable def paperCut (A : Atlas G d L) : A.Orbit → ℕ := fun ω =>
   ⌈2 * (2 : ℝ) ^ A.orbitDim ω * (Real.sqrt (A.orbitDim ω) + 1)⌉₊

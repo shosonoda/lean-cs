@@ -85,7 +85,7 @@ lemma sideCoeff_congr_of_block (A : Atlas G d L)
     permutations and a record $\rho$ of $\lambda$ in direction $s$, the weight of the
     physical block $(s,g)$ only depends on the endpoint bits of this block: the bits $x_e$
     of the wires whose $U$-endpoint has $s$-th letter $g$ and the bits $y_e$ of the wires
-    whose $V$-endpoint has $s$-th letter $g$. (Tested: T3.4.) -/)]
+    whose $V$-endpoint has $s$-th letter $g$. -/)]
 theorem blockWeight_congr (A : Atlas G d L)
     (π : (D : ℕ) → Fin D → Finset (Pos D) → Equiv.Perm (Pos D)) (hπ : IsAdaptedFamily π)
     (s : Fin d) (g : Fin L) (lam : A.Index) (ρ : A.Record) (hρ : ρ ∈ A.records s lam)
@@ -146,7 +146,7 @@ lemma prod_blockWeight (A : Atlas G d L)
       \mathrm{wt}_{s,g}(\lambda,\rho;X),$$
     the sum over the records $\rho$ of $\lambda$ in direction $s$ and the product over the
     physical blocks of $s$ (the row splitting of every orbit in which $s$ is active,
-    multiplied over the orbits). (Tested: T3.3.) -/)]
+    multiplied over the orbits). -/)]
 theorem globalCoeff_eq_sum_records (A : Atlas G d L)
     (π : (D : ℕ) → Fin D → Finset (Pos D) → Equiv.Perm (Pos D)) (hπ : IsAdaptedFamily π)
     (s : Fin d) (lam : A.Index) (x y : E → Bool) :
@@ -248,7 +248,7 @@ lemma sum_prod_eq_prod_sum_colour {α ι : Type*} [Fintype α] [DecidableEq α] 
     the physical block $(s,g)$, then
     $$\sum_{X}\prod_{g\in[L]}h_g(X)=\prod_{g\in[L]}\ \sum_{X_g}h_g(X_g),$$
     the inner sums over the assignments of the bits of one block: every endpoint bit lies in
-    exactly one block of the direction $s$. (Tested: T3.6.) -/)]
+    exactly one block of the direction $s$. -/)]
 theorem sum_prod_eq_prod_sum_blockAssign [DecidableEq E] (A : Atlas G d L) (s : Fin d)
     (h : Fin L → (E → Bool) → (E → Bool) → ℤ)
     (hloc : ∀ g (x x' y y' : E → Bool), (∀ e, A.labU (G.src e) s = g → x e = x' e) →
@@ -273,8 +273,7 @@ lemma prod_card_ite_univ_singleton {α : Type*} [Fintype α] (p : α → Prop) [
   rw [Finset.prod_ite, Finset.prod_const, Finset.prod_const_one, mul_one]
 
 @[blueprint "aux:global-card-block-assign"
-  (statement := /-- A physical block with $b$ endpoint bits has $2^b$ assignments.
-    (Tested: T3.6, T4.2.) -/)]
+  (statement := /-- A physical block with $b$ endpoint bits has $2^b$ assignments. -/)]
 theorem card_blockAssign [DecidableEq E] (A : Atlas G d L) (s : Fin d) (g : Fin L) :
     (A.blockAssign s g).card = 2 ^ ((A.blockBitsU s g).card + (A.blockBitsV s g).card) := by
   unfold blockAssign blockBitsU blockBitsV
@@ -283,8 +282,7 @@ theorem card_blockAssign [DecidableEq E] (A : Atlas G d L) (s : Fin d) (g : Fin 
 
 @[blueprint "aux:global-block-bits"
   (statement := /-- \textbf{Size of the blocks.} In an atlas bounded with the constant $c$,
-    every physical block has at most $2(M+cK^2)/L$ endpoint bits ($K=L^d$).
-    (Tested: T4.2.) -/)]
+    every physical block has at most $2(M+cK^2)/L$ endpoint bits ($K=L^d$). -/)]
 theorem blockBits_le (A : Atlas G d L) {c : ℕ} (h : A.Bounded c) (s : Fin d) (g : Fin L) :
     L * ((A.blockBitsU s g).card + (A.blockBitsV s g).card)
       ≤ 2 * (Fintype.card E + c * (L ^ d) ^ 2) := by
@@ -303,7 +301,7 @@ theorem blockBits_le (A : Atlas G d L) {c : ℕ} (h : A.Bounded c) (s : Fin d) (
 omit [Fintype E] in
 @[blueprint "aux:global-card-records"
   (statement := /-- The number of the records of an index in a direction is the product of
-    the numbers of the records of the orbits. (Tested: T4.2.) -/)]
+    the numbers of the records of the orbits. -/)]
 theorem card_records (A : Atlas G d L) (s : Fin d) (lam : A.Index) :
     (A.records s lam).card = ∏ ω, (orbitRecs (ω.signature.dirIndex s) (lam ω)).card := by
   classical
@@ -390,8 +388,7 @@ omit [Fintype E] in
     $$\Bigl(\sum_{j\le J}\binom Nj2^j\Bigr)\cdot
       \prod_\omega(w_\omega+1)(2^{d_\omega}+1)^{d_\omega}$$
     records in direction $s$: the crossing rows form a set of $r_s(\lambda)$ of the $N$
-    cells, each with a pin, and every orbit has at most $|\Lambda_\omega|$-many allocations.
-    (Tested: T4.2.) -/)]
+    cells, each with a pin, and every orbit has at most $|\Lambda_\omega|$-many allocations. -/)]
 theorem card_records_le (A : Atlas G d L) (w : A.Orbit → ℕ) (s : Fin d) (lam : A.Index)
     (hlam : lam ∈ A.globalIndex w) (J : ℕ) (hJ : A.readVec lam s ≤ J) :
     (A.records s lam).card
@@ -452,8 +449,7 @@ omit [Fintype E] in
     directions $s(\lambda)$ with $r_{s(\lambda)}(\lambda)\le J$ for all $\lambda\in\Lambda$,
     the number of the pairs $(\lambda,\rho)$, $\rho$ a record of $\lambda$ in direction
     $s(\lambda)$, is at most
-    $$2^{\,2\,\#\text{orbits}\,(d^2+3d)}\cdot\sum_{j\le J}\binom Nj2^j .$$
-    (Tested: T4.2.) -/)]
+    $$2^{\,2\,\#\text{orbits}\,(d^2+3d)}\cdot\sum_{j\le J}\binom Nj2^j .$$ -/)]
 theorem sum_card_records_le (A : Atlas G d L) (dir : A.Index → Fin d) (J : ℕ)
     (hJ : ∀ lam ∈ A.globalIndex A.sharpCut, A.readVec lam (dir lam) ≤ J) :
     ∑ lam ∈ A.globalIndex A.sharpCut, (A.records (dir lam) lam).card

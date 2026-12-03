@@ -4,9 +4,9 @@ import Architect
 /-!
 # The certified arithmetic calculus: syntax, semantics, judgements, derivations
 
-Definition module (definitions only; the lemmas are in `TC0SubExp.Cert.Sound`). This is the
-precise replacement of the informal notion "explicit integer derivation" of the paper's Lemma
-`lem:arith` (`main.tex`, l.98–111) and of Proposition `prop:templatecompile` (l.1423–1440).
+Definition module (definitions only; the lemmas are in `TC0SubExp.Cert.Sound`). The calculus
+of certified arithmetic: the derivations that the compilation theorem `lem:arith` turns into
+PTK derivations.
 
 ## Expressions
 
@@ -31,7 +31,7 @@ Every expression has
 * a **size** `e.size`, the length of its description (a table term on `q` variables is charged
   `2 ^ q` entries);
 * an **operation depth** `e.opDepth`, the nesting depth of `neg`, `add`, `mul`, `sum`, `prod`
-  (the paper's "sum–product depth");
+  (the sum–product depth);
 * the list `e.vars` of its variable occurrences.
 
 `Expr.restrict ρ e` substitutes the constants of a partial assignment `ρ : V → Option Bool`:
@@ -49,8 +49,8 @@ atoms of `Γ` hold then some atom of `Δ` holds.
 `Axiom V` lists the initial judgements:
 
 * `tt X Γ Δ`: any *valid* judgement whose variables lie in the list `X`, at the cost
-  `2 ^ X.length` times its weight (the paper's "finite case split on bits, with the resulting
-  constants checked by explicit integer computation");
+  `2 ^ X.length` times its weight (a finite case split on
+  bits, with the resulting constants checked by explicit integer computation);
 * equality: `refl`, `symm`, `trans`, congruence for `neg`, `add`, `mul`, `sum`, `prod` and for
   `nonneg`;
 * the commutative ring axioms `addComm`, `addAssoc`, `addZero`, `addNeg`, `mulComm`,
@@ -85,9 +85,7 @@ binary and iterated sums and products. -/
     \end{itemize}
     by negation $-a$, binary sum $a+b$, binary product $a\cdot b$, and by the iterated sum
     $\sum(e_1,\dots,e_m)$ and the iterated product $\prod(e_1,\dots,e_m)$ of a finite list
-    ($m\ge0$). (Paper, Lemma \texttt{lem:arith}: ``integer expressions built from bit inputs and
-    integer constants by addition, subtraction, multiplication, iterated sums and iterated
-    products''; the table terms are the explicit truth tables of Section 4.) -/)]
+    ($m\ge0$). -/)]
 inductive Expr (V : Type u) : Type u
   /-- The integer constant `c`. -/
   | const (c : ℤ)
@@ -178,8 +176,7 @@ templates), at least `1`. -/
     expressions with $B=\max(1,\max_iw(e_i))$:
     $w(\sum(e_1,\dots,e_m))=B+\lceil\log_2(m+1)\rceil$ and $w(\prod(e_1,\dots,e_m))=mB+1$.
     These are the output widths of the templates $\mathsf{Add}$, $\mathsf{Mul}$,
-    $\mathsf{Sum}_m$, $\mathsf{Prod}_m$ applied to operands padded to a common width. (Paper:
-    the ``exact bounded integer interface'' and Lemma \texttt{lem:lengthbudget}.) -/)]
+    $\mathsf{Sum}_m$, $\mathsf{Prod}_m$ applied to operands padded to a common width. -/)]
 def width : Expr V → ℕ
   | const c => max 1 c.natAbs.size
   | tab xs f => max 1 (tabWidth xs.length f)
@@ -227,8 +224,8 @@ mutual
 /-- The operation depth of an expression: the nesting depth of `neg`, `add`, `mul`, `sum`,
 `prod` (constants and table terms have depth `0`). -/
 @[blueprint "def:cert-opdepth"
-  (statement := /-- The \emph{operation depth} $\mathrm{od}(e)$ (the paper's ``sum--product
-    depth''): $0$ for constants and table terms, and one more than the largest operation depth
+  (statement := /-- The \emph{operation depth} $\mathrm{od}(e)$ (the sum--product
+    depth): $0$ for constants and table terms, and one more than the largest operation depth
     of the arguments for $-$, $+$, $\cdot$, $\sum$, $\prod$ ($1$ for an empty sum or
     product). -/)]
 def opDepth : Expr V → ℕ
@@ -291,9 +288,7 @@ variables). Nothing else changes; in particular width bounds and the layout are 
     $\rho$: every table term $\mathrm{Tab}_f(\mathbf x)$ is replaced by
     $\mathrm{Tab}_{f^\rho}(\mathbf x)$ with $f^\rho(a):=f(a[\rho])$, a table on the same
     variables which does not depend on the variables fixed by $\rho$; the operations are
-    unchanged. Then $\mathrm{eval}_\sigma(e^\rho)=\mathrm{eval}_{\sigma[\rho]}(e)$. (Paper:
-    $f^\rho$ of Lemma \texttt{lem:tablerestrict}; as for block-product representations the
-    layout is kept.) -/)]
+    unchanged. Then $\mathrm{eval}_\sigma(e^\rho)=\mathrm{eval}_{\sigma[\rho]}(e)$. -/)]
 def restrict (ρ : V → Option Bool) : Expr V → Expr V
   | const c => const c
   | tab xs f => tab xs fun a => f (overrideList ρ xs a)
@@ -435,7 +430,7 @@ end Judgement
 /-! ### Axioms -/
 
 /-- The initial judgements of the certified calculus. Each constructor is one kind of step of
-the paper's Lemma `lem:arith`; see the module docstring. -/
+the calculus of Theorem `lem:arith`; see the module docstring. -/
 @[blueprint "def:cert-axiom"
   (statement := /-- The \emph{axioms} (initial judgements) of the certified calculus, for
     arbitrary expressions $a,a',b,b',c,e$ and lists of expressions:

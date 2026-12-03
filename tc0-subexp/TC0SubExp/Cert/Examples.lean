@@ -8,21 +8,21 @@ of the kinds that the certified layer of Part I needs are derived **in the calcu
 explicit cost and operation-depth bounds. No hypothesis sets are used except where stated, so
 by `Cert.Derives.valid` all conclusions are true identities.
 
-* **(a) Local truth tables and their product** (`lem:orb`, first step; `lem:basis`: "prove it
-  for symbolic `a` by the local truth table"). `Example.prod_congr_tt`: if for every block `j`
+* **(a) Local truth tables and their product** (`lem:orb`, first step; `lem:basis`: prove it
+  for symbolic `a` by the local truth table). `Example.prod_congr_tt`: if for every block `j`
   of a list `l` the expressions `a j`, `b j` have their variables in the block `X j` and the
   same value, then `∏ⱼ a j = ∏ⱼ b j` is derivable at the cost
   `∑ⱼ 2^|X j| (|a j| + |b j| + 2)` plus a polynomial. `Example.orbit_product` is the instance
   `∏_ω Tab_{W_ω}(X_ω) = ∏_ω ∑_β Tab_{A_{ω,β}}(X_ω)`. `Example.tab_restrict` is the certified
-  restriction of one table under the literals of a partial assignment (`lem:tablerestrict`).
-* **(b) Rectangular distributivity** (`lem:arraytemplates` (3); used by `thm:common`,
+  restriction of one table under the literals of a partial assignment.
+* **(b) Rectangular distributivity** (used by `thm:common`,
   `thm:two` and `lem:lift`): `Example.sum_mul_sum`,
   `(∑ᵢ aᵢ)(∑ⱼ bⱼ) = ∑ᵢ ∑ⱼ aᵢ bⱼ`, derived from the recurrences by two unrolled inductions
   (`Example.mul_sum`, `Example.sum_mul`) and the ring axioms (`Example.mul_zero`,
   `Example.eq_zero_of_add_self`). Together with `Derives.eq_zero_of_const_mul` (cancellation
   of a nonzero constant) these are the arithmetic steps of the identity
   `Δ f = (uᵀB)(M v)` of `BlockProduct.common_layout`.
-* **(c) One descent step** (`Lift.descent_step`, template (5) of `lem:arraytemplates`):
+* **(c) One descent step** (`Lift.descent_step`, the descent step of `prop:abstractlift`):
   `Example.eq_zero_of_sum_sq`, from `∑ₐ gₐ² = 0` derive `g = 0` for every entry, using
   `Example.nonneg_sum_sq`.
 
@@ -64,10 +64,7 @@ theorem depthList_nil_le (c : ℕ) : Atom.depthList ([] : List (Atom V)) ≤ c :
     $\mathrm{eval}_\sigma(a_j)=\mathrm{eval}_\sigma(b_j)$ for all $\sigma$. Then, with
     $A=\sum_j|a_j|$, $B=\sum_j|b_j|$,
     \[ \mathsf{Cert}\Bigl[c,\ \sum_{j\in l}2^{|X_j|}(|a_j|+|b_j|+2)+(2m+2)(2(A+B)+m+4)\Bigr]
-       \vdash\ \Rightarrow\prod(a_j)_{j\in l}=\prod(b_j)_{j\in l}. \]
-    (Paper, proof of Lemma \texttt{lem:orb}: ``$W_\omega=\sum_\beta A_{\omega,\beta}$ is a true
-    integer-valued equality on at most $2q_\omega$ Boolean inputs. Construct its truth-table
-    proof. Multiplying these identities \dots''.) -/)]
+       \vdash\ \Rightarrow\prod(a_j)_{j\in l}=\prod(b_j)_{j\in l}. \] -/)]
 theorem prod_congr_tt {ι : Type*} (l : List ι) (X : ι → List V) (a b : ι → Expr V)
     (ha : ∀ j ∈ l, (a j).vars ⊆ X j) (hb : ∀ j ∈ l, (b j).vars ⊆ X j)
     (hval : ∀ j ∈ l, ∀ σ : V → Bool, (a j).eval σ = (b j).eval σ)
@@ -141,7 +138,7 @@ theorem orbit_product {ι κ : Type*} (l : List ι) (X : ι → List V) (w : ι 
       omega
   omega
 
-/-- The certified restriction of one explicit table (`lem:tablerestrict` for a table term):
+/-- The certified restriction of one explicit table (for a table term):
 under the literals of a partial assignment on the variables of the table, the table equals its
 restriction. -/
 @[blueprint "lem:cert-example-tablerestrict"
@@ -152,10 +149,7 @@ restriction. -/
     \[ \mathsf{Cert}\bigl[c,\ 2^q\,\mathrm{wt}(\Gamma\Rightarrow
        \mathrm{Tab}_f(\mathbf x)=\mathrm{Tab}_{f^\rho}(\mathbf x))\bigr]\vdash
        \Gamma\Rightarrow\mathrm{Tab}_f(\mathbf x)=\mathrm{Tab}_{f^\rho}(\mathbf x), \]
-    a single truth-table axiom. (Paper, Lemma \texttt{lem:tablerestrict}: ``for each block and
-    each assignment to its remaining variables, the old table after substitution and the
-    restricted table select the same integer entry''. For a compound expression the same
-    judgement follows by the congruence axioms from its table terms.) -/)]
+    a single truth-table axiom. -/)]
 theorem tab_restrict (ps : List (V × Bool)) (xs : List V) (f : List Bool → ℤ)
     (ρ : V → Option Bool) (hps : ∀ p ∈ ps, p.1 ∈ xs)
     (hρ : ∀ v b, ρ v = some b → (v, b) ∈ ps) :
@@ -278,8 +272,8 @@ theorem opDepthList_map_mul (a : Expr V) (bs : List (Expr V)) :
 /-- Left distributivity over an iterated sum: `a * ∑ⱼ bⱼ = ∑ⱼ a * bⱼ`, by an unrolled induction
 on the length of the list. -/
 @[blueprint "lem:cert-example-mul-sum"
-  (statement := /-- \emph{Scalar distributivity} (Lemma \texttt{lem:arraytemplates} (3),
-    $c\sum_ia_i=\sum_ica_i$). Let $b_1,\dots,b_n$ and $a$ be expressions with
+  (statement := /-- \emph{Scalar distributivity} ($c\sum_ia_i=\sum_ica_i$).
+    Let $b_1,\dots,b_n$ and $a$ be expressions with
     $\max(\mathrm{od}(a),\max_j\mathrm{od}(b_j))+4\le c$, and
     $W\ge\sum_j|b_j|+n(|a|+1)+|a|+4$. Then
     \[ \mathsf{Cert}[c,\ 5000\,(n+1)\,W]\vdash\ \Rightarrow
@@ -410,9 +404,7 @@ theorem length_mul_le_sizeList_map_sum (as bs : List (Expr V)) :
     The derivation uses only the recurrence (I) for sums, the ring axioms (R) and the equality
     axioms (E): right distributivity for the outer sum, then scalar distributivity in every
     entry. All expressions of the derivation have operation depth $\le d+5$, independently of
-    $m$ and $n$. (Paper: Lemma \texttt{lem:arraytemplates} (3),
-    $(\sum_ia_i)(\sum_jb_j)=\sum_{i,j}a_ib_j$; used in Theorem \texttt{thm:two}, Lemma
-    \texttt{lem:lift} and in $\Delta f=(u^TB)(Mv)$.) -/)]
+    $m$ and $n$. -/)]
 theorem sum_mul_sum (as bs : List (Expr V))
     (hc : max (opDepthList as) (opDepthList bs) + 5 ≤ c) :
     Derives H c (20000 * (as.length + 1) * (bs.length + 1) *
@@ -546,10 +538,7 @@ descent of `Lift.descent_step`. -/
     Derivation, for the last entry and then by induction on the prefix: the sum is
     $S+g_m\cdot g_m$ with $S$ the sum of the first $m-1$ squares (recurrence (I)); $0\le S$
     and $0\le g_m\cdot g_m$; hence $S=\underline0$ and $g_m\cdot g_m=\underline0$ by (O), and
-    $g_m=\underline0$ because there are no zero divisors. (Paper: template (5) of Lemma
-    \texttt{lem:arraytemplates}, $\sum_{i<m}v_i^2=0\Rightarrow v_j=0$, as used in the
-    descent $H_i=0\Rightarrow H_{i+1}(\xi,a)=0$ of Proposition \texttt{prop:abstractlift}; in
-    the semantic layer: \texttt{Lift.descent\_step}.) -/)]
+    $g_m=\underline0$ because there are no zero divisors. -/)]
 theorem eq_zero_of_sum_sq (gs : List (Expr V)) {W : ℕ}
     (hW : sizeList (gs.map fun g => mul g g) + 4 ≤ W) (hc : opDepthList gs + 3 ≤ c) {s : ℕ}
     (h : Derives H c s ([] ⟹ᶜ [.eq (sum (gs.map fun g => mul g g)) (const 0)])) :

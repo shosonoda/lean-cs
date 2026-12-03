@@ -1,7 +1,7 @@
 import TC0SubExp.Atlas.Design
 
 /-!
-# Atlas: the interface used by Part I (Theorem `thm:atlasinput`)
+# Atlas: the interface (Theorem `thm:atlas`)
 
 The rest of the project uses the atlas only through
 
@@ -18,16 +18,14 @@ The rest of the project uses the atlas only through
   as many original endpoint bits as positions (`Atlas.card_src_letter_le_blockRows`,
   `Atlas.card_tgt_letter_le_blockCols`).
 
-`exists_atlas` (`thm:atlasinput`) states that a bounded atlas with `c = 4 Δ` exists for every
+`exists_atlas` (`thm:atlas`) states that a bounded atlas with `c = 4 Δ` exists for every
 bipartite multigraph of maximum degree at most `Δ` and all `d`, `L = 2 ^ ℓ`. Any other
 construction of an atlas with `Atlas.Bounded A c` (for instance with a weaker balance and a
 larger `c`) can be used instead: nothing else is assumed downstream.
 
-Differences from the sequel's statement of `thm:atlasinput`: the constants are explicit
-(`O(1) = 4 Δ`, `N ≤ M + 4 Δ K²`, blocks `(M + 4 Δ K²) / L`); only the upper bound on the pair
-loads is recorded (the lower bound is in `constant_discrepancy_atlas`); `K` need not be
-polynomial and no running time is claimed; the block bound is the bundled one (it is not
-literally the companion's Corollary 6.3, which is about binary fibers).
+The constants are explicit (`4 Δ`, `N ≤ M + 4 Δ K²`, blocks `(M + 4 Δ K²) / L`); only the
+upper bound on the pair loads is recorded (the lower bound is in `constant_discrepancy_atlas`);
+`K` need not be polynomial and no running time is claimed.
 -/
 
 set_option linter.dupNamespace false
@@ -144,9 +142,9 @@ theorem exists_minimal_bounded_atlas (G : Bigraph U V E) (Δ d ℓ : ℕ) (hΔ :
   exact ⟨A, hmin, Atlas.Bounded.of_copies_le A _ hcopies, hload⟩
 
 @[blueprint "thm:atlasinput"
-  (statement := /-- \textbf{Atlas input} (sequel, Theorem `thm:atlasinput`; companion Theorems
-    5.1, 6.2 and Corollary 6.3). Let $G=(U,V,E)$ be a bipartite multigraph of maximum degree
-    at most $\Delta$ with $M$ edges, let $d\ge0$ and let $L=2^\ell$ be a power of two;
+  (statement := /-- \textbf{Atlas input} (Theorem \texttt{thm:atlas}). Let $G=(U,V,E)$ be a
+    bipartite multigraph of maximum degree at most $\Delta$ with $M$ edges, let $d\ge0$ and let
+    $L=2^\ell$ be a power of two;
     $K:=L^d$. There is an atlas of $G$ with words in $[L]^d$ (a labelling of the vertices by
     words and a completion by complete orbits, every orbit being indexed by a signature
     $\sigma$ and a copy index and having $2^{|D_\sigma|}$ cells) such that, with

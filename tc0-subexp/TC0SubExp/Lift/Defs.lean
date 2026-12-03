@@ -4,33 +4,33 @@ import Architect
 /-!
 # Square lifting: definitions
 
-Definitions (and only definitions) for the semantic layer of Section 5 of the paper
-("Hereditary layouts and nested square lifting"): the square-lifted functions $H_i$, the tuple
-functions $G_{i,\boldsymbol\lambda}$ of the recursion `eq:parent`, the sharing pattern of the
-squaring tree, and the read budget of a tuple. Everything is stated in the generality of
-`prop:abstractlift`: an arbitrary function `P : (X → Bool) → ℤ` and an arbitrary finite family
-`B : Λ → (X → Bool) → ℤ`; nothing about atlases, determinants or proofs. The theorems are in
-`TC0SubExp.Lift.Values` (`lem:liftvaluebounds`), `TC0SubExp.Lift.Expansion` (`lem:lift`,
-semantic identity), `TC0SubExp.Lift.Descent` (`prop:abstractlift`, semantic skeleton),
+Definitions (and only definitions) for the semantic layer of Section `sec:lift`: the square-lifted
+functions $H_i$, the tuple functions $G_{i,\boldsymbol\lambda}$ of the recursion `sec10:eq-parent`,
+the sharing pattern of the squaring tree, and the read budget of a tuple. Everything is stated in
+the generality of `prop:abstractlift`: an arbitrary function `P : (X → Bool) → ℤ` and an
+arbitrary finite family `B : Λ → (X → Bool) → ℤ`; nothing about atlases, determinants or proofs.
+The theorems are in `TC0SubExp.Lift.Values` (`lem:liftvaluebounds`),
+`TC0SubExp.Lift.Expansion` (`lem:lift`, semantic identity), `TC0SubExp.Lift.Descent`
+(`prop:abstractlift`, semantic skeleton),
 `TC0SubExp.Lift.Sharing` (the tuple functions as contractions), `TC0SubExp.Lift.Blocks`
-(contractions of block-local products), `TC0SubExp.Lift.Heredity` (`lem:tuple` (i)–(ii),
-abstract form) and `TC0SubExp.Lift.TupleReads` (its application to the read vector of an
-atlas). Every definition is mirrored by a Python test script.
+(contractions of block-local products), `TC0SubExp.Lift.Heredity` (`lem:tuple` (i)–(ii), abstract
+form) and `TC0SubExp.Lift.TupleReads` (its application to the read vector of an atlas).
 
 ## Conventions
 
 * **Variables and prefixes.** `X` is the type of the variables. A function "of the retained
   prefix" is a function of a *total* assignment `x : X → Bool` that does not depend on the
-  variables of the blocks that are summed (`sqLift_congr`, `tupleFn_congr`); a prefix `ξ` of
-  the paper is represented by any total assignment extending it. `extendBy S x a` is the
-  assignment `(ξ, a)`: `a` on the block `S`, `x` elsewhere.
-* **Descent blocks.** A list `Bs : List (Finset X)` in the paper's order. At level `i` of a
-  descent $B_1,\dots,B_r$ the list is $[B_{i+1},\dots,B_r]$, the blocks that remain to be
+  variables of the blocks that are summed (`sqLift_congr`, `tupleFn_congr`); a prefix `ξ` is
+  represented by any total assignment extending it. `extendBy S x a` is the assignment
+  `(ξ, a)`: `a` on the block `S`, `x` elsewhere.
+* **Descent blocks.** A list `Bs : List (Finset X)` in the order of the descent. At level `i`
+  of a descent $B_1,\dots,B_r$ the list is $[B_{i+1},\dots,B_r]$, the blocks that remain to be
   summed, the block of the root of the squaring tree first: `sqLift P [B_{i+1}, …, B_r]` is
-  $H_i$ and `liftLevel P [B_1, …, B_r] i` is the same function, indexed as in the paper. The
-  blocks are arbitrary finite sets: no statement needs them to be disjoint, nonempty or to
-  cover `X` (the variables in no block are parameters that are retained at every level). An
-  ordered partition of the paper is `descentBlocks blk` for a map `blk : X → Fin r`.
+  $H_i$ and `liftLevel P [B_1, …, B_r] i` is the same function, indexed by the level.
+  (The blocks `B_j` are the blocks `Z_j` of `sec10:def-lift`.) The blocks are arbitrary
+  finite sets: no statement needs them to be disjoint, nonempty or to cover `X` (the
+  variables in no block are parameters that are retained at every level). An ordered
+  partition is `descentBlocks blk` for a map `blk : X → Fin r`.
 * **Tuples.** `Leaf k` is the type of the leaves of the complete binary tree of depth `k`
   (`Leaf (k + 1) = Leaf k ⊕ Leaf k`: the leaves below the left and the right child of the
   root); a tuple of length $T=2^k$ is a function `Tuple Λ k = (Leaf k → Λ)`, its halves
@@ -58,7 +58,7 @@ variable {X : Type u} [DecidableEq X]
 @[blueprint "def:lift-extend-by"
   (statement := /-- For a finite set $S$ of variables, a total assignment
     $x:X\to\{0,1\}$ and $a\in\{0,1\}^S$, the assignment $(x,a)$: equal to $a$ on $S$ and to
-    $x$ elsewhere. A \emph{prefix} $\xi$ of the paper is represented by any total assignment
+    $x$ elsewhere. A \emph{prefix} $\xi$ is represented by any total assignment
     extending it; $(\xi,a)$ is then represented by $(x,a)$. -/)]
 def extendBy (S : Finset X) (x : X → Bool) (a : S → Bool) : X → Bool :=
   fun v => if h : v ∈ S then a ⟨v, h⟩ else x v
@@ -82,7 +82,8 @@ def sqSum (S : Finset X) (F : (X → Bool) → ℤ) (x : X → Bool) : ℤ :=
     descent blocks $D_1,\dots,D_k$ (finite sets of variables),
     $$H_{[\,]}:=P,\qquad H_{[D_1,\dots,D_k]}(\xi):=\sum_{a\in\{0,1\}^{D_1}}
       H_{[D_2,\dots,D_k]}(\xi,a)^2 .$$
-    For the descent blocks $B_1,\dots,B_r$ of the paper, $H_i=H_{[B_{i+1},\dots,B_r]}$:
+    For the descent blocks $B_1,\dots,B_r$ ($Z_1,\dots,Z_r$ of
+    Definition \texttt{sec10:def-lift}), $H_i=H_{[B_{i+1},\dots,B_r]}$:
     $H_r=P$ and $H_i(\xi)=\sum_{a\in\{0,1\}^{B_{i+1}}}H_{i+1}(\xi,a)^2$. The blocks are
     arbitrary finite sets (they need not be disjoint, nonempty or cover the variables). -/)]
 def sqLift (P : (X → Bool) → ℤ) : List (Finset X) → (X → Bool) → ℤ
@@ -90,7 +91,7 @@ def sqLift (P : (X → Bool) → ℤ) : List (Finset X) → (X → Bool) → ℤ
   | S :: Bs => sqSum S (sqLift P Bs)
 
 @[blueprint "def:lift-level"
-  (statement := /-- The square-lifted function in the indexing of the paper: for the descent
+  (statement := /-- The square-lifted function indexed by the level: for the descent
     blocks $B_1,\dots,B_r$ and a level $0\le i\le r$,
     $H_i:=H_{[B_{i+1},\dots,B_r]}$ (for $i\ge r$ this is $P$). -/)]
 def liftLevel (P : (X → Bool) → ℤ) (Bs : List (Finset X)) (i : ℕ) : (X → Bool) → ℤ :=
@@ -101,7 +102,8 @@ omit [DecidableEq X] in
   (statement := /-- The exponent of the value bound: $e([\,]):=0$ and
     $e([D_1,\dots,D_k]):=|D_1|+2\,e([D_2,\dots,D_k])$, that is
     $e([D_1,\dots,D_k])=\sum_{j=1}^{k}2^{j-1}|D_j|$; for the blocks $B_{i+1},\dots,B_r$ of
-    level $i$ this is the exponent $\sum_{j=i+1}^{r}2^{j-i-1}|B_j|$ of the paper. -/)]
+    level $i$ this is the exponent $E_i=\sum_{j=i+1}^{r}2^{j-i-1}|B_j|$ of Lemma
+    \texttt{sec10:values}. -/)]
 def liftExp : List (Finset X) → ℕ
   | [] => 0
   | S :: Bs => S.card + 2 * liftExp Bs
@@ -184,7 +186,7 @@ def single (l : Λ) : Tuple Λ 0 := fun _ => l
 
 end Tuple
 
-/-! ## The tuple functions (`eq:parent`) -/
+/-! ## The tuple functions (`sec10:eq-parent`) -/
 
 section TupleFn
 
@@ -193,12 +195,12 @@ variable {X : Type u} [DecidableEq X] {Λ : Type*}
 @[blueprint "def:lift-tuple-fn"
   (statement := /-- \textbf{The tuple functions.} For a family $B_\lambda:\{0,1\}^X\to\mathbb Z$
     ($\lambda\in\Lambda$), descent blocks $D_1,\dots,D_k$ and a tuple
-    $\boldsymbol\lambda\in\Lambda^{2^k}$, by the recursion \texttt{eq:parent} of the paper:
+    $\boldsymbol\lambda\in\Lambda^{2^k}$, by the recursion \texttt{sec10:eq-parent}:
     $$G_{[\,],(\lambda)}:=B_\lambda,\qquad
       G_{[D_1,\dots,D_k],\boldsymbol\lambda}(\xi):=\sum_{a\in\{0,1\}^{D_1}}
       G_{[D_2,\dots,D_k],\boldsymbol\lambda_L}(\xi,a)\,
       G_{[D_2,\dots,D_k],\boldsymbol\lambda_R}(\xi,a).$$
-    For the descent blocks $B_1,\dots,B_r$ of the paper,
+    For the descent blocks $B_1,\dots,B_r$,
     $G_{i,\boldsymbol\lambda}=G_{[B_{i+1},\dots,B_r],\boldsymbol\lambda}$ with
     $\boldsymbol\lambda\in\Lambda^{T_i}$, $T_i=2^{r-i}$. -/)]
 def tupleFn (B : Λ → (X → Bool) → ℤ) :
@@ -250,8 +252,8 @@ def contraction {J V : Type*} [Fintype J] [Fintype V] [DecidableEq V]
 @[blueprint "def:lift-has-origin"
   (statement := /-- A sharing pattern has \emph{common origins} if there is a map
     $o:V\to X$ such that a copy reads a summed variable $v$ only as the original variable
-    $o(v)$: $\rho_j(x)=v$ implies $o(v)=x$. This is the condition of the paper ``copies may
-    share endpoint variables only with copies of the same original endpoint''. -/)]
+    $o(v)$: $\rho_j(x)=v$ implies $o(v)=x$. This is the condition of common origins of
+    Definition \texttt{sec10:def-contraction}. -/)]
 def HasOrigin {J V : Type*} (ρ : J → X → Option V) (orig : V → X) : Prop :=
   ∀ j x v, ρ j x = some v → orig v = x
 

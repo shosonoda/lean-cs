@@ -36,8 +36,7 @@ variable {Λ ι J : Type*}
 @[blueprint "aux:lift-read-budget-comp-le"
   (statement := /-- \textbf{Heredity.} The read budget of a subtuple is at most the read
     budget of the tuple: for an injective map $e:J'\to J$ and every direction $s$,
-    $R_s(\boldsymbol\lambda\circ e)\le R_s(\boldsymbol\lambda)$ (the reads are nonnegative).
-    (Tested: T5.1.) -/)]
+    $R_s(\boldsymbol\lambda\circ e)\le R_s(\boldsymbol\lambda)$ (the reads are nonnegative). -/)]
 theorem readBudget_comp_le {J' : Type*} [Fintype J] [Fintype J'] (r : Λ → ι → ℕ)
     (lam : J → Λ) {e : J' → J} (he : Function.Injective e) (s : ι) :
     readBudget r (lam ∘ e) s ≤ readBudget r lam s := by
@@ -49,8 +48,7 @@ theorem readBudget_comp_le {J' : Type*} [Fintype J] [Fintype J'] (r : Λ → ι 
 
 @[blueprint "aux:lift-read-budget-halves"
   (statement := /-- The read budgets of the halves of a tuple of the squaring tree add up:
-    $R_s(\boldsymbol\lambda)=R_s(\boldsymbol\lambda_L)+R_s(\boldsymbol\lambda_R)$.
-    (Tested: T5.1.) -/)]
+    $R_s(\boldsymbol\lambda)=R_s(\boldsymbol\lambda_L)+R_s(\boldsymbol\lambda_R)$. -/)]
 theorem readBudget_left_add_right {k : ℕ} (r : Λ → ι → ℕ) (lam : Tuple Λ (k + 1)) (s : ι) :
     readBudget r lam s
       = readBudget r (Tuple.left lam) s + readBudget r (Tuple.right lam) s := by
@@ -86,8 +84,7 @@ theorem sum_readBudget [Fintype ι] [Fintype J] (r : Λ → ι → ℕ) (lam : J
   (statement := /-- \textbf{A good direction, with a bound in an ordered semiring.} Let
     $d\ge1$ be the number of directions, $T=|J|$, and $W$ an element of an ordered semiring
     (for instance $W=2N\sqrt d\in\mathbb R$) with $\sum_sr_s(\lambda_j)\le W$ for every entry
-    of the tuple. Then some direction $s$ has $d\,R_s(\boldsymbol\lambda)\le T\,W$.
-    (Tested: T5.2.) -/)]
+    of the tuple. Then some direction $s$ has $d\,R_s(\boldsymbol\lambda)\le T\,W$. -/)]
 theorem exists_dir_readBudget_le_cast {𝕜 : Type*} [Semiring 𝕜] [LinearOrder 𝕜]
     [IsStrictOrderedRing 𝕜] [Fintype ι] [Nonempty ι] [Fintype J] (r : Λ → ι → ℕ)
     (lam : J → Λ) {W : 𝕜} (hW : ∀ j, ((∑ s, r (lam j) s : ℕ) : 𝕜) ≤ W) :
@@ -108,7 +105,7 @@ theorem exists_dir_readBudget_le_cast {𝕜 : Type*} [Semiring 𝕜] [LinearOrde
 @[blueprint "aux:lift-exists-dir"
   (statement := /-- \textbf{A good direction.} If $\sum_sr_s(\lambda_j)\le W$ for every entry
     of a tuple of length $T$ and there are $d\ge1$ directions, some direction $s$ has
-    $d\,R_s(\boldsymbol\lambda)\le T\,W$. (Tested: T5.2.) -/)]
+    $d\,R_s(\boldsymbol\lambda)\le T\,W$. -/)]
 theorem exists_dir_readBudget_le [Fintype ι] [Nonempty ι] [Fintype J] (r : Λ → ι → ℕ)
     (lam : J → Λ) {W : ℕ} (hW : ∀ j, ∑ s, r (lam j) s ≤ W) :
     ∃ s : ι, Fintype.card ι * readBudget r lam s ≤ Fintype.card J * W := by
@@ -123,8 +120,7 @@ theorem exists_dir_readBudget_le [Fintype ι] [Nonempty ι] [Fintype J] (r : Λ 
     and for every subtuple $\boldsymbol\mu=\boldsymbol\lambda\circ e$ ($e$ injective):
     $R_s(\boldsymbol\mu)\le R_s(\boldsymbol\lambda)$ and $d\,R_s(\boldsymbol\mu)\le T\,W$,
     with the length $T$ of the parent (the bound $T'W/d$ with the length $T'$ of the subtuple
-    fails in general). With $W=2N\sqrt d$ this is $R_s\le 2TN/\sqrt d$.
-    (Tested: T5.1--T5.3.) -/)]
+    fails in general). With $W=2N\sqrt d$ this is $R_s\le 2TN/\sqrt d$. -/)]
 theorem tuple_heredity [Fintype ι] [Nonempty ι] [Fintype J] (r : Λ → ι → ℕ)
     (lam : J → Λ) {W : ℕ} (hW : ∀ j, ∑ s, r (lam j) s ≤ W) :
     ∃ s : ι, Fintype.card ι * readBudget r lam s ≤ Fintype.card J * W ∧

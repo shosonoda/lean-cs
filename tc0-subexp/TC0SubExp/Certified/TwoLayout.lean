@@ -189,16 +189,17 @@ theorem two_layout_main : ∃ C K : ℕ, ∀ {X : Type u} [Fintype X] [FinEnum X
 /-- **`thm:two`, certified**: two block-product representations of the same function in two
 layouts are certifiably equal. -/
 @[blueprint "thm:two"
-  (statement := /-- \textbf{Two-layout identity certificate} (Theorem \texttt{thm:two}).
-    There is an absolute constant $K$ such that for all block-product representations $F$,
+  (statement := /-- \textbf{Two-layout identity certificate} (certified form of Theorem
+    \texttt{thm:two},
+    line 6 of the table of certificates). There is an absolute constant $K$ such that for all
+    block-product representations $F$,
     $G$ of the same function on the same variables, in two possibly different layouts:
     $$\mathsf{Cert}\bigl[c_\ast,\ K\,(\mathrm{size}(F)+\mathrm{size}(G)+2)^K\bigr]\vdash\
       \Rightarrow[\![F]\!]=[\![G]\!].$$
     No common refinement of the two partitions is used, and the operation depth does not
-    depend on the numbers of blocks. (Paper: ``when true, produce a fixed-depth
-    threshold-Frege proof with polynomial overhead in their explicit sizes''. The case of a
+    depend on the numbers of blocks. The case of a
     representation without terms, excluded by the semantic theorem, is covered: then both
-    sides are certifiably $0$.) -/)]
+    sides are certifiably $0$. -/)]
 theorem two_layout_cert : ∃ K : ℕ, ∀ (X : Type u) [Fintype X] [FinEnum X] [DecidableEq X] (L L' : ℕ)
     (blk : X → Fin L) (blk' : X → Fin L') (ι : Type v) (κ : Type v') [Fintype ι] [FinEnum ι]
     [Fintype κ] [FinEnum κ]

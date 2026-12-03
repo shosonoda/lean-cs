@@ -4,8 +4,8 @@ import TC0SubExp.Kernel.TaggedDefs
 /-!
 # Kernel K4: the tagged decomposition
 
-The tagged pencil of one orbit (claim SC4 of the digest; Theorem `thm:integerinput`, Lemma 21.2
-of the companion, and the per-orbit part of Lemma `lem:orb`). For row labels `x` and column
+The tagged pencil of one orbit (Theorem `thm:integerinput`, Lemma `lem:orbit` and Remark
+`sec06:rem-trunc`, and the per-orbit part of Lemma `lem:orb`). For row labels `x` and column
 labels `y`, `taggedPencil D x y` has entries
 `[x_p = y_{p'}] ∑_{j ≤ D} t^j L_j(z)_{p,p'}` in `ℤ[z_1..z_D][t]`
 (`Polynomial (MvPolynomial (Fin D) ℤ)`, see `TC0SubExp.Kernel.TaggedDefs` for the choice of
@@ -19,7 +19,7 @@ the representation), where `L_j(z) = ∑_{|S| ≤ j} g_j(|S|) z^S τ_S`.
    `s ∈ p △ p'`, and does not involve `z_s` otherwise.
 3. `tagBounded_det_taggedPencil` (tag degree at most layer number): every monomial `t^k z^α` of
    the determinant has `|α|_1 ≤ k`; `readBounded_det_taggedPencil`: and `α_s ≤ 2^D`.
-4. `tagTrunc_spec` (Lemma 21.2): for `degBudget D ≤ W`, the truncation
+4. `tagTrunc_spec` (`sec06:rem-trunc`): for `degBudget D ≤ W`, the truncation
    `P_W = ∑_{k ≤ W} [t^k] det` has `P_W(1) = sign · ∏_p [x_p = y_{antipode p}]` and total degree
    at most `W`; `orbit_decomposition`: the signed wire-equality indicator is the sum of the
    tagged coefficients over the orbit-labelled index `tagIndex D W`.
@@ -588,7 +588,7 @@ theorem le_of_coeff_det_taggedPencil_ne_zero (D : ℕ) (x y : Pos D → Bool) (k
   (MvPolynomial.monomial_le_degreeOf s (MvPolynomial.mem_support_iff.mpr h)).trans
     (readBounded_det_taggedPencil D x y s k)
 
-/-! ## 4. Truncation (Lemma 21.2) -/
+/-! ## 4. Truncation -/
 
 -- HINT: `rw [Polynomial.eval_eq_sum_range' h 1]`
 -- (`eval x p = ∑ i ∈ range n, p.coeff i * x ^ i` for `p.natDegree < n`), then `simp`
@@ -602,7 +602,7 @@ lemma sum_range_coeff_eq_eval_one {f : Polynomial ℤ} {n : ℕ} (h : f.natDegre
   simp
 
 @[blueprint "lem:tagged-trunc-eval"
-  (statement := /-- Lemma 21.2 (a). For a cutoff $W\ge\mathrm{bud}(D)$, the truncation
+  (statement := /-- Truncation (a). For a cutoff $W\ge\mathrm{bud}(D)$, the truncation
     $P_W(z)=\sum_{k\le W}[t^k]\det M(t,z)$ satisfies $P_W(\mathbf 1)=\det\tilde M(1)$: the
     truncation in $t$ does not change the value at $z=\mathbf 1$, $t=1$. -/)]
 theorem eval_one_tagTrunc (D : ℕ) (x y : Pos D → Bool) {W : ℕ} (hW : degBudget D ≤ W) :
@@ -614,7 +614,7 @@ theorem eval_one_tagTrunc (D : ℕ) (x y : Pos D → Bool) {W : ℕ} (hW : degBu
   exact Finset.sum_congr rfl fun k _ => (Polynomial.coeff_map _ _).symm
 
 @[blueprint "lem:tagged-trunc-degree"
-  (statement := /-- Lemma 21.2 (b). For every cutoff $W$, the truncation $P_W$ has total
+  (statement := /-- Truncation (b). For every cutoff $W$, the truncation $P_W$ has total
     degree at most $W$ in $z$, because every monomial $t^kz^\alpha$ of the determinant has
     $|\alpha|_1\le k$. -/)]
 theorem totalDegree_tagTrunc_le (D : ℕ) (x y : Pos D → Bool) (W : ℕ) :
@@ -623,12 +623,11 @@ theorem totalDegree_tagTrunc_le (D : ℕ) (x y : Pos D → Bool) (W : ℕ) :
     (tagBounded_det_taggedPencil D x y k).trans (Nat.lt_succ_iff.mp (Finset.mem_range.mp hk))
 
 @[blueprint "atlas:lem-21-2"
-  (statement := /-- Lemma 21.2 for one orbit (integer read-degree projection). Let
+  (statement := /-- Truncation for one orbit (integer read-degree projection). Let
     $W\ge\mathrm{bud}(D)$ and
     $P_W(z):=\mathrm{Trunc}_{t,\le W}\det M(t,z)\big|_{t=1}$. Then
     $$P_W(\mathbf 1)=\operatorname{sgn}(p\mapsto\bar p)\prod_{p}[x_p=y_{\bar p}]
-      \qquad\text{and}\qquad\deg P_W\le W .$$
-    (The companion takes $W=\lceil 2q(\sqrt{d'}+1)\rceil\ge\mathrm{bud}(D)$.) -/)]
+      \qquad\text{and}\qquad\deg P_W\le W .$$ -/)]
 theorem tagTrunc_spec (D : ℕ) (x y : Pos D → Bool) {W : ℕ} (hW : degBudget D ≤ W) :
     MvPolynomial.eval (fun _ => (1 : ℤ)) (tagTrunc D x y W)
         = ((Equiv.Perm.sign (swapPerm (Finset.univ : Pos D)) : ℤˣ) : ℤ)
@@ -738,16 +737,13 @@ theorem sum_tagBox_tagCoeff (D : ℕ) (x y : Pos D → Bool) (k : ℕ) :
     $\Lambda(D,W)=\{(k,\alpha):0\le k\le W,\ 0\le\alpha_s\le q,\ |\alpha|_1\le k\}$:
     $$\operatorname{sgn}(p\mapsto\bar p)\prod_{p}[x_p=y_{\bar p}]
       =\sum_{(k,\alpha)\in\Lambda(D,W)}[t^kz^\alpha]\det M(t,z).$$
-    Zero coefficients are allowed. Differences with the paper's $\Lambda_\omega$: the cutoff
-    $W$ is a parameter (any $W\ge\mathrm{bud}(D)$; the paper takes
-    $w_\omega=\lceil 2q(\sqrt{d'}+1)\rceil$, see the next statement), and the orbit sign is
-    kept on the left-hand side instead of being absorbed in the determinant. -/)]
+    Zero coefficients are allowed. -/)]
 theorem orbit_decomposition (D : ℕ) (x y : Pos D → Bool) {W : ℕ} (hW : degBudget D ≤ W) :
     ((Equiv.Perm.sign (swapPerm (Finset.univ : Pos D)) : ℤˣ) : ℤ)
         * ∏ p : Pos D, (if x p = y (antipode p) then 1 else 0)
       = ∑ β ∈ tagIndex D W, tagCoeff D x y β := by
-  /-- Both sides are $P_W(\mathbf 1)$: the left one by Lemma 21.2 (a), the right one layer by
-  layer. -/
+  /-- Both sides are $P_W(\mathbf 1)$: the left one by the truncation lemma (a), the right one
+  layer by layer. -/
   rw [sum_tagIndex, ← det_pencil_eval_one, ← eval_one_tagTrunc D x y hW, tagTrunc, map_sum]
   exact Finset.sum_congr rfl fun k _ => (sum_tagBox_tagCoeff D x y k).symm
 
@@ -762,11 +758,11 @@ lemma degBudget_le_ceil (D : ℕ) : degBudget D ≤ ⌈2 * (2 : ℝ) ^ D * (Real
   exact (h1.trans h2).trans (Nat.le_ceil _)
 
 @[blueprint "lem:orb-decomposition-paper"
-  (statement := /-- Tagged decomposition with the paper's index set: for
-    $w_\omega=\lceil 2q(\sqrt{d'}+1)\rceil$, $q=2^{d'}$, $D=d'$, and
-    $\Lambda_\omega=\{(k,\alpha):0\le k\le w_\omega,\ 0\le\alpha_s\le q,\ |\alpha|_1\le k\}$,
+  (statement := /-- Tagged decomposition for the cutoff
+    $w=\lceil 2q(\sqrt D+1)\rceil$, $q=2^D$, and
+    $\Lambda=\{(k,\alpha):0\le k\le w,\ 0\le\alpha_s\le q,\ |\alpha|_1\le k\}$,
     $$\operatorname{sgn}(p\mapsto\bar p)\prod_{p}[x_p=y_{\bar p}]
-      =\sum_{(k,\alpha)\in\Lambda_\omega}[t^kz^\alpha]\det M_\omega(t,z).$$ -/)]
+      =\sum_{(k,\alpha)\in\Lambda}[t^kz^\alpha]\det M(t,z).$$ -/)]
 theorem orbit_decomposition_ceil (D : ℕ) (x y : Pos D → Bool) :
     ((Equiv.Perm.sign (swapPerm (Finset.univ : Pos D)) : ℤˣ) : ℤ)
         * ∏ p : Pos D, (if x p = y (antipode p) then 1 else 0)
@@ -774,8 +770,8 @@ theorem orbit_decomposition_ceil (D : ℕ) (x y : Pos D → Bool) :
   orbit_decomposition D x y (degBudget_le_ceil D)
 
 @[blueprint "lem:orb-decomposition-signed"
-  (statement := /-- The same decomposition with the orbit sign absorbed in the coefficients,
-    as in the paper: for $W\ge\mathrm{bud}(D)$ and
+  (statement := /-- The same decomposition with the orbit sign absorbed in the coefficients:
+    for $W\ge\mathrm{bud}(D)$ and
     $A_\beta:=\operatorname{sgn}(p\mapsto\bar p)\,[t^kz^\alpha]\det M(t,z)$,
     $$\prod_{p}[x_p=y_{\bar p}]=\sum_{\beta\in\Lambda(D,W)}A_\beta .$$ -/)]
 theorem orbit_decomposition_signed (D : ℕ) (x y : Pos D → Bool) {W : ℕ}

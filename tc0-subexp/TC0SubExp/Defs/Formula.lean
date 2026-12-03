@@ -5,19 +5,18 @@ import Architect
 # Formulas of the propositional threshold calculus PTK
 
 Definition module: the formulas of PTK (Cook–Nguyen, *Logical Foundations of Proof Complexity*,
-Section X.4.1, as used in the paper's definition "Proof size and arithmetic notation"), their
+Section X.4.1, as used in Section `sec:ptk` of the paper), their
 semantics, depth, size and substitution.
 
 ## Conventions
 
 * `Formula V` has three constructors: a variable `var v`, a negation `neg A` and the unbounded
-  fan-in threshold connective `thr j [A₁, …, A_m]`, the paper's `T_{m,j}(A₁, …, A_m)`: "at least
+  fan-in threshold connective `thr j [A₁, …, A_m]`, written `T_{m,j}(A₁, …, A_m)`: "at least
   `j` of the `m` arguments are true". The fan-in `m` is the length of the argument list (so there
   is no `m`/list mismatch), `m = 0` is allowed, and `j` is any natural number.
 * Boundary cases are *the same connective*, not new constructors:
   conjunction is `thr m [A₁, …, A_m]`, disjunction is `thr 1 [A₁, …, A_m]`,
-  `thr 0 As` is true for every `As` (the paper's `T_{m,j} = ⊤` for `j ≤ 0`; negative `j` do not
-  exist here) and `thr j As` is false when `j > m` (the paper's `T_{m,j} = ⊥` for `j > m`).
+  `thr 0 As` is true for every `As` and `thr j As` is false when `j > m`.
   The constants are `top = thr 0 []` and `bot = thr 1 []`.
 * A formula is a tree (an inductive term): no sharing of subformulas.
 * **Depth**: `depth (var v) = 0`, `depth (neg A) = depth A + 1`,
@@ -283,7 +282,7 @@ true". For `j > m` the first conjunct is false, so the formula is false outside 
   (statement := /-- \emph{Exact count} is the abbreviation
     $C_{m,j}(A_1,\dots,A_m):=T_{m,j}(A_1,\dots,A_m)\wedge\neg T_{m,j+1}(A_1,\dots,A_m)$
     (a binary conjunction, i.e. $T_{2,2}$). It is true iff exactly $j$ of the $A_i$ are true; in
-    particular it is false for $j>m$, as the paper requires. It is not a new connective. -/)]
+    particular it is false for $j>m$. It is not a new connective. -/)]
 def exact (j : ℕ) (As : List (Formula V)) : Formula V :=
   Formula.and [thr j As, neg (thr (j + 1) As)]
 

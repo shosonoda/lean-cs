@@ -2,7 +2,7 @@ import TC0SubExp.Proof.Threshold
 import TC0SubExp.Proof.BranchDefs
 
 /-!
-# Local branching (`lem:branch`, Appendix B) and clauses as antecedent formulas
+# Local branching (`lem:branch`) and clauses as antecedent formulas
 
 Theorem module on the definitions of `TC0SubExp.Defs.PTK` and `TC0SubExp.Proof.BranchDefs`.
 
@@ -400,8 +400,8 @@ lemma branch_size_le (s₁ s₂ t r : ℕ) {N F F' h G : ℕ} (hF : F ≤ N) (hF
   omega
 
 @[blueprint "lem:branch"
-  (statement := /-- \emph{Local branching (corrected form of the paper's Lemma, additive
-    overhead).} Let $\Gamma,\Delta$ be lists of formulas, $H$ a list of formulas (the heart),
+  (statement := /-- \emph{Local branching (additive overhead).}
+    Let $\Gamma,\Delta$ be lists of formulas, $H$ a list of formulas (the heart),
     $P_1,\dots,P_t$ lists of formulas (the petals) such that for every $i$ the list $\Gamma$
     contains a disjunction $\bigvee C_i$ with $C_i\subseteq H\cup P_i$, and $U$ a list of
     formulas each of which is $\neg h$, or satisfies $h=\neg u$, for some $h\in H$ (units
@@ -599,7 +599,7 @@ theorem Derives.branch_clauses {H U : List (V × Bool)} {Ps : List (List (V × B
       \mathsf{PTK}\bigl[d,\ s_1+s_2+8\,\bigl(|\Gamma|+(2k+1)(t+1)+2\bigr)^3\bigr]
       \vdash_{\mathcal H}\Gamma\Rightarrow\ .
     \]
-    This is the paper's local branching lemma in the form used by the induction over the
+    This is the local branching lemma in the form used by the induction over the
     sparsification tree: the overhead of a node is additive and polynomial in the size of the
     node, and the depth does not grow. -/)]
 theorem Derives.branch_node {H : List (V × Bool)} {Ps : List (List (V × Bool))}

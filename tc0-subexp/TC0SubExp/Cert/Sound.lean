@@ -14,7 +14,7 @@ Theorem module for `TC0SubExp.Cert.Defs`.
   assignment (the "exact bounded integer interface": no expression can overflow its width), and
   `Expr.one_le_width`.
 * **Length budget**: `Expr.width_le_size_pow : e.width ≤ e.size ^ (e.opDepth + 1)` (label
-  `lem:cert-lengthbudget`, the calculus form of the paper's `lem:lengthbudget`): for bounded
+  `lem:cert-lengthbudget`): for bounded
   operation depth the widths are polynomial in the sizes, so the cost of a derivation need not
   charge bit lengths separately.
 * `Expr.eval_restrict`: the value of a restriction is the value under the overridden
@@ -237,9 +237,7 @@ smaller than `2 ^ width`. -/
   (statement := /-- \textbf{Widths bound the values.} For every integer expression $e$ and
     every assignment $\sigma$: $|\mathrm{eval}_\sigma(e)|<2^{w(e)}$. Hence a sign bit and
     $w(e)$ magnitude bits represent the value of $e$ exactly, for all inputs: no expression of
-    the calculus overflows, and no side condition on the values is ever needed. (Paper: Lemma
-    \texttt{lem:lengthbudget} and the ``sufficient padded lengths for arbitrary values at the
-    abstract interface''.) -/)]
+    the calculus overflows, and no side condition on the values is ever needed. -/)]
 theorem natAbs_eval_lt (σ : V → Bool) (e : Expr V) : (e.eval σ).natAbs < 2 ^ e.width := by
   induction e with
   | const c =>
@@ -341,12 +339,9 @@ the description size as soon as the operation depth is bounded. -/
 @[blueprint "lem:cert-lengthbudget"
   (statement := /-- \textbf{Length budget.} For every integer expression $e$:
     $w(e)\le|e|^{\mathrm{od}(e)+1}$. Hence in a derivation of operation depth $c$ and cost $s$
-    every expression has at most $s^{c+1}$ magnitude bits: the hypothesis ``all intermediate
-    magnitudes have at most $s$ bits'' of Lemma \texttt{lem:arith} is automatic for bounded
-    operation depth, and need not be charged separately. (The paper's Lemma
-    \texttt{lem:lengthbudget} gives a bound linear in the charged leaf lengths for the exact
-    values; the widths used here are those of the templates on arbitrary inputs, which are
-    larger but still polynomial.) -/)]
+    every expression has at most $s^{c+1}$ magnitude bits, so that the bit lengths need not
+    be charged separately in Theorem \texttt{lem:arith}. The widths used here are those of the
+    templates on arbitrary inputs. -/)]
 theorem width_le_size_pow (e : Expr V) : e.width ≤ e.size ^ (e.opDepth + 1) := by
   induction e with
   | const c => simp only [width, size, opDepth, zero_add, pow_one]; omega
@@ -440,8 +435,8 @@ theorem overrideList_map (ρ : V → Option Bool) (σ : V → Bool) (xs : List V
 
 /-- The value of a restriction is the value under the overridden assignment. -/
 @[blueprint "aux:cert-eval-restrict"
-  (statement := /-- \emph{Restriction is substitution} (semantic form of Lemma
-    \texttt{lem:tablerestrict}): $\mathrm{eval}_\sigma(e^\rho)=\mathrm{eval}_{\sigma[\rho]}(e)$,
+  (statement := /-- \emph{Restriction is substitution} (semantic form):
+    $\mathrm{eval}_\sigma(e^\rho)=\mathrm{eval}_{\sigma[\rho]}(e)$,
     where $\sigma[\rho]$ is $\rho$ on the variables fixed by $\rho$ and $\sigma$ elsewhere. In
     particular $e^\rho$ and $e$ have the same value under every assignment that agrees with
     $\rho$. -/)]

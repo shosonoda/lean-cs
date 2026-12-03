@@ -56,8 +56,10 @@ theorem le_mul5 {a b c d e : ℕ} (ha : 1 ≤ a) (hb : 1 ≤ b) (hc : 1 ≤ c) (
 
 /-- **`lem:orb`, certified**: `W = ε ∑_{λ∈Λ} A_λ`. -/
 @[blueprint "lem:orb-cert"
-  (statement := /-- \textbf{Certified orbit-labelled decomposition} (Lemma \texttt{lem:orb},
-    the certificate). There is an absolute constant $K$ such that for every atlas with words
+  (statement := /-- \textbf{Certified orbit-labelled decomposition} (certified form of Lemma
+    \texttt{lem:orb},
+    line 7 of the table of certificates). There is an absolute constant $K$ such that for every
+    atlas with words
     in $[L]^d$ and all cutoffs $w_\omega\ge\mathrm{bud}(d_\omega)$, with $\Lambda$ the index
     set:
     $$\mathsf{Cert}\bigl[c_\ast,\ K\,\bigl(2^{2^{d+1}}(|a|+|b|)\bigr)^K\bigr]\vdash\ \Rightarrow
@@ -66,10 +68,8 @@ theorem le_mul5 {a b c d e : ℕ} (ha : 1 ≤ a) (hb : 1 ≤ b) (hc : 1 ≤ c) (
       \mathrm{Tab}_{A_{\omega,\lambda_\omega}}(X_\omega)\bigr)_\omega
       \Bigr)_{\lambda\in\Lambda}}_{b}.$$
     The cost is polynomial in the explicit product expansion and the local tables, times the
-    number $2^{|X_\omega|}\le2^{2^{d+1}}$ of rows of the truth table of one orbit. (Paper:
-    ``the identity $W=\sum_{\lambda\in\Lambda}A_\lambda$ has a uniform fixed-depth
-    integer-arithmetic proof of size polynomial in the explicit product expansion, the local
-    tables, and $N$''; the sign $\varepsilon$ is kept explicit.) -/)]
+    number $2^{|X_\omega|}\le2^{2^{d+1}}$ of rows of the truth table of one orbit. The sign
+    $\varepsilon$ is kept explicit. -/)]
 theorem orb_cert : ∃ K : ℕ, ∀ (U : Type u₁) (V : Type u₂) (E : Type u₃) [Fintype E] [FinEnum E]
     [DecidableEq E] (G : Bigraph U V E) (d L : ℕ) (A : Atlas.Atlas G d L) [FinEnum A.Orbit]
       (w : A.Orbit → ℕ) [FinEnum ↥(A.globalIndex w)],
@@ -104,7 +104,9 @@ theorem orb_cert : ∃ K : ℕ, ∀ (U : Type u₁) (V : Type u₂) (E : Type u�
 
 /-- **`lem:terminal`, certified**: `P = ∑_λ G_{r,λ}`, each leaf in its direction. -/
 @[blueprint "lem:terminal"
-  (statement := /-- \textbf{Certified terminal expansion} (Lemma \texttt{lem:terminal}). There
+  (statement := /-- \textbf{Certified terminal expansion} (certified form of Lemma
+    \texttt{lem:terminal},
+    line 8 of the table of certificates). There
     is an absolute constant $K$ such that for every Boolean incidence network with an atlas
     (words in $[L]^d$), every family of adapted permutations, cutoffs
     $w_\omega\ge\mathrm{bud}(d_\omega)$ with index set $\Lambda$, every choice
@@ -114,11 +116,9 @@ theorem orb_cert : ∃ K : ℕ, ∀ (U : Type u₁) (V : Type u₂) (E : Type u�
     $$\mathsf{Cert}\bigl[c_\ast,\ K\,\bigl(2^{2^{d+1}}\,(|\Lambda|+1)\,(S_{\max}+2)\,
       (N_{\mathrm{cells}}+1)\,(|[\![P]\!]|+2)\bigr)^K\bigr]\vdash\ \Rightarrow
       [\![P]\!]=\sum\bigl([\![G_{r,\lambda}]\!]\bigr)_{\lambda\in\Lambda}.$$
-    The right side is the flat expression of the last level (no descent block). (Paper: ``the
-    identity $P=\sum_\lambda G_{r,\lambda}$ has a fixed-depth threshold-Frege proof of
-    polynomial overhead in the total sizes from Lemmas \texttt{lem:orb} and
-    \texttt{lem:tuple}''. The identity holds for every choice of the directions; the good
-    direction only matters for $S_{\max}$.) -/)]
+    The right side is the flat expression of the last level (no descent block).
+    The identity holds for every choice of the directions; the good direction only matters
+    for $S_{\max}$. -/)]
 theorem terminal_cert : ∃ K : ℕ, ∀ (U : Type u₁) (V : Type u₂) (E : Type u₃) [Fintype U] [FinEnum U]
     [Fintype V] [FinEnum V] [Fintype E] [FinEnum E] [DecidableEq U] [DecidableEq V] [DecidableEq E]
     (N : Network U V E) (d L : ℕ) (A : Atlas.Atlas N.toBigraph d L) [FinEnum A.Orbit]

@@ -324,7 +324,8 @@ levels charged, `P = 0` is certifiable at a cost polynomial in the charge and `2
 from `terminal_cert`, `lift_cert`, `root_cert` and `descent_cert`. -/
 @[blueprint "prop:abstractlift"
   (statement := /-- \textbf{Certified hereditary square-lifting principle, for a network}
-    (Proposition \texttt{prop:abstractlift} with the constructor of Lemmas \texttt{lem:tuple},
+    (certified form of Proposition \texttt{prop:abstractlift}, with the constructor of Lemmas
+    \texttt{lem:tuple},
     \texttt{lem:terminal}, \texttt{lem:lift}). There is an absolute constant $K$ such that
     for every Boolean incidence network with $P\equiv0$, every atlas with words in $[L]^d$,
     $d\ge1$, bounded with a constant $c$, and every ordered partition of the endpoint bits
@@ -334,11 +335,7 @@ from `terminal_cert`, `lift_cert`, `root_cert` and `descent_cert`. -/
     where $S$ is the charge of the square lifting (all tuples of all levels with the size
     bounds of their representations in a good direction). The operation depth $c_\ast$ does
     not depend on $r$, on the partition or on the layouts; $K=8(K_7+K_5+K_r+K_6)+1$ for the
-    constants of \texttt{lem:terminal}, \texttt{lem:lift}, the root and the descent. (Paper:
-    ``on the promise $P=0$ identically, a fixed-depth threshold proof of $P=0$ is
-    constructible in $2^{O(b)}\mathrm{poly}(S,m,r)$ time and symbol size. The depth depends
-    only on the fixed arithmetic templates \dots\ and not on the partitions, $r$ or the
-    number of different layouts.'') -/)]
+    constants of \texttt{lem:terminal}, \texttt{lem:lift}, the root and the descent. -/)]
 theorem network_lift_cert : ∃ K : ℕ, ∀ (U : Type u₁) (V : Type u₂) (E : Type u₃) [Fintype U]
     [FinEnum U]
     [Fintype V] [FinEnum V] [Fintype E] [FinEnum E] [DecidableEq U] [DecidableEq V] [DecidableEq E]

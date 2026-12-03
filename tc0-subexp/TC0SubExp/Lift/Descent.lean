@@ -35,7 +35,7 @@ omit [DecidableEq X] in
 @[blueprint "aux:lift-square-template"
   (statement := /-- \textbf{Nonnegative-square template} (semantic form). If an integer $h$
     satisfies $h=\sum_{a\in s}g(a)^2$ with integers $g(a)$ and $h=0$, then $g(a)=0$ for every
-    $a\in s$. (Tested: T4.1.) -/)]
+    $a\in s$. -/)]
 theorem eq_zero_of_sum_sq_eq_zero {ι : Type*} {s : Finset ι} {g : ι → ℤ} {h : ℤ}
     (hsq : h = ∑ a ∈ s, g a ^ 2) (h0 : h = 0) : ∀ a ∈ s, g a = 0 := by
   intro a ha
@@ -46,7 +46,7 @@ theorem eq_zero_of_sum_sq_eq_zero {ι : Type*} {s : Finset ι} {g : ι → ℤ} 
 @[blueprint "aux:lift-descent-step"
   (statement := /-- \textbf{One descent step at a prefix.} If
     $F(\xi)=\sum_{a\in\{0,1\}^S}G(\xi,a)^2$ and $F(\xi)=0$, then $G(\xi,a)=0$ for every
-    $a\in\{0,1\}^S$. (Tested: T4.1.) -/)]
+    $a\in\{0,1\}^S$. -/)]
 theorem descent_step {S : Finset X} {F G : (X → Bool) → ℤ} {x : X → Bool}
     (hsq : F x = ∑ a : S → Bool, G (extendBy S x a) ^ 2) (h0 : F x = 0) (a : S → Bool) :
     G (extendBy S x a) = 0 :=
@@ -55,7 +55,7 @@ theorem descent_step {S : Finset X} {F G : (X → Bool) → ℤ} {x : X → Bool
 @[blueprint "aux:lift-descent-step-forall"
   (statement := /-- \textbf{One descent step.} If $F(\xi)=\sum_{a\in\{0,1\}^S}G(\xi,a)^2$ for
     every $\xi$ and $F\equiv0$, then $G\equiv0$: the zeros at all constant restrictions of
-    the block $S$ give the zero at every assignment $y=(y,y|_S)$. (Tested: T4.1.) -/)]
+    the block $S$ give the zero at every assignment $y=(y,y|_S)$. -/)]
 theorem descent_step_forall {S : Finset X} {F G : (X → Bool) → ℤ}
     (hsq : ∀ x, F x = ∑ a : S → Bool, G (extendBy S x a) ^ 2) (h0 : ∀ x, F x = 0)
     (y : X → Bool) : G y = 0 := by
@@ -76,7 +76,7 @@ theorem sqLift_cons_eq_zero_iff (P : (X → Bool) → ℤ) (S : Finset X) (Bs : 
   (statement := /-- \textbf{The descent.} Let $B_1,\dots,B_r$ be finite sets of variables and
     $F_0,\dots,F_r$ integer-valued functions with
     $F_i(\xi)=\sum_{a\in\{0,1\}^{B_{i+1}}}F_{i+1}(\xi,a)^2$ for all $i<r$ and all $\xi$. If
-    $F_0\equiv0$ then $F_i\equiv0$ for every $i\le r$. (Tested: T4.2.) -/)]
+    $F_0\equiv0$ then $F_i\equiv0$ for every $i\le r$. -/)]
 theorem descent_family (Bs : List (Finset X)) (Hf : ℕ → (X → Bool) → ℤ)
     (hsq : ∀ (i : ℕ) (h : i < Bs.length) (x : X → Bool),
       Hf i x = ∑ a : (Bs[i] : Finset X) → Bool, Hf (i + 1) (extendBy Bs[i] x a) ^ 2)
@@ -90,7 +90,7 @@ theorem descent_family (Bs : List (Finset X)) (Hf : ℕ → (X → Bool) → ℤ
 
 @[blueprint "aux:lift-descent-terminal"
   (statement := /-- \textbf{The descent, conclusion.} If moreover $F_r=P$ (the terminal
-    identity), then $F_0\equiv0$ implies $P\equiv0$. (Tested: T4.2.) -/)]
+    identity), then $F_0\equiv0$ implies $P\equiv0$. -/)]
 theorem descent_terminal (Bs : List (Finset X)) (Hf : ℕ → (X → Bool) → ℤ)
     {P : (X → Bool) → ℤ}
     (hsq : ∀ (i : ℕ) (h : i < Bs.length) (x : X → Bool),
@@ -103,7 +103,7 @@ theorem descent_terminal (Bs : List (Finset X)) (Hf : ℕ → (X → Bool) → �
   (statement := /-- \textbf{The identities determine the lifted functions.} If
     $F_i(\xi)=\sum_{a\in\{0,1\}^{B_{i+1}}}F_{i+1}(\xi,a)^2$ for all $i<r$ and $F_r=P$, then
     $F_i=H_i$ for every $i\le r$. In particular the flat sums of the proof side are the
-    square-lifted functions. (Tested: T4.2.) -/)]
+    square-lifted functions. -/)]
 theorem family_eq_liftLevel (Bs : List (Finset X)) (Hf : ℕ → (X → Bool) → ℤ)
     {P : (X → Bool) → ℤ}
     (hsq : ∀ (i : ℕ) (h : i < Bs.length) (x : X → Bool),
@@ -148,7 +148,7 @@ variable {Λ : Type*} [Fintype Λ]
     The proof of 3 uses only the adjacent-level identities, the nonnegative-square template
     and the terminal identity $F_r=P$, as the certificate does. The blocks need not be
     disjoint or cover the variables; if they cover the variables, $F_0$ is a constant and one
-    evaluation decides (\texttt{flatSum\_eq\_zero\_iff\_of\_cover}). (Tested: T4.1, T4.2.) -/)]
+    evaluation decides (\texttt{flatSum\_eq\_zero\_iff\_of\_cover}). -/)]
 theorem abstractLift_sem {P : (X → Bool) → ℤ} {B : Λ → (X → Bool) → ℤ}
     (hP : ∀ x, P x = ∑ l, B l x) (Bs : List (Finset X)) :
     ((∀ y, P y = 0) → ∀ i x, flatSum B (Bs.drop i) x = 0) ∧
@@ -180,7 +180,7 @@ theorem forall_flatSum_eq_zero_iff {P : (X → Bool) → ℤ} {B : Λ → (X →
 @[blueprint "aux:lift-flat-sum-eq-zero-of-cover"
   (statement := /-- If the blocks cover all variables, the root flat sum is a constant and
     $F_0=0\iff P\equiv0$: the explicit evaluation of the root expression decides the
-    promise. (Tested: T1.5.) -/)]
+    promise. -/)]
 theorem flatSum_eq_zero_iff_of_cover {P : (X → Bool) → ℤ} {B : Λ → (X → Bool) → ℤ}
     (hP : ∀ x, P x = ∑ l, B l x) {Bs : List (Finset X)} (hcov : ∀ v, ∃ S ∈ Bs, v ∈ S)
     (x : X → Bool) : flatSum B Bs x = 0 ↔ ∀ y, P y = 0 := by

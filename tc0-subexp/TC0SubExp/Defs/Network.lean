@@ -5,7 +5,7 @@ import TC0SubExp.Defs.CNF
 # Boolean incidence networks
 
 Definition module: the bounded-degree Boolean incidence network of the paper (Definition
-"Incidence network" of the sequel; Definition 2.1 of the companion), its functions `Φ`, `W`,
+`sec08:def-network`), its functions `Φ`, `W`,
 `P = Φ W`, its number of solutions, and the incidence network of a CNF. The statements about
 these objects are in `TC0SubExp.Kernel.Global`.
 
@@ -16,9 +16,8 @@ these objects are in `TC0SubExp.Kernel.Global`.
   an `Atlas N.toBigraph d L`. The number of wires is `M = Fintype.card E`, the maximum degree
   is `Bigraph.MaxDegLE`.
 * Every wire `e` has two independent endpoint bits: `x e` at its `U`-end and `y e` at its
-  `V`-end. An assignment `X` of the `2M` endpoint bits is a pair `x y : E → Bool`. (The paper
-  does not say which end carries `x`; in the determinants the `x`'s label rows and the `y`'s
-  label columns.)
+  `V`-end. An assignment `X` of the `2M` endpoint bits is a pair `x y : E → Bool`. (In the
+  determinants the `x`'s label rows and the `y`'s label columns.)
 * The local predicate of a vertex is a Boolean function of the bits at that vertex *only*:
   `predU u : ({e // src e = u} → Bool) → Bool`. Locality holds by construction; no truth table
   and no arity bound is part of the structure (the degree bound is a hypothesis of the
@@ -26,8 +25,8 @@ these objects are in `TC0SubExp.Kernel.Global`.
 * Dummy labels are not part of the network: they only appear when an atlas is chosen
   (`TC0SubExp.Kernel.GlobalDefs`), where the row and the column of a padded cell are labelled
   `false`.
-* `Network.numSolutions` is the paper's `∑_X Φ(X) W(X)` (the companion's `Z_G`), a sum over all
-  `2^{2M}` assignments; `Network.numSolutions_eq_card` identifies it with the number of
+* `Network.numSolutions` is the paper's number of solutions `Z = ∑_X Φ(X) W(X)`, a sum over
+  all `2^{2M}` assignments; `Network.numSolutions_eq_card` identifies it with the number of
   assignments `z : E → Bool` of one bit per wire that satisfy all the local predicates.
 -/
 
@@ -103,8 +102,7 @@ def P [Fintype U] [Fintype V] [Fintype E] (N : Network U V E) (x y : E → Bool)
   (statement := /-- The \emph{number of solutions} of a network,
     $$Z:=\sum_{X}\Phi(X)\,W(X)=\sum_{x\in\{0,1\}^E}\ \sum_{y\in\{0,1\}^E}\Phi(x,y)\,W(x,y)
       \in\mathbb Z,$$
-    the sum over all the $2^{2M}$ assignments of the endpoint bits (the companion's
-    $Z_G$). -/)]
+    the sum over all the $2^{2M}$ assignments of the endpoint bits. -/)]
 def numSolutions [Fintype U] [Fintype V] [Fintype E] [DecidableEq E] (N : Network U V E) : ℤ :=
   ∑ x : E → Bool, ∑ y : E → Bool, N.Phi x y * wireEq x y
 
