@@ -7,61 +7,51 @@ import TC0SubExp
 
 namespace TC0SubExp.Challenge
 
-/-! ## Sec. 2: the proof system PTK (`Proof.Soundness`) -/
+/-! ## Theorem 2.7: soundness of PTK (`Proof.Soundness`) -/
 
-/-- **thm:ptk-sound**. A CNF that has a PTK refutation is unsatisfiable. -/
+universe u
+
+/-- **Theorem 2.7 (`thm:ptk-sound`), first claim**. If every sequent of the hypotheses is true
+under an assignment $\sigma$, then every line of a PTK derivation from these hypotheses is true
+under $\sigma$ (`PTK.IsDerivation.sound`). -/
+theorem thm_ptk_sound_derivation {V : Type u} {hyps : Set (Sequent V)} {π : PTK.Derivation V}
+    (σ : V → Bool) (h : PTK.IsDerivation hyps π) (hh : ∀ H ∈ hyps, H.eval σ = true) :
+    ∀ S ∈ π, S.eval σ = true := h.sound σ hh
+
+/-- **Theorem 2.7 (`thm:ptk-sound`), second claim**. A CNF that has a PTK refutation is
+unsatisfiable (`PTK.Refutation.not_satisfiable`). -/
 theorem thm_ptk_sound {n : ℕ} {F : CNF n} (π : PTK.Refutation F) : ¬ F.Satisfiable :=
   π.not_satisfiable
 
-/-! ## Sec. 3: the integer read-trading input (`Kernel.Swap`) -/
+/-! ## Theorems 1.1, 1.2 and 1.3: the existence theorems (`ArithImpl.MainStrong`) -/
 
-open Kernel in
-/-- **lem:A-top**. The top window operator is the antipodal swap: $A_D = \tau_{[D]}$. -/
-theorem lem_A_top (D : ℕ) : opA D D = tau Finset.univ := opA_top D
-
-/-! ## Theorem 1.1 (`Main.MainTheorem`, `Main.GLittleO`) -/
-
-/-- **thm:main**. For every arithmetic package and every $k\ge2$: every unsatisfiable CNF of
-width at most $k$ has a PTK refutation of constant depth and size
-$2^{C g_k(n)}(|F|+2)^C$, and of size $2^{C_\Delta n/\log\log(n+4)}(|F|+2)^{C_\Delta}$ when
-every variable occurs in at most $\Delta$ clauses (`MainTheorem`, `Defs/Statement.lean`). -/
-theorem thm_main : MainTheorem := mainTheorem
-
-/-- **thm:main**, without hypothesis and written out (no arithmetic package occurs). For every
-$k\ge2$ there are $D$, $C$ and a function $C'$ such that every unsatisfiable CNF $F$ of width at
-most $k$ on $n$ declared variables has a PTK refutation of depth at most $D$ and size at most
-$2^{C g_k(n)}(|F|+2)^C$, and of size at most
-$2^{C'(\Delta) n/\log_2\log_2(n+4)}(|F|+2)^{C'(\Delta)}$ when every variable occurs in at most
-$\Delta$ clauses (`mainTheorem_explicit`, `ArithImpl/MainUnconditional.lean`). -/
-theorem thm_main_explicit :
-    ∀ k : ℕ, 2 ≤ k → ∃ (D C : ℕ) (Cs : ℕ → ℕ), ∀ (n : ℕ) (F : CNF n),
-      F.width ≤ k → ¬ F.Satisfiable →
-        ∃ π : PTK.Refutation F, π.depth ≤ D ∧
-          (π.size : ℝ) ≤ (2 : ℝ) ^ ((C : ℝ) * g k n) * ((F.encLength : ℝ) + 2) ^ C ∧
-          ∀ Δ : ℕ, F.maxOcc ≤ Δ →
-            (π.size : ℝ) ≤
-              (2 : ℝ) ^ ((Cs Δ : ℝ) * sparseExponent n) * ((F.encLength : ℝ) + 2) ^ Cs Δ :=
-  mainTheorem_explicit
-
-/-! ## Theorem 1.1, strengthened (`ArithImpl.MainStrong`) -/
-
-/-- **thm:main-strong** (Theorem 1.1, strengthened). There are absolute constants $D$, $C_0$ and
-a function $C$ such that every unsatisfiable CNF $F$ on $n$ declared variables, of any width
-and with any number of occurrences, has one PTK refutation of depth at most $D$ whose size is
-at most $2^{C_0 m/\log_2\log_2(m+4)}(|F|+2)^{C_0}$, $m$ the number of literal occurrences, and
-at most $2^{C(k) g_k(n)}(|F|+2)^{C(k)}$ for every $k$ that bounds the width of $F$
-(`mainTheorem_strong`, `ArithImpl/MainStrong.lean`). -/
-theorem thm_main_strong :
-    ∃ (D C₀ : ℕ) (C : ℕ → ℕ), ∀ (n : ℕ) (F : CNF n), ¬ F.Satisfiable →
-      ∃ π : PTK.Refutation F, π.depth ≤ D ∧
+/-- **Theorem 1.1 (`thm:size`, size form)**. There is an absolute constant $C$ such that every
+unsatisfiable CNF $F$, of any width and with any number of occurrences, has a PTK refutation of
+depth at most $4546$ and size at most $2^{C m/\log_2\log_2(m+4)}(|F|+2)^{C}$, $m$ the number of
+literal occurrences (`mainTheorem_size_depth`). -/
+theorem thm_size :
+    ∃ C : ℕ, ∀ (n : ℕ) (F : CNF n), ¬ F.Satisfiable →
+      ∃ π : PTK.Refutation F, π.depth ≤ 4546 ∧
         (π.size : ℝ) ≤
-          (2 : ℝ) ^ ((C₀ : ℝ) * sparseExponent F.numLits) * ((F.encLength : ℝ) + 2) ^ C₀ ∧
-        ∀ k : ℕ, F.width ≤ k →
-          (π.size : ℝ) ≤ (2 : ℝ) ^ ((C k : ℝ) * g k n) * ((F.encLength : ℝ) + 2) ^ C k :=
-  mainTheorem_strong
+          (2 : ℝ) ^ ((C : ℝ) * sparseExponent F.numLits) * ((F.encLength : ℝ) + 2) ^ C :=
+  mainTheorem_size_depth
 
-/-- **thm:main-strong-depth**: the same with the explicit depth $4546$
-(`mainTheorem_strong_depth`, `ArithImpl/MainStrong.lean`). -/
+/-- **Theorem 1.2 (`thm:width`, width form)**. For every $k$ there is a constant $C$ such that
+every unsatisfiable CNF $F$ of width at most $k$ on $n$ declared variables has a PTK refutation
+of depth at most $4544$ and size at most $2^{C g_k(n)}(|F|+2)^{C}$ (`mainTheorem_width_depth`;
+the paper states the depth $4546$). -/
+theorem thm_width :
+    ∀ k : ℕ, ∃ C : ℕ, ∀ (n : ℕ) (F : CNF n), F.width ≤ k → ¬ F.Satisfiable →
+      ∃ π : PTK.Refutation F, π.depth ≤ 4544 ∧
+        (π.size : ℝ) ≤ (2 : ℝ) ^ ((C : ℝ) * g k n) * ((F.encLength : ℝ) + 2) ^ C :=
+  mainTheorem_width_depth
+
+/-- **Theorem 1.3 (`thm:main`, main theorem)**. There are a constant $C_0$ and a function $C$
+such that every unsatisfiable CNF $F$ on $n$ declared variables, of any width and with any
+number of occurrences, has one PTK refutation of depth at most $4546$ whose size is at most
+$2^{C_0 m/\log_2\log_2(m+4)}(|F|+2)^{C_0}$, $m$ the number of literal occurrences, and at most
+$2^{C(k) g_k(n)}(|F|+2)^{C(k)}$ for every $k$ that bounds the width of $F$
+(`mainTheorem_strong_depth`). -/
 theorem thm_main_strong_depth :
     ∃ (C₀ : ℕ) (C : ℕ → ℕ), ∀ (n : ℕ) (F : CNF n), ¬ F.Satisfiable →
       ∃ π : PTK.Refutation F, π.depth ≤ 4546 ∧
@@ -71,38 +61,53 @@ theorem thm_main_strong_depth :
           (π.size : ℝ) ≤ (2 : ℝ) ^ ((C k : ℝ) * g k n) * ((F.encLength : ℝ) + 2) ^ C k :=
   mainTheorem_strong_depth
 
-/-! ## Extensions of Theorem 1.1 (`ArithImpl.MainCorollaries`) -/
+/-- Theorem 1.3 with an existentially quantified depth $D$ in place of $4546$
+(`mainTheorem_strong`; kept from an earlier state of the challenge). -/
+theorem thm_main_strong :
+    ∃ (D C₀ : ℕ) (C : ℕ → ℕ), ∀ (n : ℕ) (F : CNF n), ¬ F.Satisfiable →
+      ∃ π : PTK.Refutation F, π.depth ≤ D ∧
+        (π.size : ℝ) ≤
+          (2 : ℝ) ^ ((C₀ : ℝ) * sparseExponent F.numLits) * ((F.encLength : ℝ) + 2) ^ C₀ ∧
+        ∀ k : ℕ, F.width ≤ k →
+          (π.size : ℝ) ≤ (2 : ℝ) ^ ((C k : ℝ) * g k n) * ((F.encLength : ℝ) + 2) ^ C k :=
+  mainTheorem_strong
 
-/-- **thm:main-derivation** (derivations instead of refutations). If a CNF $F$ entails a clause
-$c$, then $\Rightarrow c$ has a PTK derivation from the clause sequents of $F$ of depth at most
-$4546$ and of size within the bounds of the strengthened main theorem for $F\wedge\neg c$
-(`mainTheorem_derivation`, `ArithImpl/MainCorollaries.lean`). -/
-theorem thm_main_derivation :
-    ∃ (C₀ : ℕ) (C : ℕ → ℕ), ∀ (n : ℕ) (F : CNF n) (c : Clause n), F.Entails c →
-      ∃ s : ℕ, PTK.Derives F.hyps 4546 s c.toSequent ∧
-        (s : ℝ) ≤ (2 : ℝ) ^ ((C₀ : ℝ) * sparseExponent (F ++ c.negUnits).numLits) *
-          (((F ++ c.negUnits).encLength : ℝ) + 2) ^ C₀ ∧
-        ∀ k : ℕ, (F ++ c.negUnits).width ≤ k →
-          (s : ℝ) ≤ (2 : ℝ) ^ ((C k : ℝ) * g k n) *
-            (((F ++ c.negUnits).encLength : ℝ) + 2) ^ C k :=
-  mainTheorem_derivation
+/-! ## Theorem 12.10 and Corollaries 12.11 to 12.15 (`Main.GLittleO`, `ArithImpl.MainStrong`,
+`ArithImpl.MainCorollaries`) -/
 
-/-- **cor:csp** (Boolean constraint systems). For every arity bound $k$ there is $C$ such that
-the canonical CNF of every unsatisfiable constraint system $P$ of arity at most $k$, with
-arbitrary predicates, has a PTK refutation of depth at most $4546$ and size at most
-$2^{C M/\log_2\log_2(M+4)}(|P|+2)^C$, $M$ the number of incidences, and at most
-$2^{C g_k(n)}(|P|+2)^C$ (`mainTheorem_csp`, `ArithImpl/MainCorollaries.lean`). -/
-theorem cor_csp :
-    ∀ k : ℕ, ∃ C : ℕ, ∀ (n : ℕ) (P : CSP n), P.arity ≤ k → ¬ P.Satisfiable →
-      ∃ π : PTK.Refutation P.toCNF, π.depth ≤ 4546 ∧
-        (π.size : ℝ) ≤ (2 : ℝ) ^ ((C : ℝ) * sparseExponent P.numIncidences) *
-          ((P.encLength : ℝ) + 2) ^ C ∧
-        (π.size : ℝ) ≤ (2 : ℝ) ^ ((C : ℝ) * g k n) * ((P.encLength : ℝ) + 2) ^ C :=
-  mainTheorem_csp
+/-- **Theorem 12.10 (`thm:glittleo`)**. The exponent is sublinear: $g_k(n)=o(n)$ for every $k$
+(`g_isLittleO : GLittleO`). -/
+theorem thm_g_little_o : GLittleO := g_isLittleO
 
-/-- **thm:main-strong-occurring**: the strengthened main theorem with the width form also in the
-number of occurring variables (`mainTheorem_strong_occurring`,
-`ArithImpl/MainCorollaries.lean`). -/
+/-- **Corollary 12.11 (`cor:occ`, bounded occurrence)**. For every $k$ there are $C$ and a
+function $C'$ such that every unsatisfiable CNF $F$ of width at most $k$ on $n$ declared
+variables has a PTK refutation of depth at most $4546$ and size at most $2^{C g_k(n)}(|F|+2)^C$,
+and of size at most $2^{C'(\Delta) n/\log_2\log_2(n+4)}(|F|+2)^{C'(\Delta)}$ when every variable
+occurs in at most $\Delta$ clauses (`mainTheorem_explicit_of_strong`). -/
+theorem cor_occ :
+    ∀ k : ℕ, ∃ (C : ℕ) (Cs : ℕ → ℕ), ∀ (n : ℕ) (F : CNF n),
+      F.width ≤ k → ¬ F.Satisfiable →
+        ∃ π : PTK.Refutation F, π.depth ≤ 4546 ∧
+          (π.size : ℝ) ≤ (2 : ℝ) ^ ((C : ℝ) * g k n) * ((F.encLength : ℝ) + 2) ^ C ∧
+          ∀ Δ : ℕ, F.maxOcc ≤ Δ →
+            (π.size : ℝ) ≤
+              (2 : ℝ) ^ ((Cs Δ : ℝ) * sparseExponent n) * ((F.encLength : ℝ) + 2) ^ Cs Δ :=
+  mainTheorem_explicit_of_strong
+
+/-- **Corollary 12.12 (`cor:linear`, linear size)**. There is an absolute constant $C_0$ such
+that for every $a$, every unsatisfiable CNF $F$ on $n$ declared variables with at most $a\,n$
+literal occurrences, of any width, has a PTK refutation of depth at most $4546$ and size at most
+$2^{C_0 a\,n/\log_2\log_2(n+4)}(|F|+2)^{C_0}$ (`mainTheorem_linear`). -/
+theorem cor_linear :
+    ∃ C₀ : ℕ, ∀ (a n : ℕ) (F : CNF n), F.numLits ≤ a * n → ¬ F.Satisfiable →
+      ∃ π : PTK.Refutation F, π.depth ≤ 4546 ∧
+        (π.size : ℝ) ≤
+          (2 : ℝ) ^ ((C₀ : ℝ) * ((a : ℝ) * sparseExponent n)) *
+            ((F.encLength : ℝ) + 2) ^ C₀ :=
+  mainTheorem_linear
+
+/-- **Corollary 12.13 (`sec12:occurring`, occurring variables)**: the main theorem with the
+width form also in the number of occurring variables (`mainTheorem_strong_occurring`). -/
 theorem thm_main_strong_occurring :
     ∃ (C₀ : ℕ) (C : ℕ → ℕ), ∀ (n : ℕ) (F : CNF n), ¬ F.Satisfiable →
       ∃ π : PTK.Refutation F, π.depth ≤ 4546 ∧
@@ -114,12 +119,74 @@ theorem thm_main_strong_occurring :
             ((F.encLength : ℝ) + 2) ^ C k :=
   mainTheorem_strong_occurring
 
-/-- **eq:densemain**, the exponent is sublinear: $g_k(n)=o(n)$ for every $k$ (`GLittleO`). -/
-theorem thm_g_little_o : GLittleO := g_isLittleO
+/-- **Corollary 12.14 (`cor:csp`, Boolean constraint systems)**. For every arity bound $k$
+there is $C$ such that the canonical CNF of every unsatisfiable constraint system $P$ of arity
+at most $k$, with arbitrary predicates, has a PTK refutation of depth at most $4546$ and size at
+most $2^{C M/\log_2\log_2(M+4)}(|P|+2)^C$, $M$ the number of incidences, and at most
+$2^{C g_k(n)}(|P|+2)^C$ (`mainTheorem_csp`). -/
+theorem cor_csp :
+    ∀ k : ℕ, ∃ C : ℕ, ∀ (n : ℕ) (P : CSP n), P.arity ≤ k → ¬ P.Satisfiable →
+      ∃ π : PTK.Refutation P.toCNF, π.depth ≤ 4546 ∧
+        (π.size : ℝ) ≤ (2 : ℝ) ^ ((C : ℝ) * sparseExponent P.numIncidences) *
+          ((P.encLength : ℝ) + 2) ^ C ∧
+        (π.size : ℝ) ≤ (2 : ℝ) ^ ((C : ℝ) * g k n) * ((P.encLength : ℝ) + 2) ^ C :=
+  mainTheorem_csp
 
-/-! ## The uniform form (`Uniform.Defs`, `Uniform.Top.Final`) -/
+/-- **Corollary 12.15 (`cor:derive`, derivations), first claim**. If a CNF $F$ entails a clause
+$c$, then $F$ together with the unit clauses of the complementary literals of $c$ is
+unsatisfiable (`CNF.not_satisfiable_of_entails`). -/
+theorem cor_derive_unsat {n : ℕ} {F : CNF n} {c : Clause n} (h : F.Entails c) :
+    ¬ (F ++ c.negUnits).Satisfiable := CNF.not_satisfiable_of_entails h
 
-/-- **thm:uniform**. There are a deterministic multi-tape Turing machine with
+/-- **Corollary 12.15 (`cor:derive`), second claim**. For $d\ge1$: a PTK refutation of depth
+$d$ and size $s$ of $F$ together with the unit clauses of the complementary literals of
+$c=(a_1,\dots,a_j)$ gives a PTK derivation of $\Rightarrow a_1,\dots,a_j$ from the clause
+sequents of $F$ of depth $d$ and size $(4j+16)\,s$ (`PTK.Derives.of_negUnits`). -/
+theorem cor_derive_transfer {n : ℕ} {F : CNF n} {c : Clause n} {d s : ℕ} (hd : 1 ≤ d)
+    (h : PTK.Derives (F ++ c.negUnits).hyps d s Sequent.empty) :
+    PTK.Derives F.hyps d (s * (4 * c.length + 16)) c.toSequent := PTK.Derives.of_negUnits hd h
+
+/-- **Corollary 12.15 (`cor:derive`), third claim**. If a CNF $F$ entails a clause $c$, then
+$\Rightarrow c$ has a PTK derivation from the clause sequents of $F$ of depth at most $4546$ and
+of size within the bounds of the main theorem for $F\wedge\neg c$
+(`mainTheorem_derivation`). -/
+theorem thm_main_derivation :
+    ∃ (C₀ : ℕ) (C : ℕ → ℕ), ∀ (n : ℕ) (F : CNF n) (c : Clause n), F.Entails c →
+      ∃ s : ℕ, PTK.Derives F.hyps 4546 s c.toSequent ∧
+        (s : ℝ) ≤ (2 : ℝ) ^ ((C₀ : ℝ) * sparseExponent (F ++ c.negUnits).numLits) *
+          (((F ++ c.negUnits).encLength : ℝ) + 2) ^ C₀ ∧
+        ∀ k : ℕ, (F ++ c.negUnits).width ≤ k →
+          (s : ℝ) ≤ (2 : ℝ) ^ ((C k : ℝ) * g k n) *
+            (((F ++ c.negUnits).encLength : ℝ) + 2) ^ C k :=
+  mainTheorem_derivation
+
+/-! ## Theorem 13.1 and Theorems A and B: the uniform theorems (`Uniform.Defs`,
+`Uniform.Top.Final`, `Uniform.Top.TheoremAB`) -/
+
+section Uniform
+
+open Turing Filter Asymptotics TC0SubExp.Uniform
+
+/-- **Theorem 13.1 (`thm:uniform`, uniformity)**. There are a multi-stack machine $M$ of
+Mathlib with finite alphabets, a constant $C_0$ and constants $C(k)$ such that for every
+unsatisfiable CNF $F$ on $n$ declared variables there are a PTK refutation $\pi$ of $F$ of
+depth at most $4546$ and a number $t$ such that $M$, started on the word of $F$, halts within
+$t$ steps with the word of $\pi$, and both $t$ and the size of $\pi$ are at most
+$2^{C_0\,m/\log_2\log_2(m+4)}(|F|+2)^{C_0}$, $m$ the number of literal occurrences, and at most
+$2^{C(k)\,g_k(n)}(|F|+2)^{C(k)}$ for every $k$ at least the width of $F$
+(`Uniform.uniformMainTheorem_sized`). The statement is about unsatisfiable formulas. -/
+theorem thm_uniform_sized :
+    ∃ (M : TM2ComputableAux Bool Bool) (C₀ : ℕ) (C : ℕ → ℕ), (∀ i, Finite (M.tm.Γ i)) ∧
+      ∀ (n : ℕ) (F : CNF n), ¬ F.Satisfiable →
+        ∃ (π : PTK.Refutation F) (t : ℕ), π.depth ≤ 4546 ∧
+          OutputsWithin M (encCNF F) (encProof π.lines) t ∧
+          (t : ℝ) ≤ sizeBound C₀ F ∧ (π.size : ℝ) ≤ sizeBound C₀ F ∧
+          ∀ k : ℕ, F.width ≤ k →
+            (t : ℝ) ≤ widthBound C k F ∧ (π.size : ℝ) ≤ widthBound C k F :=
+  Uniform.uniformMainTheorem_sized
+
+/-- **Theorem 13.1 (`thm:uniform`), the bounds on the time**. There are a deterministic
+multi-tape Turing machine with
 finite alphabets, a constant $C_0$ and constants $C(k)$ such that for every unsatisfiable CNF
 $F$ the machine, started on the word of $F$, halts within $t$ steps with the word of a PTK
 refutation of $F$ of depth at most $4546$ on its output tape, where
@@ -128,12 +195,6 @@ $t\le2^{C(k)\,g_k(n)}(|F|+2)^{C(k)}$ for every $k$ at least the width of $F$
 (`Uniform.UniformMainTheorem`, `Uniform/Defs.lean`). The statement is about unsatisfiable
 formulas. -/
 theorem thm_uniform : Uniform.UniformMainTheorem := Uniform.uniformMainTheorem
-
-/-! ## Theorems A and B: the uniform form with time and size (`Uniform.Top.TheoremAB`) -/
-
-section TheoremAB
-
-open Turing Filter Asymptotics TC0SubExp.Uniform
 
 /-- **Theorem A (arbitrary CNFs)**. One machine and one constant $C$: for every
 unsatisfiable CNF $F$ with $L$ literal occurrences the machine, started on the word of $F$,
@@ -167,6 +228,42 @@ theorem thm_uniform_B :
             (π.size : ℝ) ≤ (2 : ℝ) ^ f n * ((F.encLength : ℝ) + 2) ^ C :=
   Uniform.uniformTheorem_fixedWidth
 
-end TheoremAB
+end Uniform
+
+/-! ## Kept from earlier states of the challenge (`Main.MainTheorem`,
+`ArithImpl.MainUnconditional`, `Kernel.Swap`)
+
+Two earlier forms of the main theorem, for widths $k\ge2$ with an occurrence bound, and one
+sample identity of the section on the determinantal input. By the criteria above they would
+not be added today; they stay because they were certified in the earlier runs. -/
+
+/-- An earlier form of the main theorem, relative to an arithmetic package. For every
+arithmetic package and every $k\ge2$: every unsatisfiable CNF of
+width at most $k$ has a PTK refutation of constant depth and size
+$2^{C g_k(n)}(|F|+2)^C$, and of size $2^{C_\Delta n/\log\log(n+4)}(|F|+2)^{C_\Delta}$ when
+every variable occurs in at most $\Delta$ clauses (`MainTheorem`, `Defs/Statement.lean`). -/
+theorem thm_main : MainTheorem := mainTheorem
+
+/-- The same without hypothesis and written out (no arithmetic package occurs). For every
+$k\ge2$ there are $D$, $C$ and a function $C'$ such that every unsatisfiable CNF $F$ of width at
+most $k$ on $n$ declared variables has a PTK refutation of depth at most $D$ and size at most
+$2^{C g_k(n)}(|F|+2)^C$, and of size at most
+$2^{C'(\Delta) n/\log_2\log_2(n+4)}(|F|+2)^{C'(\Delta)}$ when every variable occurs in at most
+$\Delta$ clauses (`mainTheorem_explicit`, `ArithImpl/MainUnconditional.lean`). Corollary 12.11
+is the same with the depth $4546$ and for every $k$. -/
+theorem thm_main_explicit :
+    ∀ k : ℕ, 2 ≤ k → ∃ (D C : ℕ) (Cs : ℕ → ℕ), ∀ (n : ℕ) (F : CNF n),
+      F.width ≤ k → ¬ F.Satisfiable →
+        ∃ π : PTK.Refutation F, π.depth ≤ D ∧
+          (π.size : ℝ) ≤ (2 : ℝ) ^ ((C : ℝ) * g k n) * ((F.encLength : ℝ) + 2) ^ C ∧
+          ∀ Δ : ℕ, F.maxOcc ≤ Δ →
+            (π.size : ℝ) ≤
+              (2 : ℝ) ^ ((Cs Δ : ℝ) * sparseExponent n) * ((F.encLength : ℝ) + 2) ^ Cs Δ :=
+  mainTheorem_explicit
+
+open Kernel in
+/-- One identity of Lemma 6.4 (`sec06:lem-layers`). The top window operator is the antipodal
+swap: $A_D = \tau_{[D]}$ (`Kernel.opA_top`). -/
+theorem lem_A_top (D : ℕ) : opA D D = tau Finset.univ := opA_top D
 
 end TC0SubExp.Challenge

@@ -380,15 +380,21 @@ exactly the given statements, from permitted axioms only. The directory `compara
 - [`README.md`](comparator/README.md): the mapping to the paper, the record of the runs, and
   notes on maintenance.
 
-The challenge lists thirteen theorems of `TC0SubExp.Challenge`; the main ones (the full list
-is in [`comparator/README.md`](comparator/README.md)):
+The challenge lists twenty-one theorems of `TC0SubExp.Challenge`: the results of the paper
+(Theorems A and B, the uniform theorem, the existence theorems, the corollaries of the main
+theorem and the soundness of PTK), each stated as its library theorem, and four statements kept
+from earlier runs. The steps of the proofs are not in it: their statements would add the
+vocabulary of the proof to what a reader has to trust. The criteria and the full list are in
+[`comparator/README.md`](comparator/README.md); the main statements:
 
 | Challenge theorem | Statement | Library theorem (`TC0SubExp.`) |
 | --- | --- | --- |
 | `thm_uniform_A` | Theorem A (arbitrary CNFs): one machine; time and size of the written refutation at most $2^{C\,L/\log_2\log_2(L+4)}(\lvert F\rvert+2)^C$ in the number $L$ of literal occurrences | `Uniform.uniformTheorem_arbitrary` |
 | `thm_uniform_B` | Theorem B (fixed width): one machine for all $k$; time and size at most $2^{f(n)}(\lvert F\rvert+2)^C$ with $f(n)=o(n)$ | `Uniform.uniformTheorem_fixedWidth` |
-| `thm_uniform` | `Uniform.UniformMainTheorem`: one machine writes a refutation of every unsatisfiable CNF within both time bounds | `Uniform.uniformMainTheorem` |
+| `thm_uniform_sized` | the uniform theorem: one machine writes a refutation of every unsatisfiable CNF; the time and the size of the refutation are within both bounds | `Uniform.uniformMainTheorem_sized` |
+| `thm_uniform` | `Uniform.UniformMainTheorem`: the same with the bounds on the time alone | `Uniform.uniformMainTheorem` |
 | `thm_main_strong_depth` | existence: one refutation of depth at most 4546, both size bounds | `mainTheorem_strong_depth` |
+| `thm_size`, `thm_width` | existence: the size form and the width form as theorems of their own | `mainTheorem_size_depth`, `mainTheorem_width_depth` |
 | `thm_main_explicit` | existence, the statement of `MainTheoremFor` written out, without hypothesis | `mainTheorem_explicit` |
 | `thm_main` | `MainTheorem` (relative to an arithmetic package) | `mainTheorem` |
 | `thm_g_little_o` | `GLittleO` | `g_isLittleO` |
@@ -402,7 +408,7 @@ The challenge imports the definition modules only, so the definitions that the s
 (the machine model and the encodings of `TC0SubExp.Uniform.Defs`, CNFs, PTK, the bounds) are
 those of these modules, and a successful check certifies the theorems without hypothesis.
 
-**Status of the check.** 2026-12-02: `./script/comparator.sh` accepts all thirteen theorems (last
+**Status of the check.** 2026-12-03: `./script/comparator.sh` accepts all twenty-one theorems (last
 lines of the output: `Lean default kernel accepts the solution`, `Your solution is okay!`). The run
 was made on macOS with Comparator's `fake-landrun` shim, that is, **without a sandbox**: statement
 equality, the permitted axioms and the kernel replay were checked, but the isolation that
