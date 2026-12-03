@@ -45,47 +45,77 @@
     <div class="result">
       <p class="ok">Lean default kernel accepts the solution / Your solution is okay!</p>
       <dl>
-        <dt>Date</dt><dd>2026-12-02</dd>
-        <dt>Commit</dt><dd><code>a47fd01</code> (branch <code>tc0-paper</code> of the development repository)</dd>
-        <dt>Theorems checked</dt><dd>13 (all of <code>comparator/config.json</code>): <code>thm_uniform</code>, <code>thm_uniform_A</code>, <code>thm_uniform_B</code>, <code>thm_ptk_sound</code>, <code>lem_A_top</code>, <code>thm_main</code>, <code>thm_main_explicit</code>, <code>thm_main_strong</code>, <code>thm_main_strong_depth</code>, <code>thm_main_derivation</code>, <code>cor_csp</code>, <code>thm_main_strong_occurring</code>, <code>thm_g_little_o</code></dd>
+        <dt>Date</dt><dd>2026-12-03</dd>
+        <dt>Commit</dt><dd><code>b151599</code> (branch <code>tc0-paper</code> of the development repository)</dd>
+        <dt>Theorems checked</dt><dd>21 (all of <code>comparator/config.json</code>): <code>thm_ptk_sound_derivation</code>, <code>thm_ptk_sound</code>, <code>thm_size</code>, <code>thm_width</code>, <code>thm_main_strong_depth</code>, <code>thm_main_strong</code>, <code>thm_g_little_o</code>, <code>cor_occ</code>, <code>cor_linear</code>, <code>thm_main_strong_occurring</code>, <code>cor_csp</code>, <code>cor_derive_unsat</code>, <code>cor_derive_transfer</code>, <code>thm_main_derivation</code>, <code>thm_uniform_sized</code>, <code>thm_uniform</code>, <code>thm_uniform_A</code>, <code>thm_uniform_B</code>, <code>thm_main</code>, <code>thm_main_explicit</code>, <code>lem_A_top</code></dd>
         <dt>Permitted axioms</dt><dd><code>propext</code>, <code>Quot.sound</code>, <code>Classical.choice</code></dd>
         <dt>Toolchain</dt><dd>Lean <code>v4.35.0</code>, Mathlib <code>v4.35.0</code>, Comparator <code>865edc1</code>, lean4export <code>v4.35.0</code>, fake-landrun (macOS: <strong>no sandbox</strong>)</dd>
-        <dt>Duration</dt><dd>377 s (library already built)</dd>
+        <dt>Duration</dt><dd>339 s (library already built)</dd>
       </dl>
     </div>
     <p>Last three lines of the output of <code>./script/comparator.sh</code>:</p>
 <pre>Running Lean default kernel on solution.
 Lean default kernel accepts the solution
 Your solution is okay!</pre>
-    <p><strong>What this result means.</strong> <code>thm_uniform</code> is the uniform form
-    (<code>Uniform.UniformMainTheorem</code>): there is one deterministic multi-tape Turing machine of Mathlib
+    <p><strong>What this result means.</strong> <code>thm_uniform_sized</code> is the uniform theorem of the
+    paper (Theorem 13.1, <code>Uniform.uniformMainTheorem_sized</code>): there is one multi-stack machine of Mathlib
     (<code>Turing.FinTM2</code>, finite alphabets) that, for every unsatisfiable CNF <i>F</i>, halts within
-    <i>t</i> steps with the word of a refutation of <i>F</i> of depth at most 4546 on its output tape, where
-    <i>t</i> is bounded in the number of literal occurrences and, for every <i>k</i> at least the width, by
-    2<sup><i>C<sub>k</sub> g<sub>k</sub></i>(<i>n</i>)</sup>(|<i>F</i>|+2)<sup><i>C<sub>k</sub></i></sup>. The statements are about
-    unsatisfiable CNFs, the formulas that have refutations.
-    Its vocabulary is <code>TC0SubExp.Uniform.Defs</code> (the encodings of CNFs and proofs as words, the two
+    <i>t</i> steps with the word of a refutation &pi; of <i>F</i> of depth at most 4546 on its output, where
+    both <i>t</i> and the size of &pi; are bounded in the number of literal occurrences and, for every <i>k</i> at least the width, by
+    2<sup><i>C<sub>k</sub> g<sub>k</sub></i>(<i>n</i>)</sup>(|<i>F</i>|+2)<sup><i>C<sub>k</sub></i></sup>.
+    <code>thm_uniform</code> is the same statement with the bounds on <i>t</i> alone (<code>Uniform.UniformMainTheorem</code>).
+    The statements are about unsatisfiable CNFs, the formulas that have refutations.
+    Their vocabulary is <code>TC0SubExp.Uniform.Defs</code> (the encodings of CNFs and proofs as words, the two
     bounds, the predicate that a machine writes a word within a number of steps).
-    <code>thm_uniform_A</code> and <code>thm_uniform_B</code> are the two forms in which the paper announces it,
-    with the size of the written refutation beside the time: for arbitrary CNFs, time and size at most
+    <code>thm_uniform_A</code> and <code>thm_uniform_B</code> are the two forms in which the paper announces the theorem:
+    for arbitrary CNFs, time and size at most
     2<sup><i>C L</i>/log<sub>2</sub>log<sub>2</sub>(<i>L</i>+4)</sup>(|<i>F</i>|+2)<sup><i>C</i></sup> in the number <i>L</i> of literal
     occurrences; for CNFs of width at most <i>k</i>, time and size at most
     2<sup><i>f</i>(<i>n</i>)</sup>(|<i>F</i>|+2)<sup><i>C</i></sup> with <i>f</i>(<i>n</i>) = <i>o</i>(<i>n</i>), by one machine for all <i>k</i>.
-    <code>thm_main_strong_depth</code> is the strengthened main
-    theorem: every unsatisfiable CNF has one refutation of depth at most 4546 whose size is bounded in the
+    Each of the two is stated with its own machine; that one machine serves for both is <code>thm_uniform_sized</code>.
+    <code>thm_main_strong_depth</code> is the main existence
+    theorem (Theorem 1.3): every unsatisfiable CNF has one refutation of depth at most 4546 whose size is bounded in the
     number of literal occurrences, with no bound on the width or on the occurrences, and, for every
-    <i>k</i> at least the width, by 2<sup><i>C<sub>k</sub> g<sub>k</sub></i>(<i>n</i>)</sup>(|<i>F</i>|+2)<sup><i>C<sub>k</sub></i></sup>.
-    <code>thm_main_derivation</code>, <code>cor_csp</code> and <code>thm_main_strong_occurring</code> are its
-    extensions to derivations of entailed clauses, to Boolean constraint systems and to the number of
-    occurring variables; they use the definitions of <code>TC0SubExp.Defs.Extensions</code>.
-    <code>thm_main_explicit</code> is the main statement of the source draft written
-    out, with no hypothesis: no arithmetic package occurs in it, and it is stated with the definition
-    modules only. <code>thm_main</code> is the theorem relative to the explicit hypothesis
+    <i>k</i> at least the width, by 2<sup><i>C<sub>k</sub> g<sub>k</sub></i>(<i>n</i>)</sup>(|<i>F</i>|+2)<sup><i>C<sub>k</sub></i></sup>;
+    <code>thm_size</code> and <code>thm_width</code> are its two bounds as theorems of their own (Theorems 1.1 and 1.2;
+    the width form with the depth 4544), and <code>thm_g_little_o</code> is <i>g<sub>k</sub></i>(<i>n</i>) = <i>o</i>(<i>n</i>).
+    <code>cor_occ</code>, <code>cor_linear</code>, <code>thm_main_strong_occurring</code>, <code>cor_csp</code> and the three
+    statements <code>cor_derive_unsat</code>, <code>cor_derive_transfer</code>, <code>thm_main_derivation</code> are the
+    corollaries of the main theorem (Corollaries 12.11 to 12.15): bounded occurrence, linear size, the number of
+    occurring variables, Boolean constraint systems, and derivations of entailed clauses; the last three use the
+    definitions of <code>TC0SubExp.Defs.Extensions</code>.
+    <code>thm_ptk_sound_derivation</code> and <code>thm_ptk_sound</code> are the soundness of the proof system
+    (Theorem 2.7), so that a refutation in these statements is a proof that the CNF is unsatisfiable.
+    <code>thm_main_explicit</code> is an earlier form of the main statement (widths <i>k</i> &ge; 2, with an occurrence
+    bound), written out, with no hypothesis. <code>thm_main</code> is the same relative to the explicit hypothesis
     <code>ArithPackage</code> (the statement is <code>&forall; A : ArithPackage, MainTheoremFor A</code>); an
     instance of the package is constructed in the library, and <code>thm_main_explicit</code> is
-    <code>thm_main</code> applied to it. The check certifies both. These statements certify the existence of the
-    refutations with their depth and size; the uniform algorithm is the statement <code>thm_uniform</code>. The run above was made without a sandbox (macOS has no <code>landrun</code>), which is
+    <code>thm_main</code> applied to it. The run above was made without a sandbox (macOS has no <code>landrun</code>), which is
     adequate for checking one's own code but not for judging untrusted code.</p>
+
+    <h2>Which statements are in the challenge</h2>
+    <p>The documentation of the tool (the chapter
+    <a href="https://lean-lang.org/doc/reference/latest/ValidatingProofs/">Validating a Lean Proof</a> of the Lean
+    reference) says what a successful check rests on: the challenge and everything it imports have to be trusted or
+    read. It leaves the choice of the statements to the author of the challenge. The criteria used here:</p>
+    <ul>
+      <li><strong>The results of the paper are in the challenge</strong>: Theorems A and B and the uniform theorem
+        (Theorem 13.1), the existence theorems of the introduction (Theorems 1.1, 1.2 and 1.3),
+        <i>g<sub>k</sub></i>(<i>n</i>) = <i>o</i>(<i>n</i>) (Theorem 12.10), the corollaries of the main theorem
+        (Corollaries 12.11 to 12.15) and the soundness of PTK (Theorem 2.7).</li>
+      <li><strong>Each as the library theorem that the paper names for it</strong>, with the depth as a numeral; when a
+        statement of the paper makes several claims that are separate theorems of the library, each claim is a
+        statement of the challenge.</li>
+      <li><strong>Only what can be written over the definition modules</strong> that the challenge imports (Mathlib and
+        twelve modules of the library, about 3,700 lines of 296,000).</li>
+      <li><strong>The steps of the proofs are not in the challenge</strong>: the lemmas, the propositions and the
+        theorems of Sections 3 to 11. They are proved in the library and replayed by the kernel as dependencies of the
+        solution; to state them the challenge would have to import the vocabulary of the proof.</li>
+      <li><strong>Nothing is removed.</strong> Four statements of earlier runs stay (<code>thm_main</code>,
+        <code>thm_main_explicit</code>, <code>thm_main_strong</code>, <code>lem_A_top</code>).</li>
+    </ul>
+    <p>The criteria are written out, with their reasons, in
+    <a href="https://github.com/shosonoda/lean-cs/blob/main/tc0-subexp/comparator/README.md"><code>comparator/README.md</code></a>.</p>
 
     <h2>What Comparator certifies</h2>
     <p><a href="https://github.com/leanprover/comparator">Comparator</a> takes a <em>challenge</em>
@@ -116,30 +146,40 @@ Your solution is okay!</pre>
     verbatim (binders, implicitness, hypothesis order, universe levels) from the library theorem; the
     <code>open</code> lines of each section reproduce the context of the source module so that both files
     elaborate to identical kernel terms.</p>
-    <p>Not included: the size form and the width form on their own (<code>mainTheorem_size</code>,
-    <code>mainTheorem_width</code>: they are weaker than <code>thm_main_strong</code>), the bounded-occurrence and
-    linear-size corollaries (<code>mainTheorem_explicit_of_strong</code>, <code>mainTheorem_linear</code>), and the
-    simulation by ordinary Frege or cut-LK (not formalized).</p>
+    <p>Not included: second forms of a statement (the size form and the width form with an existentially
+    quantified depth, <code>mainTheorem_size</code> and <code>mainTheorem_width</code>; the width form in the number of
+    occurring variables on its own, <code>mainTheorem_width_occurring</code>), the facts about the canonical CNF of a
+    constraint system that the paper cites with Corollary 12.14, the steps of the proofs, and the simulations that
+    are not formalized (of PTK by ordinary Frege systems or a sequent calculus with cut; of a multi-stack machine by
+    a multi-tape Turing machine).</p>
 
     <!-- One row per theorem of comparator/config.json (same table as comparator/README.md). -->
-    <h2>Mapping: paper label &rarr; challenge theorem &rarr; library declaration</h2>
+    <h2>Mapping: statement of the paper &rarr; challenge theorem &rarr; library declaration</h2>
     <div class="scroll">
     <table>
-      <thead><tr><th>Paper label</th><th><code>TC0SubExp.Challenge.</code></th><th>Library theorem (<code>TC0SubExp.</code>)</th><th>Module</th></tr></thead>
+      <thead><tr><th>Statement of the paper</th><th><code>TC0SubExp.Challenge.</code></th><th>Library theorem (<code>TC0SubExp.</code>)</th><th>Module</th></tr></thead>
       <tbody>
-      <tr><td><code>thm:uniform</code>, stated for unsatisfiable CNFs: one machine writes a refutation of every unsatisfiable CNF within the size bound and the width bounds</td><td><code>thm_uniform</code></td><td><code>Uniform.uniformMainTheorem</code></td><td><code>Uniform.Top.Final</code></td></tr>
       <tr><td>Theorem A (arbitrary CNFs), stated for unsatisfiable CNFs: the time and the size of the written refutation are at most 2<sup><i>C L</i>/log<sub>2</sub>log<sub>2</sub>(<i>L</i>+4)</sup>(|<i>F</i>|+2)<sup><i>C</i></sup> in the number <i>L</i> of literal occurrences</td><td><code>thm_uniform_A</code></td><td><code>Uniform.uniformTheorem_arbitrary</code></td><td><code>Uniform.Top.TheoremAB</code></td></tr>
       <tr><td>Theorem B (fixed width), stated for unsatisfiable CNFs: the same machine for all <i>k</i>; for every <i>k</i> the time and the size are at most 2<sup><i>f</i>(<i>n</i>)</sup>(|<i>F</i>|+2)<sup><i>C</i></sup> with <i>f</i>(<i>n</i>) = <i>o</i>(<i>n</i>)</td><td><code>thm_uniform_B</code></td><td><code>Uniform.uniformTheorem_fixedWidth</code></td><td><code>Uniform.Top.TheoremAB</code></td></tr>
-      <tr><td><code>thm:main</code>, strengthened (size form and width form, absolute depth)</td><td><code>thm_main_strong</code></td><td><code>mainTheorem_strong</code></td><td><code>ArithImpl.MainStrong</code></td></tr>
-      <tr><td>the same with the depth 4546 written out</td><td><code>thm_main_strong_depth</code></td><td><code>mainTheorem_strong_depth</code></td><td><code>ArithImpl.MainStrong</code></td></tr>
-      <tr><td>the same with the number of occurring variables</td><td><code>thm_main_strong_occurring</code></td><td><code>mainTheorem_strong_occurring</code></td><td><code>ArithImpl.MainCorollaries</code></td></tr>
-      <tr><td>derivations of entailed clauses</td><td><code>thm_main_derivation</code></td><td><code>mainTheorem_derivation</code></td><td><code>ArithImpl.MainCorollaries</code></td></tr>
-      <tr><td><code>cor:csp</code> (Boolean constraint systems)</td><td><code>cor_csp</code></td><td><code>mainTheorem_csp</code></td><td><code>ArithImpl.MainCorollaries</code></td></tr>
-      <tr><td><code>thm:main</code> (Theorem 1.1), without hypothesis</td><td><code>thm_main_explicit</code></td><td><code>mainTheorem_explicit</code></td><td><code>ArithImpl.MainUnconditional</code></td></tr>
-      <tr><td><code>thm:main</code> (Theorem 1.1), relative to an arithmetic package</td><td><code>thm_main</code></td><td><code>mainTheorem</code></td><td><code>Main.MainTheorem</code></td></tr>
-      <tr><td><code>eq:densemain</code> (<i>g<sub>k</sub></i>(<i>n</i>) = <i>o</i>(<i>n</i>), in Theorem 1.1)</td><td><code>thm_g_little_o</code></td><td><code>g_isLittleO</code></td><td><code>Main.GLittleO</code></td></tr>
-      <tr><td><code>thm:ptk-sound</code></td><td><code>thm_ptk_sound</code></td><td><code>PTK.Refutation.not_satisfiable</code></td><td><code>Proof.Soundness</code></td></tr>
-      <tr><td><code>lem:A-top</code></td><td><code>lem_A_top</code></td><td><code>Kernel.opA_top</code></td><td><code>Kernel.Swap</code></td></tr>
+      <tr><td>Theorem 1.1 (<code>thm:size</code>): the size form, depth 4546</td><td><code>thm_size</code></td><td><code>mainTheorem_size_depth</code></td><td><code>ArithImpl.MainStrong</code></td></tr>
+      <tr><td>Theorem 1.2 (<code>thm:width</code>): the width form; the library proves the depth 4544</td><td><code>thm_width</code></td><td><code>mainTheorem_width_depth</code></td><td><code>ArithImpl.MainStrong</code></td></tr>
+      <tr><td>Theorem 1.3 (<code>thm:main</code>): one refutation of depth at most 4546, the size form and the width form</td><td><code>thm_main_strong_depth</code></td><td><code>mainTheorem_strong_depth</code></td><td><code>ArithImpl.MainStrong</code></td></tr>
+      <tr><td>Theorem 2.7 (<code>thm:ptk-sound</code>), first claim: every line of a derivation from true hypotheses is true</td><td><code>thm_ptk_sound_derivation</code></td><td><code>PTK.IsDerivation.sound</code></td><td><code>Proof.Soundness</code></td></tr>
+      <tr><td>Theorem 2.7, second claim: a CNF with a refutation is unsatisfiable</td><td><code>thm_ptk_sound</code></td><td><code>PTK.Refutation.not_satisfiable</code></td><td><code>Proof.Soundness</code></td></tr>
+      <tr><td>Theorem 12.10 (<code>thm:glittleo</code>): <i>g<sub>k</sub></i>(<i>n</i>) = <i>o</i>(<i>n</i>); also the <i>o</i>(<i>n</i>) of Theorems B and 1.2</td><td><code>thm_g_little_o</code></td><td><code>g_isLittleO</code></td><td><code>Main.GLittleO</code></td></tr>
+      <tr><td>Corollary 12.11 (<code>cor:occ</code>): bounded occurrence</td><td><code>cor_occ</code></td><td><code>mainTheorem_explicit_of_strong</code></td><td><code>ArithImpl.MainStrong</code></td></tr>
+      <tr><td>Corollary 12.12 (<code>cor:linear</code>): linear size</td><td><code>cor_linear</code></td><td><code>mainTheorem_linear</code></td><td><code>ArithImpl.MainCorollaries</code></td></tr>
+      <tr><td>Corollary 12.13 (<code>sec12:occurring</code>): the width form also in the number of occurring variables</td><td><code>thm_main_strong_occurring</code></td><td><code>mainTheorem_strong_occurring</code></td><td><code>ArithImpl.MainCorollaries</code></td></tr>
+      <tr><td>Corollary 12.14 (<code>cor:csp</code>): Boolean constraint systems</td><td><code>cor_csp</code></td><td><code>mainTheorem_csp</code></td><td><code>ArithImpl.MainCorollaries</code></td></tr>
+      <tr><td>Corollary 12.15 (<code>cor:derive</code>), first claim: <i>F</i> with the negation of an entailed clause is unsatisfiable</td><td><code>cor_derive_unsat</code></td><td><code>CNF.not_satisfiable_of_entails</code></td><td><code>ArithImpl.MainCorollaries</code></td></tr>
+      <tr><td>Corollary 12.15, second claim: a refutation of size <i>s</i> gives a derivation of the clause of size (4<i>j</i>+16)<i>s</i></td><td><code>cor_derive_transfer</code></td><td><code>PTK.Derives.of_negUnits</code></td><td><code>ArithImpl.MainCorollaries</code></td></tr>
+      <tr><td>Corollary 12.15, third claim: derivations of entailed clauses within the bounds of the main theorem</td><td><code>thm_main_derivation</code></td><td><code>mainTheorem_derivation</code></td><td><code>ArithImpl.MainCorollaries</code></td></tr>
+      <tr><td>Theorem 13.1 (<code>thm:uniform</code>), stated for unsatisfiable CNFs: one machine; the time and the size of the written refutation satisfy the size bound and the width bounds</td><td><code>thm_uniform_sized</code></td><td><code>Uniform.uniformMainTheorem_sized</code></td><td><code>Uniform.Top.TheoremAB</code></td></tr>
+      <tr><td>Theorem 13.1, the bounds on the time (<code>UniformMainTheorem</code>)</td><td><code>thm_uniform</code></td><td><code>Uniform.uniformMainTheorem</code></td><td><code>Uniform.Top.Final</code></td></tr>
+      <tr><td><em>kept:</em> Theorem 1.3 with an existentially quantified depth</td><td><code>thm_main_strong</code></td><td><code>mainTheorem_strong</code></td><td><code>ArithImpl.MainStrong</code></td></tr>
+      <tr><td><em>kept:</em> an earlier form of the main theorem (<i>k</i> &ge; 2, occurrence bound), without hypothesis, written out</td><td><code>thm_main_explicit</code></td><td><code>mainTheorem_explicit</code></td><td><code>ArithImpl.MainUnconditional</code></td></tr>
+      <tr><td><em>kept:</em> the same relative to an arithmetic package</td><td><code>thm_main</code></td><td><code>mainTheorem</code></td><td><code>Main.MainTheorem</code></td></tr>
+      <tr><td><em>kept:</em> one identity of Lemma 6.4 (<code>sec06:lem-layers</code>), <i>A<sub>D</sub></i> = &tau;<sub>[<i>D</i>]</sub></td><td><code>lem_A_top</code></td><td><code>Kernel.opA_top</code></td><td><code>Kernel.Swap</code></td></tr>
       </tbody>
     </table>
     </div>
@@ -156,7 +196,7 @@ git clone https://github.com/leanprover/comparator.git &amp;&amp; (cd comparator
 git clone --branch v4.35.0 https://github.com/leanprover/lean4export.git lean4export-v4.35.0 &amp;&amp; (cd lean4export-v4.35.0 &amp;&amp; lake build)
 cd -
 
-./script/comparator.sh   # about a minute; ends with "Your solution is okay!"</pre>
+./script/comparator.sh   # some minutes; ends with "Your solution is okay!"</pre>
     <p>The script builds <code>Challenge</code> and <code>Solution</code>, exports them and runs the checker on
     <code>comparator/config.json</code>. On Linux it uses <code>landrun</code> for sandboxing when available and
     Comparator's <code>fake-landrun</code> shim otherwise (always on macOS). The tool locations can be overridden
