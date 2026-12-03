@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Threshold-Frege Refutations: Theory and Lean Library</title>
-<meta name="description" content="Overview of TC0SubExp, the Lean 4 formalization of Uniform Subexponential Threshold-Frege Refutations of CNFs: the theorems, the definitions, the proof, the Lean library and how to check it. In English and Japanese.">
+<title>TC⁰-Frege Refutations: Theory and Lean Library</title>
+<meta name="description" content="Overview of TC0SubExp, the Lean 4 formalization of Uniform Subexponential TC⁰-Frege Refutations of CNFs: the theorems, the definitions, the proof, the Lean library and how to check it. In English and Japanese.">
 <script>
 /* Language and JavaScript flags, set before the page is drawn. Order: ?lang=, the stored
    choice, the browser language (Japanese if it starts with "ja"), English. */
@@ -289,10 +289,10 @@ window.MathJax = {
 
 <header class="site-head wrap">
 <p class="kicker"><a href="index.html">TC0SubExp</a> · <a href="blueprint/">blueprint</a> · <a href="comparator.html">Comparator</a> · <a href="https://github.com/shosonoda/lean-cs/tree/main/tc0-subexp">GitHub</a></p>
-<h1 lang="en">Threshold-Frege refutations of CNFs: the theory and the Lean library</h1>
-<h1 lang="ja">CNF のしきい値フレーゲ反駁：理論と Lean ライブラリ</h1>
-<p class="lede" lang="en">An overview of <code>TC0SubExp</code>, the Lean&nbsp;4 formalization of the paper <cite>Uniform Subexponential Threshold-Frege Refutations of CNFs</cite> by Yuya Uezato and Sho Sonoda (in preparation): what is proved, why it holds, and where each step is in the Lean code and in the <a href="blueprint/">blueprint</a>. State of 3&nbsp;December 2026.</p>
-<p class="lede" lang="ja">論文 <cite>Uniform Subexponential Threshold-Frege Refutations of CNFs</cite>（Yuya Uezato・Sho Sonoda，準備中）の Lean&nbsp;4 による形式化 <code>TC0SubExp</code> の解説です．何が証明され，なぜ成り立ち，各段階が Lean のコードと <a href="blueprint/">blueprint</a> のどこにあるかをまとめます．2026 年 12 月 3 日時点．</p>
+<h1 lang="en">TC⁰-Frege refutations of CNFs: the theory and the Lean library</h1>
+<h1 lang="ja">CNF の TC⁰-Frege 反駁：理論と Lean ライブラリ</h1>
+<p class="lede" lang="en">An overview of <code>TC0SubExp</code>, the Lean&nbsp;4 formalization of the paper <cite>Uniform Subexponential TC⁰-Frege Refutations of CNFs</cite> by Yuya Uezato and Sho Sonoda (in preparation): what is proved, why it holds, and where each step is in the Lean code and in the <a href="blueprint/">blueprint</a>. State of 3&nbsp;December 2026.</p>
+<p class="lede" lang="ja">論文 <cite>Uniform Subexponential TC⁰-Frege Refutations of CNFs</cite>（Yuya Uezato・Sho Sonoda，準備中）の Lean&nbsp;4 による形式化 <code>TC0SubExp</code> の解説です．何が証明され，なぜ成り立ち，各段階が Lean のコードと <a href="blueprint/">blueprint</a> のどこにあるかをまとめます．2026 年 12 月 3 日時点．</p>
 <dl class="status">
   <div><dt><span lang="en">Theorems A and B (uniform)</span><span lang="ja">定理 A・B（一様形）</span></dt><dd class="ok"><span lang="en">proved, no hypothesis</span><span lang="ja">仮定なしで証明済み</span></dd></div>
   <div><dt><span lang="en">Existence theorem</span><span lang="ja">存在定理</span></dt><dd class="ok"><span lang="en">proved, depth 4546</span><span lang="ja">証明済み（深さ 4546）</span></dd></div>
@@ -420,8 +420,10 @@ $$g_k(n)=n\,\frac{(\log_2(\ell_n+1))^{p_k/(p_k+1)}}{\ell_n^{\,1/(p_k+1)}},\qquad
   <li>$F$ の幅以上のすべての $k$ について $|\pi|\le 2^{\,C(k)\,g_k(n)}\,(|F|+2)^{C(k)}$．</li>
 </ol>
 </div>
-<p lang="en">An earlier form of the main theorem fixes the width $k\ge2$ and adds an occurrence bound $\Delta$: for every $k\ge2$ there are $D$, $C$ and $C'(\Delta)$ such that every unsatisfiable CNF of width at most $k$ has a refutation of depth at most $D$ and size at most $2^{C g_k(n)}(|F|+2)^C$, and at most $2^{C'(\Delta)\,n/\log_2\log_2(n+4)}(|F|+2)^{C'(\Delta)}$ when every variable occurs in at most $\Delta$ clauses. In Lean this is <code>mainTheorem_explicit</code> (<a href="blueprint/sect0013.html#thm:main-explicit">blueprint</a>), and the existence theorem above implies it with $D=4546$ and $C'(\Delta)=C_0k\Delta+C_0$ (<code>mainTheorem_explicit_of_strong</code>); in the paper the bound under an occurrence bound is Corollary 12.11 (<code>cor:occ</code>). It was first proved relative to an explicit arithmetic package, <code>mainTheorem : MainTheorem</code> (<a href="blueprint/sect0003.html#thm:main">thm:main</a>), and the package was then constructed (<a href="#st-cert">step 10</a>).</p>
-<p lang="ja">主定理の以前の形は，幅 $k\ge2$ を固定し，出現回数の上界 $\Delta$ も加えたものです：各 $k\ge2$ について $D$，$C$，$C'(\Delta)$ があり，幅 $k$ 以下の充足不能な CNF は深さ $D$ 以下・サイズ $2^{C g_k(n)}(|F|+2)^C$ 以下の反駁をもち，どの変数も高々 $\Delta$ 個の節にしか現れないならサイズ $2^{C'(\Delta)\,n/\log_2\log_2(n+4)}(|F|+2)^{C'(\Delta)}$ 以下．Lean では <code>mainTheorem_explicit</code>（<a href="blueprint/sect0013.html#thm:main-explicit">blueprint</a>）で，上の存在定理から $D=4546$，$C'(\Delta)=C_0k\Delta+C_0$ として導かれます（<code>mainTheorem_explicit_of_strong</code>）．論文では，出現回数の上界のもとでの上界は系 12.11（<code>cor:occ</code>）です．これは最初，明示的な算術パッケージに相対的な形 <code>mainTheorem : MainTheorem</code>（<a href="blueprint/sect0003.html#thm:main">thm:main</a>）で証明され，そのあとパッケージが構成されました（<a href="#st-cert">段階 10</a>）．</p>
+<p lang="en">An earlier form of the main theorem fixes the width $k\ge2$ and adds an occurrence bound $\Delta$: for every $k\ge2$ there are $D$, $C$ and $C'(\Delta)$ such that every unsatisfiable CNF of width at most $k$ has a refutation of depth at most $D$ and size at most $2^{C g_k(n)}(|F|+2)^C$, and at most $2^{C'(\Delta)\,n/\log_2\log_2(n+4)}(|F|+2)^{C'(\Delta)}$ when every variable occurs in at most $\Delta$ clauses. In Lean this is <code>mainTheorem_explicit</code> (<a href="blueprint/sect0013.html#thm:main-explicit">blueprint</a>), and the existence theorem above implies it with $D=4546$ and $C'(\Delta)=C_0k\Delta+C_0$ (<code>mainTheorem_explicit_of_strong</code>); in the paper the bound under an occurrence bound is <a href="paper.html#cor:occ" title="Bounded occurrence, in the version of the paper of 2026-12-04">Corollary 14.11</a> (<code>cor:occ</code>). It was first proved relative to an explicit arithmetic package, <code>mainTheorem : MainTheorem</code> (<a href="blueprint/sect0003.html#thm:main">thm:main</a>), and the package was then constructed (<a href="#st-cert">step 10</a>).</p>
+<p lang="ja">主定理の以前の形は，幅 $k\ge2$ を固定し，出現回数の上界 $\Delta$ も加えたものです：各 $k\ge2$ について $D$，$C$，$C'(\Delta)$ があり，幅 $k$ 以下の充足不能な CNF は深さ $D$ 以下・サイズ $2^{C g_k(n)}(|F|+2)^C$ 以下の反駁をもち，どの変数も高々 $\Delta$ 個の節にしか現れないならサイズ $2^{C'(\Delta)\,n/\log_2\log_2(n+4)}(|F|+2)^{C'(\Delta)}$ 以下．Lean では <code>mainTheorem_explicit</code>（<a href="blueprint/sect0013.html#thm:main-explicit">blueprint</a>）で，上の存在定理から $D=4546$，$C'(\Delta)=C_0k\Delta+C_0$ として導かれます（<code>mainTheorem_explicit_of_strong</code>）．論文では，出現回数の上界のもとでの上界は系 <a href="paper.html#cor:occ" title="Bounded occurrence, in the version of the paper of 2026-12-04">14.11</a>（<code>cor:occ</code>）です．これは最初，明示的な算術パッケージに相対的な形 <code>mainTheorem : MainTheorem</code>（<a href="blueprint/sect0003.html#thm:main">thm:main</a>）で証明され，そのあとパッケージが構成されました（<a href="#st-cert">段階 10</a>）．</p>
+<p lang="en">Numbers of statements and sections are those of the version of the paper of <span>2026-12-04</span>; the <a href="paper.html">table of statements</a> lists them by label with the declarations each one names.</p>
+<p lang="ja">定理や節の番号は，<span>2026-12-04</span> 版の論文のものです．<a href="paper.html">定理の表</a>にラベルごとに，それぞれが指す宣言とともに挙げています．</p>
 </section>
 
 <section id="results-table">
@@ -900,8 +902,8 @@ $$M(t,z)=\begin{pmatrix}(1-t)\,m_{00} & t z\,m_{01}\\ t z\,m_{10} & (1-t)\,m_{11
 </figure>
 
 <div class="note">
-<p lang="en"><strong>"Semantic" and "certified".</strong> The proof uses each identity $X$ twice: as a theorem about integers, and as a derivation of fixed depth with polynomial overhead. <span class="tag s">S</span> says "$X$ is true"; <span class="tag c">C</span> says "$X$ has a derivation in the calculus <code>Cert</code> of cost at most …". The paper states the semantic theorems in its Sections 6 to 10 and lists the certified ones in the table of certificates of its Section 11. In the blueprint the certified statement carries the label of the paper's theorem (e.g. <a href="blueprint/sect0009.html#thm:common">thm:common</a>) and the semantic statement, which is the paper's theorem, the suffix <code>-sem</code> (e.g. <a href="blueprint/sect0006.html#thm:common-sem">thm:common-sem</a>).</p>
-<p lang="ja"><strong>「意味論」と「証明書」．</strong>証明は各恒等式 $X$ を 2 通りに使います：整数についての定理として，また固定深さ・多項式オーバーヘッドの導出として．<span class="tag s">S</span> は「$X$ は真」，<span class="tag c">C</span> は「$X$ の導出が計算体系 <code>Cert</code> の中にあり，そのコストは…以下」．論文は意味論の定理を第 6 節から第 10 節で述べ，証明書の側を第 11 節の証明書の表に挙げています．blueprint のラベルは，証明書の側が論文の定理のラベル（例 <a href="blueprint/sect0009.html#thm:common">thm:common</a>），意味論の側，つまり論文の定理そのものが <code>-sem</code> つき（例 <a href="blueprint/sect0006.html#thm:common-sem">thm:common-sem</a>）です．</p>
+<p lang="en"><strong>"Semantic" and "certified".</strong> The proof uses each identity $X$ twice: as a theorem about integers, and as a derivation of fixed depth with polynomial overhead. <span class="tag s">S</span> says "$X$ is true"; <span class="tag c">C</span> says "$X$ has a derivation in the calculus <code>Cert</code> of cost at most …". The paper states the semantic theorems in its Sections <a href="paper.html#sec:kernel" title="The integer determinantal input, in the version of the paper of 2026-12-04">8</a> to <a href="paper.html#sec:lift" title="Nested square lifting and tuple contractions, in the version of the paper of 2026-12-04">12</a> and lists the certified ones in the table of certificates of its Section <a href="paper.html#sec:network" title="The network theorem and the bounded-occurrence case, in the version of the paper of 2026-12-04">13</a>. In the blueprint the certified statement carries the label of the paper's theorem (e.g. <a href="blueprint/sect0009.html#thm:common">thm:common</a>) and the semantic statement, which is the paper's theorem, the suffix <code>-sem</code> (e.g. <a href="blueprint/sect0006.html#thm:common-sem">thm:common-sem</a>).</p>
+<p lang="ja"><strong>「意味論」と「証明書」．</strong>証明は各恒等式 $X$ を 2 通りに使います：整数についての定理として，また固定深さ・多項式オーバーヘッドの導出として．<span class="tag s">S</span> は「$X$ は真」，<span class="tag c">C</span> は「$X$ の導出が計算体系 <code>Cert</code> の中にあり，そのコストは…以下」．論文は意味論の定理を第 <a href="paper.html#sec:kernel" title="The integer determinantal input, in the version of the paper of 2026-12-04">8</a> 節から第 <a href="paper.html#sec:lift" title="Nested square lifting and tuple contractions, in the version of the paper of 2026-12-04">12</a> 節で述べ，証明書の側を第 <a href="paper.html#sec:network" title="The network theorem and the bounded-occurrence case, in the version of the paper of 2026-12-04">13</a> 節の証明書の表に挙げています．blueprint のラベルは，証明書の側が論文の定理のラベル（例 <a href="blueprint/sect0009.html#thm:common">thm:common</a>），意味論の側，つまり論文の定理そのものが <code>-sem</code> つき（例 <a href="blueprint/sect0006.html#thm:common-sem">thm:common-sem</a>）です．</p>
 </div>
 </section>
 
@@ -1890,16 +1892,16 @@ lake exe checkdecls blueprint/lean_decls</code></pre>
 </div><!-- .wrap -->
 
 <footer class="wrap">
-<p lang="en">Paper: Yuya Uezato and Sho Sonoda, <cite>Uniform Subexponential Threshold-Frege Refutations of CNFs</cite>, in preparation. This page was written from the Lean sources, their docstrings and <code>@[blueprint]</code> annotations; the Lean code is the reference.</p>
-<p lang="ja">論文：Yuya Uezato・Sho Sonoda，<cite>Uniform Subexponential Threshold-Frege Refutations of CNFs</cite>（準備中）．この頁は Lean のソース，その docstring と <code>@[blueprint]</code> の注釈をもとに書いたもので，基準は Lean のコードです．</p>
+<p lang="en">Paper: Yuya Uezato and Sho Sonoda, <cite>Uniform Subexponential TC⁰-Frege Refutations of CNFs</cite>, in preparation. This page was written from the Lean sources, their docstrings and <code>@[blueprint]</code> annotations; the Lean code is the reference.</p>
+<p lang="ja">論文：Yuya Uezato・Sho Sonoda，<cite>Uniform Subexponential TC⁰-Frege Refutations of CNFs</cite>（準備中）．この頁は Lean のソース，その docstring と <code>@[blueprint]</code> の注釈をもとに書いたもので，基準は Lean のコードです．</p>
 <p><a href="index.html"><span lang="en">Home</span><span lang="ja">ホーム</span></a> · <a href="blueprint/">blueprint</a> · <a href="blueprint/index.html"><span lang="en">dependency graphs</span><span lang="ja">依存グラフ</span></a> · <a href="blueprint.pdf">PDF</a> · <a href="comparator.html">Comparator</a> · <a href="https://github.com/shosonoda/lean-cs/tree/main/tc0-subexp">GitHub</a></p>
 </footer>
 
 <script>
 (function () {
   var doc = document.documentElement;
-  var TITLES = { en: 'Threshold-Frege Refutations: Theory and Lean Library',
-                 ja: 'しきい値フレーゲ反駁：理論と Lean ライブラリ' };
+  var TITLES = { en: 'TC⁰-Frege Refutations: Theory and Lean Library',
+                 ja: 'TC⁰-Frege 反駁：理論と Lean ライブラリ' };
   var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
   var panels = Array.prototype.slice.call(document.querySelectorAll('[role="tabpanel"]'));
   var panelByKey = {}, tabByKey = {};

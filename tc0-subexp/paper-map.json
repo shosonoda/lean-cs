@@ -1,0 +1,3273 @@
+{
+ "title": "Uniform Subexponential TC⁰-Frege Refutations of CNFs",
+ "version": "2026-12-04",
+ "namespace": "TC0SubExp",
+ "statements": [
+  {
+   "label": "thm:A",
+   "kind": "Theorem",
+   "number": "A",
+   "name": "Arbitrary CNFs",
+   "decls": [
+    "Uniform.uniformTheorem_arbitrary"
+   ]
+  },
+  {
+   "label": "thm:B",
+   "kind": "Theorem",
+   "number": "B",
+   "name": "Fixed width",
+   "decls": [
+    "Uniform.uniformTheorem_fixedWidth",
+    "g_isLittleO"
+   ]
+  },
+  {
+   "label": "thm:size",
+   "kind": "Theorem",
+   "number": "1.1",
+   "name": "Size form",
+   "decls": [
+    "mainTheorem_size_depth",
+    "mainTheorem_size"
+   ]
+  },
+  {
+   "label": "thm:width",
+   "kind": "Theorem",
+   "number": "1.2",
+   "name": "Width form",
+   "decls": [
+    "mainTheorem_width_depth",
+    "mainTheorem_width",
+    "g_isLittleO"
+   ]
+  },
+  {
+   "label": "thm:main",
+   "kind": "Theorem",
+   "number": "1.3",
+   "name": "Main theorem",
+   "decls": [
+    "mainTheorem_strong_depth",
+    "mainTheorem_strong"
+   ]
+  },
+  {
+   "label": "sec02:cnf",
+   "kind": "Definition",
+   "number": "4.1",
+   "name": "CNFs and their parameters",
+   "decls": [
+    "CNF",
+    "CNF.Satisfiable",
+    "CNF.width",
+    "CNF.numLits",
+    "CNF.encLength",
+    "CNF.maxOcc"
+   ]
+  },
+  {
+   "label": "sec02:formula",
+   "kind": "Definition",
+   "number": "4.2",
+   "name": "Formulas",
+   "decls": [
+    "Formula",
+    "Formula.eval",
+    "Formula.depth",
+    "Formula.size",
+    "Formula.subst"
+   ]
+  },
+  {
+   "label": "sec02:ptk",
+   "kind": "Definition",
+   "number": "4.3",
+   "name": "The calculus $\\PTK$",
+   "decls": [
+    "PTK.Rule",
+    "PTK.IsDerivation",
+    "PTK.Derivation.size",
+    "PTK.Derivation.depth",
+    "PTK.Derives"
+   ]
+  },
+  {
+   "label": "sec02:refutation",
+   "kind": "Definition",
+   "number": "4.4",
+   "name": "Refutations",
+   "decls": [
+    "PTK.Refutation",
+    "PTK.Refutation.size",
+    "PTK.Refutation.depth"
+   ]
+  },
+  {
+   "label": "thm:ptk-sound",
+   "kind": "Theorem",
+   "number": "4.7",
+   "name": "Soundness",
+   "decls": [
+    "PTK.IsDerivation.sound",
+    "PTK.Refutation.not_satisfiable"
+   ]
+  },
+  {
+   "label": "sec03:compose",
+   "kind": "Lemma",
+   "number": "5.1",
+   "name": "Composition",
+   "decls": [
+    "PTK.Derives.of_rule",
+    "PTK.Derives.chain",
+    "PTK.Derives.weaken",
+    "PTK.Derives.cut",
+    "PTK.Derives.cut_of_subset",
+    "PTK.Derives.by_cases"
+   ]
+  },
+  {
+   "label": "sec03:subst",
+   "kind": "Lemma",
+   "number": "5.2",
+   "name": "Substitution",
+   "decls": [
+    "PTK.Derives.subst",
+    "PTK.Derives.rename"
+   ]
+  },
+  {
+   "label": "sec03:casesplit",
+   "kind": "Lemma",
+   "number": "5.3",
+   "name": "Case distinction on $q$ variables",
+   "decls": [
+    "PTK.Derives.caseSplit_le"
+   ]
+  },
+  {
+   "label": "sec03:threshold",
+   "kind": "Lemma",
+   "number": "5.4",
+   "name": "Threshold toolkit",
+   "decls": [
+    "PTK.Derives.thr_mono",
+    "PTK.Derives.thr_congr",
+    "PTK.Derives.thr_perm",
+    "PTK.Derives.thr_append",
+    "PTK.Derives.thr_append_split"
+   ]
+  },
+  {
+   "label": "sec03:congr",
+   "kind": "Lemma",
+   "number": "5.5",
+   "name": "Formula congruence",
+   "decls": [
+    "PTK.Derives.subst_congr"
+   ]
+  },
+  {
+   "label": "sec03:eval",
+   "kind": "Lemma",
+   "number": "5.6",
+   "name": "Evaluation",
+   "decls": [
+    "PTK.Derives.eval_true",
+    "PTK.Derives.eval_false"
+   ]
+  },
+  {
+   "label": "lem:smalltaut",
+   "kind": "Lemma",
+   "number": "5.7",
+   "name": "Small tautologies",
+   "decls": [
+    "PTK.Derives.of_valid"
+   ]
+  },
+  {
+   "label": "sec03:convert",
+   "kind": "Lemma",
+   "number": "5.8",
+   "name": "Hypotheses and antecedent formulas",
+   "decls": [
+    "PTK.exists_refutation_of_clauses",
+    "PTK.Refutation.derives_formulas"
+   ]
+  },
+  {
+   "label": "lem:branch",
+   "kind": "Lemma",
+   "number": "5.9",
+   "name": "Branching",
+   "decls": [
+    "PTK.Derives.branch",
+    "PTK.Derives.branch_node"
+   ]
+  },
+  {
+   "label": "sec04:interface",
+   "kind": "Definition",
+   "number": "6.1",
+   "name": "Interfaces",
+   "decls": [
+    "Interface",
+    "Interface.val",
+    "Interface.IsCan",
+    "Interface.pad",
+    "Interface.const",
+    "Interface.neg"
+   ]
+  },
+  {
+   "label": "sec04:laws",
+   "kind": "Definition",
+   "number": "6.2",
+   "name": "Judgements on interfaces and laws",
+   "decls": [
+    "Interface.canSeq",
+    "Interface.eqSeqs",
+    "Interface.nnSeq",
+    "Interface.nzSeq",
+    "Law",
+    "Law.Derivable"
+   ]
+  },
+  {
+   "label": "sec04:templates",
+   "kind": "Definition",
+   "number": "6.3",
+   "name": "Templates",
+   "decls": [
+    "ArithTemplates",
+    "ArithTemplates.addOf",
+    "ArithTemplates.mulOf",
+    "ArithTemplates.sumOf",
+    "ArithTemplates.prodOf"
+   ]
+  },
+  {
+   "label": "def:arithpackage",
+   "kind": "Definition",
+   "number": "6.4",
+   "name": "Arithmetic package",
+   "decls": [
+    "ArithPackage"
+   ]
+  },
+  {
+   "label": "sec04:instance",
+   "kind": "Lemma",
+   "number": "6.5",
+   "name": "Instances of a law",
+   "decls": [
+    "Law.Derivable.subst"
+   ]
+  },
+  {
+   "label": "thm:arithpackage",
+   "kind": "Theorem",
+   "number": "6.6",
+   "name": "Existence of an arithmetic package",
+   "decls": [
+    "ArithImpl.arithPackage",
+    "ArithImpl.arithPackage_templates",
+    "ArithImpl.depth_addTemplate_le",
+    "ArithImpl.depth_mulTemplate_le",
+    "ArithImpl.depth_sumTemplate_le",
+    "ArithImpl.depth_prodTemplate_le",
+    "ArithImpl.size_prodTemplate_le_pow"
+   ]
+  },
+  {
+   "label": "sec05:expr",
+   "kind": "Definition",
+   "number": "7.1",
+   "name": "Integer expressions",
+   "decls": [
+    "Cert.Expr",
+    "Cert.Expr.eval",
+    "Cert.Expr.width",
+    "Cert.Expr.size",
+    "Cert.Expr.opDepth"
+   ]
+  },
+  {
+   "label": "sec05:width",
+   "kind": "Lemma",
+   "number": "7.2",
+   "name": "Widths",
+   "decls": [
+    "Cert.Expr.natAbs_eval_lt",
+    "Cert.Expr.width_le_size_pow"
+   ]
+  },
+  {
+   "label": "sec05:judgement",
+   "kind": "Definition",
+   "number": "7.3",
+   "name": "Judgements",
+   "decls": [
+    "Cert.Atom",
+    "Cert.Judgement",
+    "Cert.Judgement.Valid",
+    "Cert.Judgement.weight"
+   ]
+  },
+  {
+   "label": "sec05:derives",
+   "kind": "Definition",
+   "number": "7.4",
+   "name": "Certified derivations",
+   "decls": [
+    "Cert.Axiom",
+    "Cert.Axiom.cost",
+    "Cert.Derives"
+   ]
+  },
+  {
+   "label": "sec05:sound",
+   "kind": "Theorem",
+   "number": "7.5",
+   "name": "Soundness of the certified calculus",
+   "decls": [
+    "Cert.Derives.sound"
+   ]
+  },
+  {
+   "label": "sec05:derived",
+   "kind": "Proposition",
+   "number": "7.6",
+   "name": "Derived rules",
+   "decls": [
+    "Cert.Derives.tt_eq",
+    "Cert.Derives.cases_lit",
+    "Cert.Example.sum_mul_sum",
+    "Cert.Derives.eq_zero_of_const_mul",
+    "Cert.Example.eq_zero_of_sum_sq",
+    "Cert.Derives.rename"
+   ]
+  },
+  {
+   "label": "sec05:enc",
+   "kind": "Definition",
+   "number": "7.7",
+   "name": "Encoding",
+   "decls": [
+    "Cert.enc",
+    "Cert.eqFormula",
+    "Cert.encAtom",
+    "Cert.encJ"
+   ]
+  },
+  {
+   "label": "lem:arith",
+   "kind": "Theorem",
+   "number": "7.8",
+   "name": "Compilation",
+   "decls": [
+    "Cert.compile",
+    "Cert.compile_eqSeqs"
+   ]
+  },
+  {
+   "label": "sec06:lem-windows",
+   "kind": "Lemma",
+   "number": "8.1",
+   "name": "Windows",
+   "decls": [
+    "Kernel.window_subset_succ",
+    "Kernel.window_top",
+    "Kernel.mem_window_iff_leastWindow_le",
+    "Kernel.winPoly_eq_of_mem",
+    "Kernel.winPoly_eq_sum_winCoeff"
+   ]
+  },
+  {
+   "label": "sec06:lem-char",
+   "kind": "Lemma",
+   "number": "8.2",
+   "name": "Characters",
+   "decls": [
+    "Kernel.tau_mulVec_chi",
+    "Kernel.swapESymm_mulVec_chi",
+    "Kernel.two_pow_mul_apply",
+    "Kernel.eq_of_mulVec_chi_eq"
+   ]
+  },
+  {
+   "label": "sec06:def-layers",
+   "kind": "Definition",
+   "number": "8.3",
+   "name": "Window operators and layers",
+   "decls": [
+    "Kernel.opA",
+    "Kernel.layer"
+   ]
+  },
+  {
+   "label": "sec06:lem-layers",
+   "kind": "Lemma",
+   "number": "8.4",
+   "name": "Layers",
+   "decls": [
+    "Kernel.opA_mulVec_chi",
+    "Kernel.opA_top",
+    "Kernel.sum_layer_top",
+    "Kernel.layer_mulVec_chi_eq_zero",
+    "Kernel.layer_eq_sum_tau",
+    "Kernel.layer_apply"
+   ]
+  },
+  {
+   "label": "sec06:def-pencil",
+   "kind": "Definition",
+   "number": "8.5",
+   "name": "Masked pencil, degree budget",
+   "decls": [
+    "Kernel.pencil",
+    "Kernel.degBudget"
+   ]
+  },
+  {
+   "label": "thm:integerinput",
+   "kind": "Theorem",
+   "number": "8.6",
+   "name": "Integer determinantal input",
+   "decls": [
+    "Kernel.det_pencil_eval_one",
+    "Atlas.sign_swapPerm_univ_eq_ite",
+    "Kernel.natDegree_det_pencil_le",
+    "Kernel.degBudget_le_sqrt"
+   ]
+  },
+  {
+   "label": "sec06:lem-pencil",
+   "kind": "Lemma",
+   "number": "8.7",
+   "name": "Pencils with nested row spaces",
+   "decls": [
+    "ToMathlib.natDegree_det_sum_X_pow_smul_le_int"
+   ]
+  },
+  {
+   "label": "sec06:def-tagged",
+   "kind": "Definition",
+   "number": "8.8",
+   "name": "Tagged pencil",
+   "decls": [
+    "Kernel.taggedLayer",
+    "Kernel.taggedPencil",
+    "Kernel.tagCoeff"
+   ]
+  },
+  {
+   "label": "sec06:lem-reads",
+   "kind": "Lemma",
+   "number": "8.9",
+   "name": "Reads",
+   "decls": [
+    "Kernel.taggedPencil_apply_eq",
+    "Kernel.det_taggedPencil_map",
+    "Kernel.sum_le_of_coeff_det_taggedPencil_ne_zero",
+    "Kernel.le_of_coeff_det_taggedPencil_ne_zero"
+   ]
+  },
+  {
+   "label": "lem:orbit",
+   "kind": "Lemma",
+   "number": "8.10",
+   "name": "Decomposition of one orbit",
+   "decls": [
+    "Kernel.orbit_decomposition"
+   ]
+  },
+  {
+   "label": "sec06:rem-trunc",
+   "kind": "Remark",
+   "number": "8.11",
+   "name": null,
+   "decls": [
+    "Kernel.tagTrunc_spec"
+   ]
+  },
+  {
+   "label": "sec06:def-split",
+   "kind": "Definition",
+   "number": "8.12",
+   "name": "Balanced sets, pins, adapted permutations, block factors",
+   "decls": [
+    "Kernel.balancedSets",
+    "Kernel.RowAdapted",
+    "Kernel.pinLabel",
+    "Kernel.blockFactor"
+   ]
+  },
+  {
+   "label": "sec06:prop-rowsplit",
+   "kind": "Proposition",
+   "number": "8.13",
+   "name": "Row splitting",
+   "decls": [
+    "Kernel.det_taggedPencil_rowSplit",
+    "Kernel.exists_rowAdapted",
+    "Kernel.readBounded_blockFactor",
+    "Kernel.blockFactor_congr"
+   ]
+  },
+  {
+   "label": "sec06:cor-coeff",
+   "kind": "Corollary",
+   "number": "8.14",
+   "name": "Row splitting of a tagged coefficient",
+   "decls": [
+    "Kernel.tagCoeff_eq_sum_orbitRecs",
+    "Kernel.tagCoeff_eq_zero_of_odd"
+   ]
+  },
+  {
+   "label": "sec07:lem-two",
+   "kind": "Lemma",
+   "number": "9.1",
+   "name": "Rounding, two colours",
+   "decls": [
+    "Atlas.exists_two_coloring"
+   ]
+  },
+  {
+   "label": "sec07:cor-colours",
+   "kind": "Corollary",
+   "number": "9.2",
+   "name": "Rounding, $2^Q$ colours",
+   "decls": [
+    "Atlas.exists_coloring"
+   ]
+  },
+  {
+   "label": "sec07:thm-discrepancy",
+   "kind": "Theorem",
+   "number": "9.3",
+   "name": "Constant-discrepancy labelling",
+   "decls": [
+    "Atlas.constant_discrepancy_atlas"
+   ]
+  },
+  {
+   "label": "sec07:def-atlas",
+   "kind": "Definition",
+   "number": "9.4",
+   "name": "Atlas",
+   "decls": [
+    "Atlas.Bigraph",
+    "Atlas.Sig",
+    "Atlas.Atlas",
+    "Atlas.Atlas.Orbit"
+   ]
+  },
+  {
+   "label": "sec07:lem-completion",
+   "kind": "Lemma",
+   "number": "9.5",
+   "name": "Orbits and completion",
+   "decls": [
+    "Atlas.card_sig",
+    "Atlas.card_sig_fiber",
+    "Atlas.sum_orbitSize",
+    "Atlas.Atlas.card_orbit_cells",
+    "Atlas.Atlas.numCells_eq_sum_sig",
+    "Atlas.exact_completion"
+   ]
+  },
+  {
+   "label": "sec07:def-bounded",
+   "kind": "Definition",
+   "number": "9.6",
+   "name": "Bounded atlas",
+   "decls": [
+    "Atlas.Atlas.Bounded"
+   ]
+  },
+  {
+   "label": "sec07:lem-balance",
+   "kind": "Lemma",
+   "number": "9.7",
+   "name": "Block balance",
+   "decls": [
+    "Atlas.Atlas.fiber_balance",
+    "Atlas.Atlas.block_balance",
+    "Atlas.Atlas.Bounded.of_copies_le",
+    "Atlas.Atlas.Bounded.numOrbits_le"
+   ]
+  },
+  {
+   "label": "thm:atlas",
+   "kind": "Theorem",
+   "number": "9.8",
+   "name": "Existence of bounded atlases",
+   "decls": [
+    "Atlas.exists_atlas"
+   ]
+  },
+  {
+   "label": "sec08:def-network",
+   "kind": "Definition",
+   "number": "10.1",
+   "name": "Incidence network",
+   "decls": [
+    "Network",
+    "Network.Phi",
+    "wireEq",
+    "Network.numSolutions",
+    "CNF.toNetwork"
+   ]
+  },
+  {
+   "label": "sec08:lem-cnf",
+   "kind": "Lemma",
+   "number": "10.2",
+   "name": "The network of a CNF",
+   "decls": [
+    "CNF.toNetwork_maxDegLE",
+    "CNF.card_sat_eq"
+   ]
+  },
+  {
+   "label": "sec08:def-labels",
+   "kind": "Definition",
+   "number": "10.3",
+   "name": "Labels of an orbit, dummy labels",
+   "decls": [
+    "Atlas.Atlas.rowLabel",
+    "Atlas.Atlas.colLabel",
+    "Atlas.Atlas.orbitWire"
+   ]
+  },
+  {
+   "label": "lem:orb",
+   "kind": "Lemma",
+   "number": "10.4",
+   "name": "Global decomposition",
+   "decls": [
+    "Atlas.Atlas.orb_decomposition",
+    "Atlas.Atlas.sum_readVec_le",
+    "Atlas.Atlas.sum_readVec_le_sqrt",
+    "Atlas.Atlas.exists_dir_readVec_le",
+    "Atlas.Atlas.exists_dir_readVec_le_sqrt",
+    "Atlas.Atlas.card_globalIndex_sharp_le",
+    "Atlas.Atlas.logb_card_globalIndex_le"
+   ]
+  },
+  {
+   "label": "sec08:def-records",
+   "kind": "Definition",
+   "number": "10.5",
+   "name": "Records, block weights",
+   "decls": [
+    "Atlas.Atlas.records",
+    "Atlas.Atlas.recordSign",
+    "Atlas.Atlas.blockWeight"
+   ]
+  },
+  {
+   "label": "sec08:lem-blockform",
+   "kind": "Lemma",
+   "number": "10.6",
+   "name": "Block-product form of a coefficient function",
+   "decls": [
+    "Atlas.Atlas.globalCoeff_eq_sum_records",
+    "Atlas.Atlas.blockWeight_congr"
+   ]
+  },
+  {
+   "label": "sec08:lem-records",
+   "kind": "Lemma",
+   "number": "10.7",
+   "name": "Number of records",
+   "decls": [
+    "Atlas.Atlas.card_records_le",
+    "Atlas.Atlas.sum_card_records_le",
+    "Kernel.sum_choose_mul_two_pow_le",
+    "Atlas.Atlas.card_orbitRecs_dirIndex_le"
+   ]
+  },
+  {
+   "label": "thm:counting",
+   "kind": "Theorem",
+   "number": "10.8",
+   "name": "Counting identity",
+   "decls": [
+    "Network.numSolutions_eq_sum_blockSum",
+    "Atlas.Atlas.blockBits_le"
+   ]
+  },
+  {
+   "label": "sec08:cor-fixed",
+   "kind": "Corollary",
+   "number": "10.9",
+   "name": "Fixed parameters",
+   "decls": [
+    "Network.counting_fixed_parameter"
+   ]
+  },
+  {
+   "label": "sec08:cor-subexp",
+   "kind": "Corollary",
+   "number": "10.10",
+   "name": "Counting with $2^{\\gamma M}$ terms",
+   "decls": [
+    "counting_subexponential"
+   ]
+  },
+  {
+   "label": "sec09:def-rep",
+   "kind": "Definition",
+   "number": "11.1",
+   "name": "Block-product representation",
+   "decls": [
+    "BlockProduct",
+    "BlockProduct.eval",
+    "BlockProduct.width",
+    "BlockProduct.size"
+   ]
+  },
+  {
+   "label": "sec09:lem-ops",
+   "kind": "Lemma",
+   "number": "11.2",
+   "name": "Operations in a common layout",
+   "decls": [
+    "BlockProduct.eval_restrict",
+    "BlockProduct.width_restrict_le",
+    "BlockProduct.eval_add",
+    "BlockProduct.eval_sub",
+    "BlockProduct.eval_mul",
+    "BlockProduct.width_add_le",
+    "BlockProduct.width_mul_le",
+    "BlockProduct.eval_sumRestrict"
+   ]
+  },
+  {
+   "label": "sec09:def-basis",
+   "kind": "Definition",
+   "number": "11.3",
+   "name": "Prefix basis",
+   "decls": [
+    "BlockProduct.PrefixBasis"
+   ]
+  },
+  {
+   "label": "lem:basis",
+   "kind": "Lemma",
+   "number": "11.4",
+   "name": "Fraction-free prefix bases",
+   "decls": [
+    "BlockProduct.prefix_bases",
+    "BlockProduct.PrefixBasis.smul_vec_of_mul_mat",
+    "BlockProduct.PrefixBasis.trans_mulVec_coord",
+    "BlockProduct.PrefixBasis.abs_coord_le",
+    "BlockProduct.PrefixBasis.natAbs_den_le"
+   ]
+  },
+  {
+   "label": "thm:common",
+   "kind": "Theorem",
+   "number": "11.5",
+   "name": "Common-layout zero test",
+   "decls": [
+    "BlockProduct.common_layout",
+    "BlockProduct.eval_eq_iff"
+   ]
+  },
+  {
+   "label": "sec09:def-transition",
+   "kind": "Definition",
+   "number": "11.6",
+   "name": "Transition test",
+   "decls": [
+    "BlockProduct.TransitionTest"
+   ]
+  },
+  {
+   "label": "thm:two",
+   "kind": "Theorem",
+   "number": "11.7",
+   "name": "Two-layout test",
+   "decls": [
+    "BlockProduct.two_layout"
+   ]
+  },
+  {
+   "label": "sec09:cor-tworep",
+   "kind": "Corollary",
+   "number": "11.8",
+   "name": "Two representations",
+   "decls": [
+    "BlockProduct.two_layout_rep",
+    "BlockProduct.transDiff_coeffBound"
+   ]
+  },
+  {
+   "label": "sec10:def-lift",
+   "kind": "Definition",
+   "number": "12.1",
+   "name": "Square lifting",
+   "decls": [
+    "Lift.sqLift",
+    "Lift.liftLevel"
+   ]
+  },
+  {
+   "label": "sec10:values",
+   "kind": "Lemma",
+   "number": "12.2",
+   "name": "Values of the square-lifted functions",
+   "decls": [
+    "Lift.liftLevel_values",
+    "Lift.abs_sqLift_le",
+    "Lift.sqLift_ne_zero_iff"
+   ]
+  },
+  {
+   "label": "sec10:def-tuple",
+   "kind": "Definition",
+   "number": "12.3",
+   "name": "Tuples and tuple functions",
+   "decls": [
+    "Lift.Tuple",
+    "Lift.tupleFn",
+    "Lift.flatSum"
+   ]
+  },
+  {
+   "label": "lem:lift",
+   "kind": "Lemma",
+   "number": "12.4",
+   "name": "Level identities",
+   "decls": [
+    "Lift.lift_sem",
+    "Lift.flatSum_drop"
+   ]
+  },
+  {
+   "label": "prop:abstractlift",
+   "kind": "Proposition",
+   "number": "12.5",
+   "name": "Descent",
+   "decls": [
+    "Lift.abstractLift_sem",
+    "Lift.flatSum_eq_zero_iff_of_cover"
+   ]
+  },
+  {
+   "label": "sec10:def-contraction",
+   "kind": "Definition",
+   "number": "12.6",
+   "name": "Contraction with sharing",
+   "decls": [
+    "Lift.contraction",
+    "Lift.HasOrigin"
+   ]
+  },
+  {
+   "label": "sec10:contraction",
+   "kind": "Lemma",
+   "number": "12.7",
+   "name": "Tuple functions as contractions",
+   "decls": [
+    "Lift.tupleFn_eq_contraction",
+    "Lift.card_treeVar",
+    "Lift.card_treeVar_orig_le"
+   ]
+  },
+  {
+   "label": "sec10:blockfactor",
+   "kind": "Lemma",
+   "number": "12.8",
+   "name": "Contractions of block-local products",
+   "decls": [
+    "Lift.contraction_blockProduct",
+    "Lift.tupleFn_blockProduct"
+   ]
+  },
+  {
+   "label": "lem:tuple",
+   "kind": "Lemma",
+   "number": "12.9",
+   "name": "Hereditary good direction",
+   "decls": [
+    "Lift.tuple_heredity",
+    "Atlas.Atlas.exists_dir_tuple_readBudget_le_sqrt"
+   ]
+  },
+  {
+   "label": "lem:terminal",
+   "kind": "Lemma",
+   "number": "12.10",
+   "name": "Terminal expansion",
+   "decls": [
+    "Network.terminal_sem"
+   ]
+  },
+  {
+   "label": "sec10:tuplerep",
+   "kind": "Proposition",
+   "number": "12.11",
+   "name": "Representation of a tuple function",
+   "decls": [
+    "Network.tuple_sem"
+   ]
+  },
+  {
+   "label": "sec10:cost",
+   "kind": "Proposition",
+   "number": "12.12",
+   "name": "Cost of a tuple representation",
+   "decls": [
+    "Network.tuple_cost",
+    "Atlas.Atlas.tupleSizeBound"
+   ]
+  },
+  {
+   "label": "sec10:direction",
+   "kind": "Proposition",
+   "number": "12.13",
+   "name": "A tuple and its halves in one layout",
+   "decls": [
+    "Network.tuple_direction",
+    "Network.eval_parent_rep"
+   ]
+  },
+  {
+   "label": "sec10:level",
+   "kind": "Proposition",
+   "number": "12.14",
+   "name": "A level of the square lifting of a network",
+   "decls": [
+    "Network.lift_level_sem"
+   ]
+  },
+  {
+   "label": "sec11:params",
+   "kind": "Proposition",
+   "number": "13.1",
+   "name": "Parameters and charge",
+   "decls": [
+    "network_sem",
+    "Atlas.Atlas.liftCharge_pow_mul_le"
+   ]
+  },
+  {
+   "label": "sec11:translate",
+   "kind": "Lemma",
+   "number": "13.2",
+   "name": "Values, depths and sizes",
+   "decls": [
+    "BlockProduct.eval_toExpr",
+    "Network.eval_targetExpr",
+    "Network.eval_flatExpr_eq_sqLift",
+    "Certified.eval_sqSumExpr"
+   ]
+  },
+  {
+   "label": "sec11:descent",
+   "kind": "Lemma",
+   "number": "13.3",
+   "name": "Certified descent",
+   "decls": [
+    "Certified.descent_cert"
+   ]
+  },
+  {
+   "label": "sec11:liftcert",
+   "kind": "Proposition",
+   "number": "13.4",
+   "name": "Certified lifting for a network",
+   "decls": [
+    "Certified.network_lift_cert"
+   ]
+  },
+  {
+   "label": "thm:network",
+   "kind": "Theorem",
+   "number": "13.5",
+   "name": "Bounded-degree Boolean incidence networks",
+   "decls": [
+    "Certified.network_target_cert"
+   ]
+  },
+  {
+   "label": "thm:sparse",
+   "kind": "Theorem",
+   "number": "13.6",
+   "name": "Bounded occurrence",
+   "decls": [
+    "Certified.cnf_cert",
+    "boundedOccRefutable_of_arithPackage",
+    "compileDepth_arithPackage"
+   ]
+  },
+  {
+   "label": "sec12:spe",
+   "kind": "Lemma",
+   "number": "14.1",
+   "name": null,
+   "decls": [
+    "sparseExponent_mono",
+    "sparseExponent_le_mul"
+   ]
+  },
+  {
+   "label": "lem:copy",
+   "kind": "Lemma",
+   "number": "14.2",
+   "name": "Occurrence copies",
+   "decls": [
+    "CNF.copy_satisfiable_iff",
+    "CNF.maxOcc_copy_le",
+    "CNF.width_copy_le",
+    "CNF.size_copy_le",
+    "PTK.Refutation.of_copy"
+   ]
+  },
+  {
+   "label": "sec12:lits",
+   "kind": "Corollary",
+   "number": "14.3",
+   "name": "Bounded width, any number of occurrences",
+   "decls": [
+    "exists_refutation_of_sparse"
+   ]
+  },
+  {
+   "label": "lem:split",
+   "kind": "Lemma",
+   "number": "14.4",
+   "name": "Clause splitting",
+   "decls": [
+    "CNF.width_split_le",
+    "CNF.encLength_split_le",
+    "CNF.split_satisfiable_iff",
+    "PTK.Refutation.of_split"
+   ]
+  },
+  {
+   "label": "sec12:size",
+   "kind": "Theorem",
+   "number": "14.5",
+   "name": "Theorem~\\ref{thm:size}, with constants",
+   "decls": [
+    "exists_refutation_of_sparse_split",
+    "mainTheorem_size_depth"
+   ]
+  },
+  {
+   "label": "lem:quantipz",
+   "kind": "Lemma",
+   "number": "14.6",
+   "name": "Quantitative sparsification",
+   "decls": [
+    "Sparsification.sat_iff_exists_leaf",
+    "Sparsification.leaf_sparse",
+    "Sparsification.path_bounds",
+    "Sparsification.card_leafWords_le_two_rpow"
+   ]
+  },
+  {
+   "label": "lem:tree",
+   "kind": "Lemma",
+   "number": "14.7",
+   "name": "Refuting the tree",
+   "decls": [
+    "Sparsification.exists_refutation_of_leaves_cnf"
+   ]
+  },
+  {
+   "label": "sec12:g-mono",
+   "kind": "Lemma",
+   "number": "14.8",
+   "name": "Monotonicity in the width",
+   "decls": [
+    "g_mono_width"
+   ]
+  },
+  {
+   "label": "lem:uniformtransfer",
+   "kind": "Lemma",
+   "number": "14.9",
+   "name": "Balanced transfer",
+   "decls": [
+    "exists_refutation_dense"
+   ]
+  },
+  {
+   "label": "thm:glittleo",
+   "kind": "Theorem",
+   "number": "14.10",
+   "name": "$g_k(n)=o(n)$",
+   "decls": [
+    "g_isLittleO"
+   ]
+  },
+  {
+   "label": "cor:occ",
+   "kind": "Corollary",
+   "number": "14.11",
+   "name": "Bounded occurrence",
+   "decls": [
+    "mainTheorem_explicit_of_strong"
+   ]
+  },
+  {
+   "label": "cor:linear",
+   "kind": "Corollary",
+   "number": "14.12",
+   "name": "Linear size",
+   "decls": [
+    "mainTheorem_linear"
+   ]
+  },
+  {
+   "label": "sec12:occurring",
+   "kind": "Corollary",
+   "number": "14.13",
+   "name": "Occurring variables",
+   "decls": [
+    "mainTheorem_width_occurring",
+    "mainTheorem_strong_occurring"
+   ]
+  },
+  {
+   "label": "cor:csp",
+   "kind": "Corollary",
+   "number": "14.14",
+   "name": "Constraint systems",
+   "decls": [
+    "mainTheorem_csp",
+    "CSP.eval_toCNF",
+    "CSP.size_toCNF_le",
+    "CSP.width_toCNF_le"
+   ]
+  },
+  {
+   "label": "cor:derive",
+   "kind": "Corollary",
+   "number": "14.15",
+   "name": "Derivations",
+   "decls": [
+    "CNF.not_satisfiable_of_entails",
+    "PTK.Derives.of_negUnits",
+    "mainTheorem_derivation"
+   ]
+  },
+  {
+   "label": "thm:uniform",
+   "kind": "Theorem",
+   "number": "15.1",
+   "name": "Uniformity",
+   "decls": [
+    "Uniform.uniformMainTheorem_sized",
+    "Uniform.uniformMainTheorem"
+   ]
+  },
+  {
+   "label": "sec12b:rem-scope",
+   "kind": "Remark",
+   "number": "15.2",
+   "name": "What the theorem says",
+   "decls": [
+    "Uniform.tmPushBound",
+    "Uniform.length_le_of_outputsWithin",
+    "Uniform.size_le_length_encProof"
+   ]
+  },
+  {
+   "label": "sec12b:prop-bo",
+   "kind": "Proposition",
+   "number": "15.4",
+   "name": "The bounded-occurrence case, uniformly",
+   "decls": [
+    "Uniform.Final.boGenT_polyTime",
+    "Uniform.Final.boGenT_spec",
+    "Uniform.BOGenSpec"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "label": "sec:intro",
+   "level": "section",
+   "number": "1",
+   "title": "Introduction"
+  },
+  {
+   "label": "partone:results",
+   "level": "subsection",
+   "number": "1.1",
+   "title": "Main results"
+  },
+  {
+   "label": "partone:context",
+   "level": "subsection",
+   "number": "1.2",
+   "title": "Related Work"
+  },
+  {
+   "label": "partone:wire",
+   "level": "subsection",
+   "number": "1.3",
+   "title": "Why a signed identity is hard to use"
+  },
+  {
+   "label": "partone:overview",
+   "level": "subsection",
+   "number": "1.4",
+   "title": "Technical overview"
+  },
+  {
+   "label": "partone:descentlines",
+   "level": "subsubsection",
+   "number": "1.4.3",
+   "title": "Reusing a zero at the next level"
+  },
+  {
+   "label": "partone:booleanlines",
+   "level": "subsubsection",
+   "number": "1.4.4",
+   "title": "From integer identities to threshold sequents"
+  },
+  {
+   "label": "partone:scope",
+   "level": "subsection",
+   "number": "1.5",
+   "title": "Proof size and the scope of the formalization"
+  },
+  {
+   "label": "partone:apps",
+   "level": "section",
+   "number": "2",
+   "title": "Applications"
+  },
+  {
+   "label": "appsec:hitting",
+   "level": "subsection",
+   "number": "2.1",
+   "title": "A polynomial simulation of Hitting"
+  },
+  {
+   "label": "appsec:maxsat",
+   "level": "subsection",
+   "number": "2.2",
+   "title": "Certifying a bound on the value of a sparse random formula"
+  },
+  {
+   "label": "appsec:threshold",
+   "level": "subsection",
+   "number": "2.3",
+   "title": "Threshold tautologies measured by formula size"
+  },
+  {
+   "label": "partone:organization",
+   "level": "section",
+   "number": "3",
+   "title": "Organization"
+  },
+  {
+   "label": "sec:ptk",
+   "level": "section",
+   "number": "4",
+   "title": "The threshold calculus \\texorpdfstring {$\\PTK $}{PTK}"
+  },
+  {
+   "label": "sec:tools",
+   "level": "section",
+   "number": "5",
+   "title": "Tools for building derivations"
+  },
+  {
+   "label": "sec:arith",
+   "level": "section",
+   "number": "6",
+   "title": "Bounded-depth arithmetic in \\texorpdfstring {$\\PTK $}{PTK}"
+  },
+  {
+   "label": "sec04:construction",
+   "level": "subsection",
+   "number": "6.2",
+   "title": "The templates"
+  },
+  {
+   "label": "sec04:derivations",
+   "level": "subsection",
+   "number": "6.3",
+   "title": "Deriving the laws"
+  },
+  {
+   "label": "sec:cert",
+   "level": "section",
+   "number": "7",
+   "title": "A calculus of certified arithmetic"
+  },
+  {
+   "label": "sec:kernel",
+   "level": "section",
+   "number": "8",
+   "title": "The integer determinantal input"
+  },
+  {
+   "label": "sec06:windows",
+   "level": "subsection",
+   "number": "8.1",
+   "title": "Parity windows"
+  },
+  {
+   "label": "sec06:swaps",
+   "level": "subsection",
+   "number": "8.2",
+   "title": "Swaps, characters and layers"
+  },
+  {
+   "label": "sec06:pencil",
+   "level": "subsection",
+   "number": "8.3",
+   "title": "The masked pencil and its degree"
+  },
+  {
+   "label": "sec06:tags",
+   "level": "subsection",
+   "number": "8.4",
+   "title": "Tags and the decomposition of one orbit"
+  },
+  {
+   "label": "sec06:rowsplit",
+   "level": "subsection",
+   "number": "8.5",
+   "title": "Row splitting along a direction"
+  },
+  {
+   "label": "sec:atlas",
+   "level": "section",
+   "number": "9",
+   "title": "Atlases"
+  },
+  {
+   "label": "sec07:rounding",
+   "level": "subsection",
+   "number": "9.1",
+   "title": "Weighted rounding"
+  },
+  {
+   "label": "sec07:labelling",
+   "level": "subsection",
+   "number": "9.2",
+   "title": "Balanced labellings"
+  },
+  {
+   "label": "sec07:atlases",
+   "level": "subsection",
+   "number": "9.3",
+   "title": "Words, signatures and atlases"
+  },
+  {
+   "label": "sec07:bounded",
+   "level": "subsection",
+   "number": "9.4",
+   "title": "Bounded atlases"
+  },
+  {
+   "label": "sec:global",
+   "level": "section",
+   "number": "10",
+   "title": "The global decomposition and the counting identity"
+  },
+  {
+   "label": "sec08:networks",
+   "level": "subsection",
+   "number": "10.1",
+   "title": "Incidence networks"
+  },
+  {
+   "label": "sec08:cube",
+   "level": "subsection",
+   "number": "10.2",
+   "title": "The cube of an orbit"
+  },
+  {
+   "label": "sec08:orb",
+   "level": "subsection",
+   "number": "10.3",
+   "title": "The global decomposition"
+  },
+  {
+   "label": "sec08:records",
+   "level": "subsection",
+   "number": "10.4",
+   "title": "Records and block weights"
+  },
+  {
+   "label": "sec08:counting",
+   "level": "subsection",
+   "number": "10.5",
+   "title": "The counting identity"
+  },
+  {
+   "label": "sec:blockproduct",
+   "level": "section",
+   "number": "11",
+   "title": "Block-product representations and identity tests"
+  },
+  {
+   "label": "sec09:rep",
+   "level": "subsection",
+   "number": "11.1",
+   "title": "Representations"
+  },
+  {
+   "label": "sec09:basis",
+   "level": "subsection",
+   "number": "11.2",
+   "title": "Fraction-free prefix bases"
+  },
+  {
+   "label": "sec09:common",
+   "level": "subsection",
+   "number": "11.3",
+   "title": "The common-layout test"
+  },
+  {
+   "label": "sec09:two",
+   "level": "subsection",
+   "number": "11.4",
+   "title": "The two-layout test"
+  },
+  {
+   "label": "sec:lift",
+   "level": "section",
+   "number": "12",
+   "title": "Nested square lifting and tuple contractions"
+  },
+  {
+   "label": "sec10:sub-lift",
+   "level": "subsection",
+   "number": "12.1",
+   "title": "Square lifting"
+  },
+  {
+   "label": "sec10:sub-tuple",
+   "level": "subsection",
+   "number": "12.2",
+   "title": "Tuple functions and the level identities"
+  },
+  {
+   "label": "sec10:sub-sharing",
+   "level": "subsection",
+   "number": "12.3",
+   "title": "Tuple functions are contractions with sharing"
+  },
+  {
+   "label": "sec10:sub-heredity",
+   "level": "subsection",
+   "number": "12.4",
+   "title": "A direction that is good for a tuple and all its subtuples"
+  },
+  {
+   "label": "sec10:sub-network",
+   "level": "subsection",
+   "number": "12.5",
+   "title": "The leaves and the tuple functions of a network"
+  },
+  {
+   "label": "sec:network",
+   "level": "section",
+   "number": "13",
+   "title": "The network theorem and the bounded-occurrence case"
+  },
+  {
+   "label": "sec11:sub-params",
+   "level": "subsection",
+   "number": "13.1",
+   "title": "The parameters"
+  },
+  {
+   "label": "sec11:sub-expr",
+   "level": "subsection",
+   "number": "13.2",
+   "title": "From representations to expressions"
+  },
+  {
+   "label": "sec11:sub-descent",
+   "level": "subsection",
+   "number": "13.3",
+   "title": "A model certificate: the descent"
+  },
+  {
+   "label": "sec11:sub-table",
+   "level": "subsection",
+   "number": "13.4",
+   "title": "The other certificates"
+  },
+  {
+   "label": "sec11:sub-network",
+   "level": "subsection",
+   "number": "13.5",
+   "title": "The network theorem"
+  },
+  {
+   "label": "sec11:sub-sparse",
+   "level": "subsection",
+   "number": "13.6",
+   "title": "The bounded-occurrence theorem"
+  },
+  {
+   "label": "sec:transfer",
+   "level": "section",
+   "number": "14",
+   "title": "From bounded occurrence to all CNFs"
+  },
+  {
+   "label": "sec12:sub-copy",
+   "level": "subsection",
+   "number": "14.1",
+   "title": "Occurrence copies"
+  },
+  {
+   "label": "sec12:sub-split",
+   "level": "subsection",
+   "number": "14.2",
+   "title": "Clause splitting and the size form"
+  },
+  {
+   "label": "sec12:sub-spars",
+   "level": "subsection",
+   "number": "14.3",
+   "title": "Sparsification"
+  },
+  {
+   "label": "sec12:sub-main",
+   "level": "subsection",
+   "number": "14.4",
+   "title": "Proofs of the main theorems"
+  },
+  {
+   "label": "sec12:sub-cor",
+   "level": "subsection",
+   "number": "14.5",
+   "title": "Corollaries"
+  },
+  {
+   "label": "sec:uniform",
+   "level": "section",
+   "number": "15",
+   "title": "Uniformity"
+  },
+  {
+   "label": "sec12b:sub-statement",
+   "level": "subsection",
+   "number": "15.1",
+   "title": "Machines, encodings and the theorem"
+  },
+  {
+   "label": "sec12b:sub-arch",
+   "level": "subsection",
+   "number": "15.2",
+   "title": "Architecture of the formal proof"
+  },
+  {
+   "label": "sec12b:sub-derivations",
+   "level": "subsection",
+   "number": "15.3",
+   "title": "Derivations as values of functions"
+  },
+  {
+   "label": "sec12b:sub-objects",
+   "level": "subsection",
+   "number": "15.4",
+   "title": "The objects of a network"
+  },
+  {
+   "label": "sec12b:sub-gate",
+   "level": "subsection",
+   "number": "15.5",
+   "title": "The gate and the bounded-occurrence case"
+  },
+  {
+   "label": "sec12b:sub-proof",
+   "level": "subsection",
+   "number": "15.6",
+   "title": "The reductions and the proof of Theorem~\\ref {thm:uniform}"
+  },
+  {
+   "label": "sec:formal",
+   "level": "section",
+   "number": "16",
+   "title": "The formalization"
+  },
+  {
+   "label": "sec13:trust",
+   "level": "subsection",
+   "number": "16.2",
+   "title": "What has to be trusted"
+  },
+  {
+   "label": "sec13:correspondence",
+   "level": "subsection",
+   "number": "16.3",
+   "title": "Correspondence between the paper and the library"
+  },
+  {
+   "label": "sec13:availability",
+   "level": "subsection",
+   "number": "16.4",
+   "title": "Availability of the Lean formalization"
+  },
+  {
+   "label": "sec:open",
+   "level": "section",
+   "number": "17",
+   "title": "Discussion and open problems"
+  },
+  {
+   "label": "sec:other-systems",
+   "level": "subsection",
+   "number": "17.2",
+   "title": "Other proof systems"
+  },
+  {
+   "label": "app:laws",
+   "level": "section",
+   "number": "A",
+   "title": "The laws of the arithmetic package"
+  },
+  {
+   "label": "app:names",
+   "level": "section",
+   "number": "B",
+   "title": "Numbered statements and declarations of the library"
+  }
+ ],
+ "decls": {
+  "ArithImpl.CRT.crtPrimes": [
+   "sec:uniform",
+   "sec12b:sub-derivations"
+  ],
+  "ArithImpl.CRT.primRoot": [
+   "sec:uniform",
+   "sec12b:sub-derivations"
+  ],
+  "ArithImpl.arithPackage": [
+   "thm:arithpackage"
+  ],
+  "ArithImpl.arithPackage_templates": [
+   "thm:arithpackage"
+  ],
+  "ArithImpl.decodeN": [
+   "sec:uniform",
+   "sec12b:sub-derivations"
+  ],
+  "ArithImpl.depth_addTemplate_le": [
+   "thm:arithpackage"
+  ],
+  "ArithImpl.depth_mulTemplate_le": [
+   "thm:arithpackage"
+  ],
+  "ArithImpl.depth_prodTemplate_le": [
+   "thm:arithpackage"
+  ],
+  "ArithImpl.depth_sumTemplate_le": [
+   "thm:arithpackage"
+  ],
+  "ArithImpl.modList": [
+   "sec:arith",
+   "sec04:construction"
+  ],
+  "ArithImpl.size_prodTemplate_le_pow": [
+   "thm:arithpackage"
+  ],
+  "ArithPackage": [
+   "def:arithpackage"
+  ],
+  "ArithTemplates": [
+   "sec04:templates"
+  ],
+  "ArithTemplates.Correct.addCommLaw_valid": [
+   "app:laws"
+  ],
+  "ArithTemplates.addAssocLaw": [
+   "app:laws"
+  ],
+  "ArithTemplates.addCanLaw": [
+   "app:laws"
+  ],
+  "ArithTemplates.addCommLaw": [
+   "app:laws"
+  ],
+  "ArithTemplates.addEqZeroLaw": [
+   "app:laws"
+  ],
+  "ArithTemplates.addNegLaw": [
+   "app:laws"
+  ],
+  "ArithTemplates.addNonnegLaw": [
+   "app:laws"
+  ],
+  "ArithTemplates.addOf": [
+   "sec04:templates"
+  ],
+  "ArithTemplates.addPaddingLaw": [
+   "app:laws"
+  ],
+  "ArithTemplates.addZeroLaw": [
+   "app:laws"
+  ],
+  "ArithTemplates.mulAddLaw": [
+   "app:laws"
+  ],
+  "ArithTemplates.mulAssocLaw": [
+   "app:laws"
+  ],
+  "ArithTemplates.mulCanLaw": [
+   "app:laws"
+  ],
+  "ArithTemplates.mulCommLaw": [
+   "app:laws"
+  ],
+  "ArithTemplates.mulEqZeroLaw": [
+   "app:laws"
+  ],
+  "ArithTemplates.mulOf": [
+   "sec04:templates"
+  ],
+  "ArithTemplates.mulOneLaw": [
+   "app:laws"
+  ],
+  "ArithTemplates.mulPaddingLaw": [
+   "app:laws"
+  ],
+  "ArithTemplates.prodCanLaw": [
+   "app:laws"
+  ],
+  "ArithTemplates.prodOf": [
+   "sec04:templates"
+  ],
+  "ArithTemplates.prodPaddingLaw": [
+   "app:laws"
+  ],
+  "ArithTemplates.prodSuccLaw": [
+   "app:laws"
+  ],
+  "ArithTemplates.sqNonnegLaw": [
+   "app:laws"
+  ],
+  "ArithTemplates.sumCanLaw": [
+   "app:laws"
+  ],
+  "ArithTemplates.sumOf": [
+   "sec04:templates"
+  ],
+  "ArithTemplates.sumPaddingLaw": [
+   "app:laws"
+  ],
+  "ArithTemplates.sumSuccLaw": [
+   "app:laws"
+  ],
+  "Atlas.Atlas": [
+   "sec07:def-atlas"
+  ],
+  "Atlas.Atlas.Bounded": [
+   "sec07:def-bounded"
+  ],
+  "Atlas.Atlas.Bounded.numOrbits_le": [
+   "sec07:lem-balance"
+  ],
+  "Atlas.Atlas.Bounded.of_copies_le": [
+   "sec07:lem-balance"
+  ],
+  "Atlas.Atlas.Orbit": [
+   "sec07:def-atlas"
+  ],
+  "Atlas.Atlas.abs_blockWeight_le_two_pow": [
+   "sec:lift",
+   "sec10:sub-network"
+  ],
+  "Atlas.Atlas.blockBits_le": [
+   "thm:counting"
+  ],
+  "Atlas.Atlas.blockWeight": [
+   "sec08:def-records"
+  ],
+  "Atlas.Atlas.blockWeight_congr": [
+   "sec08:lem-blockform"
+  ],
+  "Atlas.Atlas.block_balance": [
+   "sec07:lem-balance"
+  ],
+  "Atlas.Atlas.card_globalIndex_sharp_le": [
+   "lem:orb"
+  ],
+  "Atlas.Atlas.card_orbitRecs_dirIndex_le": [
+   "sec08:lem-records"
+  ],
+  "Atlas.Atlas.card_orbit_cells": [
+   "sec07:lem-completion"
+  ],
+  "Atlas.Atlas.card_records_le": [
+   "sec08:lem-records"
+  ],
+  "Atlas.Atlas.card_records_le_choose": [
+   "sec:lift",
+   "sec10:sub-network"
+  ],
+  "Atlas.Atlas.colLabel": [
+   "sec08:def-labels"
+  ],
+  "Atlas.Atlas.existsUnique_cell": [
+   "sec:global",
+   "sec08:cube"
+  ],
+  "Atlas.Atlas.exists_dir_readVec_le": [
+   "lem:orb"
+  ],
+  "Atlas.Atlas.exists_dir_readVec_le_sqrt": [
+   "lem:orb"
+  ],
+  "Atlas.Atlas.exists_dir_tuple_readBudget_le_sqrt": [
+   "lem:tuple"
+  ],
+  "Atlas.Atlas.fiber_balance": [
+   "sec07:lem-balance"
+  ],
+  "Atlas.Atlas.globalCoeff_eq_sum_records": [
+   "sec08:lem-blockform"
+  ],
+  "Atlas.Atlas.goodSizeBound_le_real": [
+   "sec:lift",
+   "sec10:sub-network"
+  ],
+  "Atlas.Atlas.liftCharge_le": [
+   "sec:network",
+   "sec11:sub-params",
+   "sec:uniform",
+   "sec12b:sub-gate"
+  ],
+  "Atlas.Atlas.liftCharge_pow_mul_le": [
+   "sec11:params"
+  ],
+  "Atlas.Atlas.logb_card_globalIndex_le": [
+   "lem:orb"
+  ],
+  "Atlas.Atlas.numCells_eq_sum_sig": [
+   "sec07:lem-completion"
+  ],
+  "Atlas.Atlas.orb_decomposition": [
+   "lem:orb"
+  ],
+  "Atlas.Atlas.orbitWire": [
+   "sec08:def-labels"
+  ],
+  "Atlas.Atlas.recordSign": [
+   "sec08:def-records"
+  ],
+  "Atlas.Atlas.records": [
+   "sec08:def-records"
+  ],
+  "Atlas.Atlas.rowLabel": [
+   "sec08:def-labels"
+  ],
+  "Atlas.Atlas.sum_card_records_le": [
+   "sec08:lem-records"
+  ],
+  "Atlas.Atlas.sum_readVec_le": [
+   "lem:orb"
+  ],
+  "Atlas.Atlas.sum_readVec_le_sqrt": [
+   "lem:orb"
+  ],
+  "Atlas.Atlas.sum_two_pow_orbitDim": [
+   "sec:global",
+   "sec08:cube"
+  ],
+  "Atlas.Atlas.tupleSizeBound": [
+   "sec10:cost"
+  ],
+  "Atlas.Atlas.wireEq_eq_prod_orbitWire": [
+   "sec:global",
+   "sec08:cube"
+  ],
+  "Atlas.Bigraph": [
+   "sec07:def-atlas"
+  ],
+  "Atlas.Sig": [
+   "sec07:def-atlas"
+  ],
+  "Atlas.card_sig": [
+   "sec07:lem-completion"
+  ],
+  "Atlas.card_sig_fiber": [
+   "sec07:lem-completion"
+  ],
+  "Atlas.constant_discrepancy_atlas": [
+   "sec07:thm-discrepancy"
+  ],
+  "Atlas.exact_completion": [
+   "sec07:lem-completion"
+  ],
+  "Atlas.exists_atlas": [
+   "thm:atlas"
+  ],
+  "Atlas.exists_coloring": [
+   "sec07:cor-colours"
+  ],
+  "Atlas.exists_kernel_vector": [
+   "sec:uniform",
+   "sec12b:sub-objects"
+  ],
+  "Atlas.exists_slots": [
+   "sec12b:sub-objects"
+  ],
+  "Atlas.exists_two_coloring": [
+   "sec07:lem-two"
+  ],
+  "Atlas.sign_swapPerm_univ_eq_ite": [
+   "thm:integerinput"
+  ],
+  "Atlas.sum_orbitSize": [
+   "sec07:lem-completion"
+  ],
+  "BlockProduct": [
+   "sec09:def-rep"
+  ],
+  "BlockProduct.PrefixBasis": [
+   "sec09:def-basis"
+  ],
+  "BlockProduct.PrefixBasis.abs_coord_le": [
+   "lem:basis"
+  ],
+  "BlockProduct.PrefixBasis.den_mul_eval": [
+   "sec:blockproduct",
+   "sec09:basis"
+  ],
+  "BlockProduct.PrefixBasis.natAbs_den_le": [
+   "lem:basis"
+  ],
+  "BlockProduct.PrefixBasis.smul_vec_of_mul_mat": [
+   "lem:basis"
+  ],
+  "BlockProduct.PrefixBasis.trans_mulVec_coord": [
+   "lem:basis"
+  ],
+  "BlockProduct.TransitionTest": [
+   "sec09:def-transition"
+  ],
+  "BlockProduct.common_layout": [
+   "thm:common"
+  ],
+  "BlockProduct.eval": [
+   "sec09:def-rep"
+  ],
+  "BlockProduct.eval_add": [
+   "sec09:lem-ops"
+  ],
+  "BlockProduct.eval_eq_iff": [
+   "thm:common"
+  ],
+  "BlockProduct.eval_mul": [
+   "sec09:lem-ops"
+  ],
+  "BlockProduct.eval_restrict": [
+   "sec09:lem-ops"
+  ],
+  "BlockProduct.eval_sub": [
+   "sec09:lem-ops"
+  ],
+  "BlockProduct.eval_sumRestrict": [
+   "sec09:lem-ops"
+  ],
+  "BlockProduct.eval_toExpr": [
+   "sec11:translate"
+  ],
+  "BlockProduct.exists_prefixBasis": [
+   "sec:uniform",
+   "sec12b:sub-objects"
+  ],
+  "BlockProduct.prefix_bases": [
+   "lem:basis"
+  ],
+  "BlockProduct.size": [
+   "sec09:def-rep"
+  ],
+  "BlockProduct.tests_of_isEmpty": [
+   "sec:blockproduct",
+   "sec09:two"
+  ],
+  "BlockProduct.transDiff_coeffBound": [
+   "sec09:cor-tworep"
+  ],
+  "BlockProduct.two_layout": [
+   "thm:two"
+  ],
+  "BlockProduct.two_layout_rep": [
+   "sec09:cor-tworep"
+  ],
+  "BlockProduct.width": [
+   "sec09:def-rep"
+  ],
+  "BlockProduct.width_add_le": [
+   "sec09:lem-ops"
+  ],
+  "BlockProduct.width_mul_le": [
+   "sec09:lem-ops"
+  ],
+  "BlockProduct.width_restrict_le": [
+   "sec09:lem-ops"
+  ],
+  "Bridge.boundedFold": [
+   "sec:uniform",
+   "sec12b:sub-arch"
+  ],
+  "Bridge.certFOModel": [
+   "sec:uniform",
+   "sec12b:sub-arch"
+  ],
+  "Bridge.crtData": [
+   "sec:uniform",
+   "sec12b:sub-arch"
+  ],
+  "Bridge.intDiv": [
+   "sec:uniform",
+   "sec12b:sub-arch"
+  ],
+  "Bridge.modPrims": [
+   "sec:uniform",
+   "sec12b:sub-arch"
+  ],
+  "CNF": [
+   "sec02:cnf"
+  ],
+  "CNF.Satisfiable": [
+   "sec02:cnf"
+  ],
+  "CNF.card_sat_eq": [
+   "sec08:lem-cnf"
+  ],
+  "CNF.copy_erase": [
+   "sec:uniform",
+   "sec12b:sub-proof"
+  ],
+  "CNF.copy_satisfiable_iff": [
+   "lem:copy"
+  ],
+  "CNF.encLength": [
+   "sec02:cnf"
+  ],
+  "CNF.encLength_split_le": [
+   "lem:split"
+  ],
+  "CNF.maxOcc": [
+   "sec02:cnf"
+  ],
+  "CNF.maxOcc_copy_le": [
+   "lem:copy"
+  ],
+  "CNF.not_satisfiable_of_entails": [
+   "cor:derive"
+  ],
+  "CNF.numLits": [
+   "sec02:cnf"
+  ],
+  "CNF.size_copy_le": [
+   "lem:copy"
+  ],
+  "CNF.split_satisfiable_iff": [
+   "lem:split"
+  ],
+  "CNF.toNetwork": [
+   "sec08:def-network"
+  ],
+  "CNF.toNetwork_maxDegLE": [
+   "sec08:lem-cnf"
+  ],
+  "CNF.width": [
+   "sec02:cnf"
+  ],
+  "CNF.width_copy_le": [
+   "lem:copy"
+  ],
+  "CNF.width_split_le": [
+   "lem:split"
+  ],
+  "CSP.eval_toCNF": [
+   "cor:csp"
+  ],
+  "CSP.size_toCNF_le": [
+   "cor:csp"
+  ],
+  "CSP.width_toCNF_le": [
+   "cor:csp"
+  ],
+  "Cert.Atom": [
+   "sec05:judgement"
+  ],
+  "Cert.Axiom": [
+   "sec05:derives"
+  ],
+  "Cert.Axiom.cost": [
+   "sec05:derives"
+  ],
+  "Cert.Derives": [
+   "sec05:derives"
+  ],
+  "Cert.Derives.cases_list": [
+   "sec:network",
+   "sec11:sub-descent"
+  ],
+  "Cert.Derives.cases_lit": [
+   "sec05:derived"
+  ],
+  "Cert.Derives.eq_zero_of_const_mul": [
+   "sec05:derived"
+  ],
+  "Cert.Derives.rename": [
+   "sec05:derived",
+   "sec:network",
+   "sec11:sub-table"
+  ],
+  "Cert.Derives.restrict_eq": [
+   "sec:network",
+   "sec11:sub-descent"
+  ],
+  "Cert.Derives.sound": [
+   "sec05:sound"
+  ],
+  "Cert.Derives.tt_eq": [
+   "sec05:derived"
+  ],
+  "Cert.Example.eq_zero_of_sum_sq": [
+   "sec05:derived"
+  ],
+  "Cert.Example.sum_mul_sum": [
+   "sec05:derived"
+  ],
+  "Cert.Expr": [
+   "sec05:expr"
+  ],
+  "Cert.Expr.eval": [
+   "sec05:expr"
+  ],
+  "Cert.Expr.natAbs_eval_lt": [
+   "sec05:width"
+  ],
+  "Cert.Expr.opDepth": [
+   "sec05:expr"
+  ],
+  "Cert.Expr.size": [
+   "sec05:expr"
+  ],
+  "Cert.Expr.width": [
+   "sec05:expr"
+  ],
+  "Cert.Expr.width_le_size_pow": [
+   "sec05:width"
+  ],
+  "Cert.Judgement": [
+   "sec05:judgement"
+  ],
+  "Cert.Judgement.Valid": [
+   "sec05:judgement"
+  ],
+  "Cert.Judgement.weight": [
+   "sec05:judgement"
+  ],
+  "Cert.axGen": [
+   "sec:uniform",
+   "sec12b:sub-derivations"
+  ],
+  "Cert.compile": [
+   "lem:arith"
+  ],
+  "Cert.compileGen": [
+   "sec:uniform",
+   "sec12b:sub-derivations"
+  ],
+  "Cert.compileGen_realizesAll": [
+   "sec:uniform",
+   "sec12b:sub-derivations"
+  ],
+  "Cert.compile_eqSeqs": [
+   "lem:arith"
+  ],
+  "Cert.compile_machine": [
+   "sec:uniform",
+   "sec12b:sub-derivations"
+  ],
+  "Cert.enc": [
+   "sec05:enc"
+  ],
+  "Cert.encAtom": [
+   "sec05:enc"
+  ],
+  "Cert.encJ": [
+   "sec05:enc"
+  ],
+  "Cert.eqFormula": [
+   "sec05:enc"
+  ],
+  "CertFO.FCert.check": [
+   "sec:uniform",
+   "sec12b:sub-derivations"
+  ],
+  "CertFO.FCert.check_ofProof": [
+   "sec:uniform",
+   "sec12b:sub-derivations"
+  ],
+  "CertFO.FStep": [
+   "sec:uniform",
+   "sec12b:sub-derivations"
+  ],
+  "CertFO.enum_pi_bool": [
+   "sec:network",
+   "sec11:sub-expr"
+  ],
+  "Certified.L.networkLift.gen": [
+   "sec:uniform",
+   "sec12b:sub-gate"
+  ],
+  "Certified.basis_cert": [
+   "sec11:sub-table"
+  ],
+  "Certified.certDepth": [
+   "sec13:trust"
+  ],
+  "Certified.cnfCertGen": [
+   "sec:network",
+   "sec11:sub-network"
+  ],
+  "Certified.cnfCertGen_polyTime_gated": [
+   "sec:network",
+   "sec11:sub-network"
+  ],
+  "Certified.cnf_cert": [
+   "thm:sparse",
+   "sec:network",
+   "sec11:sub-sparse"
+  ],
+  "Certified.cnf_of_network_cert": [
+   "sec11:sub-table"
+  ],
+  "Certified.common_cert": [
+   "sec11:sub-table"
+  ],
+  "Certified.descent_cert": [
+   "sec11:descent",
+   "sec11:sub-table"
+  ],
+  "Certified.descent_level": [
+   "sec:network",
+   "sec11:sub-descent"
+  ],
+  "Certified.enum": [
+   "sec:network",
+   "sec11:sub-expr",
+   "sec12b:sub-objects"
+  ],
+  "Certified.enum_occ": [
+   "sec:network",
+   "sec11:sub-expr"
+  ],
+  "Certified.eval_sqSumExpr": [
+   "sec11:translate"
+  ],
+  "Certified.lift_cert": [
+   "sec11:sub-table"
+  ],
+  "Certified.network_lift_cert": [
+   "sec11:liftcert"
+  ],
+  "Certified.network_refute_cert": [
+   "sec11:sub-table"
+  ],
+  "Certified.network_target_cert": [
+   "thm:network"
+  ],
+  "Certified.orb_cert": [
+   "sec11:sub-table"
+  ],
+  "Certified.restrict_eq_cert": [
+   "sec11:sub-table"
+  ],
+  "Certified.root_cert": [
+   "sec11:sub-table"
+  ],
+  "Certified.tablerestrict_cert": [
+   "sec11:sub-table"
+  ],
+  "Certified.tablerestrict_syn_cert": [
+   "sec11:sub-table"
+  ],
+  "Certified.terminal_cert": [
+   "sec11:sub-table"
+  ],
+  "Certified.two_layout_cert": [
+   "sec11:sub-table"
+  ],
+  "CountKSat.exists_tmW": [
+   "sec:uniform",
+   "sec12b:sub-arch"
+  ],
+  "Formula": [
+   "sec02:formula"
+  ],
+  "Formula.depth": [
+   "sec02:formula"
+  ],
+  "Formula.eval": [
+   "sec02:formula"
+  ],
+  "Formula.size": [
+   "sec02:formula"
+  ],
+  "Formula.subst": [
+   "sec02:formula"
+  ],
+  "Groundwork.PolyT": [
+   "sec:uniform",
+   "sec12b:sub-arch"
+  ],
+  "Groundwork.exists_tm_of_polyT_wd": [
+   "sec:uniform",
+   "sec12b:sub-arch"
+  ],
+  "Groundwork.exists_tm_padded_search": [
+   "sec:uniform",
+   "sec12b:sub-arch"
+  ],
+  "Interface": [
+   "sec04:interface"
+  ],
+  "Interface.IsCan": [
+   "sec04:interface"
+  ],
+  "Interface.canSeq": [
+   "sec04:laws"
+  ],
+  "Interface.const": [
+   "sec04:interface"
+  ],
+  "Interface.eqSeqs": [
+   "sec04:laws"
+  ],
+  "Interface.neg": [
+   "sec04:interface"
+  ],
+  "Interface.nnSeq": [
+   "sec04:laws"
+  ],
+  "Interface.nzSeq": [
+   "sec04:laws"
+  ],
+  "Interface.pad": [
+   "sec04:interface"
+  ],
+  "Interface.val": [
+   "sec04:interface"
+  ],
+  "Kernel.RowAdapted": [
+   "sec06:def-split"
+  ],
+  "Kernel.balancedSets": [
+   "sec06:def-split"
+  ],
+  "Kernel.blockFactor": [
+   "sec06:def-split"
+  ],
+  "Kernel.blockFactor_congr": [
+   "sec06:prop-rowsplit"
+  ],
+  "Kernel.degBudget": [
+   "sec06:def-pencil"
+  ],
+  "Kernel.degBudget_le_sqrt": [
+   "thm:integerinput"
+  ],
+  "Kernel.det_pencil_eval_one": [
+   "thm:integerinput"
+  ],
+  "Kernel.det_taggedPencil_map": [
+   "sec06:lem-reads"
+  ],
+  "Kernel.det_taggedPencil_rowSplit": [
+   "sec06:prop-rowsplit"
+  ],
+  "Kernel.eq_of_mulVec_chi_eq": [
+   "sec06:lem-char"
+  ],
+  "Kernel.exists_isAdaptedFamily": [
+   "sec:global",
+   "sec08:records",
+   "sec:uniform",
+   "sec12b:sub-objects"
+  ],
+  "Kernel.exists_rowAdapted": [
+   "sec06:prop-rowsplit"
+  ],
+  "Kernel.layer": [
+   "sec06:def-layers"
+  ],
+  "Kernel.layer_apply": [
+   "sec06:lem-layers"
+  ],
+  "Kernel.layer_eq_sum_tau": [
+   "sec06:lem-layers"
+  ],
+  "Kernel.layer_mulVec_chi_eq_zero": [
+   "sec06:lem-layers"
+  ],
+  "Kernel.le_of_coeff_det_taggedPencil_ne_zero": [
+   "sec06:lem-reads"
+  ],
+  "Kernel.mem_window_iff_leastWindow_le": [
+   "sec06:lem-windows"
+  ],
+  "Kernel.natDegree_det_pencil_le": [
+   "thm:integerinput"
+  ],
+  "Kernel.opA": [
+   "sec06:def-layers"
+  ],
+  "Kernel.opA_mulVec_chi": [
+   "sec06:lem-layers"
+  ],
+  "Kernel.opA_top": [
+   "sec06:lem-layers"
+  ],
+  "Kernel.orbit_decomposition": [
+   "lem:orbit"
+  ],
+  "Kernel.pencil": [
+   "sec06:def-pencil"
+  ],
+  "Kernel.pinLabel": [
+   "sec06:def-split"
+  ],
+  "Kernel.readBounded_blockFactor": [
+   "sec06:prop-rowsplit"
+  ],
+  "Kernel.sum_choose_mul_two_pow_le": [
+   "sec08:lem-records"
+  ],
+  "Kernel.sum_layer_top": [
+   "sec06:lem-layers"
+  ],
+  "Kernel.sum_le_of_coeff_det_taggedPencil_ne_zero": [
+   "sec06:lem-reads"
+  ],
+  "Kernel.swapESymm_mulVec_chi": [
+   "sec06:lem-char"
+  ],
+  "Kernel.tagCoeff": [
+   "sec06:def-tagged",
+   "sec:uniform",
+   "sec12b:sub-objects"
+  ],
+  "Kernel.tagCoeff_eq_sum_orbitRecs": [
+   "sec06:cor-coeff"
+  ],
+  "Kernel.tagCoeff_eq_zero_of_odd": [
+   "sec06:cor-coeff"
+  ],
+  "Kernel.tagTrunc_spec": [
+   "sec06:rem-trunc"
+  ],
+  "Kernel.taggedLayer": [
+   "sec06:def-tagged"
+  ],
+  "Kernel.taggedPencil": [
+   "sec06:def-tagged"
+  ],
+  "Kernel.taggedPencil_apply_eq": [
+   "sec06:lem-reads"
+  ],
+  "Kernel.tau_mulVec_chi": [
+   "sec06:lem-char"
+  ],
+  "Kernel.two_pow_mul_apply": [
+   "sec06:lem-char"
+  ],
+  "Kernel.winPoly_eq_of_mem": [
+   "sec06:lem-windows"
+  ],
+  "Kernel.winPoly_eq_sum_winCoeff": [
+   "sec06:lem-windows"
+  ],
+  "Kernel.window_subset_succ": [
+   "sec06:lem-windows"
+  ],
+  "Kernel.window_top": [
+   "sec06:lem-windows"
+  ],
+  "Law": [
+   "sec04:laws"
+  ],
+  "Law.Derivable": [
+   "sec04:laws"
+  ],
+  "Law.Derivable.subst": [
+   "sec04:instance"
+  ],
+  "Law.Derivable.valid": [
+   "app:laws"
+  ],
+  "Law.erase": [
+   "sec:uniform",
+   "sec12b:sub-derivations"
+  ],
+  "Lift.HasOrigin": [
+   "sec10:def-contraction"
+  ],
+  "Lift.Tuple": [
+   "sec10:def-tuple"
+  ],
+  "Lift.abs_sqLift_le": [
+   "sec10:values"
+  ],
+  "Lift.abs_tupleFn_le": [
+   "sec:lift",
+   "sec10:sub-tuple"
+  ],
+  "Lift.abstractLift_sem": [
+   "prop:abstractlift"
+  ],
+  "Lift.card_treeVar": [
+   "sec10:contraction"
+  ],
+  "Lift.card_treeVar_orig_le": [
+   "sec10:contraction"
+  ],
+  "Lift.contraction": [
+   "sec10:def-contraction"
+  ],
+  "Lift.contraction_blockProduct": [
+   "sec10:blockfactor"
+  ],
+  "Lift.flatSum": [
+   "sec10:def-tuple"
+  ],
+  "Lift.flatSum_drop": [
+   "lem:lift"
+  ],
+  "Lift.flatSum_eq_zero_iff_of_cover": [
+   "prop:abstractlift"
+  ],
+  "Lift.liftLevel": [
+   "sec10:def-lift"
+  ],
+  "Lift.liftLevel_values": [
+   "sec10:values"
+  ],
+  "Lift.lift_sem": [
+   "lem:lift"
+  ],
+  "Lift.sqLift": [
+   "sec10:def-lift"
+  ],
+  "Lift.sqLift_ne_zero_iff": [
+   "sec10:values"
+  ],
+  "Lift.tupleFn": [
+   "sec10:def-tuple"
+  ],
+  "Lift.tupleFn_blockProduct": [
+   "sec10:blockfactor"
+  ],
+  "Lift.tupleFn_eq_contraction": [
+   "sec10:contraction"
+  ],
+  "Lift.tuple_heredity": [
+   "lem:tuple"
+  ],
+  "Network": [
+   "sec08:def-network"
+  ],
+  "Network.Phi": [
+   "sec08:def-network"
+  ],
+  "Network.Phi_mul_globalCoeff": [
+   "sec:lift",
+   "sec10:sub-network"
+  ],
+  "Network.counting_fixed_parameter": [
+   "sec08:cor-fixed"
+  ],
+  "Network.eval_flatExpr_eq_sqLift": [
+   "sec11:translate"
+  ],
+  "Network.eval_parent_rep": [
+   "sec10:direction"
+  ],
+  "Network.eval_targetExpr": [
+   "sec11:translate"
+  ],
+  "Network.lift_level_sem": [
+   "sec10:level"
+  ],
+  "Network.numSolutions": [
+   "sec08:def-network"
+  ],
+  "Network.numSolutions_eq_card": [
+   "sec:global",
+   "sec08:networks"
+  ],
+  "Network.numSolutions_eq_sum_blockSum": [
+   "thm:counting"
+  ],
+  "Network.terminal_sem": [
+   "lem:terminal"
+  ],
+  "Network.tupleRep": [
+   "sec12b:sub-objects"
+  ],
+  "Network.tuple_cost": [
+   "sec10:cost"
+  ],
+  "Network.tuple_direction": [
+   "sec10:direction"
+  ],
+  "Network.tuple_sem": [
+   "sec10:tuplerep"
+  ],
+  "PTK.Derivation.depth": [
+   "sec02:ptk"
+  ],
+  "PTK.Derivation.size": [
+   "sec02:ptk"
+  ],
+  "PTK.Derives": [
+   "sec02:ptk"
+  ],
+  "PTK.Derives.addCtx": [
+   "sec:transfer",
+   "sec12:sub-cor"
+  ],
+  "PTK.Derives.branch": [
+   "lem:branch"
+  ],
+  "PTK.Derives.branch_node": [
+   "lem:branch"
+  ],
+  "PTK.Derives.by_cases": [
+   "sec03:compose"
+  ],
+  "PTK.Derives.caseSplit_le": [
+   "sec03:casesplit"
+  ],
+  "PTK.Derives.chain": [
+   "sec03:compose"
+  ],
+  "PTK.Derives.cut": [
+   "sec03:compose"
+  ],
+  "PTK.Derives.cut_of_subset": [
+   "sec03:compose"
+  ],
+  "PTK.Derives.eval_false": [
+   "sec03:eval"
+  ],
+  "PTK.Derives.eval_true": [
+   "sec03:eval"
+  ],
+  "PTK.Derives.of_negUnits": [
+   "cor:derive"
+  ],
+  "PTK.Derives.of_rule": [
+   "sec03:compose"
+  ],
+  "PTK.Derives.of_valid": [
+   "lem:smalltaut"
+  ],
+  "PTK.Derives.rename": [
+   "sec03:subst"
+  ],
+  "PTK.Derives.subst": [
+   "sec03:subst"
+  ],
+  "PTK.Derives.subst_congr": [
+   "sec03:congr"
+  ],
+  "PTK.Derives.thr_append": [
+   "sec03:threshold"
+  ],
+  "PTK.Derives.thr_append_split": [
+   "sec03:threshold"
+  ],
+  "PTK.Derives.thr_congr": [
+   "sec03:threshold"
+  ],
+  "PTK.Derives.thr_mono": [
+   "sec03:threshold"
+  ],
+  "PTK.Derives.thr_perm": [
+   "sec03:threshold"
+  ],
+  "PTK.Derives.weaken": [
+   "sec03:compose"
+  ],
+  "PTK.IsDerivation": [
+   "sec02:ptk"
+  ],
+  "PTK.IsDerivation.sound": [
+   "thm:ptk-sound"
+  ],
+  "PTK.RealizesAll": [
+   "sec:uniform",
+   "sec12b:sub-derivations"
+  ],
+  "PTK.Refutation": [
+   "sec02:refutation"
+  ],
+  "PTK.Refutation.depth": [
+   "sec02:refutation"
+  ],
+  "PTK.Refutation.derives_formulas": [
+   "sec03:convert"
+  ],
+  "PTK.Refutation.not_satisfiable": [
+   "thm:ptk-sound"
+  ],
+  "PTK.Refutation.of_copy": [
+   "lem:copy"
+  ],
+  "PTK.Refutation.of_split": [
+   "lem:split"
+  ],
+  "PTK.Refutation.size": [
+   "sec02:refutation"
+  ],
+  "PTK.Rule": [
+   "sec02:ptk"
+  ],
+  "PTK.evalGenFlat": [
+   "sec:uniform",
+   "sec12b:sub-derivations"
+  ],
+  "PTK.exists_min_refutation": [
+   "sec12b:sub-objects"
+  ],
+  "PTK.exists_refutation_of_clauses": [
+   "sec03:convert"
+  ],
+  "PTK.ofSplitN": [
+   "sec:uniform",
+   "sec12b:sub-proof"
+  ],
+  "PolyTime": [
+   "sec:uniform",
+   "sec12b:sub-arch"
+  ],
+  "PolyTimeModPrims": [
+   "sec:uniform",
+   "sec12b:sub-derivations"
+  ],
+  "Sparsification.card_leafWords_le_two_rpow": [
+   "lem:quantipz"
+  ],
+  "Sparsification.denseAlpha": [
+   "sec12b:sub-objects"
+  ],
+  "Sparsification.exists_refutation_of_leaves_cnf": [
+   "lem:tree"
+  ],
+  "Sparsification.leaf_sparse": [
+   "lem:quantipz"
+  ],
+  "Sparsification.nodeCNF": [
+   "sec12b:sub-objects"
+  ],
+  "Sparsification.path_bounds": [
+   "lem:quantipz"
+  ],
+  "Sparsification.sat_iff_exists_leaf": [
+   "lem:quantipz"
+  ],
+  "ToMathlib.natDegree_det_sum_X_pow_smul_le_int": [
+   "sec06:lem-pencil"
+  ],
+  "Uniform.BOGenSpec": [
+   "sec12b:prop-bo"
+  ],
+  "Uniform.Final.boGenT": [
+   "sec:uniform",
+   "sec12b:sub-gate"
+  ],
+  "Uniform.Final.boGenT_polyTime": [
+   "sec12b:prop-bo"
+  ],
+  "Uniform.Final.boGenT_spec": [
+   "sec12b:prop-bo"
+  ],
+  "Uniform.Final.certN": [
+   "sec:uniform",
+   "sec12b:sub-gate"
+  ],
+  "Uniform.Gate.gate": [
+   "sec:uniform",
+   "sec12b:sub-gate"
+  ],
+  "Uniform.Gate.gateConst": [
+   "sec:uniform",
+   "sec12b:sub-gate"
+  ],
+  "Uniform.Gate.gateOk": [
+   "sec:uniform",
+   "sec12b:sub-gate"
+  ],
+  "Uniform.Gate.gateOk_gate": [
+   "sec:uniform",
+   "sec12b:sub-gate"
+  ],
+  "Uniform.Gate.gateOk_of_threshold_le": [
+   "sec:uniform",
+   "sec12b:sub-gate"
+  ],
+  "Uniform.Gate.liftCharge_le_blockPad": [
+   "sec:uniform",
+   "sec12b:sub-gate"
+  ],
+  "Uniform.Gate.xBig": [
+   "sec:uniform",
+   "sec12b:sub-gate"
+  ],
+  "Uniform.OutputsWithin": [
+   "sec:uniform",
+   "sec12b:sub-statement",
+   "sec13:trust"
+  ],
+  "Uniform.RawTree.treeGenL": [
+   "sec:uniform",
+   "sec12b:sub-objects",
+   "sec12b:sub-proof"
+  ],
+  "Uniform.RawTree.walkL": [
+   "sec:uniform",
+   "sec12b:sub-proof"
+  ],
+  "Uniform.Side.Enum.globalIndexEnum": [
+   "sec:network",
+   "sec11:sub-expr"
+  ],
+  "Uniform.Side.Enum.tupleEnum": [
+   "sec:network",
+   "sec11:sub-expr"
+  ],
+  "Uniform.Side.Network.tupleRepC": [
+   "sec12b:sub-objects"
+  ],
+  "Uniform.Side.Network.tupleRepC_eq": [
+   "sec:uniform",
+   "sec12b:sub-objects"
+  ],
+  "Uniform.Side.PermList.codeList": [
+   "sec:uniform",
+   "sec12b:sub-objects"
+  ],
+  "Uniform.Side.adaptedPerm": [
+   "sec:uniform",
+   "sec12b:sub-objects"
+  ],
+  "Uniform.Side.atlasOf_spec": [
+   "sec:atlas",
+   "sec07:bounded"
+  ],
+  "Uniform.Side.basisSel": [
+   "sec:uniform",
+   "sec12b:sub-objects"
+  ],
+  "Uniform.Side.bitNum": [
+   "sec:uniform",
+   "sec12b:sub-objects"
+  ],
+  "Uniform.Side.blkOf": [
+   "sec:uniform",
+   "sec12b:sub-objects"
+  ],
+  "Uniform.Side.coloring_spec": [
+   "sec:uniform",
+   "sec12b:sub-objects"
+  ],
+  "Uniform.Side.copiesOf": [
+   "sec:uniform",
+   "sec12b:sub-objects"
+  ],
+  "Uniform.Side.detTableL": [
+   "sec:uniform",
+   "sec12b:sub-objects"
+  ],
+  "Uniform.Side.detZ": [
+   "sec:uniform",
+   "sec12b:sub-objects"
+  ],
+  "Uniform.Side.dirOf": [
+   "sec12b:sub-objects"
+  ],
+  "Uniform.Side.dirOf_spec": [
+   "sec:uniform",
+   "sec12b:sub-objects"
+  ],
+  "Uniform.Side.kerVecZ_spec": [
+   "sec:uniform",
+   "sec12b:sub-objects"
+  ],
+  "Uniform.Side.labelling_atlas_spec": [
+   "sec:uniform",
+   "sec12b:sub-objects"
+  ],
+  "Uniform.Side.minimalAtlas_spec": [
+   "sec:uniform",
+   "sec12b:sub-objects"
+  ],
+  "Uniform.Side.orbEnumL": [
+   "sec:network",
+   "sec11:sub-expr"
+  ],
+  "Uniform.Side.orbitBound_le_two_pow_block": [
+   "sec:uniform",
+   "sec12b:sub-objects"
+  ],
+  "Uniform.Side.orbitWork_le_block": [
+   "sec:uniform",
+   "sec12b:sub-objects"
+  ],
+  "Uniform.Side.physLView": [
+   "sec:uniform",
+   "sec12b:sub-gate"
+  ],
+  "Uniform.Side.prefixBasisOf": [
+   "sec:uniform",
+   "sec12b:sub-objects"
+  ],
+  "Uniform.Side.rankSlot": [
+   "sec12b:sub-objects"
+  ],
+  "Uniform.Side.rankSlot_spec": [
+   "sec:uniform",
+   "sec12b:sub-objects"
+  ],
+  "Uniform.Side.recordsEnumL": [
+   "sec:network",
+   "sec11:sub-expr"
+  ],
+  "Uniform.Side.roundMove_spec": [
+   "sec:uniform",
+   "sec12b:sub-objects"
+  ],
+  "Uniform.Side.roundWalk": [
+   "sec12b:sub-objects"
+  ],
+  "Uniform.Side.roundWalk_spec": [
+   "sec:uniform",
+   "sec12b:sub-objects"
+  ],
+  "Uniform.Side.tagCoeffC": [
+   "sec12b:sub-objects"
+  ],
+  "Uniform.Side.tagCoeffC_eq": [
+   "sec:uniform",
+   "sec12b:sub-objects"
+  ],
+  "Uniform.Side.tupleRecordsEnumL": [
+   "sec:network",
+   "sec11:sub-expr",
+   "sec:uniform",
+   "sec12b:sub-objects"
+  ],
+  "Uniform.Side.tupleWork_exp_le": [
+   "sec:uniform",
+   "sec12b:sub-objects"
+  ],
+  "Uniform.Threshold.card_orbitRecs_le_pad_of_block": [
+   "sec:network",
+   "sec11:sub-network"
+  ],
+  "Uniform.Threshold.cost_le_of_threshold": [
+   "sec:uniform",
+   "sec12b:sub-gate"
+  ],
+  "Uniform.Threshold.netBlock_le_sparseExponent": [
+   "sec:uniform",
+   "sec12b:sub-gate"
+  ],
+  "Uniform.Threshold.orbitExp_le_block": [
+   "sec:network",
+   "sec11:sub-network"
+  ],
+  "Uniform.Threshold.sparseExponent_numLits_le": [
+   "sec:uniform",
+   "sec12b:sub-gate"
+  ],
+  "Uniform.Tok": [
+   "sec13:trust"
+  ],
+  "Uniform.Tok.bits": [
+   "sec:uniform",
+   "sec12b:sub-statement"
+  ],
+  "Uniform.encCNF": [
+   "sec:uniform",
+   "sec12b:sub-statement",
+   "sec13:trust"
+  ],
+  "Uniform.encCNF_injective": [
+   "sec:uniform",
+   "sec12b:sub-statement",
+   "sec13:trust"
+  ],
+  "Uniform.encProof": [
+   "sec:uniform",
+   "sec12b:sub-statement",
+   "sec13:trust"
+  ],
+  "Uniform.encProof_injective": [
+   "sec:uniform",
+   "sec12b:sub-statement",
+   "sec13:trust"
+  ],
+  "Uniform.length_le_of_outputsWithin": [
+   "sec12b:rem-scope"
+  ],
+  "Uniform.mainTheorem_of_uniform": [
+   "sec:intro",
+   "partone:scope",
+   "sec:uniform",
+   "sec12b:sub-statement",
+   "sec13:correspondence"
+  ],
+  "Uniform.pad_le_sizeBound": [
+   "sec:uniform",
+   "sec12b:sub-arch"
+  ],
+  "Uniform.pad_le_widthBound": [
+   "sec:uniform",
+   "sec12b:sub-arch"
+  ],
+  "Uniform.parseN_pad_polyTime": [
+   "sec:uniform",
+   "sec12b:sub-arch"
+  ],
+  "Uniform.sizeBound": [
+   "sec13:trust"
+  ],
+  "Uniform.sizeGen": [
+   "sec:uniform",
+   "sec12b:sub-proof"
+  ],
+  "Uniform.sizeGen_spec": [
+   "sec:uniform",
+   "sec12b:sub-proof"
+  ],
+  "Uniform.sizeThreshold_le": [
+   "sec:uniform",
+   "sec12b:sub-proof"
+  ],
+  "Uniform.size_le_length_encProof": [
+   "sec12b:rem-scope"
+  ],
+  "Uniform.tmPushBound": [
+   "sec12b:rem-scope"
+  ],
+  "Uniform.topGen": [
+   "sec:uniform",
+   "sec12b:sub-arch",
+   "sec12b:sub-objects"
+  ],
+  "Uniform.topGen_complete": [
+   "sec:uniform",
+   "sec12b:sub-arch",
+   "sec12b:sub-proof"
+  ],
+  "Uniform.uniformMainTheorem": [
+   "thm:uniform",
+   "sec:uniform",
+   "sec12b:sub-proof",
+   "sec13:correspondence"
+  ],
+  "Uniform.uniformMainTheorem_of_boGen": [
+   "sec:uniform",
+   "sec12b:sub-arch"
+  ],
+  "Uniform.uniformMainTheorem_of_search": [
+   "sec:uniform",
+   "sec12b:sub-proof"
+  ],
+  "Uniform.uniformMainTheorem_of_verified": [
+   "sec:uniform",
+   "sec12b:sub-arch"
+  ],
+  "Uniform.uniformMainTheorem_sized": [
+   "thm:uniform",
+   "partone:scope",
+   "sec13:trust",
+   "sec13:correspondence"
+  ],
+  "Uniform.uniformTheorem_arbitrary": [
+   "thm:A",
+   "sec:uniform",
+   "sec12b:sub-statement",
+   "sec13:correspondence"
+  ],
+  "Uniform.uniformTheorem_fixedWidth": [
+   "thm:B",
+   "sec:uniform",
+   "sec12b:sub-statement",
+   "sec13:correspondence"
+  ],
+  "Uniform.widthBound": [
+   "sec13:trust"
+  ],
+  "Uniform.widthBound_hull": [
+   "sec:uniform",
+   "sec12b:sub-arch"
+  ],
+  "Uniform.widthGen": [
+   "sec:uniform",
+   "sec12b:sub-proof"
+  ],
+  "Uniform.widthGen_spec": [
+   "sec:uniform",
+   "sec12b:sub-proof"
+  ],
+  "Verifier.accept": [
+   "sec:uniform",
+   "sec12b:sub-arch"
+  ],
+  "Verifier.accept_iff": [
+   "sec:uniform",
+   "sec12b:sub-arch",
+   "sec12b:sub-proof"
+  ],
+  "Verifier.accept_polyTime": [
+   "sec:uniform",
+   "sec12b:sub-arch"
+  ],
+  "alphaN": [
+   "sec:uniform",
+   "sec12b:sub-objects",
+   "sec12b:sub-proof"
+  ],
+  "atlasPadL_polyTime": [
+   "sec:atlas",
+   "sec07:bounded"
+  ],
+  "boundedOccRefutable_of_arithPackage": [
+   "thm:sparse",
+   "sec:network",
+   "sec11:sub-sparse"
+  ],
+  "compileDepth_arithPackage": [
+   "thm:sparse",
+   "sec13:trust"
+  ],
+  "counting_subexponential": [
+   "sec08:cor-subexp"
+  ],
+  "denseAlpha_eq_alphaN": [
+   "sec:uniform",
+   "sec12b:sub-arch"
+  ],
+  "ell_eq_ellN": [
+   "sec:uniform",
+   "sec12b:sub-arch"
+  ],
+  "exists_refutation_dense": [
+   "lem:uniformtransfer"
+  ],
+  "exists_refutation_of_sparse": [
+   "sec12:lits"
+  ],
+  "exists_refutation_of_sparse_split": [
+   "sec12:size"
+  ],
+  "g_isLittleO": [
+   "thm:B",
+   "thm:width",
+   "thm:glittleo",
+   "sec:uniform",
+   "sec12b:sub-statement",
+   "sec13:correspondence"
+  ],
+  "g_mono_width": [
+   "sec12:g-mono"
+  ],
+  "mainTheorem_csp": [
+   "cor:csp"
+  ],
+  "mainTheorem_derivation": [
+   "cor:derive"
+  ],
+  "mainTheorem_explicit_of_strong": [
+   "cor:occ"
+  ],
+  "mainTheorem_linear": [
+   "cor:linear"
+  ],
+  "mainTheorem_size": [
+   "thm:size"
+  ],
+  "mainTheorem_size_depth": [
+   "thm:size",
+   "sec12:size",
+   "sec13:trust"
+  ],
+  "mainTheorem_strong": [
+   "thm:main",
+   "sec:intro",
+   "partone:scope",
+   "sec:formal",
+   "sec13:correspondence"
+  ],
+  "mainTheorem_strong_depth": [
+   "thm:main",
+   "partone:scope",
+   "sec:transfer",
+   "sec12:sub-main",
+   "sec13:trust",
+   "sec13:correspondence"
+  ],
+  "mainTheorem_strong_occurring": [
+   "sec12:occurring"
+  ],
+  "mainTheorem_width": [
+   "thm:width"
+  ],
+  "mainTheorem_width_depth": [
+   "thm:width",
+   "sec:transfer",
+   "sec12:sub-main",
+   "sec13:trust"
+  ],
+  "mainTheorem_width_occurring": [
+   "sec12:occurring"
+  ],
+  "netAdmissible_of_threshold_le": [
+   "sec:network",
+   "sec11:sub-params"
+  ],
+  "network_sem": [
+   "sec11:params"
+  ],
+  "sparseExponent_le_mul": [
+   "sec12:spe"
+  ],
+  "sparseExponent_mono": [
+   "sec12:spe"
+  ],
+  "wireEq": [
+   "sec08:def-network"
+  ]
+ },
+ "full_names": {
+  "CountKSat.exists_tmW": "CountKSat.exists_tmW",
+  "Groundwork.PolyT": "Groundwork.PolyT",
+  "Groundwork.exists_tm_of_polyT_wd": "Groundwork.exists_tm_of_polyT_wd",
+  "Groundwork.exists_tm_padded_search": "Groundwork.exists_tm_padded_search"
+ }
+}
