@@ -101,6 +101,15 @@ if [ -f script/resolve_blueprint_links.py ]; then
   python3 script/resolve_blueprint_links.py "$SITE"
 fi
 
+# The home pages refer to the paper by label, with placeholders href="paper:LABEL" and
+# <span data-paper-version></span>; fill in the numbers of the current version of the paper from
+# the data file and write the page paper.html (statements, sections, declarations). An unknown
+# label stops the script.
+if [ -f script/render_paper_refs.py ] && [ -f home_page/paper-map.json ]; then
+  info "Filling in the references to the paper and writing paper.html (render_paper_refs.py)"
+  python3 script/render_paper_refs.py "$SITE" home_page/paper-map.json
+fi
+
 # With a public repository configured (publish.env): the link "Source code" of the home page
 # and an index that sends the "Lean" links of the blueprint to the lines of the sources.
 load_config

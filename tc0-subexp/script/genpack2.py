@@ -43,7 +43,7 @@ What it cannot do (printed as warnings on stderr where it can be detected):
 * statements of another form (no constant in front; variables declared by `variable`);
 * proofs by induction or by cases on the data, membership-driven families
   (`obtain ⟨i, hi, rfl⟩ := List.mem_map.1 h`), local witnesses, `DerivesEach.of_subset`: the
-  renamed proof does not compile and has to be redesigned (`P1.md` Section 4, `P2.md` Section 4);
+  renamed proof does not compile and has to be redesigned (see the design);
 * lines of the proof that exceed 100 characters after the indentation by two more spaces are
   re-wrapped only at a top-level space; a line without one is reported;
 * the certificate hypotheses about a called generator are derived from the call sites

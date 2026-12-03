@@ -1,9 +1,9 @@
-# Uniform Subexponential Threshold-Frege Refutations of CNFs
+# Uniform Subexponential TC⁰-Frege Refutations of CNFs
 
 <p align="center"><a href="https://lean-lang.org/"><img alt="Lean v4.35.0" src="https://img.shields.io/badge/Lean-v4.35.0-0f4c81.svg?style=flat-square"></a> <a href="https://github.com/leanprover-community/mathlib4/tree/v4.35.0"><img alt="Mathlib v4.35.0" src="https://img.shields.io/badge/Mathlib-v4.35.0-0f4c81.svg?style=flat-square"></a> <a href="https://github.com/hanwenzhu/LeanArchitect/tree/v4.35.0"><img alt="LeanArchitect v4.35.0" src="https://img.shields.io/badge/LeanArchitect-v4.35.0-0f4c81.svg?style=flat-square"></a> <a href="LICENSE"><img alt="Apache 2.0" src="https://img.shields.io/badge/license-Apache--2.0-blue.svg?style=flat-square"></a></p>
 
 TC0SubExp is a **Lean 4** formalization, built on **Mathlib**, of the main theorems of the paper
-*Uniform Subexponential Threshold-Frege Refutations of CNFs* by Yuya Uezato and Sho Sonoda (in
+*Uniform Subexponential TC⁰-Frege Refutations of CNFs* by Yuya Uezato and Sho Sonoda (in
 preparation).
 
 The main results are two **uniform theorems**. One deterministic multi-stack Turing machine of
@@ -35,6 +35,9 @@ Web pages:
   to the Lean code, and dependency graphs (one per chapter, linked from the
   [table of contents](https://shosonoda.github.io/lean-cs/tc0-subexp/blueprint/index.html)). A
   [PDF version](https://shosonoda.github.io/lean-cs/tc0-subexp/blueprint.pdf) is available.
+- A
+  [table of the statements of the paper](https://shosonoda.github.io/lean-cs/tc0-subexp/paper.html)
+  with the declarations of the library that each one names.
 - The [Comparator page](https://shosonoda.github.io/lean-cs/tc0-subexp/comparator.html), on the
   independent check of the main statements.
 
@@ -289,7 +292,12 @@ package.
 ## Differences from the paper
 
 The paper states its results in the form in which the library proves them, and it names after
-each statement the Lean declarations that the statement corresponds to. The Lean statements are
+each statement the Lean declarations that the statement corresponds to. Statements of the paper
+are cited by their labels (for example `thm:uniform`), which do not change between versions of
+the paper; "Theorem A" and "Theorem B" are the two main theorems. The
+[table of statements](https://shosonoda.github.io/lean-cs/tc0-subexp/paper.html) lists every
+label with its number in the current version of the paper and the declarations it names; the
+paper lists the declarations by statement in an appendix (`app:names`). The Lean statements are
 read with the following conventions, which are those of the paper; the module docstrings of
 [`TC0SubExp/Uniform/Defs.lean`](TC0SubExp/Uniform/Defs.lean) and
 [`TC0SubExp/Defs/Statement.lean`](TC0SubExp/Defs/Statement.lean) have the details.
@@ -310,7 +318,7 @@ read with the following conventions, which are those of the paper; the module do
 A few statements of the paper are not literally declarations of the library. Theorem B speaks
 of the machine of Theorem A; in the library the two theorems are separate statements, each with
 a machine, and `uniformMainTheorem_sized` gives one machine for both. The width form
-(Theorem 1.2 of the paper) is stated with the depth $4546$; the library proves $4544$. Some
+(`thm:width` of the paper) is stated with the depth $4546$; the library proves $4544$. Some
 intermediate statements are proved in the library in a more general form. The paper lists these
 places in its section on the formalization, and [`comparator/README.md`](comparator/README.md)
 lists them for the statements of the challenge. Each blueprint node states its hypotheses in
@@ -487,7 +495,7 @@ header; all were modified for Lean v4.35.0 and for the module names and style of
 ```bibtex
 @misc{UezatoSonoda2026,
   author = {Yuya Uezato and Sho Sonoda},
-  title  = {Uniform Subexponential Threshold-Frege Refutations of CNFs},
+  title  = {Uniform Subexponential $\mathsf{TC}^0$-Frege Refutations of CNFs},
   year   = {2026},
   note   = {In preparation},
   url    = {https://github.com/shosonoda/lean-cs}

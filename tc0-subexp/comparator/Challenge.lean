@@ -6,18 +6,25 @@ Comparator challenge: the results of the paper, each stated as the theorem of th
 What is stated here (the criteria, with their reasons, are in `comparator/README.md`):
 
 * The results of the paper, that is, the statements that a reader cites: Theorems A and B and
-  the uniform theorem (Theorem 13.1); the existence theorems of the introduction (Theorems 1.1,
-  1.2 and 1.3); `g_k(n) = o(n)` (Theorem 12.10) and the corollaries of the main theorem
-  (Corollaries 12.11 to 12.15); the soundness of PTK (Theorem 2.7), which shows that the notion
-  of refutation in all of them is not vacuous.
+  the uniform theorem (`thm:uniform`); the existence theorems of the introduction (the size
+  form, the width form and the main theorem: `thm:size`, `thm:width`, `thm:main`);
+  `g_k(n) = o(n)` (`thm:glittleo`) and the five corollaries of the main theorem (`cor:occ`,
+  `cor:linear`, `sec12:occurring`, `cor:csp`, `cor:derive`); the soundness of PTK
+  (`thm:ptk-sound`), which shows that the notion of refutation in all of them is not vacuous.
+  Statements of the paper are cited by their labels (for example `thm:uniform`), which do not
+  change between versions of the paper; "Theorem A" and "Theorem B" are the two main theorems.
+  The page https://shosonoda.github.io/lean-cs/tc0-subexp/paper.html lists every label with its
+  number in the current version of the paper and the declarations it names; the paper lists
+  the declarations by statement in an appendix (`app:names`).
 * Each in the form of the library theorem, with the depth as a numeral; when a statement of the
   paper makes several claims that are separate theorems of the library, each claim is here.
 * Only statements that can be written over the definition modules imported below.
-* Not here: the steps of the proofs (the lemmas, the propositions and the theorems of Sections 3
-  to 11). They are proved in the library, and Comparator replays them as dependencies of the
-  solution, but their statements are not compared with a challenge.
+* Not here: the steps of the proofs (the lemmas, the propositions and the theorems from the
+  section on tools for building derivations (`sec:tools`) to the section on the network theorem
+  (`sec:network`)). They are proved in the library, and Comparator replays them as
+  dependencies of the solution, but their statements are not compared with a challenge.
 * Three statements of earlier states of the development are kept at the end (`thm_main`,
-  `thm_main_explicit`, `lem_A_top`), and `thm_main_strong` beside Theorem 1.3.
+  `thm_main_explicit`, `lem_A_top`), and `thm_main_strong` beside the main theorem (`thm:main`).
 
 Import **only the definition modules** of the library: everything in the import closure
 of this file is the trusted "vocabulary" of the certificate, so no theorem module should
@@ -40,25 +47,26 @@ import TC0SubExp.Uniform.Defs
 
 namespace TC0SubExp.Challenge
 
-/-! ## Theorem 2.7: soundness of PTK (`Proof.Soundness`) -/
+/-! ## Soundness of PTK (`thm:ptk-sound`) (`Proof.Soundness`) -/
 
 universe u
 
-/-- **Theorem 2.7 (`thm:ptk-sound`), first claim**. If every sequent of the hypotheses is true
+/-- **Soundness of PTK (`thm:ptk-sound`), first claim**. If every sequent of the hypotheses is true
 under an assignment $\sigma$, then every line of a PTK derivation from these hypotheses is true
 under $\sigma$ (`PTK.IsDerivation.sound`). -/
 theorem thm_ptk_sound_derivation {V : Type u} {hyps : Set (Sequent V)} {π : PTK.Derivation V}
     (σ : V → Bool) (h : PTK.IsDerivation hyps π) (hh : ∀ H ∈ hyps, H.eval σ = true) :
     ∀ S ∈ π, S.eval σ = true := sorry
 
-/-- **Theorem 2.7 (`thm:ptk-sound`), second claim**. A CNF that has a PTK refutation is
+/-- **Soundness of PTK (`thm:ptk-sound`), second claim**. A CNF that has a PTK refutation is
 unsatisfiable (`PTK.Refutation.not_satisfiable`). -/
 theorem thm_ptk_sound {n : ℕ} {F : CNF n} (π : PTK.Refutation F) : ¬ F.Satisfiable :=
   sorry
 
-/-! ## Theorems 1.1, 1.2 and 1.3: the existence theorems (`ArithImpl.MainStrong`) -/
+/-! ## The size form, the width form and the main theorem (`thm:size`, `thm:width`,
+`thm:main`): the existence theorems (`ArithImpl.MainStrong`) -/
 
-/-- **Theorem 1.1 (`thm:size`, size form)**. There is an absolute constant $C$ such that every
+/-- **Size form (`thm:size`)**. There is an absolute constant $C$ such that every
 unsatisfiable CNF $F$, of any width and with any number of occurrences, has a PTK refutation of
 depth at most $4546$ and size at most $2^{C m/\log_2\log_2(m+4)}(|F|+2)^{C}$, $m$ the number of
 literal occurrences (`mainTheorem_size_depth`). -/
@@ -69,7 +77,7 @@ theorem thm_size :
           (2 : ℝ) ^ ((C : ℝ) * sparseExponent F.numLits) * ((F.encLength : ℝ) + 2) ^ C :=
   sorry
 
-/-- **Theorem 1.2 (`thm:width`, width form)**. For every $k$ there is a constant $C$ such that
+/-- **Width form (`thm:width`)**. For every $k$ there is a constant $C$ such that
 every unsatisfiable CNF $F$ of width at most $k$ on $n$ declared variables has a PTK refutation
 of depth at most $4544$ and size at most $2^{C g_k(n)}(|F|+2)^{C}$ (`mainTheorem_width_depth`;
 the paper states the depth $4546$). -/
@@ -79,7 +87,7 @@ theorem thm_width :
         (π.size : ℝ) ≤ (2 : ℝ) ^ ((C : ℝ) * g k n) * ((F.encLength : ℝ) + 2) ^ C :=
   sorry
 
-/-- **Theorem 1.3 (`thm:main`, main theorem)**. There are a constant $C_0$ and a function $C$
+/-- **Main theorem (`thm:main`)**. There are a constant $C_0$ and a function $C$
 such that every unsatisfiable CNF $F$ on $n$ declared variables, of any width and with any
 number of occurrences, has one PTK refutation of depth at most $4546$ whose size is at most
 $2^{C_0 m/\log_2\log_2(m+4)}(|F|+2)^{C_0}$, $m$ the number of literal occurrences, and at most
@@ -94,7 +102,7 @@ theorem thm_main_strong_depth :
           (π.size : ℝ) ≤ (2 : ℝ) ^ ((C k : ℝ) * g k n) * ((F.encLength : ℝ) + 2) ^ C k :=
   sorry
 
-/-- Theorem 1.3 with an existentially quantified depth $D$ in place of $4546$
+/-- The main theorem with an existentially quantified depth $D$ in place of $4546$
 (`mainTheorem_strong`; kept from an earlier state of the challenge). -/
 theorem thm_main_strong :
     ∃ (D C₀ : ℕ) (C : ℕ → ℕ), ∀ (n : ℕ) (F : CNF n), ¬ F.Satisfiable →
@@ -105,14 +113,14 @@ theorem thm_main_strong :
           (π.size : ℝ) ≤ (2 : ℝ) ^ ((C k : ℝ) * g k n) * ((F.encLength : ℝ) + 2) ^ C k :=
   sorry
 
-/-! ## Theorem 12.10 and Corollaries 12.11 to 12.15 (`Main.GLittleO`, `ArithImpl.MainStrong`,
-`ArithImpl.MainCorollaries`) -/
+/-! ## The theorem $g_k(n)=o(n)$ (`thm:glittleo`) and the five corollaries of the main theorem
+(`Main.GLittleO`, `ArithImpl.MainStrong`, `ArithImpl.MainCorollaries`) -/
 
-/-- **Theorem 12.10 (`thm:glittleo`)**. The exponent is sublinear: $g_k(n)=o(n)$ for every $k$
-(`g_isLittleO : GLittleO`). -/
+/-- **The theorem $g_k(n)=o(n)$ (`thm:glittleo`)**. The exponent is sublinear: $g_k(n)=o(n)$
+for every $k$ (`g_isLittleO : GLittleO`). -/
 theorem thm_g_little_o : GLittleO := sorry
 
-/-- **Corollary 12.11 (`cor:occ`, bounded occurrence)**. For every $k$ there are $C$ and a
+/-- **Corollary on bounded occurrence (`cor:occ`)**. For every $k$ there are $C$ and a
 function $C'$ such that every unsatisfiable CNF $F$ of width at most $k$ on $n$ declared
 variables has a PTK refutation of depth at most $4546$ and size at most $2^{C g_k(n)}(|F|+2)^C$,
 and of size at most $2^{C'(\Delta) n/\log_2\log_2(n+4)}(|F|+2)^{C'(\Delta)}$ when every variable
@@ -127,7 +135,7 @@ theorem cor_occ :
               (2 : ℝ) ^ ((Cs Δ : ℝ) * sparseExponent n) * ((F.encLength : ℝ) + 2) ^ Cs Δ :=
   sorry
 
-/-- **Corollary 12.12 (`cor:linear`, linear size)**. There is an absolute constant $C_0$ such
+/-- **Corollary on linear size (`cor:linear`)**. There is an absolute constant $C_0$ such
 that for every $a$, every unsatisfiable CNF $F$ on $n$ declared variables with at most $a\,n$
 literal occurrences, of any width, has a PTK refutation of depth at most $4546$ and size at most
 $2^{C_0 a\,n/\log_2\log_2(n+4)}(|F|+2)^{C_0}$ (`mainTheorem_linear`). -/
@@ -139,7 +147,7 @@ theorem cor_linear :
             ((F.encLength : ℝ) + 2) ^ C₀ :=
   sorry
 
-/-- **Corollary 12.13 (`sec12:occurring`, occurring variables)**: the main theorem with the
+/-- **Corollary on occurring variables (`sec12:occurring`)**: the main theorem with the
 width form also in the number of occurring variables (`mainTheorem_strong_occurring`). -/
 theorem thm_main_strong_occurring :
     ∃ (C₀ : ℕ) (C : ℕ → ℕ), ∀ (n : ℕ) (F : CNF n), ¬ F.Satisfiable →
@@ -152,7 +160,7 @@ theorem thm_main_strong_occurring :
             ((F.encLength : ℝ) + 2) ^ C k :=
   sorry
 
-/-- **Corollary 12.14 (`cor:csp`, Boolean constraint systems)**. For every arity bound $k$
+/-- **Corollary on constraint systems (`cor:csp`, Boolean)**. For every arity bound $k$
 there is $C$ such that the canonical CNF of every unsatisfiable constraint system $P$ of arity
 at most $k$, with arbitrary predicates, has a PTK refutation of depth at most $4546$ and size at
 most $2^{C M/\log_2\log_2(M+4)}(|P|+2)^C$, $M$ the number of incidences, and at most
@@ -165,23 +173,23 @@ theorem cor_csp :
         (π.size : ℝ) ≤ (2 : ℝ) ^ ((C : ℝ) * g k n) * ((P.encLength : ℝ) + 2) ^ C :=
   sorry
 
-/-- **Corollary 12.15 (`cor:derive`, derivations), first claim**. If a CNF $F$ entails a clause
+/-- **Corollary on derivations (`cor:derive`), first claim**. If a CNF $F$ entails a clause
 $c$, then $F$ together with the unit clauses of the complementary literals of $c$ is
 unsatisfiable (`CNF.not_satisfiable_of_entails`). -/
 theorem cor_derive_unsat {n : ℕ} {F : CNF n} {c : Clause n} (h : F.Entails c) :
     ¬ (F ++ c.negUnits).Satisfiable := sorry
 
-/-- **Corollary 12.15 (`cor:derive`), second claim**. For $d\ge1$: a PTK refutation of depth
-$d$ and size $s$ of $F$ together with the unit clauses of the complementary literals of
+/-- **Corollary on derivations (`cor:derive`), second claim**. For $d\ge1$: a PTK refutation of
+depth $d$ and size $s$ of $F$ together with the unit clauses of the complementary literals of
 $c=(a_1,\dots,a_j)$ gives a PTK derivation of $\Rightarrow a_1,\dots,a_j$ from the clause
 sequents of $F$ of depth $d$ and size $(4j+16)\,s$ (`PTK.Derives.of_negUnits`). -/
 theorem cor_derive_transfer {n : ℕ} {F : CNF n} {c : Clause n} {d s : ℕ} (hd : 1 ≤ d)
     (h : PTK.Derives (F ++ c.negUnits).hyps d s Sequent.empty) :
     PTK.Derives F.hyps d (s * (4 * c.length + 16)) c.toSequent := sorry
 
-/-- **Corollary 12.15 (`cor:derive`), third claim**. If a CNF $F$ entails a clause $c$, then
-$\Rightarrow c$ has a PTK derivation from the clause sequents of $F$ of depth at most $4546$ and
-of size within the bounds of the main theorem for $F\wedge\neg c$
+/-- **Corollary on derivations (`cor:derive`), third claim**. If a CNF $F$ entails a clause $c$,
+then $\Rightarrow c$ has a PTK derivation from the clause sequents of $F$ of depth at most
+$4546$ and of size within the bounds of the main theorem for $F\wedge\neg c$
 (`mainTheorem_derivation`). -/
 theorem thm_main_derivation :
     ∃ (C₀ : ℕ) (C : ℕ → ℕ), ∀ (n : ℕ) (F : CNF n) (c : Clause n), F.Entails c →
@@ -193,14 +201,14 @@ theorem thm_main_derivation :
             (((F ++ c.negUnits).encLength : ℝ) + 2) ^ C k :=
   sorry
 
-/-! ## Theorem 13.1 and Theorems A and B: the uniform theorems (`Uniform.Defs`,
+/-! ## The uniform theorem (`thm:uniform`) and Theorems A and B (`Uniform.Defs`,
 `Uniform.Top.Final`, `Uniform.Top.TheoremAB`) -/
 
 section Uniform
 
 open Turing Filter Asymptotics TC0SubExp.Uniform
 
-/-- **Theorem 13.1 (`thm:uniform`, uniformity)**. There are a multi-stack machine $M$ of
+/-- **Uniform theorem (`thm:uniform`)**. There are a multi-stack machine $M$ of
 Mathlib with finite alphabets, a constant $C_0$ and constants $C(k)$ such that for every
 unsatisfiable CNF $F$ on $n$ declared variables there are a PTK refutation $\pi$ of $F$ of
 depth at most $4546$ and a number $t$ such that $M$, started on the word of $F$, halts within
@@ -218,7 +226,7 @@ theorem thm_uniform_sized :
             (t : ℝ) ≤ widthBound C k F ∧ (π.size : ℝ) ≤ widthBound C k F :=
   sorry
 
-/-- **Theorem 13.1 (`thm:uniform`), the bounds on the time**. There are a deterministic
+/-- **Uniform theorem (`thm:uniform`), the bounds on the time**. There are a deterministic
 multi-stack Turing machine with
 finite alphabets, a constant $C_0$ and constants $C(k)$ such that for every unsatisfiable CNF
 $F$ the machine, started on the word of $F$, halts within $t$ steps with the word of a PTK
@@ -282,8 +290,8 @@ $k\ge2$ there are $D$, $C$ and a function $C'$ such that every unsatisfiable CNF
 most $k$ on $n$ declared variables has a PTK refutation of depth at most $D$ and size at most
 $2^{C g_k(n)}(|F|+2)^C$, and of size at most
 $2^{C'(\Delta) n/\log_2\log_2(n+4)}(|F|+2)^{C'(\Delta)}$ when every variable occurs in at most
-$\Delta$ clauses (`mainTheorem_explicit`, `ArithImpl/MainUnconditional.lean`). Corollary 12.11
-is the same with the depth $4546$ and for every $k$. -/
+$\Delta$ clauses (`mainTheorem_explicit`, `ArithImpl/MainUnconditional.lean`). The corollary on
+bounded occurrence (`cor:occ`) is the same with the depth $4546$ and for every $k$. -/
 theorem thm_main_explicit :
     ∀ k : ℕ, 2 ≤ k → ∃ (D C : ℕ) (Cs : ℕ → ℕ), ∀ (n : ℕ) (F : CNF n),
       F.width ≤ k → ¬ F.Satisfiable →
@@ -295,8 +303,8 @@ theorem thm_main_explicit :
   sorry
 
 open Kernel in
-/-- One identity of Lemma 6.4 (`sec06:lem-layers`). The top window operator is the antipodal
-swap: $A_D = \tau_{[D]}$ (`Kernel.opA_top`). -/
+/-- One identity of the lemma on layers (`sec06:lem-layers`). The top window operator is the
+antipodal swap: $A_D = \tau_{[D]}$ (`Kernel.opA_top`). -/
 theorem lem_A_top (D : ℕ) : opA D D = tau Finset.univ := sorry
 
 end TC0SubExp.Challenge
