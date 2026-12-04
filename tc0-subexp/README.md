@@ -1,10 +1,10 @@
 # Uniform Subexponential TC⁰-Frege Refutations of CNFs
 
-<p align="center"><a href="https://lean-lang.org/"><img alt="Lean v4.35.0" src="https://img.shields.io/badge/Lean-v4.35.0-0f4c81.svg?style=flat-square"></a> <a href="https://github.com/leanprover-community/mathlib4/tree/v4.35.0"><img alt="Mathlib v4.35.0" src="https://img.shields.io/badge/Mathlib-v4.35.0-0f4c81.svg?style=flat-square"></a> <a href="https://github.com/hanwenzhu/LeanArchitect/tree/v4.35.0"><img alt="LeanArchitect v4.35.0" src="https://img.shields.io/badge/LeanArchitect-v4.35.0-0f4c81.svg?style=flat-square"></a> <a href="LICENSE"><img alt="Apache 2.0" src="https://img.shields.io/badge/license-Apache--2.0-blue.svg?style=flat-square"></a></p>
+<p align="center"><a href="https://arxiv.org/abs/2612.06123"><img alt="arXiv 2612.06123" src="https://img.shields.io/badge/arXiv-2612.06123-b31b1b.svg?style=flat-square"></a> <a href="https://lean-lang.org/"><img alt="Lean v4.35.0" src="https://img.shields.io/badge/Lean-v4.35.0-0f4c81.svg?style=flat-square"></a> <a href="https://github.com/leanprover-community/mathlib4/tree/v4.35.0"><img alt="Mathlib v4.35.0" src="https://img.shields.io/badge/Mathlib-v4.35.0-0f4c81.svg?style=flat-square"></a> <a href="https://github.com/hanwenzhu/LeanArchitect/tree/v4.35.0"><img alt="LeanArchitect v4.35.0" src="https://img.shields.io/badge/LeanArchitect-v4.35.0-0f4c81.svg?style=flat-square"></a> <a href="LICENSE"><img alt="Apache 2.0" src="https://img.shields.io/badge/license-Apache--2.0-blue.svg?style=flat-square"></a></p>
 
 TC0SubExp is a **Lean 4** formalization, built on **Mathlib**, of the main theorems of the paper
-*Uniform Subexponential TC⁰-Frege Refutations of CNFs* by Yuya Uezato and Sho Sonoda (in
-preparation).
+*Uniform Subexponential TC⁰-Frege Refutations of CNFs* by Yuya Uezato and Sho Sonoda
+([arXiv:2612.06123](https://arxiv.org/abs/2612.06123)).
 
 The main results are two **uniform theorems**. One deterministic multi-stack Turing machine of
 Mathlib (`Turing.FinTM2`, finite alphabets) receives an unsatisfiable CNF $F$ and writes a
@@ -25,8 +25,10 @@ theorems** of the paper (a refutation of constant depth and of the same sizes ex
 proved relative to an explicit arithmetic package and then without hypothesis; the uniform
 theorems imply them with other constants.
 
-Web pages:
+The paper and the web pages:
 
+- The paper: [arXiv:2612.06123](https://arxiv.org/abs/2612.06123)
+  ([PDF](https://arxiv.org/pdf/2612.06123)), submitted on 3 December 2026.
 - [Project page](https://shosonoda.github.io/lean-cs/tc0-subexp/) and an
   [overview of the theory](https://shosonoda.github.io/lean-cs/tc0-subexp/theory.html) (English
   and Japanese).
@@ -494,13 +496,19 @@ header; all were modified for Lean v4.35.0 and for the module names and style of
 
 ```bibtex
 @misc{UezatoSonoda2026,
-  author = {Yuya Uezato and Sho Sonoda},
-  title  = {Uniform Subexponential $\mathsf{TC}^0$-Frege Refutations of CNFs},
-  year   = {2026},
-  note   = {In preparation},
-  url    = {https://github.com/shosonoda/lean-cs}
+  author        = {Yuya Uezato and Sho Sonoda},
+  title         = {Uniform Subexponential $\mathsf{TC}^0$-Frege Refutations of CNFs},
+  year          = {2026},
+  eprint        = {2612.06123},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LO},
+  url           = {https://arxiv.org/abs/2612.06123}
 }
 ```
+
+The Lean sources are in the directory
+[`tc0-subexp`](https://github.com/shosonoda/lean-cs/tree/main/tc0-subexp) of
+<https://github.com/shosonoda/lean-cs>.
 
 ## License
 

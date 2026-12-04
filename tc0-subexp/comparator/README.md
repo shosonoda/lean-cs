@@ -1,8 +1,9 @@
 # Comparator certificate
 
 This directory holds a [Comparator](https://github.com/leanprover/comparator)
-challenge/solution pair certifying that the results of the paper are proved in the
-library `TC0SubExp` from the standard axioms only.
+challenge/solution pair certifying that the results of the paper
+([arXiv:2612.06123](https://arxiv.org/abs/2612.06123)) are proved in the library `TC0SubExp`
+from the standard axioms only.
 
 Statements of the paper are cited by their labels (for example `thm:uniform`), which do not
 change between versions of the paper; "Theorem A" and "Theorem B" are the two main theorems. The

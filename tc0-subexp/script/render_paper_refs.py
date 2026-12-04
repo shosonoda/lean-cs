@@ -292,7 +292,8 @@ def render_paper_page(pm, referenced):
     w('    <p id="subtitle">%s</p>\n' % html.escape(pm.title))
     w('    <p class="nav"><a href="index.html">&larr; Project page</a> &middot; '
       '<a href="comparator.html">Comparator certificate</a> &middot; <a href="blueprint/">Blueprint</a></p>\n')
-    w('    <p>This table lists the numbered statements of the paper by label and the declarations of '
+    w('    <p>This table lists the numbered statements of the paper '
+      '(<a href="https://arxiv.org/abs/2612.06123">arXiv:2612.06123</a>) by label and the declarations of '
       'the Lean library that each one names. The numbers are those of the version of the paper of '
       '%s. They change from one version of the paper to the next; the labels and the names of the '
       'declarations do not, and the other pages of this site refer to the paper by label. '
